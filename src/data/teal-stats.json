@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-04",
-  "totalPlays": 26448,
+  "totalPlays": 26471,
   "firstPlay": "2006-07-04T00:08:24.000Z",
   "lastPlay": "2026-12-03T15:54:06.639Z",
   "recent": [
@@ -476,7 +476,7 @@
     },
     {
       "year": 2015,
-      "count": 7863
+      "count": 7886
     },
     {
       "year": 2026,
@@ -485,7 +485,7 @@
   ],
   "periods": {
     "all": {
-      "plays": 26448,
+      "plays": 26471,
       "artists": [
         {
           "name": "deadmau5",
@@ -493,7 +493,7 @@
         },
         {
           "name": "Tiësto",
-          "plays": 292
+          "plays": 293
         },
         {
           "name": "Murray Gold",
@@ -529,7 +529,7 @@
         },
         {
           "name": "Calvin Harris",
-          "plays": 140
+          "plays": 141
         },
         {
           "name": "Skrillex",
