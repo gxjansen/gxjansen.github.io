@@ -187,7 +187,7 @@ const MBID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  * Cover Art Archive thumbnail for a play's release, or undefined without a
  * MusicBrainz id. Not every release has art; the image just fails to load.
  */
-export function coverUrl(p: Play): string | undefined {
+export function coverUrl(p: Pick<Play, "releaseMbId">): string | undefined {
   return p.releaseMbId && MBID.test(p.releaseMbId)
     ? `https://coverartarchive.org/release/${p.releaseMbId}/front-250`
     : undefined;

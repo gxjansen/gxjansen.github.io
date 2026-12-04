@@ -39,10 +39,19 @@ export function toPlay(value) {
   };
 }
 
-function bump(map, key, make) {
+/** Counts one play; keeps the first MusicBrainz release id seen, for cover art. */
+function bump(map, key, make, releaseMbId) {
   const hit = map.get(key);
-  if (hit) hit.plays += 1;
-  else map.set(key, { ...make(), plays: 1 });
+  if (hit) {
+    hit.plays += 1;
+    if (releaseMbId && !hit.releaseMbId) hit.releaseMbId = releaseMbId;
+  } else {
+    map.set(key, {
+      ...make(),
+      ...(releaseMbId ? { releaseMbId } : {}),
+      plays: 1,
+    });
+  }
 }
 
 function top(map) {
@@ -64,15 +73,19 @@ function periodStats(plays, inWindow) {
     for (const name of p.artists) {
       bump(artists, norm(name), () => ({ name }));
     }
-    bump(tracks, `${norm(p.track)}\u0000${norm(lead)}`, () => ({
-      name: p.track,
-      artist: lead,
-    }));
+    bump(
+      tracks,
+      `${norm(p.track)}\u0000${norm(lead)}`,
+      () => ({ name: p.track, artist: lead }),
+      p.releaseMbId,
+    );
     if (p.album) {
-      bump(albums, `${norm(p.album)}\u0000${norm(lead)}`, () => ({
-        name: p.album,
-        artist: lead,
-      }));
+      bump(
+        albums,
+        `${norm(p.album)}\u0000${norm(lead)}`,
+        () => ({ name: p.album, artist: lead }),
+        p.releaseMbId,
+      );
     }
   }
   return {

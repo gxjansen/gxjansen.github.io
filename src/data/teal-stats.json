@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-04",
-  "totalPlays": 26471,
+  "totalPlays": 26481,
   "firstPlay": "2006-07-04T00:08:24.000Z",
   "lastPlay": "2026-12-03T15:54:06.639Z",
   "recent": [
@@ -476,7 +476,7 @@
     },
     {
       "year": 2015,
-      "count": 7886
+      "count": 7896
     },
     {
       "year": 2026,
@@ -485,7 +485,7 @@
   ],
   "periods": {
     "all": {
-      "plays": 26471,
+      "plays": 26481,
       "artists": [
         {
           "name": "deadmau5",
@@ -517,7 +517,7 @@
         },
         {
           "name": "David Guetta",
-          "plays": 181
+          "plays": 182
         },
         {
           "name": "Röyksopp",
@@ -592,21 +592,25 @@
         {
           "name": "The Veldt",
           "artist": "deadmau5",
+          "releaseMbId": "1451239b-5c5c-436f-959f-c45136692fb5",
           "plays": 107
         },
         {
           "name": "I Am the Doctor",
           "artist": "Murray Gold",
+          "releaseMbId": "dc8ddbbc-ea9e-4b9f-b5d6-ae6a86a93769",
           "plays": 84
         },
         {
           "name": "The Girl and the Robot",
           "artist": "Röyksopp",
+          "releaseMbId": "07dab349-b3e0-4139-b976-35b8c7c2c9ca",
           "plays": 62
         },
         {
           "name": "Happy Up Here",
           "artist": "Röyksopp",
+          "releaseMbId": "449b36e0-6d34-477e-a553-108ed9643ebe",
           "plays": 59
         },
         {
@@ -617,31 +621,37 @@
         {
           "name": "Five Hours",
           "artist": "Deorro",
+          "releaseMbId": "19e61857-60d2-4e2f-93be-46efe916fce2",
           "plays": 50
         },
         {
           "name": "Midnight City",
           "artist": "M83",
+          "releaseMbId": "0b87ebcf-216b-4255-9c19-93c12861f173",
           "plays": 48
         },
         {
           "name": "Sweets (Soda Pop) - Original Mix",
           "artist": "Fox Stevenson",
+          "releaseMbId": "4efcecb4-0b02-41b4-b562-8ef921279e37",
           "plays": 48
         },
         {
           "name": "Wake Me Up",
           "artist": "Avicii",
+          "releaseMbId": "250a6ba9-c347-421e-a60b-e8c727dfd92e",
           "plays": 46
         },
         {
           "name": "Hey Brother - Syn Cole Remix",
           "artist": "Avicii",
+          "releaseMbId": "b47e3235-6088-4c24-8f66-294f200bf5ed",
           "plays": 45
         },
         {
           "name": "I Am - Deorro Remix",
           "artist": "Sick Individuals",
+          "releaseMbId": "32cc870c-4768-45eb-a00f-3824c0360243",
           "plays": 45
         },
         {
@@ -652,12 +662,14 @@
         {
           "name": "Take Me There",
           "artist": "Londonbeat",
+          "releaseMbId": "fb873572-8465-4c94-bf7b-e530e857968c",
           "plays": 44
         },
         {
           "name": "Happy",
           "artist": "Pharrell Williams",
-          "plays": 42
+          "plays": 42,
+          "releaseMbId": "0ed8c55b-1c54-475e-8dba-4311b5e87a97"
         },
         {
           "name": "Slumber - Original Mix",
@@ -667,26 +679,31 @@
         {
           "name": "Runaway (U & I)",
           "artist": "Galantis",
+          "releaseMbId": "aac532ef-ac44-46b5-b09d-a3ffcb2a389b",
           "plays": 41
         },
         {
           "name": "Gemini",
           "artist": "Marek Hemmann",
+          "releaseMbId": "d53aacf6-9640-3216-9ab5-73bea6908145",
           "plays": 40
         },
         {
           "name": "Roar",
           "artist": "Katy Perry",
+          "releaseMbId": "0553c3f9-beb2-4b7e-a6a5-4a78aaa73a73",
           "plays": 39
         },
         {
           "name": "Sonnentanz",
           "artist": "Klangkarussell",
-          "plays": 38
+          "plays": 38,
+          "releaseMbId": "057f53ca-8a86-4a2a-9623-160d11537b97"
         },
         {
           "name": "Jubel (radio edit)",
           "artist": "Klingande",
+          "releaseMbId": "2afd20c8-53d7-4353-b6b7-510bbf48d78a",
           "plays": 37
         },
         {
@@ -702,16 +719,19 @@
         {
           "name": "Timber",
           "artist": "Pitbull",
+          "releaseMbId": "3f04b38c-de07-438d-ba4c-c5733253e758",
           "plays": 37
         },
         {
           "name": "Crystallize",
           "artist": "Lindsey Stirling",
+          "releaseMbId": "1ed6d8d7-c1bc-4f4f-88e7-bc6b9d1e548a",
           "plays": 36
         },
         {
           "name": "Feel This Moment",
           "artist": "Pitbull",
+          "releaseMbId": "346bbd23-419e-43fa-b5b4-f6da6b47ccf3",
           "plays": 36
         }
       ],
@@ -719,16 +739,19 @@
         {
           "name": "Doctor Who: Series 5",
           "artist": "Murray Gold",
+          "releaseMbId": "dc8ddbbc-ea9e-4b9f-b5d6-ae6a86a93769",
           "plays": 141
         },
         {
           "name": "The Veldt",
           "artist": "deadmau5",
+          "releaseMbId": "1451239b-5c5c-436f-959f-c45136692fb5",
           "plays": 125
         },
         {
           "name": "Play",
           "artist": "Moby",
+          "releaseMbId": "025d4f1a-2e0a-3e0e-9808-f91f77340cf4",
           "plays": 119
         },
         {
@@ -744,36 +767,43 @@
         {
           "name": "Bugsy Malone",
           "artist": "Paul Williams",
+          "releaseMbId": "e78664eb-5d70-47e4-874d-36679afec84e",
           "plays": 89
         },
         {
           "name": "Icke Wieder",
           "artist": "Paul Kalkbrenner",
+          "releaseMbId": "813f3707-0851-409e-8d8f-1140d1d3a3cd",
           "plays": 87
         },
         {
           "name": "Lindsey Stirling",
           "artist": "Lindsey Stirling",
+          "releaseMbId": "1ed6d8d7-c1bc-4f4f-88e7-bc6b9d1e548a",
           "plays": 86
         },
         {
           "name": "Doctor Who - Series 7 (Original Television Soundtrack)",
           "artist": "Murray Gold",
+          "releaseMbId": "39762612-b594-4342-a86d-4797342b5b46",
           "plays": 74
         },
         {
           "name": "Großstadtmärchen",
           "artist": "Oliver Koletzki",
+          "releaseMbId": "a59461ea-548a-4e03-b230-287e291115f8",
           "plays": 66
         },
         {
           "name": "Junior",
           "artist": "Röyksopp",
+          "releaseMbId": "07dab349-b3e0-4139-b976-35b8c7c2c9ca",
           "plays": 66
         },
         {
           "name": "Hurry Up, We're Dreaming",
           "artist": "M83",
+          "releaseMbId": "0b87ebcf-216b-4255-9c19-93c12861f173",
           "plays": 64
         },
         {
@@ -784,6 +814,7 @@
         {
           "name": "Harps And Angels",
           "artist": "Randy Newman",
+          "releaseMbId": "026fcd49-228a-36f7-aad2-48df85c40b64",
           "plays": 61
         },
         {
@@ -794,11 +825,13 @@
         {
           "name": "Happy Up Here",
           "artist": "Röyksopp",
+          "releaseMbId": "449b36e0-6d34-477e-a553-108ed9643ebe",
           "plays": 60
         },
         {
           "name": "2",
           "artist": "2 Brothers on the 4th Floor",
+          "releaseMbId": "97576226-bf57-40f2-ba79-8d6908e37ef9",
           "plays": 59
         },
         {
@@ -809,16 +842,19 @@
         {
           "name": "Here Today Gone Tomorrow",
           "artist": "Fritz Kalkbrenner",
+          "releaseMbId": "28a176eb-93a7-4f3b-8305-9b7608373c3a",
           "plays": 57
         },
         {
           "name": "Moon Safari",
           "artist": "Air",
+          "releaseMbId": "00946eac-75d5-3a44-ba92-735cc38583bb",
           "plays": 57
         },
         {
           "name": "True",
           "artist": "Avicii",
+          "releaseMbId": "0df766e7-fee2-46d3-8e80-d99e87ad8886",
           "plays": 57
         },
         {
@@ -834,11 +870,13 @@
         {
           "name": "Five Hours",
           "artist": "Deorro",
+          "releaseMbId": "19e61857-60d2-4e2f-93be-46efe916fce2",
           "plays": 50
         },
         {
           "name": "Human After All",
           "artist": "Daft Punk",
+          "releaseMbId": "0443ddba-cc5d-347c-9859-d72a70eab674",
           "plays": 50
         }
       ]
@@ -951,6 +989,7 @@
         {
           "name": "bad guy",
           "artist": "Billie Eilish",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 3
         },
         {
@@ -961,16 +1000,19 @@
         {
           "name": "Promises",
           "artist": "Calvin Harris & Sam Smith",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 3
         },
         {
           "name": "Shotgun",
           "artist": "George Ezra",
+          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
           "plays": 3
         },
         {
           "name": "7 Rings",
           "artist": "Ariana Grande",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
@@ -986,11 +1028,13 @@
         {
           "name": "Birthday",
           "artist": "Destiny’s Child",
+          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
           "plays": 2
         },
         {
           "name": "Booty Swing",
           "artist": "Parov Stelar",
+          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         },
         {
@@ -1001,21 +1045,25 @@
         {
           "name": "Diamond Heart",
           "artist": "Alan Walker & Sophia Somajo",
+          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         },
         {
           "name": "Don’t Call Me Up",
           "artist": "ONEFOUR, Mabel",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "Got the Love",
           "artist": "Don Diablo & Khrebto",
+          "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 2
         },
         {
           "name": "In My Mind",
           "artist": "Dynoro & Gigi D’Agostino",
+          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
           "plays": 2
         },
         {
@@ -1026,11 +1074,13 @@
         {
           "name": "Lovely Day",
           "artist": "Bill Withers",
+          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
           "plays": 2
         },
         {
           "name": "Piece of Your Heart",
           "artist": "MEDUZA & Goodboys",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
@@ -1046,6 +1096,7 @@
         {
           "name": "Sucker",
           "artist": "Jonas Brothers",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 2
         },
         {
@@ -1056,6 +1107,7 @@
         {
           "name": "Technologic",
           "artist": "Daft Punk",
+          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
           "plays": 2
         },
         {
@@ -1078,6 +1130,7 @@
         {
           "name": "Human After All",
           "artist": "Daft Punk",
+          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
           "plays": 8
         },
         {
@@ -1088,11 +1141,13 @@
         {
           "name": "The Dome: Summer 2019",
           "artist": "Billie Eilish",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 3
         },
         {
           "name": "#afterhour, Volume 1",
           "artist": "Parov Stelar",
+          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         },
         {
@@ -1103,26 +1158,31 @@
         {
           "name": "538: Hitzone: Best of 2018",
           "artist": "Calvin Harris & Sam Smith",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 2
         },
         {
           "name": "538: Hitzone: Best of 2018",
           "artist": "5 Seconds of Summer",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 2
         },
         {
           "name": "Car Songs",
           "artist": "Paul Simon",
+          "releaseMbId": "f8426128-8549-4a4b-9764-321a711c643b",
           "plays": 2
         },
         {
           "name": "Clubland 2016, Volume 2",
           "artist": "Don Diablo & Khrebto",
+          "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 2
         },
         {
           "name": "Destiny's Child",
           "artist": "Destiny’s Child",
+          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
           "plays": 2
         },
         {
@@ -1138,11 +1198,13 @@
         {
           "name": "Hot Party Winter 2019",
           "artist": "Dynoro & Gigi D’Agostino",
+          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
           "plays": 2
         },
         {
           "name": "It Had to Be You: The Ultimate Love Songs",
           "artist": "Bill Withers",
+          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
           "plays": 2
         },
         {
@@ -1153,16 +1215,19 @@
         {
           "name": "MNM Big Hits: Best of 2019",
           "artist": "Ariana Grande",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "MNM Big Hits: Best of 2019",
           "artist": "MEDUZA & Goodboys",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "Q-Top 1000: 2018",
           "artist": "George Ezra",
+          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
           "plays": 2
         },
         {
@@ -1173,11 +1238,13 @@
         {
           "name": "The Dome, Vol. 88",
           "artist": "Alan Walker & Sophia Somajo",
+          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         },
         {
           "name": "The Dome: Summer 2019",
           "artist": "Jonas Brothers",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 2
         },
         {
@@ -1310,6 +1377,7 @@
         {
           "name": "bad guy",
           "artist": "Billie Eilish",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 3
         },
         {
@@ -1320,16 +1388,19 @@
         {
           "name": "Promises",
           "artist": "Calvin Harris & Sam Smith",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 3
         },
         {
           "name": "Shotgun",
           "artist": "George Ezra",
+          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
           "plays": 3
         },
         {
           "name": "7 Rings",
           "artist": "Ariana Grande",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
@@ -1345,11 +1416,13 @@
         {
           "name": "Birthday",
           "artist": "Destiny’s Child",
+          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
           "plays": 2
         },
         {
           "name": "Booty Swing",
           "artist": "Parov Stelar",
+          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         },
         {
@@ -1360,21 +1433,25 @@
         {
           "name": "Diamond Heart",
           "artist": "Alan Walker & Sophia Somajo",
+          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         },
         {
           "name": "Don’t Call Me Up",
           "artist": "ONEFOUR, Mabel",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "Got the Love",
           "artist": "Don Diablo & Khrebto",
+          "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 2
         },
         {
           "name": "In My Mind",
           "artist": "Dynoro & Gigi D’Agostino",
+          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
           "plays": 2
         },
         {
@@ -1385,11 +1462,13 @@
         {
           "name": "Lovely Day",
           "artist": "Bill Withers",
+          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
           "plays": 2
         },
         {
           "name": "Piece of Your Heart",
           "artist": "MEDUZA & Goodboys",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
@@ -1405,6 +1484,7 @@
         {
           "name": "Sucker",
           "artist": "Jonas Brothers",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 2
         },
         {
@@ -1415,6 +1495,7 @@
         {
           "name": "Technologic",
           "artist": "Daft Punk",
+          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
           "plays": 2
         },
         {
@@ -1437,6 +1518,7 @@
         {
           "name": "Human After All",
           "artist": "Daft Punk",
+          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
           "plays": 8
         },
         {
@@ -1447,11 +1529,13 @@
         {
           "name": "The Dome: Summer 2019",
           "artist": "Billie Eilish",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 3
         },
         {
           "name": "#afterhour, Volume 1",
           "artist": "Parov Stelar",
+          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         },
         {
@@ -1462,26 +1546,31 @@
         {
           "name": "538: Hitzone: Best of 2018",
           "artist": "Calvin Harris & Sam Smith",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 2
         },
         {
           "name": "538: Hitzone: Best of 2018",
           "artist": "5 Seconds of Summer",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 2
         },
         {
           "name": "Car Songs",
           "artist": "Paul Simon",
+          "releaseMbId": "f8426128-8549-4a4b-9764-321a711c643b",
           "plays": 2
         },
         {
           "name": "Clubland 2016, Volume 2",
           "artist": "Don Diablo & Khrebto",
+          "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 2
         },
         {
           "name": "Destiny's Child",
           "artist": "Destiny’s Child",
+          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
           "plays": 2
         },
         {
@@ -1497,11 +1586,13 @@
         {
           "name": "Hot Party Winter 2019",
           "artist": "Dynoro & Gigi D’Agostino",
+          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
           "plays": 2
         },
         {
           "name": "It Had to Be You: The Ultimate Love Songs",
           "artist": "Bill Withers",
+          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
           "plays": 2
         },
         {
@@ -1512,16 +1603,19 @@
         {
           "name": "MNM Big Hits: Best of 2019",
           "artist": "Ariana Grande",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "MNM Big Hits: Best of 2019",
           "artist": "MEDUZA & Goodboys",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "Q-Top 1000: 2018",
           "artist": "George Ezra",
+          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
           "plays": 2
         },
         {
@@ -1532,11 +1626,13 @@
         {
           "name": "The Dome, Vol. 88",
           "artist": "Alan Walker & Sophia Somajo",
+          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         },
         {
           "name": "The Dome: Summer 2019",
           "artist": "Jonas Brothers",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 2
         },
         {
@@ -1669,6 +1765,7 @@
         {
           "name": "bad guy",
           "artist": "Billie Eilish",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 3
         },
         {
@@ -1679,16 +1776,19 @@
         {
           "name": "Promises",
           "artist": "Calvin Harris & Sam Smith",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 3
         },
         {
           "name": "Shotgun",
           "artist": "George Ezra",
+          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
           "plays": 3
         },
         {
           "name": "7 Rings",
           "artist": "Ariana Grande",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
@@ -1704,11 +1804,13 @@
         {
           "name": "Birthday",
           "artist": "Destiny’s Child",
+          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
           "plays": 2
         },
         {
           "name": "Booty Swing",
           "artist": "Parov Stelar",
+          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         },
         {
@@ -1719,21 +1821,25 @@
         {
           "name": "Diamond Heart",
           "artist": "Alan Walker & Sophia Somajo",
+          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         },
         {
           "name": "Don’t Call Me Up",
           "artist": "ONEFOUR, Mabel",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "Got the Love",
           "artist": "Don Diablo & Khrebto",
+          "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 2
         },
         {
           "name": "In My Mind",
           "artist": "Dynoro & Gigi D’Agostino",
+          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
           "plays": 2
         },
         {
@@ -1744,11 +1850,13 @@
         {
           "name": "Lovely Day",
           "artist": "Bill Withers",
+          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
           "plays": 2
         },
         {
           "name": "Piece of Your Heart",
           "artist": "MEDUZA & Goodboys",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
@@ -1764,6 +1872,7 @@
         {
           "name": "Sucker",
           "artist": "Jonas Brothers",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 2
         },
         {
@@ -1774,6 +1883,7 @@
         {
           "name": "Technologic",
           "artist": "Daft Punk",
+          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
           "plays": 2
         },
         {
@@ -1796,6 +1906,7 @@
         {
           "name": "Human After All",
           "artist": "Daft Punk",
+          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
           "plays": 8
         },
         {
@@ -1806,11 +1917,13 @@
         {
           "name": "The Dome: Summer 2019",
           "artist": "Billie Eilish",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 3
         },
         {
           "name": "#afterhour, Volume 1",
           "artist": "Parov Stelar",
+          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         },
         {
@@ -1821,26 +1934,31 @@
         {
           "name": "538: Hitzone: Best of 2018",
           "artist": "Calvin Harris & Sam Smith",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 2
         },
         {
           "name": "538: Hitzone: Best of 2018",
           "artist": "5 Seconds of Summer",
+          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
           "plays": 2
         },
         {
           "name": "Car Songs",
           "artist": "Paul Simon",
+          "releaseMbId": "f8426128-8549-4a4b-9764-321a711c643b",
           "plays": 2
         },
         {
           "name": "Clubland 2016, Volume 2",
           "artist": "Don Diablo & Khrebto",
+          "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 2
         },
         {
           "name": "Destiny's Child",
           "artist": "Destiny’s Child",
+          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
           "plays": 2
         },
         {
@@ -1856,11 +1974,13 @@
         {
           "name": "Hot Party Winter 2019",
           "artist": "Dynoro & Gigi D’Agostino",
+          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
           "plays": 2
         },
         {
           "name": "It Had to Be You: The Ultimate Love Songs",
           "artist": "Bill Withers",
+          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
           "plays": 2
         },
         {
@@ -1871,16 +1991,19 @@
         {
           "name": "MNM Big Hits: Best of 2019",
           "artist": "Ariana Grande",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "MNM Big Hits: Best of 2019",
           "artist": "MEDUZA & Goodboys",
+          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
         },
         {
           "name": "Q-Top 1000: 2018",
           "artist": "George Ezra",
+          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
           "plays": 2
         },
         {
@@ -1891,11 +2014,13 @@
         {
           "name": "The Dome, Vol. 88",
           "artist": "Alan Walker & Sophia Somajo",
+          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         },
         {
           "name": "The Dome: Summer 2019",
           "artist": "Jonas Brothers",
+          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
           "plays": 2
         },
         {

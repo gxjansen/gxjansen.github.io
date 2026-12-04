@@ -10,6 +10,8 @@ export interface TealPlay {
 export interface TealTop {
   name: string;
   artist?: string;
+  /** MusicBrainz release id of a play of it, for cover art. */
+  releaseMbId?: string;
   plays: number;
 }
 export interface TealPeriod {

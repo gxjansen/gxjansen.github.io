@@ -164,6 +164,21 @@ describe("aggregate", () => {
     });
   });
 
+  it("keeps a release id on top tracks and albums for cover art", () => {
+    const withId = toStatPlay({
+      trackName: "Porcelain",
+      artists: [{ artistName: "Moby" }],
+      releaseName: "Play",
+      releaseMbId: "mbid:153d6956-15d3-4eee-a601-fb963f6cd8ea",
+      playedTime: "2015-07-01T10:00:00Z",
+    })!;
+    const s = aggregate([...plays, withId], now);
+    const track = s.periods.all.tracks.find((t) => t.name === "Porcelain");
+    const album = s.periods.all.albums.find((a) => a.name === "Play");
+    expect(track?.releaseMbId).toBe("153d6956-15d3-4eee-a601-fb963f6cd8ea");
+    expect(album?.releaseMbId).toBe("153d6956-15d3-4eee-a601-fb963f6cd8ea");
+  });
+
   it("counts a repeated scrobble once", () => {
     const dup = toStatPlay({
       trackName: "Porcelain",

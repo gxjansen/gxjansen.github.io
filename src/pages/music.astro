@@ -59,7 +59,7 @@ const SHOWN = 10;
         <p
           class="text-gold-light dark:text-gold font-hand -rotate-2 text-[1.5rem] leading-none"
         >
-          on repeat
+          just played
         </p>
         <h1 class="h1 mt-2">Music</h1>
         <p
@@ -135,7 +135,8 @@ const SHOWN = 10;
                 <h3 class="listen-h3">{l.title}</h3>
                 <ol class="top-list">
                   {l.rows.slice(0, SHOWN).map((r) => <li>
-                    <span class="min-w-0">
+                    {l.id !== "artists" && <PlayCover play={r} />}
+                    <span class="min-w-0 flex-1">
                       <strong class="text-base-900 dark:text-base-100"
                         >{r.name}</strong
                       >
@@ -218,10 +219,10 @@ const SHOWN = 10;
     @apply flex items-center gap-3 py-2;
   }
   .top-list li {
-    @apply flex items-baseline justify-between gap-4 py-2;
+    @apply flex items-center gap-3 py-2;
   }
   /* Artist or album line under a track or album name in the top lists. */
-  .top-list li > span:first-child {
+  .top-list li > .min-w-0 {
     @apply flex flex-col;
   }
   .listen-time,
