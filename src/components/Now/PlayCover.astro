@@ -8,7 +8,7 @@ import { Icon } from "astro-icon/components";
 import { coverUrl, type Play } from "../../lib/teal";
 
 interface Props {
-  play: Play;
+  play: Pick<Play, "releaseMbId">;
 }
 const { play } = Astro.props as Props;
 const src = coverUrl(play);
@@ -39,3 +39,23 @@ const src = coverUrl(play);
     @apply absolute inset-0 size-full object-cover;
   }
 </style>
+
+<script>
+  // Not every release has art, and a 404 would otherwise leave a broken-image
+  // frame over the placeholder. Error events don't bubble, so listen in the
+  // capture phase, and sweep images that failed before this script ran.
+  const drop = (img: Element) => img.remove();
+  document.addEventListener(
+    "error",
+    (e) => {
+      const t = e.target;
+      if (t instanceof HTMLImageElement && t.closest(".play-cover")) drop(t);
+    },
+    true,
+  );
+  document
+    .querySelectorAll<HTMLImageElement>(".play-cover img")
+    .forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) drop(img);
+    });
+</script>
