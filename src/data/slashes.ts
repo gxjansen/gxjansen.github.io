@@ -78,6 +78,13 @@ export const slashPages: SlashPage[] = [
       "What I'm reading, what's next, what's finished, via my Bookhive feed.",
   },
   {
+    slug: "music",
+    featured: true,
+    description:
+      "What I'm listening to: latest plays and most played artists, tracks and albums.",
+    aliases: [{ slug: "listening" }, { slug: "listens" }],
+  },
+  {
     slug: "ama",
     featured: true,
     description: "Ask me anything anonymously; I answer on Bluesky.",
