@@ -1,0 +1,264 @@
+---
+// /music: Guido's teal.fm scrobbles. The latest plays are read live from
+// his PDS; the most played artists, tracks and albums come from the daily
+// snapshot (src/data/teal-stats.json), since a full scan is too slow for a
+// render. The period switch is a plain ?p= link, so it needs no JavaScript.
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { formatRelativeTime } from "@singi-labs/sifa-sdk";
+import PlayCover from "@components/Now/PlayCover.astro";
+import { getListening, artistLine, TEAL_PROFILE } from "../lib/teal";
+import {
+  PERIODS,
+  listeningIntro,
+  periodStats,
+  resolvePeriod,
+  tealStats,
+} from "@data/listening";
+import { buildLinkValue } from "../lib/linkHeader";
+
+// SSR + CDN stale-while-revalidate, like /bookshelf: the latest listens stay
+// fresh without a rebuild. `durable` shares one cached copy across all edge nodes.
+export const prerender = false;
+Astro.response.headers.set(
+  "Netlify-CDN-Cache-Control",
+  "public, durable, s-maxage=300, stale-while-revalidate=3600",
+);
+Astro.response.headers.set("Cache-Control", "no-cache");
+Astro.response.headers.set("Link", buildLinkValue("/music.md"));
+
+const period = resolvePeriod(Astro.url.searchParams.get("p"));
+const stats = periodStats(tealStats, period);
+const { nowPlaying, recent } = await getListening(20);
+
+const numbers = new Intl.NumberFormat("en");
+const dateFmt = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+const since = tealStats.firstPlay
+  ? dateFmt.format(new Date(tealStats.firstPlay))
+  : "";
+const maxYear = Math.max(1, ...tealStats.years.map((y) => y.count));
+
+const lists = [
+  { id: "artists", title: "Top artists", rows: stats.artists },
+  { id: "tracks", title: "Top tracks", rows: stats.tracks },
+  { id: "albums", title: "Top albums", rows: stats.albums },
+];
+const SHOWN = 10;
+---
+
+<BaseLayout
+  title="Music"
+  description="What Guido is listening to: the latest plays, and the artists, tracks and albums he plays most, from his teal.fm scrobbles on AT Protocol."
+>
+  <section class="mt-24 w-full px-4">
+    <div class="mx-auto max-w-5xl">
+      <header class="mb-10">
+        <p
+          class="text-gold-light dark:text-gold font-hand -rotate-2 text-[1.5rem] leading-none"
+        >
+          on repeat
+        </p>
+        <h1 class="h1 mt-2">Music</h1>
+        <p
+          class="text-base-700 dark:text-base-300 mt-3 max-w-2xl text-lg leading-relaxed"
+        >
+          {listeningIntro}
+        </p>
+      </header>
+
+      <div class="flex flex-col gap-14">
+        <section id="latest" class="listen-section" aria-labelledby="latest-h">
+          <h2 id="latest-h" class="listen-h">Latest listens</h2>
+          {nowPlaying && <p class="listen-now">
+            <span class="listen-dot" aria-hidden="true"></span>
+            <span class="sr-only">Now playing: </span>
+            <strong>{nowPlaying.track}</strong>
+            <span class="text-base-600 dark:text-base-400"
+              >{artistLine(nowPlaying)}</span
+            >
+          </p>}
+          {recent.length > 0 ? (
+            <ol class="listen-list" role="list">
+              {recent.map((p) => <li>
+                <PlayCover play={p} />
+                <span class="min-w-0 flex-1">
+                  <strong class="text-base-900 dark:text-base-100"
+                    >{p.track}</strong
+                  >
+                  <span class="text-base-600 dark:text-base-400">
+                    {artistLine(p)}{p.album ? ` · ${p.album}` : ""}</span>
+                </span>
+                <time class="listen-time" datetime={p.playedAt}>
+                  {formatRelativeTime(p.playedAt)}
+                </time>
+              </li>)}
+            </ol>
+          ) : (
+            <p class="text-base-500 dark:text-base-400 text-[.94rem]">
+              No recent plays to show right now.
+            </p>
+          )}
+          <p class="listen-caption text-base-500 dark:text-base-400">
+            Scrobbled with multi-scrobbler to my PDS and shown on
+            <a href={TEAL_PROFILE} target="_blank" rel="noopener noreferrer"
+              >teal.fm</a
+            >.
+          </p>
+        </section>
+
+        <section id="top" class="listen-section" aria-labelledby="top-h">
+          <h2 id="top-h" class="listen-h">Most played</h2>
+          <nav aria-label="Time period" class="mb-6 flex flex-wrap gap-2">
+            {PERIODS.map((p) => <a
+              class="period-pill no-random-underline"
+              href={p.key === "all" ? "/music/#top" : `/music/?p=${p.key}#top`}
+              aria-current={p.key === period.key ? "page" : undefined}
+              >{p.label}</a
+            >)}
+          </nav>
+          <p class="listen-caption text-base-500 dark:text-base-400 mb-6">
+            {numbers.format(stats.plays)}
+            plays{period.key === "all" && since ? ` since ${since}` : ""}.
+            Snapshot of {tealStats.asOf}, refreshed daily.
+          </p>
+
+          {stats.plays === 0 ? (
+            <p class="text-base-500 dark:text-base-400 text-[.94rem]">
+              No plays in this period yet.
+            </p>
+          ) : (
+            <div class="grid gap-10 md:grid-cols-3">
+              {lists.map((l) => <div>
+                <h3 class="listen-h3">{l.title}</h3>
+                <ol class="top-list">
+                  {l.rows.slice(0, SHOWN).map((r) => <li>
+                    <span class="min-w-0">
+                      <strong class="text-base-900 dark:text-base-100"
+                        >{r.name}</strong
+                      >
+                      {r.artist && <span
+                        class="text-base-600 dark:text-base-400"
+                      >
+                        {r.artist}</span>}
+                    </span>
+                    <span class="top-plays">{numbers.format(r.plays)}</span>
+                  </li>)}
+                </ol>
+              </div>)}
+            </div>
+          )}
+        </section>
+
+        <section id="years" class="listen-section" aria-labelledby="years-h">
+          <h2 id="years-h" class="listen-h">Plays per year</h2>
+          <ul class="year-bars" role="list">
+            {tealStats.years.map((y) => <li>
+              <span class="year-label">{y.year}</span>
+              <span class="year-track" aria-hidden="true">
+                <span
+                  class="year-fill"
+                  style={`width:${Math.max(1, (y.count / maxYear) * 100)}%`}
+                ></span>
+              </span>
+              <span class="top-plays">{numbers.format(y.count)}</span>
+            </li>)}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @reference "../styles/tailwind.css";
+
+  .listen-section {
+    scroll-margin-top: 6rem;
+  }
+  .listen-h {
+    @apply text-base-950 dark:text-base-50 font-display mb-4 text-[1.4rem] font-black tracking-[-0.02em];
+  }
+  .listen-h3 {
+    @apply text-base-500 dark:text-base-400 mb-3 text-xs font-bold tracking-[0.08em] uppercase;
+  }
+  .listen-caption {
+    @apply mt-5 text-[0.9rem];
+  }
+  .listen-now {
+    @apply text-base-900 dark:text-base-100 mb-3 flex flex-wrap items-baseline gap-x-2;
+  }
+  .listen-dot {
+    align-self: center;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-app-teal);
+    animation: listen-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes listen-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .listen-dot {
+      animation: none;
+    }
+  }
+
+  .listen-list,
+  .top-list {
+    @apply divide-base-200 dark:divide-base-800 divide-y text-[.94rem];
+  }
+  .listen-list li {
+    @apply flex items-center gap-3 py-2;
+  }
+  .top-list li {
+    @apply flex items-baseline justify-between gap-4 py-2;
+  }
+  /* Artist or album line under a track or album name in the top lists. */
+  .top-list li > span:first-child {
+    @apply flex flex-col;
+  }
+  .listen-time,
+  .top-plays {
+    @apply text-base-500 dark:text-base-400 flex-none text-[.8rem] tabular-nums;
+  }
+
+  .period-pill {
+    @apply border-base-200 dark:border-base-800 text-base-700 dark:text-base-300 rounded-full border px-3.5 py-1.5 text-[.88rem] font-semibold;
+    text-decoration: none;
+  }
+  .period-pill:hover {
+    @apply border-primary-400;
+  }
+  .period-pill[aria-current="page"] {
+    @apply bg-primary-600 border-primary-600 text-white;
+  }
+
+  .year-bars {
+    @apply flex flex-col gap-2 text-[.88rem];
+  }
+  .year-bars li {
+    @apply flex items-center gap-3;
+  }
+  .year-label {
+    @apply text-base-600 dark:text-base-400 w-10 flex-none tabular-nums;
+  }
+  .year-track {
+    @apply bg-base-100 dark:bg-base-800 block h-2.5 flex-1 overflow-hidden rounded-full;
+  }
+  .year-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-app-teal);
+  }
+  .year-bars .top-plays {
+    @apply w-14 text-right;
+  }
+</style>

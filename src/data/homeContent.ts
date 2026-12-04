@@ -64,7 +64,7 @@ export interface Talk {
 }
 
 export interface ActivityItem {
-  type: "post" | "repost" | "review" | "code" | "event" | "photo";
+  type: "post" | "repost" | "review" | "code" | "event" | "photo" | "listen";
   app: string;
   time: string;
   kind: string;
@@ -403,6 +403,7 @@ export const APP_REGISTRY: Record<string, { label: string; color: string }> = {
   bookhive: { label: "Bookhive", color: "var(--color-app-bookhive)" },
   spark: { label: "Spark", color: "var(--color-app-spark)" },
   plyr: { label: "Plyr", color: "var(--color-app-plyr)" },
+  teal: { label: "teal.fm", color: "var(--color-app-teal)" },
 };
 
 /**
@@ -420,4 +421,5 @@ export const APP_ICON: Record<string, string> = {
   smokesignal: "tabler/outline/calendar",
   bookhive: "tabler/outline/book",
   grain: "tabler/outline/grain",
+  teal: "tabler/outline/music",
 };

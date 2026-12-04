@@ -2,6 +2,7 @@
 import ActivityFeed from "@components/Activity/ActivityFeed.astro";
 import { getActivity } from "../../lib/sifaActivity";
 import { getPhotoActivity } from "../../lib/grainPhotos";
+import { getListeningActivity } from "../../lib/teal";
 
 // Partial: returns only the <ActivityFeed> fragment (no layout), fetched by the
 // homepage after first paint so the static HTML never blocks on Sifa/Bluesky.
@@ -25,10 +26,13 @@ Astro.response.headers.set(
 // proxy won't quietly re-render a copy from disk without checking first.
 Astro.response.headers.set("Cache-Control", "no-cache");
 
-const [activity, photos] = await Promise.all([
+const [activity, photos, listening] = await Promise.all([
   getActivity(),
   getPhotoActivity(),
+  getListeningActivity(),
 ]);
 ---
 
-<ActivityFeed items={[...activity, ...photos]} />
+<ActivityFeed
+  items={[...listening.now, ...activity, ...photos, ...listening.recent]}
+/>

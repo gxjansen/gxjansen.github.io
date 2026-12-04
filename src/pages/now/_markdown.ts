@@ -7,10 +7,12 @@ import type { APIRoute } from "astro";
 import { getActivity } from "../../lib/sifaActivity";
 import { getReading } from "../../lib/bookhive";
 import { getPhotoGalleries } from "../../lib/grainPhotos";
+import { getListening, TEAL_PROFILE } from "../../lib/teal";
 import { bookhiveHref } from "@data/bookshelf";
 import {
   LIVE_MD_HEADERS,
   activityMarkdown,
+  listeningMarkdown,
   photosMarkdown,
   readingMarkdown,
 } from "../../lib/liveMarkdown";
@@ -26,17 +28,19 @@ async function intro(origin: string): Promise<string> {
 }
 
 export const GET: APIRoute = async ({ url }) => {
-  const [head, activity, reading, photos] = await Promise.all([
+  const [head, activity, reading, photos, listening] = await Promise.all([
     intro(url.origin),
     getActivity(),
     getReading(),
     getPhotoGalleries(15),
+    getListening(8),
   ]);
 
   const body = [
     head,
     `_Live data as of ${new Date().toISOString()}._`,
     `## Recent activity\n\n${activityMarkdown(activity)}`,
+    `## Latest listens\n\nOn [teal.fm](${TEAL_PROFILE}). Most played artists, tracks and albums are at [/music](https://gui.do/music/).\n\n${listeningMarkdown(listening.nowPlaying, listening.recent)}`,
     `## Latest photos\n\nOn [Grain](https://grain.social/profile/gui.do).\n\n${photosMarkdown(photos)}`,
     `## Reading\n\nFrom [Bookhive](${bookhiveHref}). The full shelf is at [/bookshelf](https://gui.do/bookshelf/).\n\n${readingMarkdown(reading)}`,
   ]

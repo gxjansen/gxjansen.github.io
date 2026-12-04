@@ -1,0 +1,1924 @@
+{
+  "asOf": "2026-12-04",
+  "totalPlays": 26448,
+  "firstPlay": "2006-07-04T00:08:24.000Z",
+  "lastPlay": "2026-12-03T15:54:06.639Z",
+  "recent": [
+    {
+      "track": "You Can Call Me Al",
+      "artists": [
+        "Paul Simon"
+      ],
+      "album": "Car Songs",
+      "releaseMbId": "f8426128-8549-4a4b-9764-321a711c643b",
+      "playedAt": "2026-12-03T15:54:06.639Z"
+    },
+    {
+      "track": "The Veldt",
+      "artists": [
+        "deadmau5"
+      ],
+      "album": "5 years of mau5",
+      "playedAt": "2026-12-03T15:30:22.147Z"
+    },
+    {
+      "track": "Got the Love",
+      "artists": [
+        "Don Diablo & Khrebto"
+      ],
+      "album": "Clubland 2016, Volume 2",
+      "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
+      "playedAt": "2026-12-03T15:27:17.886Z"
+    },
+    {
+      "track": "Lovely Day",
+      "artists": [
+        "Bill Withers"
+      ],
+      "album": "It Had to Be You: The Ultimate Love Songs",
+      "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
+      "playedAt": "2026-12-03T15:25:07.844Z"
+    },
+    {
+      "track": "All I Need",
+      "artists": [
+        "Stan Walker"
+      ],
+      "album": "From the Inside Out",
+      "playedAt": "2026-12-03T15:21:39.731Z"
+    },
+    {
+      "track": "Gringo",
+      "artists": [
+        "Parov Stelar"
+      ],
+      "album": "Gringo",
+      "playedAt": "2026-12-03T15:18:13.567Z"
+    },
+    {
+      "track": "Quarter Past Midnight",
+      "artists": [
+        "Bastille"
+      ],
+      "album": "Doom Days (This Got Out of Hand edition)",
+      "playedAt": "2026-12-01T13:35:22.301Z"
+    },
+    {
+      "track": "Delight (Original Mix)",
+      "artists": [
+        "Jamie Berry, Octavia Rose"
+      ],
+      "album": "Your Top Songs 2019",
+      "playedAt": "2026-12-01T13:29:41.254Z"
+    },
+    {
+      "track": "The Invisible Girl",
+      "artists": [
+        "Parov Stelar Trio"
+      ],
+      "album": "The Invisible Girl",
+      "playedAt": "2026-12-01T13:24:02.274Z"
+    },
+    {
+      "track": "bad guy",
+      "artists": [
+        "Billie Eilish"
+      ],
+      "album": "The Dome: Summer 2019",
+      "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
+      "playedAt": "2026-12-01T13:20:47.798Z"
+    },
+    {
+      "track": "Shotgun",
+      "artists": [
+        "George Ezra"
+      ],
+      "album": "Q-Top 1000: 2018",
+      "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
+      "playedAt": "2026-12-01T13:17:40.208Z"
+    },
+    {
+      "track": "Just You and I (acoustic)",
+      "artists": [
+        "Tom Walker"
+      ],
+      "album": "Just You and I (acoustic)",
+      "playedAt": "2026-12-01T13:14:31.565Z"
+    },
+    {
+      "track": "Booty Swing",
+      "artists": [
+        "Parov Stelar"
+      ],
+      "album": "#afterhour, Volume 1",
+      "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
+      "playedAt": "2026-12-01T13:11:21.389Z"
+    },
+    {
+      "track": "Speechless (extended mix)",
+      "artists": [
+        "Robin Schulz feat. Erika Sirola"
+      ],
+      "album": "Speechless (The Remixes)",
+      "playedAt": "2026-12-01T13:06:59.414Z"
+    },
+    {
+      "track": "Gringo",
+      "artists": [
+        "Parov Stelar"
+      ],
+      "album": "Gringo",
+      "playedAt": "2026-12-01T13:03:16.072Z"
+    },
+    {
+      "track": "Who Needs You (Special Edition)",
+      "artists": [
+        "Loren Nine"
+      ],
+      "album": "Your Top Songs 2019",
+      "playedAt": "2026-12-01T13:00:07.862Z"
+    },
+    {
+      "track": "The Veldt",
+      "artists": [
+        "deadmau5"
+      ],
+      "album": "5 years of mau5",
+      "playedAt": "2026-12-01T12:51:36.592Z"
+    },
+    {
+      "track": "7 Rings",
+      "artists": [
+        "Ariana Grande"
+      ],
+      "album": "MNM Big Hits: Best of 2019",
+      "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
+      "playedAt": "2026-12-01T12:48:46.323Z"
+    },
+    {
+      "track": "Promises",
+      "artists": [
+        "Calvin Harris & Sam Smith"
+      ],
+      "album": "538: Hitzone: Best of 2018",
+      "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
+      "playedAt": "2026-12-01T12:45:16.563Z"
+    },
+    {
+      "track": "Sucker",
+      "artists": [
+        "Jonas Brothers"
+      ],
+      "album": "The Dome: Summer 2019",
+      "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
+      "playedAt": "2026-12-01T12:42:16.871Z"
+    },
+    {
+      "track": "Sunday Smile",
+      "artists": [
+        "Jake Troth"
+      ],
+      "album": "Your Top Songs 2019",
+      "playedAt": "2026-12-01T12:38:58.257Z"
+    },
+    {
+      "track": "Annella - Kisse Misse 🔥 (Official Video)",
+      "artists": [
+        "Annella"
+      ],
+      "album": "Your Top Songs 2019",
+      "playedAt": "2026-12-01T12:35:39.401Z"
+    },
+    {
+      "track": "Piece of Your Heart",
+      "artists": [
+        "MEDUZA & Goodboys"
+      ],
+      "album": "MNM Big Hits: Best of 2019",
+      "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
+      "playedAt": "2026-12-01T12:33:10.304Z"
+    },
+    {
+      "track": "I've Never Been to Me",
+      "artists": [
+        "Charlene"
+      ],
+      "album": "Hard to Find 45s on CD, Volume 18: 70s Essentials",
+      "releaseMbId": "5eb13c9e-d613-45ae-9566-e80a394016fe",
+      "playedAt": "2026-11-30T08:38:42.543Z"
+    },
+    {
+      "track": "Gloria",
+      "artists": [
+        "Laura Branigan"
+      ],
+      "album": "Molly’s Women of Rock & Pop",
+      "releaseMbId": "53d7c349-9cd3-4668-815f-831c7c9220f1",
+      "playedAt": "2026-11-30T08:34:03.813Z"
+    },
+    {
+      "track": "Come On Eileen",
+      "artists": [
+        "Kevin Rowland & Dexys Midnight Runners"
+      ],
+      "album": "Too-Rye-Ay",
+      "playedAt": "2026-11-30T08:29:26.038Z"
+    },
+    {
+      "track": "Do You Really Want to Hurt Me",
+      "artists": [
+        "Culture Club"
+      ],
+      "album": "20 Ans RTL2 le Son Pop-Rock",
+      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+      "playedAt": "2026-11-30T08:25:15.652Z"
+    },
+    {
+      "track": "Africa",
+      "artists": [
+        "Toto"
+      ],
+      "album": "20 Ans RTL2 le Son Pop-Rock",
+      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+      "playedAt": "2026-11-30T08:20:42.599Z"
+    },
+    {
+      "track": "Happy Birthday",
+      "artists": [
+        "Clara Mae"
+      ],
+      "album": "My Roots",
+      "releaseMbId": "5d5bbe50-280e-4ae9-b455-0e9782d4b437",
+      "playedAt": "2026-11-30T07:01:36.000Z"
+    },
+    {
+      "track": "Birthday",
+      "artists": [
+        "Destiny’s Child"
+      ],
+      "album": "Destiny's Child",
+      "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
+      "playedAt": "2026-11-30T06:57:40.000Z"
+    },
+    {
+      "track": "Birthday",
+      "artists": [
+        "Destiny’s Child"
+      ],
+      "album": "Destiny's Child",
+      "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
+      "playedAt": "2026-11-30T06:44:52.000Z"
+    },
+    {
+      "track": "Thru These Tears",
+      "artists": [
+        "LANY"
+      ],
+      "album": "Chill Mood",
+      "releaseMbId": "11cce922-04bc-4f5d-9236-f3a2a613337d",
+      "playedAt": "2026-11-29T18:52:39.000Z"
+    },
+    {
+      "track": "Rise",
+      "artists": [
+        "Jonas Blue",
+        "Jack"
+      ],
+      "album": "538: Hitzone: Best of 2018",
+      "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
+      "playedAt": "2026-11-29T18:49:11.000Z"
+    },
+    {
+      "track": "1 Drunk and I Miss You",
+      "artists": [
+        "KIDDO, Decco"
+      ],
+      "album": "Drunk and I Miss You",
+      "playedAt": "2026-11-29T18:45:55.000Z"
+    },
+    {
+      "track": "Shotgun",
+      "artists": [
+        "George Ezra"
+      ],
+      "album": "538: Hitzone: Best of 2018",
+      "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
+      "playedAt": "2026-11-29T18:42:55.000Z"
+    },
+    {
+      "track": "Heaven",
+      "artists": [
+        "Avicii"
+      ],
+      "album": "MNM Big Hits: Best of 2019",
+      "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
+      "playedAt": "2026-11-29T18:39:25.000Z"
+    },
+    {
+      "track": "Without Me",
+      "artists": [
+        "Halsey"
+      ],
+      "album": "Without Me",
+      "releaseMbId": "164ba871-d3dd-4b55-a664-b48f06cfa3df",
+      "playedAt": "2026-11-29T18:34:56.000Z"
+    },
+    {
+      "track": "Gravity Falls Main Title Theme",
+      "artists": [
+        "Brad Breeck"
+      ],
+      "album": "Gravity Falls Main Title Theme",
+      "releaseMbId": "69e1a9f4-294a-40dc-9517-dc702056fd7c",
+      "playedAt": "2026-11-29T18:32:06.480Z"
+    },
+    {
+      "track": "Yo x ti, tú x mí",
+      "artists": [
+        "ROSALÍA & Ozuna"
+      ],
+      "album": "Yo x ti, tú x mí",
+      "playedAt": "2026-11-29T18:31:35.000Z"
+    },
+    {
+      "track": "Small Talk",
+      "artists": [
+        "Katy Perry"
+      ],
+      "album": "Never Really Over / Small Talk",
+      "releaseMbId": "cc325ae7-1921-4544-8cdf-078081269956",
+      "playedAt": "2026-11-29T18:28:14.000Z"
+    },
+    {
+      "track": "You Need to Calm Down",
+      "artists": [
+        "Taylor Swift"
+      ],
+      "album": "Lover",
+      "releaseMbId": "b670dfcf-9824-4309-a57e-03595aaba286",
+      "playedAt": "2026-11-29T18:25:32.000Z"
+    },
+    {
+      "track": "No Brainer",
+      "artists": [
+        "DJ Khaled",
+        "Justin Bieber",
+        "Chance the Rapper",
+        "Quavo"
+      ],
+      "album": "No Brainer",
+      "playedAt": "2026-11-29T18:22:41.000Z"
+    },
+    {
+      "track": "Gravity Falls - Theme Song [Electro Swing Remix]",
+      "artists": [
+        "The Musical Ghost"
+      ],
+      "album": "2024 Recap",
+      "playedAt": "2026-11-29T18:22:25.000Z"
+    },
+    {
+      "track": "Promises",
+      "artists": [
+        "Calvin Harris & Sam Smith"
+      ],
+      "album": "The Dome, Vol. 88",
+      "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
+      "playedAt": "2026-11-29T18:18:17.000Z"
+    },
+    {
+      "track": "Breathin’",
+      "artists": [
+        "Ariana Grande"
+      ],
+      "album": "Hot Party Winter 2019",
+      "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
+      "playedAt": "2026-11-29T18:14:47.000Z"
+    },
+    {
+      "track": "2002",
+      "artists": [
+        "Anne-Marie"
+      ],
+      "album": "Now That's What I Call Music 58",
+      "releaseMbId": "ed27c87c-357d-4411-9bd5-48c696c8b4fe",
+      "playedAt": "2026-11-29T18:11:22.000Z"
+    },
+    {
+      "track": "Youngblood",
+      "artists": [
+        "5 Seconds of Summer"
+      ],
+      "album": "538: Hitzone: Best of 2018",
+      "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
+      "playedAt": "2026-11-29T18:08:22.000Z"
+    },
+    {
+      "track": "We Don’t Care (radio)",
+      "artists": [
+        "Sigala & The Vamps"
+      ],
+      "album": "Essential Hits 161",
+      "releaseMbId": "5d30d54d-c72f-45c4-99a0-14842de33c0e",
+      "playedAt": "2026-11-29T18:04:59.000Z"
+    },
+    {
+      "track": "Beautiful",
+      "artists": [
+        "Bazzi"
+      ],
+      "album": "COSMIC",
+      "releaseMbId": "bee91394-15b3-40e9-b23a-bab47b1d3722",
+      "playedAt": "2026-11-29T18:01:31.000Z"
+    },
+    {
+      "track": "High Hopes",
+      "artists": [
+        "Panic! at the Disco"
+      ],
+      "album": "Bravo: The Hits 2018",
+      "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
+      "playedAt": "2026-11-29T17:58:21.000Z"
+    }
+  ],
+  "years": [
+    {
+      "year": 2006,
+      "count": 22
+    },
+    {
+      "year": 2008,
+      "count": 206
+    },
+    {
+      "year": 2009,
+      "count": 1467
+    },
+    {
+      "year": 2010,
+      "count": 1362
+    },
+    {
+      "year": 2011,
+      "count": 2789
+    },
+    {
+      "year": 2012,
+      "count": 2801
+    },
+    {
+      "year": 2013,
+      "count": 3734
+    },
+    {
+      "year": 2014,
+      "count": 6003
+    },
+    {
+      "year": 2015,
+      "count": 7863
+    },
+    {
+      "year": 2026,
+      "count": 201
+    }
+  ],
+  "periods": {
+    "all": {
+      "plays": 26448,
+      "artists": [
+        {
+          "name": "deadmau5",
+          "plays": 378
+        },
+        {
+          "name": "Tiësto",
+          "plays": 292
+        },
+        {
+          "name": "Murray Gold",
+          "plays": 273
+        },
+        {
+          "name": "Daft Punk",
+          "plays": 266
+        },
+        {
+          "name": "Moby",
+          "plays": 240
+        },
+        {
+          "name": "Avicii",
+          "plays": 235
+        },
+        {
+          "name": "Oliver Koletzki",
+          "plays": 228
+        },
+        {
+          "name": "David Guetta",
+          "plays": 181
+        },
+        {
+          "name": "Röyksopp",
+          "plays": 174
+        },
+        {
+          "name": "Paul Kalkbrenner",
+          "plays": 149
+        },
+        {
+          "name": "Calvin Harris",
+          "plays": 140
+        },
+        {
+          "name": "Skrillex",
+          "plays": 129
+        },
+        {
+          "name": "The Chemical Brothers",
+          "plays": 129
+        },
+        {
+          "name": "Fritz Kalkbrenner",
+          "plays": 127
+        },
+        {
+          "name": "Pitbull",
+          "plays": 121
+        },
+        {
+          "name": "Randy Newman",
+          "plays": 121
+        },
+        {
+          "name": "Armin van Buuren",
+          "plays": 119
+        },
+        {
+          "name": "Pendulum",
+          "plays": 116
+        },
+        {
+          "name": "2 Brothers on the 4th Floor",
+          "plays": 112
+        },
+        {
+          "name": "Groove Armada",
+          "plays": 112
+        },
+        {
+          "name": "Starlite Unlimited",
+          "plays": 104
+        },
+        {
+          "name": "Bakermat",
+          "plays": 103
+        },
+        {
+          "name": "Goldfrapp",
+          "plays": 103
+        },
+        {
+          "name": "Max Manie",
+          "plays": 102
+        },
+        {
+          "name": "Chris James) [8 Minute Edit",
+          "plays": 98
+        }
+      ],
+      "tracks": [
+        {
+          "name": "The Veldt",
+          "artist": "deadmau5",
+          "plays": 107
+        },
+        {
+          "name": "I Am the Doctor",
+          "artist": "Murray Gold",
+          "plays": 84
+        },
+        {
+          "name": "The Girl and the Robot",
+          "artist": "Röyksopp",
+          "plays": 62
+        },
+        {
+          "name": "Happy Up Here",
+          "artist": "Röyksopp",
+          "plays": 59
+        },
+        {
+          "name": "Wes - Original Mix",
+          "artist": "Fritz Kalkbrenner",
+          "plays": 52
+        },
+        {
+          "name": "Five Hours",
+          "artist": "Deorro",
+          "plays": 50
+        },
+        {
+          "name": "Midnight City",
+          "artist": "M83",
+          "plays": 48
+        },
+        {
+          "name": "Sweets (Soda Pop) - Original Mix",
+          "artist": "Fox Stevenson",
+          "plays": 48
+        },
+        {
+          "name": "Wake Me Up",
+          "artist": "Avicii",
+          "plays": 46
+        },
+        {
+          "name": "Hey Brother - Syn Cole Remix",
+          "artist": "Avicii",
+          "plays": 45
+        },
+        {
+          "name": "I Am - Deorro Remix",
+          "artist": "Sick Individuals",
+          "plays": 45
+        },
+        {
+          "name": "La Marea - Original",
+          "artist": "Henry Saiz",
+          "plays": 45
+        },
+        {
+          "name": "Take Me There",
+          "artist": "Londonbeat",
+          "plays": 44
+        },
+        {
+          "name": "Happy",
+          "artist": "Pharrell Williams",
+          "plays": 42
+        },
+        {
+          "name": "Slumber - Original Mix",
+          "artist": "Steve Forte Rio/Lindsey Ray",
+          "plays": 42
+        },
+        {
+          "name": "Runaway (U & I)",
+          "artist": "Galantis",
+          "plays": 41
+        },
+        {
+          "name": "Gemini",
+          "artist": "Marek Hemmann",
+          "plays": 40
+        },
+        {
+          "name": "Roar",
+          "artist": "Katy Perry",
+          "plays": 39
+        },
+        {
+          "name": "Sonnentanz",
+          "artist": "Klangkarussell",
+          "plays": 38
+        },
+        {
+          "name": "Jubel (radio edit)",
+          "artist": "Klingande",
+          "plays": 37
+        },
+        {
+          "name": "RIGHT HERE, RIGHT NOW",
+          "artist": "Lovely Jade",
+          "plays": 37
+        },
+        {
+          "name": "Sunday - Klangtherapeuten \"Looking For Summer\" Remix",
+          "artist": "Max Manie",
+          "plays": 37
+        },
+        {
+          "name": "Timber",
+          "artist": "Pitbull",
+          "plays": 37
+        },
+        {
+          "name": "Crystallize",
+          "artist": "Lindsey Stirling",
+          "plays": 36
+        },
+        {
+          "name": "Feel This Moment",
+          "artist": "Pitbull",
+          "plays": 36
+        }
+      ],
+      "albums": [
+        {
+          "name": "Doctor Who: Series 5",
+          "artist": "Murray Gold",
+          "plays": 141
+        },
+        {
+          "name": "The Veldt",
+          "artist": "deadmau5",
+          "plays": 125
+        },
+        {
+          "name": "Play",
+          "artist": "Moby",
+          "plays": 119
+        },
+        {
+          "name": "Starlite Unlimited Plays Music From The Tarantino Movies",
+          "artist": "Starlite Unlimited",
+          "plays": 104
+        },
+        {
+          "name": "Bangarang EP",
+          "artist": "Skrillex",
+          "plays": 98
+        },
+        {
+          "name": "Bugsy Malone",
+          "artist": "Paul Williams",
+          "plays": 89
+        },
+        {
+          "name": "Icke Wieder",
+          "artist": "Paul Kalkbrenner",
+          "plays": 87
+        },
+        {
+          "name": "Lindsey Stirling",
+          "artist": "Lindsey Stirling",
+          "plays": 86
+        },
+        {
+          "name": "Doctor Who - Series 7 (Original Television Soundtrack)",
+          "artist": "Murray Gold",
+          "plays": 74
+        },
+        {
+          "name": "Großstadtmärchen",
+          "artist": "Oliver Koletzki",
+          "plays": 66
+        },
+        {
+          "name": "Junior",
+          "artist": "Röyksopp",
+          "plays": 66
+        },
+        {
+          "name": "Hurry Up, We're Dreaming",
+          "artist": "M83",
+          "plays": 64
+        },
+        {
+          "name": "Creatures of the Night",
+          "artist": "Goodluck",
+          "plays": 62
+        },
+        {
+          "name": "Harps And Angels",
+          "artist": "Randy Newman",
+          "plays": 61
+        },
+        {
+          "name": "The Ocean EP",
+          "artist": "Max Manie",
+          "plays": 61
+        },
+        {
+          "name": "Happy Up Here",
+          "artist": "Röyksopp",
+          "plays": 60
+        },
+        {
+          "name": "2",
+          "artist": "2 Brothers on the 4th Floor",
+          "plays": 59
+        },
+        {
+          "name": "Go - The Very Best Of Moby Remixed",
+          "artist": "Moby",
+          "plays": 57
+        },
+        {
+          "name": "Here Today Gone Tomorrow",
+          "artist": "Fritz Kalkbrenner",
+          "plays": 57
+        },
+        {
+          "name": "Moon Safari",
+          "artist": "Air",
+          "plays": 57
+        },
+        {
+          "name": "True",
+          "artist": "Avicii",
+          "plays": 57
+        },
+        {
+          "name": "Vandaag EP",
+          "artist": "Bakermat",
+          "plays": 53
+        },
+        {
+          "name": "Wes",
+          "artist": "Fritz Kalkbrenner",
+          "plays": 51
+        },
+        {
+          "name": "Five Hours",
+          "artist": "Deorro",
+          "plays": 50
+        },
+        {
+          "name": "Human After All",
+          "artist": "Daft Punk",
+          "plays": 50
+        }
+      ]
+    },
+    "last7": {
+      "plays": 201,
+      "artists": [
+        {
+          "name": "Daft Punk",
+          "plays": 8
+        },
+        {
+          "name": "Parov Stelar",
+          "plays": 7
+        },
+        {
+          "name": "George Ezra",
+          "plays": 4
+        },
+        {
+          "name": "5 Seconds of Summer",
+          "plays": 3
+        },
+        {
+          "name": "Ariana Grande",
+          "plays": 3
+        },
+        {
+          "name": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "Calvin Harris & Sam Smith",
+          "plays": 3
+        },
+        {
+          "name": "Clean Bandit",
+          "plays": 3
+        },
+        {
+          "name": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "Albert Gold",
+          "plays": 2
+        },
+        {
+          "name": "Annella",
+          "plays": 2
+        },
+        {
+          "name": "Avicii",
+          "plays": 2
+        },
+        {
+          "name": "Bakermat",
+          "plays": 2
+        },
+        {
+          "name": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Cardi B",
+          "plays": 2
+        },
+        {
+          "name": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "Demi Lovato",
+          "plays": 2
+        },
+        {
+          "name": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Diplo",
+          "plays": 2
+        },
+        {
+          "name": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "Jack and the Weatherman",
+          "plays": 2
+        },
+        {
+          "name": "Jake Troth",
+          "plays": 2
+        },
+        {
+          "name": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        }
+      ],
+      "tracks": [
+        {
+          "name": "bad guy",
+          "artist": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "Promises",
+          "artist": "Calvin Harris & Sam Smith",
+          "plays": 3
+        },
+        {
+          "name": "Shotgun",
+          "artist": "George Ezra",
+          "plays": 3
+        },
+        {
+          "name": "7 Rings",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "All I Need",
+          "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Annella - Kisse Misse 🔥 (Official Video)",
+          "artist": "Annella",
+          "plays": 2
+        },
+        {
+          "name": "Birthday",
+          "artist": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Booty Swing",
+          "artist": "Parov Stelar",
+          "plays": 2
+        },
+        {
+          "name": "Delight (Original Mix)",
+          "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        },
+        {
+          "name": "Diamond Heart",
+          "artist": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "Don’t Call Me Up",
+          "artist": "ONEFOUR, Mabel",
+          "plays": 2
+        },
+        {
+          "name": "Got the Love",
+          "artist": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "In My Mind",
+          "artist": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "Just You and I (acoustic)",
+          "artist": "Tom Walker",
+          "plays": 2
+        },
+        {
+          "name": "Lovely Day",
+          "artist": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Piece of Your Heart",
+          "artist": "MEDUZA & Goodboys",
+          "plays": 2
+        },
+        {
+          "name": "Quarter Past Midnight",
+          "artist": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "Solo (Wideboys remix)",
+          "artist": "Clean Bandit",
+          "plays": 2
+        },
+        {
+          "name": "Sucker",
+          "artist": "Jonas Brothers",
+          "plays": 2
+        },
+        {
+          "name": "Sunday Smile",
+          "artist": "Jake Troth",
+          "plays": 2
+        },
+        {
+          "name": "Technologic",
+          "artist": "Daft Punk",
+          "plays": 2
+        },
+        {
+          "name": "The Invisible Girl",
+          "artist": "Parov Stelar Trio",
+          "plays": 2
+        },
+        {
+          "name": "The Veldt",
+          "artist": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "Till the Sun Comes Up",
+          "artist": "Jack and the Weatherman",
+          "plays": 2
+        }
+      ],
+      "albums": [
+        {
+          "name": "Human After All",
+          "artist": "Daft Punk",
+          "plays": 8
+        },
+        {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "The Dome: Summer 2019",
+          "artist": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "#afterhour, Volume 1",
+          "artist": "Parov Stelar",
+          "plays": 2
+        },
+        {
+          "name": "5 years of mau5",
+          "artist": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "538: Hitzone: Best of 2018",
+          "artist": "Calvin Harris & Sam Smith",
+          "plays": 2
+        },
+        {
+          "name": "538: Hitzone: Best of 2018",
+          "artist": "5 Seconds of Summer",
+          "plays": 2
+        },
+        {
+          "name": "Car Songs",
+          "artist": "Paul Simon",
+          "plays": 2
+        },
+        {
+          "name": "Clubland 2016, Volume 2",
+          "artist": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "Destiny's Child",
+          "artist": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Doom Days (This Got Out of Hand edition)",
+          "artist": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "From the Inside Out",
+          "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Hot Party Winter 2019",
+          "artist": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "It Had to Be You: The Ultimate Love Songs",
+          "artist": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Just You and I (acoustic)",
+          "artist": "Tom Walker",
+          "plays": 2
+        },
+        {
+          "name": "MNM Big Hits: Best of 2019",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "MNM Big Hits: Best of 2019",
+          "artist": "MEDUZA & Goodboys",
+          "plays": 2
+        },
+        {
+          "name": "Q-Top 1000: 2018",
+          "artist": "George Ezra",
+          "plays": 2
+        },
+        {
+          "name": "Solo (Remixes)",
+          "artist": "Clean Bandit",
+          "plays": 2
+        },
+        {
+          "name": "The Dome, Vol. 88",
+          "artist": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "The Dome: Summer 2019",
+          "artist": "Jonas Brothers",
+          "plays": 2
+        },
+        {
+          "name": "The Invisible Girl",
+          "artist": "Parov Stelar Trio",
+          "plays": 2
+        },
+        {
+          "name": "The Lucky Ones",
+          "artist": "Jack and the Weatherman",
+          "plays": 2
+        },
+        {
+          "name": "The Ringmaster",
+          "artist": "Bakermat",
+          "plays": 2
+        },
+        {
+          "name": "Your Top Songs 2019",
+          "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        }
+      ]
+    },
+    "last365": {
+      "plays": 201,
+      "artists": [
+        {
+          "name": "Daft Punk",
+          "plays": 8
+        },
+        {
+          "name": "Parov Stelar",
+          "plays": 7
+        },
+        {
+          "name": "George Ezra",
+          "plays": 4
+        },
+        {
+          "name": "5 Seconds of Summer",
+          "plays": 3
+        },
+        {
+          "name": "Ariana Grande",
+          "plays": 3
+        },
+        {
+          "name": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "Calvin Harris & Sam Smith",
+          "plays": 3
+        },
+        {
+          "name": "Clean Bandit",
+          "plays": 3
+        },
+        {
+          "name": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "Albert Gold",
+          "plays": 2
+        },
+        {
+          "name": "Annella",
+          "plays": 2
+        },
+        {
+          "name": "Avicii",
+          "plays": 2
+        },
+        {
+          "name": "Bakermat",
+          "plays": 2
+        },
+        {
+          "name": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Cardi B",
+          "plays": 2
+        },
+        {
+          "name": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "Demi Lovato",
+          "plays": 2
+        },
+        {
+          "name": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Diplo",
+          "plays": 2
+        },
+        {
+          "name": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "Jack and the Weatherman",
+          "plays": 2
+        },
+        {
+          "name": "Jake Troth",
+          "plays": 2
+        },
+        {
+          "name": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        }
+      ],
+      "tracks": [
+        {
+          "name": "bad guy",
+          "artist": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "Promises",
+          "artist": "Calvin Harris & Sam Smith",
+          "plays": 3
+        },
+        {
+          "name": "Shotgun",
+          "artist": "George Ezra",
+          "plays": 3
+        },
+        {
+          "name": "7 Rings",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "All I Need",
+          "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Annella - Kisse Misse 🔥 (Official Video)",
+          "artist": "Annella",
+          "plays": 2
+        },
+        {
+          "name": "Birthday",
+          "artist": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Booty Swing",
+          "artist": "Parov Stelar",
+          "plays": 2
+        },
+        {
+          "name": "Delight (Original Mix)",
+          "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        },
+        {
+          "name": "Diamond Heart",
+          "artist": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "Don’t Call Me Up",
+          "artist": "ONEFOUR, Mabel",
+          "plays": 2
+        },
+        {
+          "name": "Got the Love",
+          "artist": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "In My Mind",
+          "artist": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "Just You and I (acoustic)",
+          "artist": "Tom Walker",
+          "plays": 2
+        },
+        {
+          "name": "Lovely Day",
+          "artist": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Piece of Your Heart",
+          "artist": "MEDUZA & Goodboys",
+          "plays": 2
+        },
+        {
+          "name": "Quarter Past Midnight",
+          "artist": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "Solo (Wideboys remix)",
+          "artist": "Clean Bandit",
+          "plays": 2
+        },
+        {
+          "name": "Sucker",
+          "artist": "Jonas Brothers",
+          "plays": 2
+        },
+        {
+          "name": "Sunday Smile",
+          "artist": "Jake Troth",
+          "plays": 2
+        },
+        {
+          "name": "Technologic",
+          "artist": "Daft Punk",
+          "plays": 2
+        },
+        {
+          "name": "The Invisible Girl",
+          "artist": "Parov Stelar Trio",
+          "plays": 2
+        },
+        {
+          "name": "The Veldt",
+          "artist": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "Till the Sun Comes Up",
+          "artist": "Jack and the Weatherman",
+          "plays": 2
+        }
+      ],
+      "albums": [
+        {
+          "name": "Human After All",
+          "artist": "Daft Punk",
+          "plays": 8
+        },
+        {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "The Dome: Summer 2019",
+          "artist": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "#afterhour, Volume 1",
+          "artist": "Parov Stelar",
+          "plays": 2
+        },
+        {
+          "name": "5 years of mau5",
+          "artist": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "538: Hitzone: Best of 2018",
+          "artist": "Calvin Harris & Sam Smith",
+          "plays": 2
+        },
+        {
+          "name": "538: Hitzone: Best of 2018",
+          "artist": "5 Seconds of Summer",
+          "plays": 2
+        },
+        {
+          "name": "Car Songs",
+          "artist": "Paul Simon",
+          "plays": 2
+        },
+        {
+          "name": "Clubland 2016, Volume 2",
+          "artist": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "Destiny's Child",
+          "artist": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Doom Days (This Got Out of Hand edition)",
+          "artist": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "From the Inside Out",
+          "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Hot Party Winter 2019",
+          "artist": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "It Had to Be You: The Ultimate Love Songs",
+          "artist": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Just You and I (acoustic)",
+          "artist": "Tom Walker",
+          "plays": 2
+        },
+        {
+          "name": "MNM Big Hits: Best of 2019",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "MNM Big Hits: Best of 2019",
+          "artist": "MEDUZA & Goodboys",
+          "plays": 2
+        },
+        {
+          "name": "Q-Top 1000: 2018",
+          "artist": "George Ezra",
+          "plays": 2
+        },
+        {
+          "name": "Solo (Remixes)",
+          "artist": "Clean Bandit",
+          "plays": 2
+        },
+        {
+          "name": "The Dome, Vol. 88",
+          "artist": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "The Dome: Summer 2019",
+          "artist": "Jonas Brothers",
+          "plays": 2
+        },
+        {
+          "name": "The Invisible Girl",
+          "artist": "Parov Stelar Trio",
+          "plays": 2
+        },
+        {
+          "name": "The Lucky Ones",
+          "artist": "Jack and the Weatherman",
+          "plays": 2
+        },
+        {
+          "name": "The Ringmaster",
+          "artist": "Bakermat",
+          "plays": 2
+        },
+        {
+          "name": "Your Top Songs 2019",
+          "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        }
+      ]
+    },
+    "last30": {
+      "plays": 201,
+      "artists": [
+        {
+          "name": "Daft Punk",
+          "plays": 8
+        },
+        {
+          "name": "Parov Stelar",
+          "plays": 7
+        },
+        {
+          "name": "George Ezra",
+          "plays": 4
+        },
+        {
+          "name": "5 Seconds of Summer",
+          "plays": 3
+        },
+        {
+          "name": "Ariana Grande",
+          "plays": 3
+        },
+        {
+          "name": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "Calvin Harris & Sam Smith",
+          "plays": 3
+        },
+        {
+          "name": "Clean Bandit",
+          "plays": 3
+        },
+        {
+          "name": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "Albert Gold",
+          "plays": 2
+        },
+        {
+          "name": "Annella",
+          "plays": 2
+        },
+        {
+          "name": "Avicii",
+          "plays": 2
+        },
+        {
+          "name": "Bakermat",
+          "plays": 2
+        },
+        {
+          "name": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Cardi B",
+          "plays": 2
+        },
+        {
+          "name": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "Demi Lovato",
+          "plays": 2
+        },
+        {
+          "name": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Diplo",
+          "plays": 2
+        },
+        {
+          "name": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "Jack and the Weatherman",
+          "plays": 2
+        },
+        {
+          "name": "Jake Troth",
+          "plays": 2
+        },
+        {
+          "name": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        }
+      ],
+      "tracks": [
+        {
+          "name": "bad guy",
+          "artist": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "Promises",
+          "artist": "Calvin Harris & Sam Smith",
+          "plays": 3
+        },
+        {
+          "name": "Shotgun",
+          "artist": "George Ezra",
+          "plays": 3
+        },
+        {
+          "name": "7 Rings",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "All I Need",
+          "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Annella - Kisse Misse 🔥 (Official Video)",
+          "artist": "Annella",
+          "plays": 2
+        },
+        {
+          "name": "Birthday",
+          "artist": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Booty Swing",
+          "artist": "Parov Stelar",
+          "plays": 2
+        },
+        {
+          "name": "Delight (Original Mix)",
+          "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        },
+        {
+          "name": "Diamond Heart",
+          "artist": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "Don’t Call Me Up",
+          "artist": "ONEFOUR, Mabel",
+          "plays": 2
+        },
+        {
+          "name": "Got the Love",
+          "artist": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "In My Mind",
+          "artist": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "Just You and I (acoustic)",
+          "artist": "Tom Walker",
+          "plays": 2
+        },
+        {
+          "name": "Lovely Day",
+          "artist": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Piece of Your Heart",
+          "artist": "MEDUZA & Goodboys",
+          "plays": 2
+        },
+        {
+          "name": "Quarter Past Midnight",
+          "artist": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "Solo (Wideboys remix)",
+          "artist": "Clean Bandit",
+          "plays": 2
+        },
+        {
+          "name": "Sucker",
+          "artist": "Jonas Brothers",
+          "plays": 2
+        },
+        {
+          "name": "Sunday Smile",
+          "artist": "Jake Troth",
+          "plays": 2
+        },
+        {
+          "name": "Technologic",
+          "artist": "Daft Punk",
+          "plays": 2
+        },
+        {
+          "name": "The Invisible Girl",
+          "artist": "Parov Stelar Trio",
+          "plays": 2
+        },
+        {
+          "name": "The Veldt",
+          "artist": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "Till the Sun Comes Up",
+          "artist": "Jack and the Weatherman",
+          "plays": 2
+        }
+      ],
+      "albums": [
+        {
+          "name": "Human After All",
+          "artist": "Daft Punk",
+          "plays": 8
+        },
+        {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "The Dome: Summer 2019",
+          "artist": "Billie Eilish",
+          "plays": 3
+        },
+        {
+          "name": "#afterhour, Volume 1",
+          "artist": "Parov Stelar",
+          "plays": 2
+        },
+        {
+          "name": "5 years of mau5",
+          "artist": "deadmau5",
+          "plays": 2
+        },
+        {
+          "name": "538: Hitzone: Best of 2018",
+          "artist": "Calvin Harris & Sam Smith",
+          "plays": 2
+        },
+        {
+          "name": "538: Hitzone: Best of 2018",
+          "artist": "5 Seconds of Summer",
+          "plays": 2
+        },
+        {
+          "name": "Car Songs",
+          "artist": "Paul Simon",
+          "plays": 2
+        },
+        {
+          "name": "Clubland 2016, Volume 2",
+          "artist": "Don Diablo & Khrebto",
+          "plays": 2
+        },
+        {
+          "name": "Destiny's Child",
+          "artist": "Destiny’s Child",
+          "plays": 2
+        },
+        {
+          "name": "Doom Days (This Got Out of Hand edition)",
+          "artist": "Bastille",
+          "plays": 2
+        },
+        {
+          "name": "From the Inside Out",
+          "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Hot Party Winter 2019",
+          "artist": "Dynoro & Gigi D’Agostino",
+          "plays": 2
+        },
+        {
+          "name": "It Had to Be You: The Ultimate Love Songs",
+          "artist": "Bill Withers",
+          "plays": 2
+        },
+        {
+          "name": "Just You and I (acoustic)",
+          "artist": "Tom Walker",
+          "plays": 2
+        },
+        {
+          "name": "MNM Big Hits: Best of 2019",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "MNM Big Hits: Best of 2019",
+          "artist": "MEDUZA & Goodboys",
+          "plays": 2
+        },
+        {
+          "name": "Q-Top 1000: 2018",
+          "artist": "George Ezra",
+          "plays": 2
+        },
+        {
+          "name": "Solo (Remixes)",
+          "artist": "Clean Bandit",
+          "plays": 2
+        },
+        {
+          "name": "The Dome, Vol. 88",
+          "artist": "Alan Walker & Sophia Somajo",
+          "plays": 2
+        },
+        {
+          "name": "The Dome: Summer 2019",
+          "artist": "Jonas Brothers",
+          "plays": 2
+        },
+        {
+          "name": "The Invisible Girl",
+          "artist": "Parov Stelar Trio",
+          "plays": 2
+        },
+        {
+          "name": "The Lucky Ones",
+          "artist": "Jack and the Weatherman",
+          "plays": 2
+        },
+        {
+          "name": "The Ringmaster",
+          "artist": "Bakermat",
+          "plays": 2
+        },
+        {
+          "name": "Your Top Songs 2019",
+          "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        }
+      ]
+    }
+  }
+}

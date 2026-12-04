@@ -1,0 +1,41 @@
+---
+/**
+ * Cover thumbnail for a play: the Cover Art Archive image when the play has a
+ * MusicBrainz release id, over a tinted placeholder that shows when there is
+ * no art. A missing image has empty alt text and so renders as nothing.
+ */
+import { Icon } from "astro-icon/components";
+import { coverUrl, type Play } from "../../lib/teal";
+
+interface Props {
+  play: Play;
+}
+const { play } = Astro.props as Props;
+const src = coverUrl(play);
+---
+
+<span class="play-cover" aria-hidden="true">
+  <Icon name="tabler/outline/music" class="size-4" />
+  {src && (
+    <img
+      src={src}
+      alt=""
+      width="40"
+      height="40"
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+  )}
+</span>
+
+<style>
+  @reference "../../styles/tailwind.css";
+
+  .play-cover {
+    @apply bg-base-100 dark:bg-base-800 text-base-400 relative inline-flex size-10 flex-none items-center justify-center overflow-hidden rounded-md;
+  }
+  .play-cover img {
+    @apply absolute inset-0 size-full object-cover;
+  }
+</style>
