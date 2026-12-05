@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-04",
-  "totalPlays": 26481,
+  "asOf": "2026-12-05",
+  "totalPlays": 27068,
   "firstPlay": "2006-07-04T00:08:24.000Z",
   "lastPlay": "2026-12-03T15:54:06.639Z",
   "recent": [
@@ -476,7 +476,7 @@
     },
     {
       "year": 2015,
-      "count": 7896
+      "count": 8483
     },
     {
       "year": 2026,
@@ -485,15 +485,15 @@
   ],
   "periods": {
     "all": {
-      "plays": 26481,
+      "plays": 27068,
       "artists": [
         {
           "name": "deadmau5",
-          "plays": 378
+          "plays": 388
         },
         {
           "name": "Tiësto",
-          "plays": 293
+          "plays": 296
         },
         {
           "name": "Murray Gold",
@@ -501,23 +501,23 @@
         },
         {
           "name": "Daft Punk",
-          "plays": 266
+          "plays": 267
+        },
+        {
+          "name": "Avicii",
+          "plays": 243
         },
         {
           "name": "Moby",
           "plays": 240
         },
         {
-          "name": "Avicii",
-          "plays": 235
-        },
-        {
           "name": "Oliver Koletzki",
-          "plays": 228
+          "plays": 230
         },
         {
           "name": "David Guetta",
-          "plays": 182
+          "plays": 183
         },
         {
           "name": "Röyksopp",
@@ -529,7 +529,7 @@
         },
         {
           "name": "Calvin Harris",
-          "plays": 141
+          "plays": 146
         },
         {
           "name": "Skrillex",
@@ -544,6 +544,10 @@
           "plays": 127
         },
         {
+          "name": "Armin van Buuren",
+          "plays": 122
+        },
+        {
           "name": "Pitbull",
           "plays": 121
         },
@@ -552,20 +556,20 @@
           "plays": 121
         },
         {
-          "name": "Armin van Buuren",
-          "plays": 119
-        },
-        {
           "name": "Pendulum",
           "plays": 116
+        },
+        {
+          "name": "Groove Armada",
+          "plays": 113
         },
         {
           "name": "2 Brothers on the 4th Floor",
           "plays": 112
         },
         {
-          "name": "Groove Armada",
-          "plays": 112
+          "name": "Max Manie",
+          "plays": 104
         },
         {
           "name": "Starlite Unlimited",
@@ -578,10 +582,6 @@
         {
           "name": "Goldfrapp",
           "plays": 103
-        },
-        {
-          "name": "Max Manie",
-          "plays": 102
         },
         {
           "name": "Chris James) [8 Minute Edit",
@@ -639,8 +639,8 @@
         {
           "name": "Wake Me Up",
           "artist": "Avicii",
-          "releaseMbId": "250a6ba9-c347-421e-a60b-e8c727dfd92e",
-          "plays": 46
+          "releaseMbId": "0df766e7-fee2-46d3-8e80-d99e87ad8886",
+          "plays": 47
         },
         {
           "name": "Hey Brother - Syn Cole Remix",
@@ -746,7 +746,7 @@
           "name": "The Veldt",
           "artist": "deadmau5",
           "releaseMbId": "1451239b-5c5c-436f-959f-c45136692fb5",
-          "plays": 125
+          "plays": 126
         },
         {
           "name": "Play",
@@ -807,6 +807,11 @@
           "plays": 64
         },
         {
+          "name": "The Ocean EP",
+          "artist": "Max Manie",
+          "plays": 63
+        },
+        {
           "name": "Creatures of the Night",
           "artist": "Goodluck",
           "plays": 62
@@ -815,11 +820,6 @@
           "name": "Harps And Angels",
           "artist": "Randy Newman",
           "releaseMbId": "026fcd49-228a-36f7-aad2-48df85c40b64",
-          "plays": 61
-        },
-        {
-          "name": "The Ocean EP",
-          "artist": "Max Manie",
           "plays": 61
         },
         {
@@ -833,6 +833,12 @@
           "artist": "2 Brothers on the 4th Floor",
           "releaseMbId": "97576226-bf57-40f2-ba79-8d6908e37ef9",
           "plays": 59
+        },
+        {
+          "name": "True",
+          "artist": "Avicii",
+          "releaseMbId": "0df766e7-fee2-46d3-8e80-d99e87ad8886",
+          "plays": 58
         },
         {
           "name": "Go - The Very Best Of Moby Remixed",
@@ -852,15 +858,15 @@
           "plays": 57
         },
         {
-          "name": "True",
-          "artist": "Avicii",
-          "releaseMbId": "0df766e7-fee2-46d3-8e80-d99e87ad8886",
-          "plays": 57
-        },
-        {
           "name": "Vandaag EP",
           "artist": "Bakermat",
           "plays": 53
+        },
+        {
+          "name": "Pop Goes Classic",
+          "artist": "Munich Symphonic Sound Orchestra",
+          "releaseMbId": "4b1ac720-4e7f-4138-88a7-46c1edf5e539",
+          "plays": 51
         },
         {
           "name": "Wes",
@@ -872,22 +878,12 @@
           "artist": "Deorro",
           "releaseMbId": "19e61857-60d2-4e2f-93be-46efe916fce2",
           "plays": 50
-        },
-        {
-          "name": "Human After All",
-          "artist": "Daft Punk",
-          "releaseMbId": "0443ddba-cc5d-347c-9859-d72a70eab674",
-          "plays": 50
         }
       ]
     },
     "last7": {
-      "plays": 201,
+      "plays": 183,
       "artists": [
-        {
-          "name": "Daft Punk",
-          "plays": 8
-        },
         {
           "name": "Parov Stelar",
           "plays": 7
@@ -982,6 +978,10 @@
         },
         {
           "name": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        },
+        {
+          "name": "Jason Derulo x David Guetta",
           "plays": 2
         }
       ],
@@ -1105,12 +1105,6 @@
           "plays": 2
         },
         {
-          "name": "Technologic",
-          "artist": "Daft Punk",
-          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
-          "plays": 2
-        },
-        {
           "name": "The Invisible Girl",
           "artist": "Parov Stelar Trio",
           "plays": 2
@@ -1124,15 +1118,14 @@
           "name": "Till the Sun Comes Up",
           "artist": "Jack and the Weatherman",
           "plays": 2
+        },
+        {
+          "name": "Trouble",
+          "artist": "Bakermat",
+          "plays": 2
         }
       ],
       "albums": [
-        {
-          "name": "Human After All",
-          "artist": "Daft Punk",
-          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
-          "plays": 8
-        },
         {
           "name": "Gringo",
           "artist": "Parov Stelar",
@@ -1265,6 +1258,11 @@
         {
           "name": "Your Top Songs 2019",
           "artist": "Jamie Berry, Octavia Rose",
+          "plays": 2
+        },
+        {
+          "name": "Your Top Songs 2019",
+          "artist": "Loren Nine",
           "plays": 2
         }
       ]
