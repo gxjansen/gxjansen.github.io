@@ -1,9 +1,35 @@
 {
-  "asOf": "2026-12-07",
-  "totalPlays": 33338,
+  "asOf": "2026-12-08",
+  "totalPlays": 33341,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-06T21:40:37.000Z",
+  "lastPlay": "2026-12-08T17:09:04.000Z",
   "recent": [
+    {
+      "track": "Merry Christmas Baby",
+      "artists": [
+        "Bruce Springsteen"
+      ],
+      "album": "The Christmas Tracks",
+      "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
+      "playedAt": "2026-12-08T17:09:04.000Z"
+    },
+    {
+      "track": "Christmas Wish",
+      "artists": [
+        "Straight No Chaser"
+      ],
+      "album": "Holiday Spirits",
+      "releaseMbId": "ff026852-5125-4a27-8f8e-8ad2e4beec90",
+      "playedAt": "2026-12-08T17:04:14.000Z"
+    },
+    {
+      "track": "Santa, Can’t You Hear Me (live)",
+      "artists": [
+        "Kelly Clarkson & Ariana Grande"
+      ],
+      "album": "Santa, Can’t You Hear Me (live)",
+      "playedAt": "2026-12-08T17:00:27.000Z"
+    },
     {
       "track": "It Can't Be Christmas",
       "artists": [
@@ -406,33 +432,6 @@
       "album": "20 Ans RTL2 le Son Pop-Rock",
       "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
       "playedAt": "2026-11-30T08:25:15.652Z"
-    },
-    {
-      "track": "Africa",
-      "artists": [
-        "Toto"
-      ],
-      "album": "20 Ans RTL2 le Son Pop-Rock",
-      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
-      "playedAt": "2026-11-30T08:20:42.599Z"
-    },
-    {
-      "track": "Happy Birthday",
-      "artists": [
-        "Clara Mae"
-      ],
-      "album": "My Roots",
-      "releaseMbId": "5d5bbe50-280e-4ae9-b455-0e9782d4b437",
-      "playedAt": "2026-11-30T07:01:36.000Z"
-    },
-    {
-      "track": "Birthday",
-      "artists": [
-        "Destiny’s Child"
-      ],
-      "album": "Destiny's Child",
-      "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
-      "playedAt": "2026-11-30T06:57:40.000Z"
     }
   ],
   "years": [
@@ -486,12 +485,12 @@
     },
     {
       "year": 2026,
-      "count": 221
+      "count": 224
     }
   ],
   "periods": {
     "all": {
-      "plays": 33338,
+      "plays": 33341,
       "artists": [
         {
           "name": "deadmau5",
@@ -890,30 +889,18 @@
       ]
     },
     "last7": {
-      "plays": 43,
+      "plays": 29,
       "artists": [
         {
           "name": "The Beach Boys",
           "plays": 4
         },
         {
-          "name": "Parov Stelar",
-          "plays": 3
-        },
-        {
-          "name": "Ariana Grande",
-          "plays": 2
-        },
-        {
-          "name": "deadmau5",
-          "plays": 2
-        },
-        {
           "name": "Michael Bublé",
           "plays": 2
         },
         {
-          "name": "Annella",
+          "name": "Ariana Grande",
           "plays": 1
         },
         {
@@ -921,19 +908,11 @@
           "plays": 1
         },
         {
-          "name": "Bastille",
-          "plays": 1
-        },
-        {
           "name": "Bill Withers",
           "plays": 1
         },
         {
-          "name": "Billie Eilish",
-          "plays": 1
-        },
-        {
-          "name": "Calvin Harris & Sam Smith",
+          "name": "Bruce Springsteen",
           "plays": 1
         },
         {
@@ -949,6 +928,10 @@
           "plays": 1
         },
         {
+          "name": "deadmau5",
+          "plays": 1
+        },
+        {
           "name": "Don Diablo & Khrebto",
           "plays": 1
         },
@@ -961,27 +944,11 @@
           "plays": 1
         },
         {
-          "name": "George Ezra",
-          "plays": 1
-        },
-        {
-          "name": "Jake Troth",
-          "plays": 1
-        },
-        {
-          "name": "Jamie Berry, Octavia Rose",
-          "plays": 1
-        },
-        {
-          "name": "Jonas Brothers",
-          "plays": 1
-        },
-        {
           "name": "Kelly Clarkson",
           "plays": 1
         },
         {
-          "name": "Loren Nine",
+          "name": "Kelly Clarkson & Ariana Grande",
           "plays": 1
         },
         {
@@ -989,53 +956,52 @@
           "plays": 1
         },
         {
-          "name": "MEDUZA & Goodboys",
+          "name": "Oasis",
+          "plays": 1
+        },
+        {
+          "name": "Parov Stelar",
+          "plays": 1
+        },
+        {
+          "name": "Paul Simon",
+          "plays": 1
+        },
+        {
+          "name": "Simply Red",
+          "plays": 1
+        },
+        {
+          "name": "Stan Walker",
+          "plays": 1
+        },
+        {
+          "name": "Straight No Chaser",
+          "plays": 1
+        },
+        {
+          "name": "The Chemical Brothers",
+          "plays": 1
+        },
+        {
+          "name": "Tom Grennan",
+          "plays": 1
+        },
+        {
+          "name": "White Town",
           "plays": 1
         }
       ],
       "tracks": [
-        {
-          "name": "Gringo",
-          "artist": "Parov Stelar",
-          "plays": 2
-        },
-        {
-          "name": "The Veldt",
-          "artist": "deadmau5",
-          "plays": 2
-        },
-        {
-          "name": "7 Rings",
-          "artist": "Ariana Grande",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-          "plays": 1
-        },
         {
           "name": "All I Need",
           "artist": "Stan Walker",
           "plays": 1
         },
         {
-          "name": "Annella - Kisse Misse 🔥 (Official Video)",
-          "artist": "Annella",
-          "plays": 1
-        },
-        {
-          "name": "bad guy",
-          "artist": "Billie Eilish",
-          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-          "plays": 1
-        },
-        {
           "name": "Block Rockin' Beats",
           "artist": "The Chemical Brothers",
           "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "Booty Swing",
-          "artist": "Parov Stelar",
-          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 1
         },
         {
@@ -1057,8 +1023,9 @@
           "plays": 1
         },
         {
-          "name": "Delight (Original Mix)",
-          "artist": "Jamie Berry, Octavia Rose",
+          "name": "Christmas Wish",
+          "artist": "Straight No Chaser",
+          "releaseMbId": "ff026852-5125-4a27-8f8e-8ad2e4beec90",
           "plays": 1
         },
         {
@@ -1086,6 +1053,11 @@
           "plays": 1
         },
         {
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 1
+        },
+        {
           "name": "Holly Jolly Christmas",
           "artist": "Michael Bublé",
           "plays": 1
@@ -1101,11 +1073,6 @@
           "plays": 1
         },
         {
-          "name": "Just You and I (acoustic)",
-          "artist": "Tom Walker",
-          "plays": 1
-        },
-        {
           "name": "Lovely Day",
           "artist": "Bill Withers",
           "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
@@ -1117,9 +1084,9 @@
           "plays": 1
         },
         {
-          "name": "Piece of Your Heart",
-          "artist": "MEDUZA & Goodboys",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
+          "name": "Merry Christmas Baby",
+          "artist": "Bruce Springsteen",
+          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
           "plays": 1
         },
         {
@@ -1129,9 +1096,43 @@
           "plays": 1
         },
         {
-          "name": "Promises",
-          "artist": "Calvin Harris & Sam Smith",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
+          "name": "Return of the Mack",
+          "artist": "Mark Morrison",
+          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
+          "plays": 1
+        },
+        {
+          "name": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "plays": 1
+        },
+        {
+          "name": "Santa, Can’t You Hear Me (live)",
+          "artist": "Kelly Clarkson & Ariana Grande",
+          "plays": 1
+        },
+        {
+          "name": "Spaceman",
+          "artist": "Babylon Zoo",
+          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
+          "plays": 1
+        },
+        {
+          "name": "Surfin’ Safari",
+          "artist": "The Beach Boys",
+          "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
+          "plays": 1
+        },
+        {
+          "name": "Thank God It's Christmas",
+          "artist": "CLAN QUEEN",
+          "releaseMbId": "c4ef2f1a-5317-48c6-b962-4894344d94ff",
+          "plays": 1
+        },
+        {
+          "name": "The Shoop Shoop Song (It’s in His Kiss)",
+          "artist": "Cher",
+          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
           "plays": 1
         }
       ],
@@ -1143,30 +1144,13 @@
           "plays": 4
         },
         {
-          "name": "5 years of mau5",
-          "artist": "deadmau5",
-          "plays": 2
-        },
-        {
-          "name": "Gringo",
-          "artist": "Parov Stelar",
-          "plays": 2
-        },
-        {
           "name": "Kerst Vibes 2024",
           "artist": "Michael Bublé",
           "plays": 2
         },
         {
-          "name": "#afterhour, Volume 1",
-          "artist": "Parov Stelar",
-          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
-          "plays": 1
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "Calvin Harris & Sam Smith",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
+          "name": "5 years of mau5",
+          "artist": "deadmau5",
           "plays": 1
         },
         {
@@ -1194,13 +1178,19 @@
           "plays": 1
         },
         {
-          "name": "Doom Days (This Got Out of Hand edition)",
-          "artist": "Bastille",
+          "name": "From the Inside Out",
+          "artist": "Stan Walker",
           "plays": 1
         },
         {
-          "name": "From the Inside Out",
-          "artist": "Stan Walker",
+          "name": "Gringo",
+          "artist": "Parov Stelar",
+          "plays": 1
+        },
+        {
+          "name": "Holiday Spirits",
+          "artist": "Straight No Chaser",
+          "releaseMbId": "ff026852-5125-4a27-8f8e-8ad2e4beec90",
           "plays": 1
         },
         {
@@ -1215,25 +1205,8 @@
           "plays": 1
         },
         {
-          "name": "Just You and I (acoustic)",
-          "artist": "Tom Walker",
-          "plays": 1
-        },
-        {
           "name": "Kerst Vibes 2024",
           "artist": "Ed Sheeran",
-          "plays": 1
-        },
-        {
-          "name": "MNM Big Hits: Best of 2019",
-          "artist": "Ariana Grande",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-          "plays": 1
-        },
-        {
-          "name": "MNM Big Hits: Best of 2019",
-          "artist": "MEDUZA & Goodboys",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 1
         },
         {
@@ -1277,11 +1250,38 @@
           "artist": "Cher",
           "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
           "plays": 1
+        },
+        {
+          "name": "NOW 100 Hits: 90s No.1s",
+          "artist": "Babylon Zoo",
+          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
+          "plays": 1
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Ariana Grande",
+          "plays": 1
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Kelly Clarkson",
+          "plays": 1
+        },
+        {
+          "name": "Santa, Can’t You Hear Me (live)",
+          "artist": "Kelly Clarkson & Ariana Grande",
+          "plays": 1
+        },
+        {
+          "name": "The Christmas Tracks",
+          "artist": "Bruce Springsteen",
+          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
+          "plays": 1
         }
       ]
     },
     "last365": {
-      "plays": 221,
+      "plays": 224,
       "artists": [
         {
           "name": "Daft Punk",
@@ -1670,7 +1670,7 @@
       ]
     },
     "last30": {
-      "plays": 221,
+      "plays": 224,
       "artists": [
         {
           "name": "Daft Punk",
