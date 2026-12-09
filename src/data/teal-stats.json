@@ -1,9 +1,333 @@
 {
-  "asOf": "2026-12-08",
-  "totalPlays": 33341,
+  "asOf": "2026-12-09",
+  "totalPlays": 33378,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-08T17:09:04.000Z",
+  "lastPlay": "2026-12-09T07:15:11.000Z",
   "recent": [
+    {
+      "track": "It’s Beginning to Look a Lot Like Christmas",
+      "artists": [
+        "Michael Bublé"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-09T07:15:11.000Z"
+    },
+    {
+      "track": "Christmas the Whole Year Round",
+      "artists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "Christmas the Whole Year Round",
+      "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+      "playedAt": "2026-12-09T07:09:00.000Z"
+    },
+    {
+      "track": "Have Yourself a Merry Little Christmas",
+      "artists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "Have Yourself a Merry Little Christmas",
+      "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
+      "playedAt": "2026-12-09T07:06:01.000Z"
+    },
+    {
+      "track": "It Can't Be Christmas",
+      "artists": [
+        "Tom Grennan"
+      ],
+      "album": "It Can't Be Christmas (Amazon Music Original)",
+      "playedAt": "2026-12-09T07:02:14.000Z"
+    },
+    {
+      "track": "Christmas Lights",
+      "artists": [
+        "Coldplay"
+      ],
+      "album": "Christmas Lights",
+      "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+      "playedAt": "2026-12-09T06:58:52.000Z"
+    },
+    {
+      "track": "Merry Christmas",
+      "artists": [
+        "Ed Sheeran"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-09T06:54:16.000Z"
+    },
+    {
+      "track": "Holly Jolly Christmas",
+      "artists": [
+        "Michael Bublé"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-09T06:50:47.000Z"
+    },
+    {
+      "track": "It’s Beginning to Look a Lot Like Christmas",
+      "artists": [
+        "Michael Bublé"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-09T06:48:47.000Z"
+    },
+    {
+      "track": "Santa Tell Me",
+      "artists": [
+        "Ariana Grande"
+      ],
+      "album": "Qmusic Kerst Top 40 (2023)",
+      "playedAt": "2026-12-09T06:45:20.000Z"
+    },
+    {
+      "track": "Underneath The Tree",
+      "artists": [
+        "Kelly Clarkson"
+      ],
+      "album": "Qmusic Kerst Top 40 (2023)",
+      "playedAt": "2026-12-09T06:41:56.000Z"
+    },
+    {
+      "track": "One More Sleep",
+      "artists": [
+        "Leona Lewis"
+      ],
+      "album": "One More Sleep",
+      "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+      "playedAt": "2026-12-08T18:40:36.000Z"
+    },
+    {
+      "track": "Christmas Boogie (One Little Kiss)",
+      "artists": [
+        "Joe Bonamassa"
+      ],
+      "album": "Christmas Boogie",
+      "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+      "playedAt": "2026-12-08T18:36:37.000Z"
+    },
+    {
+      "track": "take me home (4 christmas)",
+      "artists": [
+        "Olivia Rodrigo"
+      ],
+      "album": "take me home (4 christmas)",
+      "releaseMbId": "09388b00-8298-4acc-a26c-bccf3afaf57d",
+      "playedAt": "2026-12-08T18:29:41.000Z"
+    },
+    {
+      "track": "Christmas the Whole Year Round",
+      "artists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "Christmas the Whole Year Round",
+      "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+      "playedAt": "2026-12-08T18:26:44.000Z"
+    },
+    {
+      "track": "Merry Christmas",
+      "artists": [
+        "Ed Sheeran"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-08T18:23:44.000Z"
+    },
+    {
+      "track": "Blue Christmas",
+      "artists": [
+        "Kelly Clarkson"
+      ],
+      "album": "Wrapped in Red",
+      "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+      "playedAt": "2026-12-08T18:20:16.000Z"
+    },
+    {
+      "track": "It’s Beginning to Look a Lot Like Christmas",
+      "artists": [
+        "Michael Bublé"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-08T18:17:24.000Z"
+    },
+    {
+      "track": "All I Want For Christmas Is You",
+      "artists": [
+        "Michael Bublé"
+      ],
+      "album": "Christmas (Deluxe Special Edition)",
+      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+      "playedAt": "2026-12-08T18:13:56.000Z"
+    },
+    {
+      "track": "Present Without a Bow",
+      "artists": [
+        "Kacey Musgraves",
+        "Leon Bridges"
+      ],
+      "album": "A Very Kacey Christmas",
+      "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
+      "playedAt": "2026-12-08T18:11:03.000Z"
+    },
+    {
+      "track": "Candy Cane Lane",
+      "artists": [
+        "Sia"
+      ],
+      "album": "Everyday Is Christmas",
+      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+      "playedAt": "2026-12-08T18:07:08.000Z"
+    },
+    {
+      "track": "Jingle Bells",
+      "artists": [
+        "Michael Bublé",
+        "The Puppini Sisters"
+      ],
+      "album": "Christmas (Deluxe Special Edition)",
+      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+      "playedAt": "2026-12-08T18:03:38.000Z"
+    },
+    {
+      "track": "You Make It Feel Like Christmas",
+      "artists": [
+        "Gwen Stefani",
+        "Blake Shelton"
+      ],
+      "album": "You Make It Feel Like Christmas",
+      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+      "playedAt": "2026-12-08T18:00:50.000Z"
+    },
+    {
+      "track": "Christmas Lights",
+      "artists": [
+        "Coldplay"
+      ],
+      "album": "Christmas Lights",
+      "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+      "playedAt": "2026-12-08T17:58:20.000Z"
+    },
+    {
+      "track": "Run Rudolph Run",
+      "artists": [
+        "Foo Fighters"
+      ],
+      "album": "Run Rudolph Run",
+      "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
+      "playedAt": "2026-12-08T17:53:47.000Z"
+    },
+    {
+      "track": "Christmas in the City",
+      "artists": [
+        "Pentatonix"
+      ],
+      "album": "Christmas in the City (Deluxe)",
+      "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+      "playedAt": "2026-12-08T17:51:17.000Z"
+    },
+    {
+      "track": "What Christmas Means To Me",
+      "artists": [
+        "John Legend"
+      ],
+      "album": "A Legendary Christmas - Target Edition",
+      "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
+      "playedAt": "2026-12-08T17:47:57.000Z"
+    },
+    {
+      "track": "It Can't Be Christmas",
+      "artists": [
+        "Tom Grennan"
+      ],
+      "album": "It Can't Be Christmas (Amazon Music Original)",
+      "playedAt": "2026-12-08T17:45:16.000Z"
+    },
+    {
+      "track": "Last Christmas",
+      "artists": [
+        "Gwen Stefani"
+      ],
+      "album": "You Make It Feel Like Christmas",
+      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+      "playedAt": "2026-12-08T17:41:45.000Z"
+    },
+    {
+      "track": "Do They Know Its Christmas?",
+      "artists": [
+        "Band Aid"
+      ],
+      "album": "Do They Know It's Christmas",
+      "playedAt": "2026-12-08T17:37:16.000Z"
+    },
+    {
+      "track": "Holly Jolly Christmas",
+      "artists": [
+        "Michael Bublé"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-08T17:33:27.000Z"
+    },
+    {
+      "track": "Underneath The Tree",
+      "artists": [
+        "Kelly Clarkson"
+      ],
+      "album": "Qmusic Kerst Top 40 (2023)",
+      "playedAt": "2026-12-08T17:31:27.000Z"
+    },
+    {
+      "track": "Santa’s Coming for Us",
+      "artists": [
+        "Sia"
+      ],
+      "album": "Everyday Is Christmas",
+      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+      "playedAt": "2026-12-08T17:27:38.000Z"
+    },
+    {
+      "track": "Santa Be Good to My Baby",
+      "artists": [
+        "Pentatonix"
+      ],
+      "album": "Christmas in the City (Deluxe)",
+      "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+      "playedAt": "2026-12-08T17:24:12.000Z"
+    },
+    {
+      "track": "It Feels Like Christmas",
+      "artists": [
+        "Fall Out Boy"
+      ],
+      "album": "It Feels Like Christmas",
+      "releaseMbId": "b62f58af-63c3-43c4-a566-0f9fd575de7e",
+      "playedAt": "2026-12-08T17:21:13.000Z"
+    },
+    {
+      "track": "Christmas Time",
+      "artists": [
+        "Rob Thomas",
+        "Ingrid Michaelson"
+      ],
+      "album": "Something About Christmas Time",
+      "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
+      "playedAt": "2026-12-08T17:18:57.000Z"
+    },
+    {
+      "track": "Have Yourself a Merry Little Christmas",
+      "artists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "Have Yourself a Merry Little Christmas",
+      "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
+      "playedAt": "2026-12-08T17:15:26.000Z"
+    },
+    {
+      "track": "miss this christmas (Amazon Music Original)",
+      "artists": [
+        "Olivia Rodrigo"
+      ],
+      "album": "miss this christmas (Amazon Music Original)",
+      "releaseMbId": "c77279d5-ad0c-4d8e-b198-e7dd1964379f",
+      "playedAt": "2026-12-08T17:11:33.000Z"
+    },
     {
       "track": "Merry Christmas Baby",
       "artists": [
@@ -113,325 +437,6 @@
       "album": "Fifty Big Ones: Greatest Hits",
       "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
       "playedAt": "2026-12-06T13:47:21.148Z"
-    },
-    {
-      "track": "Do It Again",
-      "artists": [
-        "The Beach Boys"
-      ],
-      "album": "Fifty Big Ones: Greatest Hits",
-      "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
-      "playedAt": "2026-12-06T13:44:59.692Z"
-    },
-    {
-      "track": "California Girls",
-      "artists": [
-        "The Beach Boys"
-      ],
-      "album": "Fifty Big Ones: Greatest Hits",
-      "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
-      "playedAt": "2026-12-06T13:42:23.535Z"
-    },
-    {
-      "track": "Your Woman",
-      "artists": [
-        "White Town"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:43:25.560Z"
-    },
-    {
-      "track": "Block Rockin' Beats",
-      "artists": [
-        "The Chemical Brothers"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:40:21.617Z"
-    },
-    {
-      "track": "Return of the Mack",
-      "artists": [
-        "Mark Morrison"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:36:37.775Z"
-    },
-    {
-      "track": "Praise You",
-      "artists": [
-        "Fatboy Slim"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:33:01.806Z"
-    },
-    {
-      "track": "Don’t Look Back in Anger",
-      "artists": [
-        "Oasis"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:21:59.179Z"
-    },
-    {
-      "track": "Fairground",
-      "artists": [
-        "Simply Red"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:17:33.656Z"
-    },
-    {
-      "track": "The Shoop Shoop Song (It’s in His Kiss)",
-      "artists": [
-        "Cher"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:14:39.980Z"
-    },
-    {
-      "track": "Spaceman",
-      "artists": [
-        "Babylon Zoo"
-      ],
-      "album": "NOW 100 Hits: 90s No.1s",
-      "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-      "playedAt": "2026-12-04T16:11:02.344Z"
-    },
-    {
-      "track": "You Can Call Me Al",
-      "artists": [
-        "Paul Simon"
-      ],
-      "album": "Car Songs",
-      "releaseMbId": "f8426128-8549-4a4b-9764-321a711c643b",
-      "playedAt": "2026-12-03T15:54:06.639Z"
-    },
-    {
-      "track": "The Veldt",
-      "artists": [
-        "deadmau5"
-      ],
-      "album": "5 years of mau5",
-      "playedAt": "2026-12-03T15:30:22.147Z"
-    },
-    {
-      "track": "Got the Love",
-      "artists": [
-        "Don Diablo & Khrebto"
-      ],
-      "album": "Clubland 2016, Volume 2",
-      "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
-      "playedAt": "2026-12-03T15:27:17.886Z"
-    },
-    {
-      "track": "Lovely Day",
-      "artists": [
-        "Bill Withers"
-      ],
-      "album": "It Had to Be You: The Ultimate Love Songs",
-      "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
-      "playedAt": "2026-12-03T15:25:07.844Z"
-    },
-    {
-      "track": "All I Need",
-      "artists": [
-        "Stan Walker"
-      ],
-      "album": "From the Inside Out",
-      "playedAt": "2026-12-03T15:21:39.731Z"
-    },
-    {
-      "track": "Gringo",
-      "artists": [
-        "Parov Stelar"
-      ],
-      "album": "Gringo",
-      "playedAt": "2026-12-03T15:18:13.567Z"
-    },
-    {
-      "track": "Quarter Past Midnight",
-      "artists": [
-        "Bastille"
-      ],
-      "album": "Doom Days (This Got Out of Hand edition)",
-      "playedAt": "2026-12-01T13:35:22.301Z"
-    },
-    {
-      "track": "Delight (Original Mix)",
-      "artists": [
-        "Jamie Berry, Octavia Rose"
-      ],
-      "album": "Your Top Songs 2019",
-      "playedAt": "2026-12-01T13:29:41.254Z"
-    },
-    {
-      "track": "The Invisible Girl",
-      "artists": [
-        "Parov Stelar Trio"
-      ],
-      "album": "The Invisible Girl",
-      "playedAt": "2026-12-01T13:24:02.274Z"
-    },
-    {
-      "track": "bad guy",
-      "artists": [
-        "Billie Eilish"
-      ],
-      "album": "The Dome: Summer 2019",
-      "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-      "playedAt": "2026-12-01T13:20:47.798Z"
-    },
-    {
-      "track": "Shotgun",
-      "artists": [
-        "George Ezra"
-      ],
-      "album": "Q-Top 1000: 2018",
-      "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
-      "playedAt": "2026-12-01T13:17:40.208Z"
-    },
-    {
-      "track": "Just You and I (acoustic)",
-      "artists": [
-        "Tom Walker"
-      ],
-      "album": "Just You and I (acoustic)",
-      "playedAt": "2026-12-01T13:14:31.565Z"
-    },
-    {
-      "track": "Booty Swing",
-      "artists": [
-        "Parov Stelar"
-      ],
-      "album": "#afterhour, Volume 1",
-      "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
-      "playedAt": "2026-12-01T13:11:21.389Z"
-    },
-    {
-      "track": "Speechless (extended mix)",
-      "artists": [
-        "Robin Schulz feat. Erika Sirola"
-      ],
-      "album": "Speechless (The Remixes)",
-      "playedAt": "2026-12-01T13:06:59.414Z"
-    },
-    {
-      "track": "Gringo",
-      "artists": [
-        "Parov Stelar"
-      ],
-      "album": "Gringo",
-      "playedAt": "2026-12-01T13:03:16.072Z"
-    },
-    {
-      "track": "Who Needs You (Special Edition)",
-      "artists": [
-        "Loren Nine"
-      ],
-      "album": "Your Top Songs 2019",
-      "playedAt": "2026-12-01T13:00:07.862Z"
-    },
-    {
-      "track": "The Veldt",
-      "artists": [
-        "deadmau5"
-      ],
-      "album": "5 years of mau5",
-      "playedAt": "2026-12-01T12:51:36.592Z"
-    },
-    {
-      "track": "7 Rings",
-      "artists": [
-        "Ariana Grande"
-      ],
-      "album": "MNM Big Hits: Best of 2019",
-      "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-      "playedAt": "2026-12-01T12:48:46.323Z"
-    },
-    {
-      "track": "Promises",
-      "artists": [
-        "Calvin Harris & Sam Smith"
-      ],
-      "album": "538: Hitzone: Best of 2018",
-      "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-      "playedAt": "2026-12-01T12:45:16.563Z"
-    },
-    {
-      "track": "Sucker",
-      "artists": [
-        "Jonas Brothers"
-      ],
-      "album": "The Dome: Summer 2019",
-      "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-      "playedAt": "2026-12-01T12:42:16.871Z"
-    },
-    {
-      "track": "Sunday Smile",
-      "artists": [
-        "Jake Troth"
-      ],
-      "album": "Your Top Songs 2019",
-      "playedAt": "2026-12-01T12:38:58.257Z"
-    },
-    {
-      "track": "Annella - Kisse Misse 🔥 (Official Video)",
-      "artists": [
-        "Annella"
-      ],
-      "album": "Your Top Songs 2019",
-      "playedAt": "2026-12-01T12:35:39.401Z"
-    },
-    {
-      "track": "Piece of Your Heart",
-      "artists": [
-        "MEDUZA & Goodboys"
-      ],
-      "album": "MNM Big Hits: Best of 2019",
-      "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-      "playedAt": "2026-12-01T12:33:10.304Z"
-    },
-    {
-      "track": "I've Never Been to Me",
-      "artists": [
-        "Charlene"
-      ],
-      "album": "Hard to Find 45s on CD, Volume 18: 70s Essentials",
-      "releaseMbId": "5eb13c9e-d613-45ae-9566-e80a394016fe",
-      "playedAt": "2026-11-30T08:38:42.543Z"
-    },
-    {
-      "track": "Gloria",
-      "artists": [
-        "Laura Branigan"
-      ],
-      "album": "Molly’s Women of Rock & Pop",
-      "releaseMbId": "53d7c349-9cd3-4668-815f-831c7c9220f1",
-      "playedAt": "2026-11-30T08:34:03.813Z"
-    },
-    {
-      "track": "Come On Eileen",
-      "artists": [
-        "Kevin Rowland & Dexys Midnight Runners"
-      ],
-      "album": "Too-Rye-Ay",
-      "playedAt": "2026-11-30T08:29:26.038Z"
-    },
-    {
-      "track": "Do You Really Want to Hurt Me",
-      "artists": [
-        "Culture Club"
-      ],
-      "album": "20 Ans RTL2 le Son Pop-Rock",
-      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
-      "playedAt": "2026-11-30T08:25:15.652Z"
     }
   ],
   "years": [
@@ -485,12 +490,12 @@
     },
     {
       "year": 2026,
-      "count": 224
+      "count": 261
     }
   ],
   "periods": {
     "all": {
-      "plays": 33341,
+      "plays": 33378,
       "artists": [
         {
           "name": "deadmau5",
@@ -889,26 +894,70 @@
       ]
     },
     "last7": {
-      "plays": 29,
+      "plays": 66,
       "artists": [
+        {
+          "name": "Michael Bublé",
+          "plays": 9
+        },
+        {
+          "name": "Kelly Clarkson",
+          "plays": 4
+        },
+        {
+          "name": "Sabrina Carpenter",
+          "plays": 4
+        },
         {
           "name": "The Beach Boys",
           "plays": 4
         },
         {
-          "name": "Michael Bublé",
-          "plays": 2
+          "name": "Coldplay",
+          "plays": 3
+        },
+        {
+          "name": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Tom Grennan",
+          "plays": 3
         },
         {
           "name": "Ariana Grande",
-          "plays": 1
+          "plays": 2
+        },
+        {
+          "name": "Gwen Stefani",
+          "plays": 2
+        },
+        {
+          "name": "Olivia Rodrigo",
+          "plays": 2
+        },
+        {
+          "name": "Pentatonix",
+          "plays": 2
+        },
+        {
+          "name": "Sia",
+          "plays": 2
         },
         {
           "name": "Babylon Zoo",
           "plays": 1
         },
         {
+          "name": "Band Aid",
+          "plays": 1
+        },
+        {
           "name": "Bill Withers",
+          "plays": 1
+        },
+        {
+          "name": "Blake Shelton",
           "plays": 1
         },
         {
@@ -924,10 +973,6 @@
           "plays": 1
         },
         {
-          "name": "Coldplay",
-          "plays": 1
-        },
-        {
           "name": "deadmau5",
           "plays": 1
         },
@@ -936,7 +981,7 @@
           "plays": 1
         },
         {
-          "name": "Ed Sheeran",
+          "name": "Fall Out Boy",
           "plays": 1
         },
         {
@@ -944,58 +989,72 @@
           "plays": 1
         },
         {
-          "name": "Kelly Clarkson",
+          "name": "Foo Fighters",
           "plays": 1
         },
         {
-          "name": "Kelly Clarkson & Ariana Grande",
-          "plays": 1
-        },
-        {
-          "name": "Mark Morrison",
-          "plays": 1
-        },
-        {
-          "name": "Oasis",
-          "plays": 1
-        },
-        {
-          "name": "Parov Stelar",
-          "plays": 1
-        },
-        {
-          "name": "Paul Simon",
-          "plays": 1
-        },
-        {
-          "name": "Simply Red",
-          "plays": 1
-        },
-        {
-          "name": "Stan Walker",
-          "plays": 1
-        },
-        {
-          "name": "Straight No Chaser",
-          "plays": 1
-        },
-        {
-          "name": "The Chemical Brothers",
-          "plays": 1
-        },
-        {
-          "name": "Tom Grennan",
-          "plays": 1
-        },
-        {
-          "name": "White Town",
+          "name": "Ingrid Michaelson",
           "plays": 1
         }
       ],
       "tracks": [
         {
+          "name": "It’s Beginning to Look a Lot Like Christmas",
+          "artist": "Michael Bublé",
+          "plays": 4
+        },
+        {
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
+          "name": "Holly Jolly Christmas",
+          "artist": "Michael Bublé",
+          "plays": 3
+        },
+        {
+          "name": "It Can't Be Christmas",
+          "artist": "Tom Grennan",
+          "plays": 3
+        },
+        {
+          "name": "Merry Christmas",
+          "artist": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Underneath The Tree",
+          "artist": "Kelly Clarkson",
+          "plays": 3
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 2
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
+          "plays": 2
+        },
+        {
+          "name": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
           "name": "All I Need",
           "artist": "Stan Walker",
+          "plays": 1
+        },
+        {
+          "name": "All I Want For Christmas Is You",
+          "artist": "Michael Bublé",
+          "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
           "plays": 1
         },
         {
@@ -1005,9 +1064,21 @@
           "plays": 1
         },
         {
+          "name": "Blue Christmas",
+          "artist": "Kelly Clarkson",
+          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+          "plays": 1
+        },
+        {
           "name": "California Girls",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
+          "plays": 1
+        },
+        {
+          "name": "Candy Cane Lane",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 1
         },
         {
@@ -1017,9 +1088,21 @@
           "plays": 1
         },
         {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "name": "Christmas Boogie (One Little Kiss)",
+          "artist": "Joe Bonamassa",
+          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+          "plays": 1
+        },
+        {
+          "name": "Christmas in the City",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 1
+        },
+        {
+          "name": "Christmas Time",
+          "artist": "Rob Thomas",
+          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
           "plays": 1
         },
         {
@@ -1032,6 +1115,11 @@
           "name": "Do It Again",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
+          "plays": 1
+        },
+        {
+          "name": "Do They Know Its Christmas?",
+          "artist": "Band Aid",
           "plays": 1
         },
         {
@@ -1051,92 +1139,14 @@
           "artist": "Don Diablo & Khrebto",
           "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
           "plays": 1
-        },
-        {
-          "name": "Gringo",
-          "artist": "Parov Stelar",
-          "plays": 1
-        },
-        {
-          "name": "Holly Jolly Christmas",
-          "artist": "Michael Bublé",
-          "plays": 1
-        },
-        {
-          "name": "It Can't Be Christmas",
-          "artist": "Tom Grennan",
-          "plays": 1
-        },
-        {
-          "name": "It’s Beginning to Look a Lot Like Christmas",
-          "artist": "Michael Bublé",
-          "plays": 1
-        },
-        {
-          "name": "Lovely Day",
-          "artist": "Bill Withers",
-          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
-          "plays": 1
-        },
-        {
-          "name": "Merry Christmas",
-          "artist": "Ed Sheeran",
-          "plays": 1
-        },
-        {
-          "name": "Merry Christmas Baby",
-          "artist": "Bruce Springsteen",
-          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
-          "plays": 1
-        },
-        {
-          "name": "Praise You",
-          "artist": "Fatboy Slim",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "Return of the Mack",
-          "artist": "Mark Morrison",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "Santa Tell Me",
-          "artist": "Ariana Grande",
-          "plays": 1
-        },
-        {
-          "name": "Santa, Can’t You Hear Me (live)",
-          "artist": "Kelly Clarkson & Ariana Grande",
-          "plays": 1
-        },
-        {
-          "name": "Spaceman",
-          "artist": "Babylon Zoo",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "Surfin’ Safari",
-          "artist": "The Beach Boys",
-          "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
-          "plays": 1
-        },
-        {
-          "name": "Thank God It's Christmas",
-          "artist": "CLAN QUEEN",
-          "releaseMbId": "c4ef2f1a-5317-48c6-b962-4894344d94ff",
-          "plays": 1
-        },
-        {
-          "name": "The Shoop Shoop Song (It’s in His Kiss)",
-          "artist": "Cher",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
         }
       ],
       "albums": [
+        {
+          "name": "Kerst Vibes 2024",
+          "artist": "Michael Bublé",
+          "plays": 7
+        },
         {
           "name": "Fifty Big Ones: Greatest Hits",
           "artist": "The Beach Boys",
@@ -1144,8 +1154,65 @@
           "plays": 4
         },
         {
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
+          "name": "It Can't Be Christmas (Amazon Music Original)",
+          "artist": "Tom Grennan",
+          "plays": 3
+        },
+        {
           "name": "Kerst Vibes 2024",
+          "artist": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Kelly Clarkson",
+          "plays": 3
+        },
+        {
+          "name": "Christmas (Deluxe Special Edition)",
           "artist": "Michael Bublé",
+          "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+          "plays": 2
+        },
+        {
+          "name": "Christmas in the City (Deluxe)",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 2
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 2
+        },
+        {
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 2
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
+          "plays": 2
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "You Make It Feel Like Christmas",
+          "artist": "Gwen Stefani",
+          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
           "plays": 2
         },
         {
@@ -1160,21 +1227,38 @@
           "plays": 1
         },
         {
+          "name": "A Legendary Christmas - Target Edition",
+          "artist": "John Legend",
+          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
+          "plays": 1
+        },
+        {
+          "name": "A Very Kacey Christmas",
+          "artist": "Kacey Musgraves",
+          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
+          "plays": 1
+        },
+        {
           "name": "Car Songs",
           "artist": "Paul Simon",
           "releaseMbId": "f8426128-8549-4a4b-9764-321a711c643b",
           "plays": 1
         },
         {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "name": "Christmas Boogie",
+          "artist": "Joe Bonamassa",
+          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
           "plays": 1
         },
         {
           "name": "Clubland 2016, Volume 2",
           "artist": "Don Diablo & Khrebto",
           "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
+          "plays": 1
+        },
+        {
+          "name": "Do They Know It's Christmas",
+          "artist": "Band Aid",
           "plays": 1
         },
         {
@@ -1194,95 +1278,20 @@
           "plays": 1
         },
         {
-          "name": "It Can't Be Christmas (Amazon Music Original)",
-          "artist": "Tom Grennan",
-          "plays": 1
-        },
-        {
-          "name": "It Had to Be You: The Ultimate Love Songs",
-          "artist": "Bill Withers",
-          "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
-          "plays": 1
-        },
-        {
-          "name": "Kerst Vibes 2024",
-          "artist": "Ed Sheeran",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "White Town",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "The Chemical Brothers",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "Mark Morrison",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "Fatboy Slim",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "Oasis",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "Simply Red",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "Cher",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "NOW 100 Hits: 90s No.1s",
-          "artist": "Babylon Zoo",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "Qmusic Kerst Top 40 (2023)",
-          "artist": "Ariana Grande",
-          "plays": 1
-        },
-        {
-          "name": "Qmusic Kerst Top 40 (2023)",
-          "artist": "Kelly Clarkson",
-          "plays": 1
-        },
-        {
-          "name": "Santa, Can’t You Hear Me (live)",
-          "artist": "Kelly Clarkson & Ariana Grande",
-          "plays": 1
-        },
-        {
-          "name": "The Christmas Tracks",
-          "artist": "Bruce Springsteen",
-          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
+          "name": "It Feels Like Christmas",
+          "artist": "Fall Out Boy",
+          "releaseMbId": "b62f58af-63c3-43c4-a566-0f9fd575de7e",
           "plays": 1
         }
       ]
     },
     "last365": {
-      "plays": 224,
+      "plays": 261,
       "artists": [
+        {
+          "name": "Michael Bublé",
+          "plays": 9
+        },
         {
           "name": "Daft Punk",
           "plays": 8
@@ -1293,10 +1302,18 @@
         },
         {
           "name": "Ariana Grande",
-          "plays": 4
+          "plays": 5
         },
         {
           "name": "George Ezra",
+          "plays": 4
+        },
+        {
+          "name": "Kelly Clarkson",
+          "plays": 4
+        },
+        {
+          "name": "Sabrina Carpenter",
           "plays": 4
         },
         {
@@ -1317,6 +1334,22 @@
         },
         {
           "name": "Clean Bandit",
+          "plays": 3
+        },
+        {
+          "name": "Coldplay",
+          "plays": 3
+        },
+        {
+          "name": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Sia",
+          "plays": 3
+        },
+        {
+          "name": "Tom Grennan",
           "plays": 3
         },
         {
@@ -1354,37 +1387,14 @@
         {
           "name": "deadmau5",
           "plays": 2
-        },
-        {
-          "name": "Demi Lovato",
-          "plays": 2
-        },
-        {
-          "name": "Destiny’s Child",
-          "plays": 2
-        },
-        {
-          "name": "Diplo",
-          "plays": 2
-        },
-        {
-          "name": "Don Diablo & Khrebto",
-          "plays": 2
-        },
-        {
-          "name": "Dynoro & Gigi D’Agostino",
-          "plays": 2
-        },
-        {
-          "name": "Jack and the Weatherman",
-          "plays": 2
-        },
-        {
-          "name": "Jake Troth",
-          "plays": 2
         }
       ],
       "tracks": [
+        {
+          "name": "It’s Beginning to Look a Lot Like Christmas",
+          "artist": "Michael Bublé",
+          "plays": 4
+        },
         {
           "name": "bad guy",
           "artist": "Billie Eilish",
@@ -1392,8 +1402,29 @@
           "plays": 3
         },
         {
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
           "name": "Gringo",
           "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "Holly Jolly Christmas",
+          "artist": "Michael Bublé",
+          "plays": 3
+        },
+        {
+          "name": "It Can't Be Christmas",
+          "artist": "Tom Grennan",
+          "plays": 3
+        },
+        {
+          "name": "Merry Christmas",
+          "artist": "Ed Sheeran",
           "plays": 3
         },
         {
@@ -1406,6 +1437,11 @@
           "name": "Shotgun",
           "artist": "George Ezra",
           "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
+          "plays": 3
+        },
+        {
+          "name": "Underneath The Tree",
+          "artist": "Kelly Clarkson",
           "plays": 3
         },
         {
@@ -1437,6 +1473,12 @@
           "plays": 2
         },
         {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 2
+        },
+        {
           "name": "Delight (Original Mix)",
           "artist": "Jamie Berry, Octavia Rose",
           "plays": 2
@@ -1457,6 +1499,12 @@
           "name": "Got the Love",
           "artist": "Don Diablo & Khrebto",
           "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
+          "plays": 2
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 2
         },
         {
@@ -1481,48 +1529,6 @@
           "artist": "MEDUZA & Goodboys",
           "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
-        },
-        {
-          "name": "Quarter Past Midnight",
-          "artist": "Bastille",
-          "plays": 2
-        },
-        {
-          "name": "Solo (Wideboys remix)",
-          "artist": "Clean Bandit",
-          "plays": 2
-        },
-        {
-          "name": "Sucker",
-          "artist": "Jonas Brothers",
-          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-          "plays": 2
-        },
-        {
-          "name": "Sunday Smile",
-          "artist": "Jake Troth",
-          "plays": 2
-        },
-        {
-          "name": "Technologic",
-          "artist": "Daft Punk",
-          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
-          "plays": 2
-        },
-        {
-          "name": "The Invisible Girl",
-          "artist": "Parov Stelar Trio",
-          "plays": 2
-        },
-        {
-          "name": "The Veldt",
-          "artist": "deadmau5",
-          "plays": 2
-        },
-        {
-          "name": "Till the Sun Comes Up",
-          "artist": "Jack and the Weatherman",
-          "plays": 2
         }
       ],
       "albums": [
@@ -1533,14 +1539,40 @@
           "plays": 8
         },
         {
+          "name": "Kerst Vibes 2024",
+          "artist": "Michael Bublé",
+          "plays": 7
+        },
+        {
           "name": "Fifty Big Ones: Greatest Hits",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
           "plays": 4
         },
         {
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
           "name": "Gringo",
           "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "It Can't Be Christmas (Amazon Music Original)",
+          "artist": "Tom Grennan",
+          "plays": 3
+        },
+        {
+          "name": "Kerst Vibes 2024",
+          "artist": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Kelly Clarkson",
           "plays": 3
         },
         {
@@ -1579,6 +1611,24 @@
           "plays": 2
         },
         {
+          "name": "Christmas (Deluxe Special Edition)",
+          "artist": "Michael Bublé",
+          "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+          "plays": 2
+        },
+        {
+          "name": "Christmas in the City (Deluxe)",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 2
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 2
+        },
+        {
           "name": "Clubland 2016, Volume 2",
           "artist": "Don Diablo & Khrebto",
           "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
@@ -1596,8 +1646,20 @@
           "plays": 2
         },
         {
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 2
+        },
+        {
           "name": "From the Inside Out",
           "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 2
         },
         {
@@ -1610,68 +1672,17 @@
           "name": "It Had to Be You: The Ultimate Love Songs",
           "artist": "Bill Withers",
           "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
-          "plays": 2
-        },
-        {
-          "name": "Just You and I (acoustic)",
-          "artist": "Tom Walker",
-          "plays": 2
-        },
-        {
-          "name": "Kerst Vibes 2024",
-          "artist": "Michael Bublé",
-          "plays": 2
-        },
-        {
-          "name": "MNM Big Hits: Best of 2019",
-          "artist": "Ariana Grande",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-          "plays": 2
-        },
-        {
-          "name": "MNM Big Hits: Best of 2019",
-          "artist": "MEDUZA & Goodboys",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-          "plays": 2
-        },
-        {
-          "name": "Q-Top 1000: 2018",
-          "artist": "George Ezra",
-          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
-          "plays": 2
-        },
-        {
-          "name": "Solo (Remixes)",
-          "artist": "Clean Bandit",
-          "plays": 2
-        },
-        {
-          "name": "The Dome, Vol. 88",
-          "artist": "Alan Walker & Sophia Somajo",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-          "plays": 2
-        },
-        {
-          "name": "The Dome: Summer 2019",
-          "artist": "Jonas Brothers",
-          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-          "plays": 2
-        },
-        {
-          "name": "The Invisible Girl",
-          "artist": "Parov Stelar Trio",
-          "plays": 2
-        },
-        {
-          "name": "The Lucky Ones",
-          "artist": "Jack and the Weatherman",
           "plays": 2
         }
       ]
     },
     "last30": {
-      "plays": 224,
+      "plays": 261,
       "artists": [
+        {
+          "name": "Michael Bublé",
+          "plays": 9
+        },
         {
           "name": "Daft Punk",
           "plays": 8
@@ -1682,10 +1693,18 @@
         },
         {
           "name": "Ariana Grande",
-          "plays": 4
+          "plays": 5
         },
         {
           "name": "George Ezra",
+          "plays": 4
+        },
+        {
+          "name": "Kelly Clarkson",
+          "plays": 4
+        },
+        {
+          "name": "Sabrina Carpenter",
           "plays": 4
         },
         {
@@ -1706,6 +1725,22 @@
         },
         {
           "name": "Clean Bandit",
+          "plays": 3
+        },
+        {
+          "name": "Coldplay",
+          "plays": 3
+        },
+        {
+          "name": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Sia",
+          "plays": 3
+        },
+        {
+          "name": "Tom Grennan",
           "plays": 3
         },
         {
@@ -1743,37 +1778,14 @@
         {
           "name": "deadmau5",
           "plays": 2
-        },
-        {
-          "name": "Demi Lovato",
-          "plays": 2
-        },
-        {
-          "name": "Destiny’s Child",
-          "plays": 2
-        },
-        {
-          "name": "Diplo",
-          "plays": 2
-        },
-        {
-          "name": "Don Diablo & Khrebto",
-          "plays": 2
-        },
-        {
-          "name": "Dynoro & Gigi D’Agostino",
-          "plays": 2
-        },
-        {
-          "name": "Jack and the Weatherman",
-          "plays": 2
-        },
-        {
-          "name": "Jake Troth",
-          "plays": 2
         }
       ],
       "tracks": [
+        {
+          "name": "It’s Beginning to Look a Lot Like Christmas",
+          "artist": "Michael Bublé",
+          "plays": 4
+        },
         {
           "name": "bad guy",
           "artist": "Billie Eilish",
@@ -1781,8 +1793,29 @@
           "plays": 3
         },
         {
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
           "name": "Gringo",
           "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "Holly Jolly Christmas",
+          "artist": "Michael Bublé",
+          "plays": 3
+        },
+        {
+          "name": "It Can't Be Christmas",
+          "artist": "Tom Grennan",
+          "plays": 3
+        },
+        {
+          "name": "Merry Christmas",
+          "artist": "Ed Sheeran",
           "plays": 3
         },
         {
@@ -1795,6 +1828,11 @@
           "name": "Shotgun",
           "artist": "George Ezra",
           "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
+          "plays": 3
+        },
+        {
+          "name": "Underneath The Tree",
+          "artist": "Kelly Clarkson",
           "plays": 3
         },
         {
@@ -1826,6 +1864,12 @@
           "plays": 2
         },
         {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 2
+        },
+        {
           "name": "Delight (Original Mix)",
           "artist": "Jamie Berry, Octavia Rose",
           "plays": 2
@@ -1846,6 +1890,12 @@
           "name": "Got the Love",
           "artist": "Don Diablo & Khrebto",
           "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
+          "plays": 2
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 2
         },
         {
@@ -1870,48 +1920,6 @@
           "artist": "MEDUZA & Goodboys",
           "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 2
-        },
-        {
-          "name": "Quarter Past Midnight",
-          "artist": "Bastille",
-          "plays": 2
-        },
-        {
-          "name": "Solo (Wideboys remix)",
-          "artist": "Clean Bandit",
-          "plays": 2
-        },
-        {
-          "name": "Sucker",
-          "artist": "Jonas Brothers",
-          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-          "plays": 2
-        },
-        {
-          "name": "Sunday Smile",
-          "artist": "Jake Troth",
-          "plays": 2
-        },
-        {
-          "name": "Technologic",
-          "artist": "Daft Punk",
-          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
-          "plays": 2
-        },
-        {
-          "name": "The Invisible Girl",
-          "artist": "Parov Stelar Trio",
-          "plays": 2
-        },
-        {
-          "name": "The Veldt",
-          "artist": "deadmau5",
-          "plays": 2
-        },
-        {
-          "name": "Till the Sun Comes Up",
-          "artist": "Jack and the Weatherman",
-          "plays": 2
         }
       ],
       "albums": [
@@ -1922,14 +1930,40 @@
           "plays": 8
         },
         {
+          "name": "Kerst Vibes 2024",
+          "artist": "Michael Bublé",
+          "plays": 7
+        },
+        {
           "name": "Fifty Big Ones: Greatest Hits",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
           "plays": 4
         },
         {
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
           "name": "Gringo",
           "artist": "Parov Stelar",
+          "plays": 3
+        },
+        {
+          "name": "It Can't Be Christmas (Amazon Music Original)",
+          "artist": "Tom Grennan",
+          "plays": 3
+        },
+        {
+          "name": "Kerst Vibes 2024",
+          "artist": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Kelly Clarkson",
           "plays": 3
         },
         {
@@ -1968,6 +2002,24 @@
           "plays": 2
         },
         {
+          "name": "Christmas (Deluxe Special Edition)",
+          "artist": "Michael Bublé",
+          "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+          "plays": 2
+        },
+        {
+          "name": "Christmas in the City (Deluxe)",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 2
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 2
+        },
+        {
           "name": "Clubland 2016, Volume 2",
           "artist": "Don Diablo & Khrebto",
           "releaseMbId": "d83a3980-0b69-491e-959f-869113c1ce6b",
@@ -1985,8 +2037,20 @@
           "plays": 2
         },
         {
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 2
+        },
+        {
           "name": "From the Inside Out",
           "artist": "Stan Walker",
+          "plays": 2
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 2
         },
         {
@@ -1999,61 +2063,6 @@
           "name": "It Had to Be You: The Ultimate Love Songs",
           "artist": "Bill Withers",
           "releaseMbId": "95c983f6-fc0e-4b4a-b65c-17d0faf9b6c1",
-          "plays": 2
-        },
-        {
-          "name": "Just You and I (acoustic)",
-          "artist": "Tom Walker",
-          "plays": 2
-        },
-        {
-          "name": "Kerst Vibes 2024",
-          "artist": "Michael Bublé",
-          "plays": 2
-        },
-        {
-          "name": "MNM Big Hits: Best of 2019",
-          "artist": "Ariana Grande",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-          "plays": 2
-        },
-        {
-          "name": "MNM Big Hits: Best of 2019",
-          "artist": "MEDUZA & Goodboys",
-          "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-          "plays": 2
-        },
-        {
-          "name": "Q-Top 1000: 2018",
-          "artist": "George Ezra",
-          "releaseMbId": "53ef79a9-7e34-404f-a4e2-bc25cc05793e",
-          "plays": 2
-        },
-        {
-          "name": "Solo (Remixes)",
-          "artist": "Clean Bandit",
-          "plays": 2
-        },
-        {
-          "name": "The Dome, Vol. 88",
-          "artist": "Alan Walker & Sophia Somajo",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-          "plays": 2
-        },
-        {
-          "name": "The Dome: Summer 2019",
-          "artist": "Jonas Brothers",
-          "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
-          "plays": 2
-        },
-        {
-          "name": "The Invisible Girl",
-          "artist": "Parov Stelar Trio",
-          "plays": 2
-        },
-        {
-          "name": "The Lucky Ones",
-          "artist": "Jack and the Weatherman",
           "plays": 2
         }
       ]
