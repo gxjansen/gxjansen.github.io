@@ -80,8 +80,12 @@ export const GET: APIRoute = async () => {
     return new Response(JSON.stringify({ posts: slim }), {
       headers: {
         "content-type": "application/json",
-        // Cache at the edge for 1 minute, allow stale while revalidating.
-        "cache-control": "public, s-maxage=60, stale-while-revalidate=300",
+        // One shared CDN copy (`durable`) for 1 minute, stale while
+        // revalidating, so visitors don't hit a cold edge node and wait for
+        // the AppView.
+        "netlify-cdn-cache-control":
+          "public, durable, s-maxage=60, stale-while-revalidate=300",
+        "cache-control": "public, max-age=0, must-revalidate",
       },
     });
   } catch (e) {
