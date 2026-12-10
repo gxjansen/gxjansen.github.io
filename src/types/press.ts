@@ -25,6 +25,8 @@ export interface PressCoverage {
   spotifyEmbedId?: string;
   /** Podcast cover image path */
   coverImage?: string;
+  /** List the entry under Articles too, when it also has a video or podcast */
+  alsoArticle?: boolean;
   /** Content category - defaults to 'interview' if not specified */
   category?: ContentCategory;
 }
