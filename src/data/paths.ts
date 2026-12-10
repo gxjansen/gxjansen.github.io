@@ -267,6 +267,10 @@ export const pages: Record<string, PagePath> = {
     stage: "discover",
     next: ["about", "photos", "now", "newsletter"],
   },
+  "/music/": {
+    stage: "discover",
+    next: ["about", "now", "newsletter"],
+  },
   "/bookshelf/": { stage: "discover", next: ["canon", "now", "newsletter"] },
   "/canon/": {
     stage: "discover",
