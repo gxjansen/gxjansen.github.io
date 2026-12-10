@@ -102,15 +102,27 @@ function getYouTubeId(url: string): string {
     }
   }
 
+  // YouTube answers a missing maxresdefault with a 404 that still carries a
+  // 120x90 grey placeholder JPEG, so the browser decodes it and never fires
+  // "error". A real maxres thumbnail is 1280 wide; treat anything narrower as
+  // missing.
+  const PLACEHOLDER_MAX_WIDTH = 120;
+
+  function checkThumb(img: HTMLImageElement) {
+    if (img.naturalWidth <= PLACEHOLDER_MAX_WIDTH) useFallbackThumb(img);
+  }
+
   document
     .querySelectorAll<HTMLImageElement>("img[data-yt-thumb]")
     .forEach((img) => {
-      // The image may already have failed before this module ran.
-      if (img.complete && img.naturalWidth === 0) useFallbackThumb(img);
-      else
+      // The image may already have loaded or failed before this module ran.
+      if (img.complete) checkThumb(img);
+      else {
+        img.addEventListener("load", () => checkThumb(img), { once: true });
         img.addEventListener("error", () => useFallbackThumb(img), {
           once: true,
         });
+      }
     });
 
   document
