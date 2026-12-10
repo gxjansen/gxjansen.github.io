@@ -1,7 +1,7 @@
 {
   "at.marque.domain": {
-    "records": 21,
-    "sha256": "485a8ec43559d6897884c60b8a3405cf26fb25322c8a2e5e2bd1b10cf2c022d5"
+    "records": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "dev.keytrace.claim": {
     "records": 5,
