@@ -7,9 +7,9 @@ export const pressCoverage: PressCoverage[] = [
     language: "english",
     publicationDate: "2026-12-09",
     youtubeLink: "https://www.youtube.com/watch?v=BdPyOFVZ7KM",
-    spotifyEmbedId: "",
+    spotifyEmbedId: "6THS0cNJ6H6qeCvGRDEbm0",
     articleUrl:
-      "https://www.linkedin.com/pulse/ai-driven-development-getting-faster-who-makes-e2e4e/",
+      "https://www.opencommerce.agency/en/articles/ai-driven-development-is-getting-faster-who-makes-sure-the-software-is-ready",
     personOrganization: "The Open Podcast",
   },
   {
