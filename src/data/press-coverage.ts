@@ -10,6 +10,7 @@ export const pressCoverage: PressCoverage[] = [
     spotifyEmbedId: "6THS0cNJ6H6qeCvGRDEbm0",
     articleUrl:
       "https://www.opencommerce.agency/en/articles/ai-driven-development-is-getting-faster-who-makes-sure-the-software-is-ready",
+    alsoArticle: true,
     personOrganization: "The Open Podcast",
   },
   {
@@ -30,6 +31,7 @@ export const pressCoverage: PressCoverage[] = [
     coverImage: "/images/podcasts/open-podcast-community-episode.jpg",
     articleUrl:
       "https://www.opencommerce.agency/en/articles/why-community-matters-now",
+    alsoArticle: true,
     personOrganization: "Sander Mangel for The Open Podcast",
   },
   {
