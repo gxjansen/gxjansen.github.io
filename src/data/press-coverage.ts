@@ -2,6 +2,17 @@ import type { PressCoverage } from "../types/press";
 
 export const pressCoverage: PressCoverage[] = [
   {
+    title:
+      "AI-driven development is getting faster. Who makes sure the software is ready?",
+    language: "english",
+    publicationDate: "2026-12-09",
+    youtubeLink: "https://www.youtube.com/watch?v=BdPyOFVZ7KM",
+    spotifyEmbedId: "",
+    articleUrl:
+      "https://www.linkedin.com/pulse/ai-driven-development-getting-faster-who-makes-e2e4e/",
+    personOrganization: "The Open Podcast",
+  },
+  {
     title: "Tu reputación digital es un activo. ¿En el balance de quién está?",
     language: "spanish",
     publicationDate: "2026-11-21",
