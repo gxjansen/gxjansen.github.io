@@ -8,6 +8,7 @@ export const pressCoverage: PressCoverage[] = [
     publicationDate: "2026-12-09",
     youtubeLink: "https://www.youtube.com/watch?v=BdPyOFVZ7KM",
     spotifyEmbedId: "6THS0cNJ6H6qeCvGRDEbm0",
+    coverImage: "/images/podcasts/open-podcast-ai-development-episode.jpg",
     articleUrl:
       "https://www.opencommerce.agency/en/articles/ai-driven-development-is-getting-faster-who-makes-sure-the-software-is-ready",
     personOrganization: "The Open Podcast",
