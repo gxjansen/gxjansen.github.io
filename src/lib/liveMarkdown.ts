@@ -8,6 +8,8 @@
 import { APP_REGISTRY, type ActivityItem } from "@data/homeContent";
 import type { Book, BookshelfData, ReadingData } from "./bookhive";
 import type { PhotoGallery } from "./grainPhotos";
+import type { Play } from "./teal";
+import type { TealPeriod } from "../../scripts/teal-aggregate.mjs";
 
 /** CDN caching shared with the HTML versions of the live pages. */
 export const LIVE_MD_HEADERS = {
@@ -131,4 +133,48 @@ export function bookshelfMarkdown(
     parts.push(`## Want to read\n\n${bookList(wantToRead)}`);
   }
   return parts.join("\n");
+}
+
+function playLine(p: Play): string {
+  const album = p.album ? ` (${mdText(p.album)})` : "";
+  return `* ${mdText(p.track)} by ${mdText(p.artists.join(", "))}${album} · ${p.playedAt.slice(0, 10)}`;
+}
+
+/** Latest plays, with the track playing now (if any) first. */
+export function listeningMarkdown(
+  nowPlaying: Play | null,
+  recent: Play[],
+): string {
+  const parts: string[] = [];
+  if (nowPlaying) parts.push(`Now playing:\n\n${playLine(nowPlaying)}\n`);
+  parts.push(
+    recent.length > 0
+      ? `${recent.map(playLine).join("\n")}\n`
+      : "No recent plays right now.\n",
+  );
+  return parts.join("\n");
+}
+
+function topLines(
+  rows: { name: string; artist?: string; plays: number }[],
+  limit: number,
+): string {
+  return (
+    rows
+      .slice(0, limit)
+      .map(
+        (r, i) =>
+          `${i + 1}. ${mdText(r.name)}${r.artist ? ` by ${mdText(r.artist)}` : ""} · ${r.plays} plays`,
+      )
+      .join("\n") + "\n"
+  );
+}
+
+/** Top artists, tracks and albums for one period. */
+export function topListsMarkdown(stats: TealPeriod, limit = 10): string {
+  return [
+    `### Top artists\n\n${topLines(stats.artists, limit)}`,
+    `### Top tracks\n\n${topLines(stats.tracks, limit)}`,
+    `### Top albums\n\n${topLines(stats.albums, limit)}`,
+  ].join("\n");
 }

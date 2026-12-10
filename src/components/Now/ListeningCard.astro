@@ -1,0 +1,150 @@
+---
+/**
+ * Listening card for /now: the track playing now (if any) and the latest plays
+ * from teal.fm. The full history and top lists are on /music.
+ */
+import PlayCover from "./PlayCover.astro";
+import { formatRelativeTime } from "@singi-labs/sifa-sdk";
+import { artistLine, TEAL_PROFILE, type Listening } from "../../lib/teal";
+
+interface Props {
+  data: Listening;
+  /** How many recent plays to list. */
+  limit?: number;
+}
+const { data, limit = 8 } = Astro.props as Props;
+const { nowPlaying } = data;
+const recent = data.recent
+  .filter(
+    (p) =>
+      !(
+        nowPlaying &&
+        p.track === nowPlaying.track &&
+        p.artists[0] === nowPlaying.artists[0]
+      ),
+  )
+  .slice(0, limit);
+const nothing = !nowPlaying && recent.length === 0;
+---
+
+<section
+  class="listening-card bg-base-50 dark:bg-base-900 border-base-200 dark:border-base-800 relative overflow-hidden rounded-2xl border p-6 shadow-sm md:p-7"
+  aria-label="Listening"
+>
+  <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <p
+      class="text-gold-ink dark:text-gold font-hand -rotate-2 text-[1.15rem] leading-none"
+    >
+      just played
+    </p>
+    <a
+      class="teal-badge no-random-underline"
+      href={TEAL_PROFILE}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="teal-dot" aria-hidden="true"></span>
+      teal.fm
+    </a>
+  </div>
+
+  {nothing && <p class="text-base-500 dark:text-base-400 text-[.94rem]">
+    Nothing in the headphones right now.
+  </p>}
+
+  <h3 class="listening-h">Latest listens</h3>
+
+  {nowPlaying && <p class="listening-now">
+    <span class="teal-dot teal-dot-live" aria-hidden="true"></span>
+    <span class="sr-only">Now playing: </span>
+    <strong>{nowPlaying.track}</strong>
+    <span class="text-base-600 dark:text-base-400">
+      {artistLine(nowPlaying)}</span>
+  </p>}
+
+  {recent.length > 0 && <ul class="listening-list" role="list">
+    {recent.map((p) => <li>
+      <PlayCover play={p} />
+      <span class="min-w-0 flex-1">
+        <strong class="text-base-900 dark:text-base-100">{p.track}</strong>
+        <span class="text-base-600 dark:text-base-400"> {artistLine(p)}</span>
+      </span>
+      <time class="listening-time" datetime={p.playedAt}>
+        {formatRelativeTime(p.playedAt)}
+      </time>
+    </li>)}
+  </ul>}
+
+  <a class="listening-more no-random-underline" href="/music/">
+    <span>Most played artists, tracks and albums</span>
+    <span class="listening-more-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+</section>
+
+<style>
+  @reference "../../styles/tailwind.css";
+
+  .listening-h {
+    @apply text-base-950 dark:text-base-50 font-display mb-3 text-[1.4rem] font-black tracking-[-0.02em];
+  }
+
+  .teal-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.74rem] font-semibold;
+    color: var(--color-app-teal);
+    background: color-mix(in oklab, var(--color-app-teal) 12%, transparent);
+    text-decoration: none;
+  }
+  .teal-dot {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-app-teal);
+  }
+
+  .listening-now {
+    @apply text-base-900 dark:text-base-100 mb-3 flex flex-wrap items-baseline gap-x-2 text-[1rem];
+  }
+  .teal-dot-live {
+    align-self: center;
+    animation: teal-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes teal-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .teal-dot-live {
+      animation: none;
+    }
+  }
+
+  .listening-list {
+    @apply divide-base-200 dark:divide-base-800 divide-y text-[.94rem];
+  }
+  .listening-list li {
+    @apply flex items-center gap-3 py-2;
+  }
+  .listening-time {
+    @apply text-base-500 dark:text-base-400 flex-none text-[.8rem];
+  }
+
+  .listening-more {
+    @apply text-primary-600 dark:text-primary-400 mt-4 inline-flex items-center gap-1 self-start text-[0.85rem] font-semibold;
+    text-decoration: none;
+  }
+  .listening-more-arrow {
+    transition: transform 0.2s ease;
+  }
+  .listening-more:hover .listening-more-arrow,
+  .listening-more:focus-visible .listening-more-arrow {
+    transform: translateX(2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .listening-more-arrow {
+      transition: none;
+    }
+  }
+</style>

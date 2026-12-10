@@ -35,7 +35,7 @@ const interviewContent = sortedCoverage.filter(
 const videos = interviewContent.filter((item) => item.youtubeLink);
 const podcasts = interviewContent.filter((item) => item.spotifyEmbedId);
 const articles = interviewContent.filter(
-  (item) => !item.youtubeLink && !item.spotifyEmbedId,
+  (item) => item.alsoArticle || (!item.youtubeLink && !item.spotifyEmbedId),
 );
 
 const index = [

@@ -32,6 +32,7 @@ import {
 } from "@data/homeContent";
 import { getActivity } from "../lib/sifaActivity";
 import { getPhotoActivity } from "../lib/grainPhotos";
+import { getListeningActivity } from "../lib/teal";
 import { readingTimeShort } from "../utils/readingTime";
 
 // The homepage is statically generated so the HTML never blocks on the live
@@ -45,11 +46,13 @@ const siteData = getTranslatedData("siteData", currLocale);
 
 // Build-time gui.do activity from the Sifa AppView (falls back to seed on failure),
 // plus a Photos pill fed by Grain galleries (empty on failure). Merged into one feed.
-const [sifaActivity, photoActivity] = await Promise.all([
+const [sifaActivity, photoActivity, listening] = await Promise.all([
   getActivity(),
   getPhotoActivity(),
+  getListeningActivity(),
 ]);
-const activity = [...sifaActivity, ...photoActivity];
+// "Now playing" is left to the client refresh: a static build would freeze it.
+const activity = [...sifaActivity, ...photoActivity, ...listening.recent];
 
 // Recent articles from the post collection (real data, working links).
 // Gold is deliberately omitted: gold leads ONLY on the newsletter, never on a

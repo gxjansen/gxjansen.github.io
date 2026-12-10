@@ -2,6 +2,28 @@ import type { PressCoverage } from "../types/press";
 
 export const pressCoverage: PressCoverage[] = [
   {
+    title:
+      "AI-driven development is getting faster. Who makes sure the software is ready?",
+    language: "english",
+    publicationDate: "2026-12-09",
+    youtubeLink: "https://www.youtube.com/watch?v=BdPyOFVZ7KM",
+    spotifyEmbedId: "6THS0cNJ6H6qeCvGRDEbm0",
+    coverImage: "/images/podcasts/open-podcast-ai-development-episode.jpg",
+    articleUrl:
+      "https://www.opencommerce.agency/en/articles/ai-driven-development-is-getting-faster-who-makes-sure-the-software-is-ready",
+    alsoArticle: true,
+    personOrganization: "The Open Podcast",
+  },
+  {
+    title: "Tu reputación digital es un activo. ¿En el balance de quién está?",
+    language: "spanish",
+    publicationDate: "2026-11-21",
+    youtubeLink: "",
+    spotifyEmbedId: "",
+    articleUrl: "https://jorgesegura.com/at-protocol-reputacion-digital/",
+    personOrganization: "Jorge Segura",
+  },
+  {
     title: "Why community matters now",
     language: "english",
     publicationDate: "2026-08-20",
@@ -10,6 +32,7 @@ export const pressCoverage: PressCoverage[] = [
     coverImage: "/images/podcasts/open-podcast-community-episode.jpg",
     articleUrl:
       "https://www.opencommerce.agency/en/articles/why-community-matters-now",
+    alsoArticle: true,
     personOrganization: "Sander Mangel for The Open Podcast",
   },
   {
