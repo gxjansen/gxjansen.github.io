@@ -1,456 +1,451 @@
 {
-  "asOf": "2026-12-10",
-  "totalPlays": 33451,
+  "asOf": "2026-12-11",
+  "totalPlays": 33525,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-10T17:54:51.000Z",
+  "lastPlay": "2026-12-11T22:23:18.000Z",
   "recent": [
     {
-      "track": "Power",
+      "track": "Another Love",
       "artists": [
-        "Hardwell & KSHMR"
+        "Tom Odell"
       ],
-      "album": "Hardwell presents Revealed, Volume 8",
-      "playedAt": "2026-12-10T17:54:51.000Z"
+      "album": "Long Way Down (Deluxe)",
+      "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
+      "playedAt": "2026-12-11T22:23:18.000Z"
     },
     {
-      "track": "Like I Do",
+      "track": "Night Boat to Cairo",
       "artists": [
-        "Jason Derulo x David Guetta",
-        "Nicki Minaj",
-        "Willy William"
+        "Madness"
       ],
-      "album": "Fun Radio Ibiza Experience 2018",
-      "releaseMbId": "6b32520e-be2f-4513-96d2-428ef7ec9aa1",
-      "playedAt": "2026-12-10T17:52:23.000Z"
+      "album": "One Step Beyond...",
+      "releaseMbId": "12f805b8-7aa0-45d1-8f5c-b640ae23f0f8",
+      "playedAt": "2026-12-11T22:19:17.000Z"
     },
     {
-      "track": "Hold On",
+      "track": "Laat Het Vanavond Gebeuren",
       "artists": [
-        "Sons Of The East"
+        "De Dijk"
       ],
-      "album": "Your Top Songs 2018",
-      "playedAt": "2026-12-10T17:49:00.000Z"
+      "album": "De Stand Van De Maan",
+      "releaseMbId": "fbdab414-0e47-4b64-ba1e-d1abb4c604be",
+      "playedAt": "2026-12-11T22:15:48.000Z"
     },
     {
-      "track": "Take On Me (Kygo remix)",
+      "track": "The Unforgiven (Remastered)",
+      "artists": [
+        "Metallica"
+      ],
+      "album": "Metallica (Remastered)",
+      "releaseMbId": "05678d96-23f6-4dae-b994-53c3ff4dede0",
+      "playedAt": "2026-12-11T22:11:26.000Z"
+    },
+    {
+      "track": "Riders on the Storm",
+      "artists": [
+        "The Doors"
+      ],
+      "album": "L.A. Woman",
+      "releaseMbId": "04074f91-1b9f-4ea0-9596-61378168703f",
+      "playedAt": "2026-12-11T22:04:48.000Z"
+    },
+    {
+      "track": "What's Going On",
+      "artists": [
+        "Marvin Gaye"
+      ],
+      "album": "What's Going On",
+      "releaseMbId": "2149d653-fd66-4f05-b6de-9b8fd8e98537",
+      "playedAt": "2026-12-11T21:57:49.000Z"
+    },
+    {
+      "track": "How to Save a Life",
+      "artists": [
+        "The Fray"
+      ],
+      "album": "How To Save A Life",
+      "releaseMbId": "a530bda6-b85d-4932-81cf-fb457c0e4001",
+      "playedAt": "2026-12-11T21:53:57.000Z"
+    },
+    {
+      "track": "Royals",
+      "artists": [
+        "Lorde"
+      ],
+      "album": "Pure Heroine",
+      "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
+      "playedAt": "2026-12-11T21:49:31.000Z"
+    },
+    {
+      "track": "Chiquitita",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Voulez-Vous",
+      "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+      "playedAt": "2026-12-11T21:46:10.000Z"
+    },
+    {
+      "track": "Mis je zo graag",
+      "artists": [
+        "Claudia De Breij"
+      ],
+      "album": "Alles is goed",
+      "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+      "playedAt": "2026-12-11T21:40:47.000Z"
+    },
+    {
+      "track": "Royals",
+      "artists": [
+        "Lorde"
+      ],
+      "album": "Pure Heroine",
+      "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
+      "playedAt": "2026-12-11T21:29:30.000Z"
+    },
+    {
+      "track": "Chiquitita",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Voulez-Vous",
+      "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+      "playedAt": "2026-12-11T21:26:10.000Z"
+    },
+    {
+      "track": "Mis je zo graag",
+      "artists": [
+        "Claudia De Breij"
+      ],
+      "album": "Alles is goed",
+      "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+      "playedAt": "2026-12-11T21:20:46.000Z"
+    },
+    {
+      "track": "Royals",
+      "artists": [
+        "Lorde"
+      ],
+      "album": "Pure Heroine",
+      "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
+      "playedAt": "2026-12-11T21:09:30.000Z"
+    },
+    {
+      "track": "Chiquitita",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Voulez-Vous",
+      "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+      "playedAt": "2026-12-11T21:06:10.000Z"
+    },
+    {
+      "track": "Mis je zo graag",
+      "artists": [
+        "Claudia De Breij"
+      ],
+      "album": "Alles is goed",
+      "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+      "playedAt": "2026-12-11T21:00:46.000Z"
+    },
+    {
+      "track": "Chiquitita",
+      "artists": [
+        "ABBA"
+      ],
+      "album": "Voulez-Vous",
+      "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+      "playedAt": "2026-12-11T20:57:43.000Z"
+    },
+    {
+      "track": "Mis je zo graag",
+      "artists": [
+        "Claudia De Breij"
+      ],
+      "album": "Alles is goed",
+      "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+      "playedAt": "2026-12-11T20:52:20.000Z"
+    },
+    {
+      "track": "Jesus of Suburbia",
+      "artists": [
+        "Green Day"
+      ],
+      "album": "American Idiot",
+      "releaseMbId": "914c9733-12da-3726-9a2f-22a6c82ef498",
+      "playedAt": "2026-12-11T20:51:58.000Z"
+    },
+    {
+      "track": "I've Just Lost Somebody",
+      "artists": [
+        "Golden Earring"
+      ],
+      "album": "Very Best Of Vol. 2 - Part One",
+      "playedAt": "2026-12-11T20:40:10.000Z"
+    },
+    {
+      "track": "Take on Me",
       "artists": [
         "a‐ha"
       ],
-      "album": "Take On Me (Kygo remix)",
-      "playedAt": "2026-12-10T17:45:10.000Z"
+      "album": "Hunting High and Low",
+      "releaseMbId": "0a5e2dc6-800d-49e8-8476-bcc77b19d18e",
+      "playedAt": "2026-12-11T20:36:40.000Z"
     },
     {
-      "track": "High-Low",
+      "track": "New Light",
       "artists": [
-        "Haco"
+        "John Mayer"
       ],
-      "album": "Improvised Music From Japan",
-      "releaseMbId": "05f55ec2-d8a9-42f8-bce4-23bede5a8242",
-      "playedAt": "2026-12-10T17:41:17.000Z"
+      "album": "Sob Rock",
+      "releaseMbId": "0c0363d0-6dcb-4016-85eb-a4bce91964f4",
+      "playedAt": "2026-12-11T20:32:41.000Z"
     },
     {
-      "track": "Take On Me",
+      "track": "Sandstorm",
       "artists": [
-        "Pentatonix"
+        "Darude"
       ],
-      "album": "PTX Vol. IV: Classics",
-      "playedAt": "2026-12-10T17:37:46.000Z"
+      "album": "Before the Storm, Special Edition",
+      "playedAt": "2026-12-11T20:28:52.000Z"
     },
     {
-      "track": "Slam",
+      "track": "You Oughta Know",
       "artists": [
-        "Pendulum"
+        "Alanis Morissette"
       ],
-      "album": "Back to Bass",
-      "releaseMbId": "d09badc2-b3a1-4e43-801a-6bd6c4d03ae2",
-      "playedAt": "2026-12-10T17:34:17.000Z"
+      "album": "The Collection (Standard Edition)",
+      "releaseMbId": "1dec7dd1-c686-4bcf-a6bd-8ddc4ac19dd8",
+      "playedAt": "2026-12-11T20:25:00.000Z"
     },
     {
-      "track": "Work It Out",
+      "track": "Is Dit Alles",
       "artists": [
-        "Tiggs da Author"
+        "Doe Maar"
       ],
-      "album": "Work It Out",
-      "playedAt": "2026-12-10T17:28:33.000Z"
+      "album": "Doris Day en Andere Stukken",
+      "releaseMbId": "1fbe3039-e40c-491d-b540-44d96d010a3a",
+      "playedAt": "2026-12-11T20:20:47.000Z"
     },
     {
-      "track": "Kung",
+      "track": "Alles Is Liefde",
       "artists": [
-        "Samir & Viktor"
+        "BLØF"
       ],
-      "album": "Your Top Songs 2018",
-      "playedAt": "2026-12-10T17:25:33.000Z"
+      "album": "Alles Is Liefde",
+      "releaseMbId": "04ece9d7-600d-4597-8a99-212bdc8b54e7",
+      "playedAt": "2026-12-11T20:14:18.000Z"
     },
     {
-      "track": "Insomnia",
+      "track": "Two Out of Three Ain't Bad",
       "artists": [
-        "Faithless"
+        "Meat Loaf"
       ],
-      "album": "Reverence",
-      "playedAt": "2026-12-10T17:22:15.000Z"
+      "album": "Bat Out Of Hell",
+      "releaseMbId": "743e052b-f8dc-4b6f-ac2c-308313edc15d",
+      "playedAt": "2026-12-11T20:10:37.000Z"
     },
     {
-      "track": "Will Be Ok (Original mix)",
+      "track": "Feeling Good",
       "artists": [
-        "Dashdot"
+        "Michael Bublé"
       ],
-      "album": "Your Top Songs 2018",
-      "playedAt": "2026-12-10T17:13:26.000Z"
+      "album": "It's Time",
+      "releaseMbId": "147e889e-a428-42ea-837d-f00b12c06a39",
+      "playedAt": "2026-12-11T20:05:36.000Z"
     },
     {
-      "track": "Radioactive",
+      "track": "Pure Morning",
       "artists": [
-        "Imagine Dragons"
+        "Placebo"
       ],
-      "album": "101 Hits: Are We There Yet?!",
-      "releaseMbId": "92c22048-cbfb-430d-83cb-39a8bd8a50d7",
-      "playedAt": "2026-12-10T17:07:50.000Z"
+      "album": "Without You I'm Nothing",
+      "playedAt": "2026-12-11T20:01:36.000Z"
     },
     {
-      "track": "Run Run Run",
+      "track": "Pumped Up Kicks",
       "artists": [
-        "Celeste Buckingham"
+        "Foster The People"
       ],
-      "album": "Where I Belong",
-      "playedAt": "2026-12-10T17:04:50.000Z"
+      "album": "Torches",
+      "releaseMbId": "f9c479e6-55b0-43d2-b2b8-bc3948922c3b",
+      "playedAt": "2026-12-11T19:53:22.000Z"
     },
     {
-      "track": "Mambo Rap",
+      "track": "Uptown Funk",
       "artists": [
-        "Parov Stelar"
+        "Mark Ronson",
+        "Bruno Mars"
       ],
-      "album": "Mambo Rap",
-      "playedAt": "2026-12-10T17:01:06.000Z"
+      "album": "Uptown Special",
+      "releaseMbId": "04ea8e96-ef0e-441c-9594-7128addc3951",
+      "playedAt": "2026-12-11T19:49:06.000Z"
     },
     {
-      "track": "Take On Me",
+      "track": "Mother Earth",
       "artists": [
-        "a‐ha"
+        "Within Temptation"
       ],
-      "album": "Top 2000, Volume 10",
-      "releaseMbId": "c3649991-9235-43e1-b4b5-43d68b1f91ea",
-      "playedAt": "2026-12-10T16:57:41.000Z"
+      "album": "Mother Earth",
+      "releaseMbId": "079bfca1-68b2-49cf-9344-ed6321e95ce9",
+      "playedAt": "2026-12-11T19:44:36.000Z"
     },
     {
-      "track": "Somewhere New (Epic Empire remix)",
+      "track": "She Sells Sanctuary",
       "artists": [
-        "Klingande",
-        "M-22"
+        "The Cult"
       ],
-      "album": "Somewhere New",
-      "playedAt": "2026-12-10T16:53:58.000Z"
+      "album": "Love",
+      "releaseMbId": "0a51651f-eda7-4326-aebb-ffc9f59ddc94",
+      "playedAt": "2026-12-11T19:40:23.000Z"
     },
     {
-      "track": "Secrets",
+      "track": "Woman In Chains",
       "artists": [
-        "Tiësto"
+        "Tears For Fears"
       ],
-      "album": "ワークアウトにむけて",
-      "releaseMbId": "29b77556-8bfb-42e0-b8ea-2e3b45300f69",
-      "playedAt": "2026-12-10T16:50:00.000Z"
+      "album": "The Seeds Of Love",
+      "releaseMbId": "00e27726-b4a2-4881-843d-cd5d775f47dd",
+      "playedAt": "2026-12-11T19:36:02.000Z"
     },
     {
-      "track": "Tennesse",
+      "track": "Sound and Vision - 2017 Remaster",
       "artists": [
-        "Bob Sinclar & Farrell Lennon"
+        "David Bowie"
       ],
-      "album": "Western Dream",
-      "playedAt": "2026-12-10T16:45:54.000Z"
+      "album": "Low (2017 Remaster)",
+      "releaseMbId": "02e2a2f6-0da2-34cb-8e65-a05447ed1994",
+      "playedAt": "2026-12-11T19:29:28.000Z"
     },
     {
-      "track": "Fences",
+      "track": "You Don't Fool Me - Remastered 2011",
       "artists": [
-        "Alan Walker, Isabella Melkman, Katherine O'Ryan"
+        "Queen"
       ],
-      "album": "Fences",
-      "playedAt": "2026-12-10T16:40:54.000Z"
+      "album": "Made in Heaven (Deluxe Remastered Version)",
+      "releaseMbId": "1175efcc-fa75-41f5-960d-64f2dfe1d997",
+      "playedAt": "2026-12-11T19:26:29.000Z"
     },
     {
-      "track": "High on Life",
+      "track": "It's A Long Way There - Remastered 2022",
       "artists": [
-        "Martin Garrix",
-        "Bonn"
+        "Little River Band"
       ],
-      "album": "100 Hits Winter 2019",
-      "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-      "playedAt": "2026-12-10T09:56:40.000Z"
+      "album": "Little River Band (Remastered 2022)",
+      "releaseMbId": "6e81b9d2-46f9-4814-aa6d-282275ca2460",
+      "playedAt": "2026-12-11T19:21:03.000Z"
     },
     {
-      "track": "Shallow",
+      "track": "MacArthur Park - Single Version",
       "artists": [
-        "Lady Gaga & Bradley Cooper"
+        "Donna Summer"
       ],
-      "album": "A Star Is Born Soundtrack",
-      "playedAt": "2026-12-10T09:52:38.000Z"
+      "album": "On The Radio: Greatest Hits Volumes I & II",
+      "releaseMbId": "745a92c6-58f5-4d66-97aa-d5a1d5a39405",
+      "playedAt": "2026-12-11T19:12:21.000Z"
     },
     {
-      "track": "Promises",
+      "track": "In the Blood",
       "artists": [
-        "Calvin Harris & Sam Smith"
+        "John Mayer"
       ],
-      "album": "The Dome, Vol. 88",
-      "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-      "playedAt": "2026-12-10T09:49:04.000Z"
+      "album": "The Search for Everything",
+      "releaseMbId": "9fdaf257-797f-4a06-b6a1-721ceb38e053",
+      "playedAt": "2026-12-11T19:08:20.000Z"
     },
     {
-      "track": "Whenever",
+      "track": "Gimme! Gimme! Gimme! (A Man After Midnight)",
       "artists": [
-        "Kris Kross Amsterdam, The Boy Next Door",
-        "Conor Maynard"
+        "ABBA"
       ],
-      "album": "The Dome, Vol. 88",
-      "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-      "playedAt": "2026-12-10T09:45:34.000Z"
+      "album": "Voulez-Vous",
+      "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+      "playedAt": "2026-12-11T19:04:21.000Z"
     },
     {
-      "track": "One Day",
+      "track": "Right Next Door (Because Of Me)",
       "artists": [
-        "Logic",
-        "Ryan Tedder"
+        "Robert Cray"
       ],
-      "album": "One Day",
-      "playedAt": "2026-12-10T09:42:50.000Z"
+      "album": "Strong Persuader",
+      "playedAt": "2026-12-11T19:00:49.000Z"
     },
     {
-      "track": "No Brainer",
+      "track": "Locomotive Breath",
       "artists": [
-        "DJ Khaled",
-        "Justin Bieber",
-        "Chance the Rapper",
-        "Quavo"
+        "Jethro Tull"
       ],
-      "album": "No Brainer",
-      "playedAt": "2026-12-10T09:39:31.000Z"
+      "album": "Aqualung (Special Edition)",
+      "releaseMbId": "a50f9a8c-fe03-421d-9546-3d1e55bd7805",
+      "playedAt": "2026-12-11T18:56:30.000Z"
     },
     {
-      "track": "Beautiful",
+      "track": "Whiskey In The Jar",
       "artists": [
-        "Bazzi"
+        "Thin Lizzy"
       ],
-      "album": "COSMIC",
-      "releaseMbId": "bee91394-15b3-40e9-b23a-bab47b1d3722",
-      "playedAt": "2026-12-10T09:35:11.000Z"
+      "album": "Shades Of A Blue Orphanage",
+      "playedAt": "2026-12-11T18:51:59.000Z"
     },
     {
-      "track": "Taki taki",
+      "track": "Love Really Hurts Without You",
       "artists": [
-        "DJ Snake",
-        "Selena Gomez",
-        "Ozuna",
-        "Cardi B"
+        "Billy Ocean"
       ],
-      "album": "Bravo: The Hits 2018",
-      "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-      "playedAt": "2026-12-10T09:32:10.000Z"
+      "album": "NPO Radio 2 Top-2000 (2022)",
+      "playedAt": "2026-12-11T18:48:29.000Z"
     },
     {
-      "track": "Without Me",
+      "track": "Beast Of Burden - Remastered 1994",
       "artists": [
-        "Halsey"
+        "The Rolling Stones"
       ],
-      "album": "Without Me",
-      "releaseMbId": "164ba871-d3dd-4b55-a664-b48f06cfa3df",
-      "playedAt": "2026-12-10T09:28:39.000Z"
+      "album": "Some Girls",
+      "releaseMbId": "09efc038-deb8-42fd-828a-eacf5f0b1b3d",
+      "playedAt": "2026-12-11T18:45:29.000Z"
     },
     {
-      "track": "Don’t Call Me Up",
+      "track": "Undisclosed Desires",
       "artists": [
-        "ONEFOUR, Mabel"
+        "Muse"
       ],
-      "album": "MNM Big Hits: Best of 2019",
-      "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
-      "playedAt": "2026-12-10T09:25:18.000Z"
+      "album": "The Resistance",
+      "releaseMbId": "ca1ad5eb-e72e-4b2c-adec-66e72cbf6dbe",
+      "playedAt": "2026-12-11T18:41:03.000Z"
     },
     {
-      "track": "Breathin’",
+      "track": "Afraid Of The Dark",
       "artists": [
-        "Ariana Grande"
+        "Chef'Special"
       ],
-      "album": "Hot Party Winter 2019",
-      "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
-      "playedAt": "2026-12-10T09:22:20.000Z"
+      "album": "Afraid Of The Dark",
+      "releaseMbId": "6d71f781-a646-422d-81dd-bb219037ae02",
+      "playedAt": "2026-12-11T18:37:07.000Z"
     },
     {
-      "track": "Better",
+      "track": "Levitating",
       "artists": [
-        "Majid Jordan",
-        "Khalid"
+        "Dua Lipa"
       ],
-      "album": "The Dome, Vol. 88",
-      "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-      "playedAt": "2026-12-10T09:19:02.000Z"
+      "album": "Future Nostalgia",
+      "playedAt": "2026-12-11T18:33:25.000Z"
     },
     {
-      "track": "I'm a Mess",
+      "track": "If I Can Dream",
       "artists": [
-        "Bebe Rexha"
+        "Elvis Presley"
       ],
-      "album": "100 Greatest 2020 Songs",
-      "releaseMbId": "0bbfb84c-f4fb-46ff-994a-1dd3d224b67d",
-      "playedAt": "2026-12-10T09:15:13.000Z"
+      "album": "ELVIS (Original Motion Picture Soundtrack)",
+      "playedAt": "2026-12-11T18:29:35.000Z"
     },
     {
-      "track": "broken",
+      "track": "Never Gonna Give You Up",
       "artists": [
-        "lovelytheband"
+        "Rick Astley"
       ],
-      "album": "finding it hard to smile",
-      "releaseMbId": "eadcbae0-4c84-4f45-a1e2-81f844ddd528",
-      "playedAt": "2026-12-10T09:11:57.000Z"
-    },
-    {
-      "track": "Thru These Tears",
-      "artists": [
-        "LANY"
-      ],
-      "album": "Chill Mood",
-      "releaseMbId": "11cce922-04bc-4f5d-9236-f3a2a613337d",
-      "playedAt": "2026-12-10T09:08:32.000Z"
-    },
-    {
-      "track": "Finest Hour",
-      "artists": [
-        "Cash Cash",
-        "Abir"
-      ],
-      "album": "Finest Hour",
-      "playedAt": "2026-12-10T09:05:01.000Z"
-    },
-    {
-      "track": "Yo x ti, tú x mí",
-      "artists": [
-        "ROSALÍA & Ozuna"
-      ],
-      "album": "Yo x ti, tú x mí",
-      "playedAt": "2026-12-10T09:01:32.000Z"
-    },
-    {
-      "track": "I Dont Want to Fuck You",
-      "artists": [
-        "Zoe Lister-Jones, Adam Pally, Fred Armisen"
-      ],
-      "album": "Welcome to Spotify Premium",
-      "playedAt": "2026-12-10T08:58:07.000Z"
-    },
-    {
-      "track": "Eastside",
-      "artists": [
-        "Benny Blanco, Halsey & Khalid"
-      ],
-      "album": "Bravo: The Hits 2018",
-      "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-      "playedAt": "2026-12-10T08:56:36.000Z"
-    },
-    {
-      "track": "Jackie Chan Jackie Chain",
-      "artists": [
-        "Notds"
-      ],
-      "album": "Welcome to Spotify Premium",
-      "playedAt": "2026-12-10T08:53:43.000Z"
-    },
-    {
-      "track": "Just Got Paid",
-      "artists": [
-        "Sigala & Ella Eyre & Meghan Trainor",
-        "French Montana"
-      ],
-      "album": "The Dome, Vol. 88",
-      "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-      "playedAt": "2026-12-10T08:51:36.000Z"
-    },
-    {
-      "track": "Natural",
-      "artists": [
-        "Imagine Dragons"
-      ],
-      "album": "Bravo: The Hits 2018",
-      "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-      "playedAt": "2026-12-10T08:47:57.000Z"
-    },
-    {
-      "track": "This feeling",
-      "artists": [
-        "The Chainsmokers",
-        "Kelsea Ballerini"
-      ],
-      "album": "The Dome, Vol. 88",
-      "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-      "playedAt": "2026-12-10T08:44:57.000Z"
-    },
-    {
-      "track": "Tie Me Down (L'Tric Remix)",
-      "artists": [
-        "Gryffin, Elley Duhé"
-      ],
-      "album": "Welcome to Spotify Premium",
-      "playedAt": "2026-12-10T08:41:31.000Z"
-    },
-    {
-      "track": "Girls Like You (Cardi B version)",
-      "artists": [
-        "Maroon 5",
-        "Cardi B"
-      ],
-      "album": "Bravo: The Hits 2018",
-      "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-      "playedAt": "2026-12-10T08:38:01.000Z"
-    },
-    {
-      "track": "Connection",
-      "artists": [
-        "OneRepublic"
-      ],
-      "album": "New Year New Start",
-      "releaseMbId": "99060be8-4596-4121-9e48-815019051977",
-      "playedAt": "2026-12-10T08:34:05.000Z"
-    },
-    {
-      "track": "Youngblood",
-      "artists": [
-        "5 Seconds of Summer"
-      ],
-      "album": "538: Hitzone: Best of 2018",
-      "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-      "playedAt": "2026-12-10T08:31:36.000Z"
-    },
-    {
-      "track": "Goodbye (R3HAB remix)",
-      "artists": [
-        "Jason Derulo x David Guetta",
-        "Nicki Minaj",
-        "Willy William"
-      ],
-      "album": "Goodbye (R3HAB remix)",
-      "playedAt": "2026-12-10T08:28:13.000Z"
-    },
-    {
-      "track": "Darkside",
-      "artists": [
-        "Alan Walker"
-      ],
-      "album": "100 Hits Winter 2019",
-      "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-      "playedAt": "2026-12-10T08:24:54.000Z"
-    },
-    {
-      "track": "Good as Hell",
-      "artists": [
-        "Lizzo"
-      ],
-      "album": "Now That’s What I Call Pop Gold",
-      "releaseMbId": "ff356f08-5a71-41a8-8daf-5bc8fe0bb2cf",
-      "playedAt": "2026-12-10T08:21:15.000Z"
-    },
-    {
-      "track": "Side Effects",
-      "artists": [
-        "The Chainsmokers",
-        "Emily Warren"
-      ],
-      "album": "Hot Party Winter 2019",
-      "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
-      "playedAt": "2026-12-10T08:18:46.000Z"
+      "album": "Whenever You Need Somebody",
+      "releaseMbId": "16147b23-cced-477a-95ff-4ce9876a3812",
+      "playedAt": "2026-12-11T18:26:22.000Z"
     }
   ],
   "years": [
@@ -504,12 +499,12 @@
     },
     {
       "year": 2026,
-      "count": 334
+      "count": 408
     }
   ],
   "periods": {
     "all": {
-      "plays": 33451,
+      "plays": 33525,
       "artists": [
         {
           "name": "deadmau5",
@@ -908,14 +903,26 @@
       ]
     },
     "last7": {
-      "plays": 133,
+      "plays": 199,
       "artists": [
         {
           "name": "Michael Bublé",
-          "plays": 9
+          "plays": 10
+        },
+        {
+          "name": "ABBA",
+          "plays": 6
+        },
+        {
+          "name": "Claudia De Breij",
+          "plays": 5
         },
         {
           "name": "Kelly Clarkson",
+          "plays": 4
+        },
+        {
+          "name": "Lorde",
           "plays": 4
         },
         {
@@ -925,6 +932,10 @@
         {
           "name": "The Beach Boys",
           "plays": 4
+        },
+        {
+          "name": "a‐ha",
+          "plays": 3
         },
         {
           "name": "Ariana Grande",
@@ -951,11 +962,11 @@
           "plays": 3
         },
         {
-          "name": "a‐ha",
+          "name": "Cardi B",
           "plays": 2
         },
         {
-          "name": "Cardi B",
+          "name": "De Dijk",
           "plays": 2
         },
         {
@@ -975,46 +986,48 @@
           "plays": 2
         },
         {
-          "name": "Nicki Minaj",
+          "name": "John Mayer",
           "plays": 2
         },
         {
-          "name": "Olivia Rodrigo",
+          "name": "Madness",
           "plays": 2
         },
         {
-          "name": "The Chainsmokers",
+          "name": "Mark Ronson",
           "plays": 2
         },
         {
-          "name": "Willy William",
+          "name": "Marvin Gaye",
           "plays": 2
         },
         {
-          "name": "5 Seconds of Summer",
-          "plays": 1
-        },
-        {
-          "name": "Abir",
-          "plays": 1
-        },
-        {
-          "name": "Alan Walker",
-          "plays": 1
-        },
-        {
-          "name": "Alan Walker, Isabella Melkman, Katherine O'Ryan",
-          "plays": 1
-        },
-        {
-          "name": "Alesso",
-          "plays": 1
+          "name": "Metallica",
+          "plays": 2
         }
       ],
       "tracks": [
         {
+          "name": "Chiquitita",
+          "artist": "ABBA",
+          "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+          "plays": 5
+        },
+        {
+          "name": "Mis je zo graag",
+          "artist": "Claudia De Breij",
+          "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+          "plays": 5
+        },
+        {
           "name": "It’s Beginning to Look a Lot Like Christmas",
           "artist": "Michael Bublé",
+          "plays": 4
+        },
+        {
+          "name": "Royals",
+          "artist": "Lorde",
+          "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
         },
         {
@@ -1044,6 +1057,12 @@
           "plays": 3
         },
         {
+          "name": "Another Love",
+          "artist": "Tom Odell",
+          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
+          "plays": 2
+        },
+        {
           "name": "Christmas the Whole Year Round",
           "artist": "Sabrina Carpenter",
           "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
@@ -1056,8 +1075,50 @@
           "plays": 2
         },
         {
+          "name": "How to Save a Life",
+          "artist": "The Fray",
+          "releaseMbId": "a530bda6-b85d-4932-81cf-fb457c0e4001",
+          "plays": 2
+        },
+        {
+          "name": "Laat Het Vanavond Gebeuren",
+          "artist": "De Dijk",
+          "releaseMbId": "fbdab414-0e47-4b64-ba1e-d1abb4c604be",
+          "plays": 2
+        },
+        {
+          "name": "Night Boat to Cairo",
+          "artist": "Madness",
+          "releaseMbId": "12f805b8-7aa0-45d1-8f5c-b640ae23f0f8",
+          "plays": 2
+        },
+        {
+          "name": "Riders on the Storm",
+          "artist": "The Doors",
+          "releaseMbId": "04074f91-1b9f-4ea0-9596-61378168703f",
+          "plays": 2
+        },
+        {
           "name": "Santa Tell Me",
           "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "Take on Me",
+          "artist": "a‐ha",
+          "releaseMbId": "0a5e2dc6-800d-49e8-8476-bcc77b19d18e",
+          "plays": 2
+        },
+        {
+          "name": "The Unforgiven (Remastered)",
+          "artist": "Metallica",
+          "releaseMbId": "05678d96-23f6-4dae-b994-53c3ff4dede0",
+          "plays": 2
+        },
+        {
+          "name": "What's Going On",
+          "artist": "Marvin Gaye",
+          "releaseMbId": "2149d653-fd66-4f05-b6de-9b8fd8e98537",
           "plays": 2
         },
         {
@@ -1072,87 +1133,21 @@
           "plays": 1
         },
         {
+          "name": "A Thing Called Love",
+          "artist": "Johnny Cash",
+          "releaseMbId": "ccd0874a-66e3-4e23-a6bc-88f3a95e6227",
+          "plays": 1
+        },
+        {
+          "name": "Afraid Of The Dark",
+          "artist": "Chef'Special",
+          "releaseMbId": "6d71f781-a646-422d-81dd-bb219037ae02",
+          "plays": 1
+        },
+        {
           "name": "All I Want For Christmas Is You",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-          "plays": 1
-        },
-        {
-          "name": "Be Alright",
-          "artist": "Dean Lewis",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-          "plays": 1
-        },
-        {
-          "name": "Beautiful",
-          "artist": "Bazzi",
-          "releaseMbId": "bee91394-15b3-40e9-b23a-bab47b1d3722",
-          "plays": 1
-        },
-        {
-          "name": "Better",
-          "artist": "Majid Jordan",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-          "plays": 1
-        },
-        {
-          "name": "Block Rockin' Beats",
-          "artist": "The Chemical Brothers",
-          "releaseMbId": "fe144855-b58c-4381-82b8-1c4b9c0e23ee",
-          "plays": 1
-        },
-        {
-          "name": "Blue Christmas",
-          "artist": "Kelly Clarkson",
-          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
-          "plays": 1
-        },
-        {
-          "name": "Body",
-          "artist": "Loud Luxury",
-          "releaseMbId": "0e43a6e3-3ace-4f21-89ec-bce4cb7d8789",
-          "plays": 1
-        },
-        {
-          "name": "Breathin’",
-          "artist": "Ariana Grande",
-          "releaseMbId": "1f863bc9-9a1f-4447-9514-968d4c4b408d",
-          "plays": 1
-        },
-        {
-          "name": "broken",
-          "artist": "lovelytheband",
-          "releaseMbId": "eadcbae0-4c84-4f45-a1e2-81f844ddd528",
-          "plays": 1
-        },
-        {
-          "name": "California Girls",
-          "artist": "The Beach Boys",
-          "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
-          "plays": 1
-        },
-        {
-          "name": "Candy Cane Lane",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 1
-        },
-        {
-          "name": "Catch a Wave",
-          "artist": "The Beach Boys",
-          "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
-          "plays": 1
-        },
-        {
-          "name": "Christmas Boogie (One Little Kiss)",
-          "artist": "Joe Bonamassa",
-          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
-          "plays": 1
-        },
-        {
-          "name": "Christmas in the City",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
           "plays": 1
         }
       ],
@@ -1163,9 +1158,27 @@
           "plays": 7
         },
         {
+          "name": "Voulez-Vous",
+          "artist": "ABBA",
+          "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+          "plays": 6
+        },
+        {
+          "name": "Alles is goed",
+          "artist": "Claudia De Breij",
+          "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+          "plays": 5
+        },
+        {
           "name": "Fifty Big Ones: Greatest Hits",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
+          "plays": 4
+        },
+        {
+          "name": "Pure Heroine",
+          "artist": "Lorde",
+          "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
         },
         {
@@ -1208,6 +1221,12 @@
           "plays": 2
         },
         {
+          "name": "De Stand Van De Maan",
+          "artist": "De Dijk",
+          "releaseMbId": "fbdab414-0e47-4b64-ba1e-d1abb4c604be",
+          "plays": 2
+        },
+        {
           "name": "Everyday Is Christmas",
           "artist": "Sia",
           "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
@@ -1220,8 +1239,44 @@
           "plays": 2
         },
         {
+          "name": "How To Save A Life",
+          "artist": "The Fray",
+          "releaseMbId": "a530bda6-b85d-4932-81cf-fb457c0e4001",
+          "plays": 2
+        },
+        {
+          "name": "L.A. Woman",
+          "artist": "The Doors",
+          "releaseMbId": "04074f91-1b9f-4ea0-9596-61378168703f",
+          "plays": 2
+        },
+        {
+          "name": "Long Way Down (Deluxe)",
+          "artist": "Tom Odell",
+          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
+          "plays": 2
+        },
+        {
+          "name": "Metallica (Remastered)",
+          "artist": "Metallica",
+          "releaseMbId": "05678d96-23f6-4dae-b994-53c3ff4dede0",
+          "plays": 2
+        },
+        {
+          "name": "One Step Beyond...",
+          "artist": "Madness",
+          "releaseMbId": "12f805b8-7aa0-45d1-8f5c-b640ae23f0f8",
+          "plays": 2
+        },
+        {
           "name": "Qmusic Kerst Top 40 (2023)",
           "artist": "Ariana Grande",
+          "plays": 2
+        },
+        {
+          "name": "What's Going On",
+          "artist": "Marvin Gaye",
+          "releaseMbId": "2149d653-fd66-4f05-b6de-9b8fd8e98537",
           "plays": 2
         },
         {
@@ -1241,74 +1296,15 @@
           "artist": "Martin Garrix",
           "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
           "plays": 1
-        },
-        {
-          "name": "100 Hits Winter 2019",
-          "artist": "Alan Walker",
-          "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-          "plays": 1
-        },
-        {
-          "name": "101 Hits: Are We There Yet?!",
-          "artist": "Imagine Dragons",
-          "releaseMbId": "92c22048-cbfb-430d-83cb-39a8bd8a50d7",
-          "plays": 1
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "5 Seconds of Summer",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 1
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "George Ezra",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 1
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "Jonas Blue",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 1
-        },
-        {
-          "name": "80s/90s Christmas Music",
-          "artist": "CLAN QUEEN",
-          "releaseMbId": "c4ef2f1a-5317-48c6-b962-4894344d94ff",
-          "plays": 1
-        },
-        {
-          "name": "A Legendary Christmas - Target Edition",
-          "artist": "John Legend",
-          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
-          "plays": 1
-        },
-        {
-          "name": "A Star Is Born Soundtrack",
-          "artist": "Lady Gaga & Bradley Cooper",
-          "plays": 1
-        },
-        {
-          "name": "A Very Kacey Christmas",
-          "artist": "Kacey Musgraves",
-          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
-          "plays": 1
-        },
-        {
-          "name": "Back to Bass",
-          "artist": "Pendulum",
-          "releaseMbId": "d09badc2-b3a1-4e43-801a-6bd6c4d03ae2",
-          "plays": 1
         }
       ]
     },
     "last365": {
-      "plays": 334,
+      "plays": 408,
       "artists": [
         {
           "name": "Michael Bublé",
-          "plays": 9
+          "plays": 10
         },
         {
           "name": "Daft Punk",
@@ -1319,8 +1315,16 @@
           "plays": 8
         },
         {
+          "name": "ABBA",
+          "plays": 6
+        },
+        {
           "name": "Ariana Grande",
           "plays": 6
+        },
+        {
+          "name": "Claudia De Breij",
+          "plays": 5
         },
         {
           "name": "George Ezra",
@@ -1355,6 +1359,14 @@
           "plays": 4
         },
         {
+          "name": "Lorde",
+          "plays": 4
+        },
+        {
+          "name": "Mark Ronson",
+          "plays": 4
+        },
+        {
           "name": "Nicki Minaj",
           "plays": 4
         },
@@ -1379,35 +1391,31 @@
           "plays": 4
         },
         {
+          "name": "a‐ha",
+          "plays": 3
+        },
+        {
           "name": "Avicii",
           "plays": 3
         },
         {
           "name": "Billie Eilish",
           "plays": 3
-        },
-        {
-          "name": "Coldplay",
-          "plays": 3
-        },
-        {
-          "name": "Demi Lovato",
-          "plays": 3
-        },
-        {
-          "name": "Dynoro & Gigi D’Agostino",
-          "plays": 3
-        },
-        {
-          "name": "Ed Sheeran",
-          "plays": 3
-        },
-        {
-          "name": "Imagine Dragons",
-          "plays": 3
         }
       ],
       "tracks": [
+        {
+          "name": "Chiquitita",
+          "artist": "ABBA",
+          "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+          "plays": 5
+        },
+        {
+          "name": "Mis je zo graag",
+          "artist": "Claudia De Breij",
+          "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+          "plays": 5
+        },
         {
           "name": "It’s Beginning to Look a Lot Like Christmas",
           "artist": "Michael Bublé",
@@ -1417,6 +1425,12 @@
           "name": "Promises",
           "artist": "Calvin Harris & Sam Smith",
           "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
+          "plays": 4
+        },
+        {
+          "name": "Royals",
+          "artist": "Lorde",
+          "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
         },
         {
@@ -1513,6 +1527,12 @@
           "plays": 2
         },
         {
+          "name": "Another Love",
+          "artist": "Tom Odell",
+          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
+          "plays": 2
+        },
+        {
           "name": "Be Alright",
           "artist": "Dean Lewis",
           "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
@@ -1522,30 +1542,6 @@
           "name": "Beautiful",
           "artist": "Bazzi",
           "releaseMbId": "bee91394-15b3-40e9-b23a-bab47b1d3722",
-          "plays": 2
-        },
-        {
-          "name": "Better",
-          "artist": "Majid Jordan",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-          "plays": 2
-        },
-        {
-          "name": "Birthday",
-          "artist": "Destiny’s Child",
-          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
-          "plays": 2
-        },
-        {
-          "name": "Body",
-          "artist": "Loud Luxury",
-          "releaseMbId": "0e43a6e3-3ace-4f21-89ec-bce4cb7d8789",
-          "plays": 2
-        },
-        {
-          "name": "Booty Swing",
-          "artist": "Parov Stelar",
-          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         }
       ],
@@ -1562,9 +1558,27 @@
           "plays": 7
         },
         {
+          "name": "Voulez-Vous",
+          "artist": "ABBA",
+          "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+          "plays": 6
+        },
+        {
+          "name": "Alles is goed",
+          "artist": "Claudia De Breij",
+          "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+          "plays": 5
+        },
+        {
           "name": "Fifty Big Ones: Greatest Hits",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
+          "plays": 4
+        },
+        {
+          "name": "Pure Heroine",
+          "artist": "Lorde",
+          "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
         },
         {
@@ -1671,35 +1685,17 @@
         {
           "name": "Bravo: The Hits 2018",
           "artist": "DJ Snake",
-          "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-          "plays": 2
-        },
-        {
-          "name": "Bravo: The Hits 2018",
-          "artist": "Benny Blanco, Halsey & Khalid",
-          "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-          "plays": 2
-        },
-        {
-          "name": "Bravo: The Hits 2018",
-          "artist": "Imagine Dragons",
-          "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-          "plays": 2
-        },
-        {
-          "name": "Bravo: The Hits 2018",
-          "artist": "Maroon 5",
           "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
           "plays": 2
         }
       ]
     },
     "last30": {
-      "plays": 334,
+      "plays": 408,
       "artists": [
         {
           "name": "Michael Bublé",
-          "plays": 9
+          "plays": 10
         },
         {
           "name": "Daft Punk",
@@ -1710,8 +1706,16 @@
           "plays": 8
         },
         {
+          "name": "ABBA",
+          "plays": 6
+        },
+        {
           "name": "Ariana Grande",
           "plays": 6
+        },
+        {
+          "name": "Claudia De Breij",
+          "plays": 5
         },
         {
           "name": "George Ezra",
@@ -1746,6 +1750,14 @@
           "plays": 4
         },
         {
+          "name": "Lorde",
+          "plays": 4
+        },
+        {
+          "name": "Mark Ronson",
+          "plays": 4
+        },
+        {
           "name": "Nicki Minaj",
           "plays": 4
         },
@@ -1770,35 +1782,31 @@
           "plays": 4
         },
         {
+          "name": "a‐ha",
+          "plays": 3
+        },
+        {
           "name": "Avicii",
           "plays": 3
         },
         {
           "name": "Billie Eilish",
           "plays": 3
-        },
-        {
-          "name": "Coldplay",
-          "plays": 3
-        },
-        {
-          "name": "Demi Lovato",
-          "plays": 3
-        },
-        {
-          "name": "Dynoro & Gigi D’Agostino",
-          "plays": 3
-        },
-        {
-          "name": "Ed Sheeran",
-          "plays": 3
-        },
-        {
-          "name": "Imagine Dragons",
-          "plays": 3
         }
       ],
       "tracks": [
+        {
+          "name": "Chiquitita",
+          "artist": "ABBA",
+          "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+          "plays": 5
+        },
+        {
+          "name": "Mis je zo graag",
+          "artist": "Claudia De Breij",
+          "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+          "plays": 5
+        },
         {
           "name": "It’s Beginning to Look a Lot Like Christmas",
           "artist": "Michael Bublé",
@@ -1808,6 +1816,12 @@
           "name": "Promises",
           "artist": "Calvin Harris & Sam Smith",
           "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
+          "plays": 4
+        },
+        {
+          "name": "Royals",
+          "artist": "Lorde",
+          "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
         },
         {
@@ -1904,6 +1918,12 @@
           "plays": 2
         },
         {
+          "name": "Another Love",
+          "artist": "Tom Odell",
+          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
+          "plays": 2
+        },
+        {
           "name": "Be Alright",
           "artist": "Dean Lewis",
           "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
@@ -1913,30 +1933,6 @@
           "name": "Beautiful",
           "artist": "Bazzi",
           "releaseMbId": "bee91394-15b3-40e9-b23a-bab47b1d3722",
-          "plays": 2
-        },
-        {
-          "name": "Better",
-          "artist": "Majid Jordan",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
-          "plays": 2
-        },
-        {
-          "name": "Birthday",
-          "artist": "Destiny’s Child",
-          "releaseMbId": "6c145d69-3457-4476-8c68-297986ca06cc",
-          "plays": 2
-        },
-        {
-          "name": "Body",
-          "artist": "Loud Luxury",
-          "releaseMbId": "0e43a6e3-3ace-4f21-89ec-bce4cb7d8789",
-          "plays": 2
-        },
-        {
-          "name": "Booty Swing",
-          "artist": "Parov Stelar",
-          "releaseMbId": "3e92bc9f-94dd-45f8-846a-f6756dc9eb4d",
           "plays": 2
         }
       ],
@@ -1953,9 +1949,27 @@
           "plays": 7
         },
         {
+          "name": "Voulez-Vous",
+          "artist": "ABBA",
+          "releaseMbId": "1097b87f-dd76-4c02-9f26-092da2016ecc",
+          "plays": 6
+        },
+        {
+          "name": "Alles is goed",
+          "artist": "Claudia De Breij",
+          "releaseMbId": "cebff311-10c8-4cc2-a7a2-a40c346474b2",
+          "plays": 5
+        },
+        {
           "name": "Fifty Big Ones: Greatest Hits",
           "artist": "The Beach Boys",
           "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
+          "plays": 4
+        },
+        {
+          "name": "Pure Heroine",
+          "artist": "Lorde",
+          "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
         },
         {
@@ -2062,24 +2076,6 @@
         {
           "name": "Bravo: The Hits 2018",
           "artist": "DJ Snake",
-          "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-          "plays": 2
-        },
-        {
-          "name": "Bravo: The Hits 2018",
-          "artist": "Benny Blanco, Halsey & Khalid",
-          "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-          "plays": 2
-        },
-        {
-          "name": "Bravo: The Hits 2018",
-          "artist": "Imagine Dragons",
-          "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
-          "plays": 2
-        },
-        {
-          "name": "Bravo: The Hits 2018",
-          "artist": "Maroon 5",
           "releaseMbId": "e8559c7c-35d7-43c1-b263-29589cf8ce9d",
           "plays": 2
         }
