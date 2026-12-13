@@ -1,0 +1,1 @@
+Automated refresh of `src/data/uses.snapshot.json` from the is.using records (items + profile) on my PDS. Data-only. Merges automatically when the required checks pass; a failing check means a record or the profile needs fixing on the PDS (pdsls.dev).

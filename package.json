@@ -60,6 +60,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
+    "@atproto/lexicon": "^0.6.2",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "~1.65.2",
     "@testing-library/dom": "^10.4.2",

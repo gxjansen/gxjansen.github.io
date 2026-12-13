@@ -1,0 +1,1992 @@
+{
+  "did": "did:plc:45uheisi25szrjvjurfpritx",
+  "items": [
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3j2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Desktop PC (AMD Ryzen, RTX 5070)",
+        "$type": "is.using.item",
+        "reason": "One machine for code, calls, streaming and most games, and the one my other devices attach to.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "replaces": [
+          {
+            "name": "Mac mini"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "startedAt": "2026-10",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "ThinkPad X1 Carbon",
+        "$type": "is.using.item",
+        "reason": "A second-hand laptop that runs Linux without fuss. It syncs with the desktop and attaches to the same tmux sessions.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
+      "value": {
+        "url": "https://www.fairphone.com/the-fairphone-gen-6",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Fairphone 6",
+        "$type": "is.using.item",
+        "reason": "Repairable and ethically sourced. The phone it replaced was dying (well, mainly its battery).",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "replaces": [
+          {
+            "name": "Samsung Galaxy S21 Ultra"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
+      "value": {
+        "url": "https://www.zsa.io/voyager",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "ZSA Voyager",
+        "$type": "is.using.item",
+        "reason": "A split, programmable keyboard that I'm still learning Colemak DH on.",
+        "status": "is.using.defs#statusTrying",
+        "category": "Personal hardware",
+        "downside": "Typing speed dropped while I learn the new layout.",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
+      "value": {
+        "url": "https://supernote.com/products/supernote-manta",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Supernote Manta",
+        "$type": "is.using.item",
+        "reason": "An e-ink tablet for handwritten notes and e-books that syncs to my own server instead of the vendor cloud.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Handwritten notes"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3o2f",
+      "value": {
+        "url": "https://www.fully.com",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Fully Jarvis L-shaped standing desk",
+        "$type": "is.using.item",
+        "reason": "I like standing up for calls and for some of the work, but not all day. So I needed a desk that can reliably go up and down and gives me a lot of space. Since I'm in the corner of my home office, the L shape makes perfect sense and works great. It's a very stable frame on which I could put my own custom tabletop. Combined with the Aeris Muvmat it's great for alternating between sitting and standing.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3p2f",
+      "value": {
+        "url": "https://www.aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Aeris Muvmat",
+        "$type": "is.using.item",
+        "reason": "Nice \"forest pebbles\" surface for standing work/calls that is both soft and makes you move around (so you don't lock yourself into a single position too long).",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3q2f",
+      "value": {
+        "url": "https://www.interstuhl.com/ia-en/products/twentyfour",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Interstuhl TWENTYFOUR",
+        "$type": "is.using.item",
+        "reason": "I sit at my desk a lot. Not 24 hours, but I still really needed this to be a good one. I like my back not hurting all the time ;) The seat and back covers come off for cleaning!",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "downside": "More boring compared to those hip gaming chairs, but if I sit in it I don't see the chair anyway, but do feel it ;)",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3r2f",
+      "value": {
+        "url": "https://www.sony.co.uk/electronics/headband-headphones/wh-1000xm5",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Sony WH-1000XM5",
+        "$type": "is.using.item",
+        "reason": "I bought it because I was quite happy with my XM3, but lost that at an airport. If I need to replace these, I'll probably go for the [Fairphone Fairbuds XL](https://www.fairphone.com/fairbuds-xl).",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "replaces": [
+          {
+            "name": "Sony WH-1000XM3"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3s2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung Galaxy Buds Pro",
+        "$type": "is.using.item",
+        "brand": "Samsung",
+        "model": "Galaxy Buds Pro",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3t2f",
+      "value": {
+        "url": "https://www.garmin.com/nl-NL/p/884292/",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Garmin Epix Pro",
+        "$type": "is.using.item",
+        "reason": "A very good product and fun to customize the dials yourself.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "downside": "Their app ecosystem has some weird quirks and they are starting to behave like a monopolist. Especially on a watch priced like this, I'd expect to be able to use all features, not have some locked behind a paywall. I would go for an EU-based alternative next time.",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3u2f",
+      "value": {
+        "url": "https://firewalla.com/products/firewalla-gold-pro",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Firewalla",
+        "$type": "is.using.item",
+        "model": "Gold Pro",
+        "reason": "A router and firewall with per-device rules and domain blocking, without needing a cloud account for the basics. I use it for custom DNS rules, network insights and blocking ads and trackers across the whole network.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f",
+      "value": {
+        "url": "https://www.home-assistant.io/green/",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Home Assistant Green with a Zigbee and Thread (Matter) stick",
+        "$type": "is.using.item",
+        "reason": "Central hub for all home-based automations, without any reliance on the internet. It's a dedicated box, so I can reboot my other machines freely.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "includes": [
+          {
+            "name": "Home Assistant Green",
+            "brand": "Home Assistant",
+            "model": "Green"
+          },
+          {
+            "name": "Zigbee and Thread (Matter) USB stick"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3w2f",
+      "value": {
+        "url": "https://www.homewizard.com",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "HomeWizard P1 meter, water meter and plugs",
+        "$type": "is.using.item",
+        "reason": "They have a local API, so Home Assistant reads them directly. I switched off their cloud connection.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "downside": "Without the cloud connection their own app loses history and remote access. The HomeWizard plugs are overpriced, so the new plugs I buy now are IKEA GRILLPLATS.",
+        "includes": [
+          {
+            "name": "HomeWizard P1 meter",
+            "brand": "HomeWizard",
+            "model": "P1 meter"
+          },
+          {
+            "name": "HomeWizard water meter",
+            "brand": "HomeWizard",
+            "model": "Water meter"
+          },
+          {
+            "name": "HomeWizard plugs",
+            "brand": "HomeWizard"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3x2f",
+      "value": {
+        "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Raspberry Pi 5",
+        "$type": "is.using.item",
+        "reason": "It runs some of my containers to take the load off the NAS. Especially for write-heavy containers it's nice to be able to bring down the HDD noise from the NAS (the RPi has an NVMe drive that doesn't make any noise).",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3y2f",
+      "value": {
+        "url": "https://stagescycling.com/en_global/product/indoor-cycling/smart-bikes",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Stages SB20",
+        "$type": "is.using.item",
+        "reason": "I chose it because it's the best complete and compact indoor bike (as in: not a roller for an outdoor bike) I could find that didn't require a subscription to ride. It needed to fit in my home office, so it couldn't be too long. You can adjust the handlebars and seat up, down, forward, or back, which makes it great.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3z2f",
+      "value": {
+        "url": "https://www.dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SP_95477.html",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "DYMO LabelManager 160",
+        "$type": "is.using.item",
+        "reason": "I love it because (afterwards) it helps me find things much faster.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "downside": "My girlfriend hates it (when labels are visible anywhere).",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt422f",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Brother color laser printer",
+        "$type": "is.using.item",
+        "brand": "Brother",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3c2f",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Canon SELPHY photo printer",
+        "$type": "is.using.item",
+        "brand": "Canon",
+        "model": "SELPHY",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f",
+      "value": {
+        "url": "https://cachyos.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "CachyOS with KDE Plasma",
+        "$type": "is.using.item",
+        "reason": "A fast Arch-based Linux that I manage with config in git. On my laptop since early 2026 and on my desktop since October 2026.",
+        "status": "is.using.defs#statusUsing",
+        "category": "OS and desktop",
+        "downside": "A few games and the iOS tooling still need other systems. Wanted niri, but it didn't play nice with my Elgato Prompter (DisplayLink, NVIDIA) and swiping... so KDE Plasma for now.",
+        "includes": [
+          {
+            "name": "CachyOS",
+            "defaultFor": [
+              "OS"
+            ]
+          },
+          {
+            "name": "KDE Plasma"
+          }
+        ],
+        "replaces": [
+          {
+            "name": "macOS"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3e2f",
+      "value": {
+        "url": "https://www.chezmoi.io",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "chezmoi with metapac",
+        "$type": "is.using.item",
+        "reason": "Dotfiles and package lists synced across my Linux machines from one git repo, with secrets encrypted. This, combined with Obsidian Sync and a WireGuard connection ensures that it makes no difference whatsoever if I work on my Linux machine at home, or on my laptop while traveling.",
+        "status": "is.using.defs#statusUsing",
+        "category": "OS and desktop",
+        "includes": [
+          {
+            "name": "chezmoi"
+          },
+          {
+            "name": "metapac"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3f2f",
+      "value": {
+        "url": "https://zen-browser.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Zen browser",
+        "$type": "is.using.item",
+        "reason": "My main browser. Firefox-based, with workspaces, and all tabs sync live between machines.",
+        "status": "is.using.defs#statusUsing",
+        "category": "OS and desktop",
+        "replaces": [
+          {
+            "name": "Arc"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Browser"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3g2f",
+      "value": {
+        "url": "https://handy.computer",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Handy",
+        "$type": "is.using.item",
+        "reason": "Local speech-to-text, so my voice never leaves the machine.",
+        "status": "is.using.defs#statusTrying",
+        "category": "OS and desktop",
+        "replaces": [
+          {
+            "name": "MacWhisper"
+          },
+          {
+            "name": "typing by hand"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f",
+      "value": {
+        "url": "https://www.libreoffice.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "LibreOffice",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "OS and desktop",
+        "replaces": [
+          {
+            "name": "Microsoft Office"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Office"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f",
+      "value": {
+        "url": "https://ghostty.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Ghostty and tmux, with sesh and workmux",
+        "$type": "is.using.item",
+        "reason": "tmux sessions that live on the desktop. I attach from the laptop or my phone and continue where I left off.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Development",
+        "includes": [
+          {
+            "name": "Ghostty",
+            "defaultFor": [
+              "Terminal"
+            ]
+          },
+          {
+            "name": "tmux"
+          },
+          {
+            "name": "sesh"
+          },
+          {
+            "name": "workmux"
+          }
+        ],
+        "replaces": [
+          {
+            "name": "Alacritty"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f",
+      "value": {
+        "url": "https://zed.dev",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Zed",
+        "$type": "is.using.item",
+        "reason": "A fast, open source editor.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Development",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Code editor"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3k2f",
+      "value": {
+        "url": "https://astro.build",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Astro",
+        "$type": "is.using.item",
+        "reason": "Great to build fast static-first sites with the content in markdown files. You are looking at it :).",
+        "status": "is.using.defs#statusUsing",
+        "category": "Development",
+        "replaces": [
+          {
+            "name": "Webflow"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3l2f",
+      "value": {
+        "url": "https://docs.github.com/en/actions/hosting-your-own-runners",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "GitHub + GitHub Actions on my own runner",
+        "$type": "is.using.item",
+        "reason": "CI on a small Hetzner server is about four times faster and costs about half of the hosted minutes I was buying. Once Tangled covers the bits I still use GitHub for (private repos, project boards, the Actions marketplace), I'm switching.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Development",
+        "downside": "It's Microsoft. A self-hosted runner executes whatever the workflow says, so it's only safe for private repos unless you require approval for outside contributors' workflows. Ephemeral runners (fresh container or VM per job) make this safer.",
+        "replaces": [
+          {
+            "name": "GitHub-hosted runners"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/self-hosted-github-runner-vps/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3m2f",
+      "value": {
+        "url": "https://codeberg.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Codeberg",
+        "$type": "is.using.item",
+        "reason": "A non-profit, EU-based forge for private repos and my synced dotfiles. Planning to move to Tangled once it supports private repos.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Development",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3n2f",
+      "value": {
+        "url": "https://termux.dev",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Termux",
+        "$type": "is.using.item",
+        "reason": "Android terminal. I use it to SSH from my phone into the tmux sessions where my AI coding sessions run.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Development",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f",
+      "value": {
+        "url": "https://tangled.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Tangled",
+        "$type": "is.using.item",
+        "reason": "A git forge built on AT Protocol. My atproto.nl site deploys from there.",
+        "status": "is.using.defs#statusTrying",
+        "category": "Development",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Code hosting"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f",
+      "value": {
+        "url": "https://ollama.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Ollama",
+        "$type": "is.using.item",
+        "reason": "Local models on my own GPU for when I'm offline, out of quota, or the data is private.",
+        "status": "is.using.defs#statusUsing",
+        "category": "AI (local and hosted)",
+        "downside": "Slower and less capable than the hosted models, and the GPU draws about 210 W while it runs.",
+        "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Local AI"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3q2f",
+      "value": {
+        "url": "https://openrouter.ai",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "OpenRouter",
+        "$type": "is.using.item",
+        "reason": "One API for many models, so I can swap models without changing tools. Lock-in is low, so I accept a US service here.",
+        "status": "is.using.defs#statusUsing",
+        "category": "AI (local and hosted)",
+        "downside": "A US service, and not self-hosted. And depending on the model/provider, they might train on your data.",
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Hosted AI"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3r2f",
+      "value": {
+        "url": "https://opencode.ai",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "OpenCode",
+        "$type": "is.using.item",
+        "reason": "Open alternative to the other CLI tools. For development I can't really get used to doing this through their apps, terminals rule for me.",
+        "status": "is.using.defs#statusUsing",
+        "category": "AI (local and hosted)",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "AI coding agent"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3s2f",
+      "value": {
+        "url": "https://mistral.ai",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Mistral Vibe",
+        "$type": "is.using.item",
+        "reason": "For mobile one-off questions an AI answers better than a search engine. Mistral is French/EU.",
+        "status": "is.using.defs#statusTrying",
+        "category": "AI (local and hosted)",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f",
+      "value": {
+        "url": "https://obsidian.md",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Obsidian",
+        "$type": "is.using.item",
+        "reason": "Everything is plain Markdown on my disk. I pay for Obsidian Sync for the mobile convenience and to support the developer.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Notes and reading",
+        "downside": "The sync service is a monthly subscription, even though the app itself is free.",
+        "replaces": [
+          {
+            "name": "Evernote and Notion"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Notes"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3u2f",
+      "value": {
+        "url": "https://freshrss.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "FreshRSS",
+        "$type": "is.using.item",
+        "reason": "RSS back in my life after the Google Reader shutdown, on my own server.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Notes and reading",
+        "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "RSS"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3v2f",
+      "value": {
+        "url": "https://www.synology.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Synology NAS",
+        "$type": "is.using.item",
+        "reason": "It runs my containers. I wouldn't buy a Synology today, but I see no reason to replace one that works.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "downside": "HDD noise, current HDD prices, and Synology locking down its systems more and more.",
+        "replaces": [
+          {
+            "name": "Google Drive"
+          },
+          {
+            "name": "Dropbox"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3w2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Home lab tools",
+        "$type": "is.using.item",
+        "reason": "These are small tools not worth one entry each: Portainer CE, Homepage, Glances, Uptime Kuma, Diun, WireGuard, Paperless-ngx, Calibre-web, Kiwix, NocoDB, and n8n. All are open source except n8n (fair-code license).",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "includes": [
+          {
+            "name": "Portainer CE"
+          },
+          {
+            "name": "Homepage"
+          },
+          {
+            "name": "Glances"
+          },
+          {
+            "name": "Uptime Kuma"
+          },
+          {
+            "name": "Diun"
+          },
+          {
+            "name": "WireGuard"
+          },
+          {
+            "name": "Paperless-ngx"
+          },
+          {
+            "name": "Calibre-web"
+          },
+          {
+            "name": "Kiwix"
+          },
+          {
+            "name": "NocoDB"
+          },
+          {
+            "name": "n8n"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3x2f",
+      "value": {
+        "url": "https://immich.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Immich",
+        "$type": "is.using.item",
+        "reason": "I host my family photos and videos on my own NAS, backed up from my phone. The heavy machine-learning work runs on my desktop GPU instead of the NAS.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "downside": "The first import and face recognition crushed the NAS CPU for days.",
+        "replaces": [
+          {
+            "name": "Google Photos"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Photo library"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv372f",
+      "value": {
+        "url": "https://www.plex.tv",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Plex",
+        "$type": "is.using.item",
+        "reason": "Wouldn't start using it today, but I bought a lifetime pass when it was very cheap and the combination with Plexamp is also convenient. Ideally I'll replace it with an open source alternative at some point (Jellyfin?) but it's not high on my todo list.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "downside": "Plex is closed source.",
+        "replaces": [
+          {
+            "name": "Streaming subscriptions (Netflix, Disney+, Prime)"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3a2f",
+      "value": {
+        "url": "https://www.nvidia.com/en-us/shield/",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "NVIDIA Shield TV Pro",
+        "$type": "is.using.item",
+        "brand": "NVIDIA",
+        "model": "Shield TV Pro",
+        "reason": "Android TV box; much better than the bloatware that ships with TVs.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "downside": "Old; no update from NVIDIA in sight.",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3b2f",
+      "value": {
+        "url": "https://www.audiobookshelf.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Audiobookshelf",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Notes and reading",
+        "replaces": [
+          {
+            "name": "Audible"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Audiobooks"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3c2f",
+      "value": {
+        "url": "https://github.com/QuantumBadger/RedReader",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "RedReader",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Notes and reading",
+        "replaces": [
+          {
+            "name": "Reddit app"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3d2f",
+      "value": {
+        "url": "https://symfonium.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Symfonium",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "replaces": [
+          {
+            "name": "Audible"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3e2f",
+      "value": {
+        "url": "https://www.plex.tv/plexamp/",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Plexamp",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "replaces": [
+          {
+            "name": "YouTube Music"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Music"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3f2f",
+      "value": {
+        "url": "https://grayjay.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Grayjay",
+        "$type": "is.using.item",
+        "reason": "One client for YouTube and other video sources, on desktop and phone.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "replaces": [
+          {
+            "name": "YouTube app"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Video"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3g2f",
+      "value": {
+        "url": "https://npo.nl/start",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "NPO Start",
+        "$type": "is.using.item",
+        "reason": "My kids want Dutch programming. Netflix and Disney+ are too weak on that.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "replaces": [
+          {
+            "name": "Streaming subscriptions (Netflix, Disney+, Prime)"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3h2f",
+      "value": {
+        "url": "https://www.hetzner.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Hetzner",
+        "$type": "is.using.item",
+        "reason": "German hosting for the few things that need a server outside my house, and for CI runners.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "storyUrl": "https://gui.do/post/self-hosted-github-runner-vps/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3i2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "cal.rs booking page",
+        "$type": "is.using.item",
+        "reason": "A small self-hosted booking page that writes into my own calendar.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "replaces": [
+          {
+            "name": "Cal.com"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "startedAt": "2026-10",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3j2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "name": "Self-hosted podcast feeds",
+        "$type": "is.using.item",
+        "reason": "I host static feeds and audio files on my own server to cut out the vendor between me and my listeners. It costs much less than my old Transistor subscription because it's just a small share of a VPS that runs other things too.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "replaces": [
+          {
+            "name": "Transistor"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "startedAt": "2026-10",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3k2f",
+      "value": {
+        "url": "https://umami.is",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Umami",
+        "$type": "is.using.item",
+        "reason": "Privacy-friendly, cookie-free website analytics that I host myself.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Analytics"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3l2f",
+      "value": {
+        "url": "https://listmonk.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Listmonk",
+        "$type": "is.using.item",
+        "reason": "An open source newsletter tool that I run myself, so my subscriber list stays with me.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Newsletter"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3m2f",
+      "value": {
+        "url": "https://grafana.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Grafana",
+        "$type": "is.using.item",
+        "reason": "Open source dashboards I host myself, for Singi server monitoring and keeping my Garmin health data at home.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3n2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Kairos (my own scheduler)",
+        "$type": "is.using.item",
+        "reason": "A small service I wrote that plans tasks and habits into free time in my Fastmail calendar, based on all kinds of weekly time goals, recurring tasks, todo trackers etc.",
+        "status": "is.using.defs#statusTrying",
+        "category": "Self-hosted and web",
+        "replaces": [
+          {
+            "name": "Reclaim.ai"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3o2f",
+      "value": {
+        "url": "https://www.netlify.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Netlify",
+        "$type": "is.using.item",
+        "reason": "Hosts several of my websites. US company, but pretty good and cheap, and I'm not locked in at all: all code lives on GitHub and locally, so I can move away anytime. I might move the sites to a VPS eventually, but that's not high prio.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Self-hosted and web",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f",
+      "value": {
+        "url": "https://www.darktable.org",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "darktable and RawTherapee",
+        "$type": "is.using.item",
+        "reason": "Open source RAW processing on Linux. A script culls the day's shots, RawTherapee exports them, and darktable is for the keepers.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Photo, video and streaming",
+        "downside": "RawTherapee has no profile for the R6 Mark II, so I borrow one from a sibling camera.",
+        "includes": [
+          {
+            "name": "darktable",
+            "defaultFor": [
+              "Photo editing"
+            ]
+          },
+          {
+            "name": "RawTherapee"
+          }
+        ],
+        "replaces": [
+          {
+            "name": "Adobe Lightroom"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3q2f",
+      "value": {
+        "url": "https://obsproject.com",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "OBS Studio",
+        "$type": "is.using.item",
+        "reason": "Recording, calls and streaming from one scene collection, native on Linux.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Photo, video and streaming",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3r2f",
+      "value": {
+        "url": "https://www.canon-europe.com/cameras/eos-r6-mark-ii/",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Canon R6 Mark II with 24-105, 70-200, 50 and 35mm lenses",
+        "$type": "is.using.item",
+        "reason": "Great lenses and great pictures and videos. I mainly use these for family events.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "downside": "Once you've started with Canon, it's really hard to escape the ecosystem lock-in.",
+        "includes": [
+          {
+            "name": "Canon EOS R6 Mark II",
+            "brand": "Canon",
+            "model": "EOS R6 Mark II"
+          },
+          {
+            "name": "Canon 24-105mm lens",
+            "brand": "Canon"
+          },
+          {
+            "name": "Canon 70-200mm lens",
+            "brand": "Canon"
+          },
+          {
+            "name": "Canon 50mm lens",
+            "brand": "Canon"
+          },
+          {
+            "name": "Canon 35mm lens",
+            "brand": "Canon"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3s2f",
+      "value": {
+        "url": "https://www.sony.co.uk/electronics/cyber-shot-compact-cameras/dsc-rx100m5",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Sony RX100 V",
+        "$type": "is.using.item",
+        "reason": "Much better than any webcam, especially in lower light conditions.",
+        "status": "is.using.defs#statusUsing",
+        "usedAs": "webcam",
+        "category": "Studio and presenting",
+        "downside": "Runs hot, but I solved that with a heatsink and a bolted-on mini fan.",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3t2f",
+      "value": {
+        "url": "https://rode.com/en-nl/products/procaster",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Røde Procaster and Wireless Pro with Elgato Wave XLR",
+        "$type": "is.using.item",
+        "reason": "Everything they make is great.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "includes": [
+          {
+            "name": "Røde Procaster",
+            "brand": "Røde",
+            "model": "Procaster"
+          },
+          {
+            "name": "Røde Wireless Pro",
+            "brand": "Røde",
+            "model": "Wireless Pro"
+          },
+          {
+            "name": "Elgato Wave XLR",
+            "brand": "Elgato",
+            "model": "Wave XLR"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3u2f",
+      "value": {
+        "url": "https://www.elgato.com/eu/en/p/key-light",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Elgato Key Light, Key Light Air and Prompter",
+        "$type": "is.using.item",
+        "reason": "All great to improve call quality and the Stream Deck integration makes it even easier. Works well on Linux with the StreamController app.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "includes": [
+          {
+            "name": "Elgato Key Light",
+            "brand": "Elgato",
+            "model": "Key Light"
+          },
+          {
+            "name": "Elgato Key Light Air",
+            "brand": "Elgato",
+            "model": "Key Light Air"
+          },
+          {
+            "name": "Elgato Prompter",
+            "brand": "Elgato",
+            "model": "Prompter"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3v2f",
+      "value": {
+        "url": "https://www.elgato.com/eu/en/p/stream-deck-xl",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Elgato Stream Deck and Stream Deck XL",
+        "$type": "is.using.item",
+        "reason": "Great for macros/automations, easily opening apps, showing custom graphs/data, media control, lights, audio, Home Assistant...",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "includes": [
+          {
+            "name": "Elgato Stream Deck",
+            "brand": "Elgato",
+            "model": "Stream Deck"
+          },
+          {
+            "name": "Elgato Stream Deck XL",
+            "brand": "Elgato",
+            "model": "Stream Deck XL"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3w2f",
+      "value": {
+        "url": "https://store.steampowered.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Steam",
+        "$type": "is.using.item",
+        "reason": "As companies go, Valve seems pretty great.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Gaming",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw362f",
+      "value": {
+        "url": "https://batocera.org",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Raspberry Pi 4 with Batocera",
+        "$type": "is.using.item",
+        "reason": "I use this for retro console games with the kids on the TV: it runs Batocera (open source) and needs no store account.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Gaming",
+        "includes": [
+          {
+            "name": "Raspberry Pi 4",
+            "brand": "Raspberry Pi",
+            "model": "4"
+          },
+          {
+            "name": "Batocera"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw372f",
+      "value": {
+        "url": "https://www.minecraft.net/en-us/download/server/bedrock",
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Minecraft Bedrock server",
+        "$type": "is.using.item",
+        "reason": "Kids' favourite game before dinner.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Gaming",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f",
+      "value": {
+        "url": "https://bsky.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Bluesky",
+        "$type": "is.using.item",
+        "reason": "My main social account. I own the handle, and the data lives in a repo I can move. I have many Bluesky accounts and use both the Bluesky app and mu (Eurosky's Android app), since each has features the other lacks. mu is needed to verify accounts with atproto.nl.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "includes": [
+          {
+            "name": "Bluesky app"
+          },
+          {
+            "url": "https://mu.social",
+            "name": "mu"
+          }
+        ],
+        "replaces": [
+          {
+            "name": "Twitter and Instagram"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Social"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3b2f",
+      "value": {
+        "url": "https://sifa.id",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Sifa ID",
+        "$type": "is.using.item",
+        "reason": "Sifa ID replaced LinkedIn for me: a professional profile on AT Protocol, so the data lives in my own PDS and moves with me. I might be biased though as I'm building Sifa myself ;)",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "replaces": [
+          {
+            "name": "LinkedIn"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3c2f",
+      "value": {
+        "url": "https://signal.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Signal",
+        "$type": "is.using.item",
+        "reason": "Encrypted messaging.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "downside": "Some groups are still stuck on WhatsApp, and the (sub)group/community function on Signal is not developed yet.",
+        "replaces": [
+          {
+            "name": "WhatsApp"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Chat"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3d2f",
+      "value": {
+        "url": "https://www.whatsapp.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "WhatsApp",
+        "$type": "is.using.item",
+        "reason": "Honestly, still pretty much needed for some school parent groups.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3e2f",
+      "value": {
+        "url": "https://telegram.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Telegram",
+        "$type": "is.using.item",
+        "reason": "I'm actually not using this for messaging any people, but it's my default notification channel for self-hosted tools like Uptime Kuma and for Home Assistant.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3f2f",
+      "value": {
+        "url": "https://marque.at",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Marque",
+        "$type": "is.using.item",
+        "reason": "Almost all my domains are at Marque. I picked it because the registrar runs on AT Protocol.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "downside": "The company behind it is not in the EU.",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f",
+      "value": {
+        "url": "https://www.fastmail.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Fastmail",
+        "$type": "is.using.item",
+        "reason": "Email, calendar and contacts on open protocols (IMAP, CalDAV, CardDAV) with my own domains. Fastmail has servers in the EU, and my account data sits on those.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "downside": "Fastmail is an Australian company outside the EU. In June 2024, it laid off most of its US union's bargaining unit during contract talks. I want to move to a European provider eventually. But I only just moved here and migrating all my email domains takes a lot of time. There weren't many good EU options back then, so I'm staying for now and might look at cirrux.co later.",
+        "replaces": [
+          {
+            "name": "Google Workspace"
+          }
+        ],
+        "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Mail service",
+          "Mail client",
+          "Calendar",
+          "Contacts"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f",
+      "value": {
+        "url": "https://bitwarden.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Bitwarden",
+        "$type": "is.using.item",
+        "reason": "An open source password manager with an export I can leave with.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "Passwords"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f",
+      "value": {
+        "url": "https://getaegis.app",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Aegis Authenticator",
+        "$type": "is.using.item",
+        "reason": "An open source, offline authenticator app that isn't tied to a vendor account.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "replaces": [
+          {
+            "name": "Authy"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "2FA"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f",
+      "value": {
+        "url": "https://www.yubico.com",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "YubiKey",
+        "$type": "is.using.item",
+        "reason": "A hardware security key for MFA or passwordless login where supported.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "defaultFor": [
+          "2FA"
+        ],
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3k2f",
+      "value": {
+        "url": "https://www.fairphone.com/fairbuds-xl",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Fairphone Fairbuds XL",
+        "$type": "is.using.item",
+        "brand": "Fairphone",
+        "model": "Fairbuds XL",
+        "reason": "Planned for when the XM5 needs replacing.",
+        "status": "is.using.defs#statusPlanned",
+        "category": "Personal hardware",
+        "replaces": [
+          {
+            "name": "Sony WH-1000XM5"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3l2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Fairphone Fairbuds",
+        "$type": "is.using.item",
+        "brand": "Fairphone",
+        "model": "Fairbuds",
+        "reason": "Planned as in-ear, if/when the Galaxy Buds Pro die.",
+        "status": "is.using.defs#statusPlanned",
+        "category": "Personal hardware",
+        "replaces": [
+          {
+            "name": "Samsung Galaxy Buds Pro"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3m2f",
+      "value": {
+        "url": "https://tangled.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Tangled",
+        "$type": "is.using.item",
+        "reason": "Planned: move my GitHub and Codeberg repos once Tangled supports private repos (and project boards).",
+        "status": "is.using.defs#statusPlanned",
+        "category": "Development",
+        "replaces": [
+          {
+            "name": "GitHub"
+          },
+          {
+            "name": "Codeberg"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3n2f",
+      "value": {
+        "url": "https://jellyfin.org",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Jellyfin",
+        "$type": "is.using.item",
+        "reason": "Planned as open source replacement for Plex, but not high on the todo list.",
+        "status": "is.using.defs#statusPlanned",
+        "category": "Media",
+        "replaces": [
+          {
+            "name": "Plex"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3o2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Google Workspace",
+        "$type": "is.using.item",
+        "reason": "The Google sign-ins are completely untangled.",
+        "status": "is.using.defs#statusDropped",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3p2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Google Photos",
+        "$type": "is.using.item",
+        "reason": "I want my valuable photo/video library memories in full resolution on hardware I own, and not dependent on a Big Tech monthly subscription.",
+        "status": "is.using.defs#statusDropped",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3q2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "YouTube app",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusDropped",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3r2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Twitter and Instagram",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2024",
+        "includes": [
+          {
+            "name": "Twitter"
+          },
+          {
+            "name": "Instagram"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3s2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Audible",
+        "$type": "is.using.item",
+        "reason": "Fewer subscriptions, and I keep what I buy. Audiobooks and music now come from my own library.",
+        "status": "is.using.defs#statusDropped",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3t2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "YouTube Music",
+        "$type": "is.using.item",
+        "reason": "Fewer subscriptions, and I keep what I buy. Audiobooks and music now come from my own library.",
+        "status": "is.using.defs#statusDropped",
+        "replaces": [
+          {
+            "name": "Spotify"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3u2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Streaming subscriptions (Netflix, Disney+, Prime)",
+        "$type": "is.using.item",
+        "reason": "Too many subscriptions that kept getting worse.",
+        "status": "is.using.defs#statusDropped",
+        "includes": [
+          {
+            "name": "Netflix"
+          },
+          {
+            "name": "Disney+"
+          },
+          {
+            "name": "Prime Video"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3v2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Evernote and Notion",
+        "$type": "is.using.item",
+        "reason": "Markdown files I own instead of a proprietary app.",
+        "status": "is.using.defs#statusDropped",
+        "includes": [
+          {
+            "name": "Evernote"
+          },
+          {
+            "name": "Notion"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3w2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Webflow",
+        "$type": "is.using.item",
+        "reason": "Content in files and a static build instead of a hosted builder.",
+        "status": "is.using.defs#statusDropped",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx362f",
+      "value": {
+        "url": "https://arc.net",
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Arc",
+        "$type": "is.using.item",
+        "reason": "Development ended and it isn't open source. I went to Firefox first, then Zen.",
+        "status": "is.using.defs#statusDropped",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx372f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Transistor",
+        "$type": "is.using.item",
+        "reason": "I cancelled this paid podcast hosting subscription because self-hosting is cheaper. There is no vendor between me and my listeners anymore.",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2026-10",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3a2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Cal.com",
+        "$type": "is.using.item",
+        "reason": "The hosted EU service closed on 1 November 2026 and the project went closed source.",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2026-10",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3b2f",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindService",
+        "name": "Adobe Creative Cloud",
+        "$type": "is.using.item",
+        "reason": "No more subscription for creative tools. RAW goes through darktable and RawTherapee, and for video I'm still learning DaVinci Resolve.",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2025",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3c2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindService",
+        "name": "Reclaim.ai",
+        "$type": "is.using.item",
+        "reason": "I wanted a scheduler I control that writes into my own calendar.",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2025",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3d2f",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Mac mini",
+        "$type": "is.using.item",
+        "reason": "One machine for everything, and no macOS lock-in.",
+        "status": "is.using.defs#statusDropped",
+        "usedAs": "daily workstation",
+        "endedAt": "2026-10",
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3e2f",
+      "value": {
+        "url": "https://affinity.studio",
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Affinity",
+        "$type": "is.using.item",
+        "reason": "I'm on CachyOS now and Affinity still doesn't run on Linux.",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2026-10",
+        "replaces": [
+          {
+            "name": "Adobe Creative Cloud"
+          }
+        ],
+        "createdAt": "2026-12-13T09:52:40.528Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    }
+  ],
+  "profile": {
+    "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.profile/self",
+    "value": {
+      "$type": "is.using.profile",
+      "featured": [
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f"
+      ],
+      "createdAt": "2026-12-13T10:06:35.985Z",
+      "defaultSlotOrder": [
+        "Mail service",
+        "Mail client",
+        "Calendar",
+        "Contacts",
+        "Notes",
+        "Handwritten notes",
+        "RSS",
+        "Browser",
+        "Search",
+        "Chat",
+        "Social",
+        "Passwords",
+        "2FA",
+        "Code editor",
+        "Terminal",
+        "Code hosting",
+        "Photo library",
+        "Photo editing",
+        "Music",
+        "Audiobooks",
+        "Video",
+        "Office",
+        "Analytics",
+        "Newsletter",
+        "Local AI",
+        "Hosted AI",
+        "AI coding agent",
+        "OS"
+      ]
+    }
+  }
+}

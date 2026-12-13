@@ -1,0 +1,233 @@
+import { describe, it, expect } from "vitest";
+import snapshot from "../uses.snapshot.json";
+import { overrides } from "../uses-overrides";
+import { deriveDefaultSlots, deriveFeatured, deriveItems } from "../usesDerive";
+import type { UsesSnapshot } from "../usesDerive";
+
+const snap = snapshot as UsesSnapshot;
+const DID = snap.did;
+const uri = (rkey: string, did = DID) => `at://${did}/is.using.item/${rkey}`;
+
+const rec = (rkey: string, value: Record<string, unknown>, did = DID) => ({
+  uri: uri(rkey, did),
+  value: {
+    $type: "is.using.item",
+    status: "is.using.defs#statusUsing",
+    createdAt: "2026-12-13T00:00:00.000Z",
+    ...value,
+  },
+});
+
+const synth = (
+  items: ReturnType<typeof rec>[],
+  profile: UsesSnapshot["profile"] = null,
+): UsesSnapshot => ({ did: DID, items, profile });
+
+const profile = (value: Record<string, unknown>) => ({
+  uri: `at://${DID}/is.using.profile/self`,
+  value: {
+    $type: "is.using.profile",
+    createdAt: "2026-12-13T00:00:00.000Z",
+    ...value,
+  },
+});
+
+describe("uses derivation", () => {
+  it("every override uri exists in the snapshot", () => {
+    const uris = new Set(snap.items.map((i) => i.uri));
+    const missing = Object.keys(overrides).filter((u) => !uris.has(u));
+    expect(missing, "remove these overrides").toEqual([]);
+  });
+
+  it("an item without overrides has no traits, icon or photo", () => {
+    const s = synth([rec("3a", { name: "Plain thing", category: "Home" })]);
+    const [item] = deriveItems(s, {});
+    expect(item).not.toHaveProperty("traits");
+    expect(item).not.toHaveProperty("icon");
+    expect(item).not.toHaveProperty("photo");
+  });
+
+  it("applies overrides by uri", () => {
+    const s = synth([rec("3a", { name: "Thing" })]);
+    const [item] = deriveItems(s, {
+      [uri("3a")]: { traits: ["eu"], icon: "tabler:rss", photo: "x.jpg" },
+    });
+    expect(item.traits).toEqual(["eu"]);
+    expect(item.icon).toBe("tabler:rss");
+    expect(item.photo).toBe("x.jpg");
+  });
+
+  it("a new item sorts last in its category", () => {
+    const items = deriveItems(
+      synth([
+        rec("3a", { name: "Old", category: "Home" }),
+        rec("3b", { name: "Other", category: "Gaming" }),
+        rec("3z", { name: "New", category: "Home" }),
+      ]),
+      {},
+    );
+    const home = items.filter((i) => i.category === "Home").map((i) => i.name);
+    expect(home).toEqual(["Old", "New"]);
+  });
+
+  it("maps tokens to short values", () => {
+    const [item] = deriveItems(
+      synth([
+        rec("3a", {
+          name: "Gone",
+          status: "is.using.defs#statusDropped",
+          droppedReason: "is.using.defs#droppedWornOut",
+          kind: "is.using.defs#kindHardware",
+          area: "is.using.defs#areaTech",
+          contexts: ["is.using.defs#contextProfessional"],
+        }),
+      ]),
+      {},
+    );
+    expect(item).toMatchObject({
+      status: "dropped",
+      droppedReason: "wornOut",
+      kind: "hardware",
+      area: "tech",
+      contexts: ["professional"],
+    });
+  });
+
+  it("record-only fields never reach UsesItem", () => {
+    const [item] = deriveItems(
+      synth([
+        rec("3a", {
+          name: "Thing",
+          includes: [{ name: "P", futureKey: 1 }],
+          replaces: [{ name: "R", futureKey: 2 }],
+          importSource: "is.using.defs#importUsesPage",
+          updatedAt: "2026-12-14T00:00:00.000Z",
+          images: [],
+          details: "x",
+          identifiers: [],
+          excludeFromCounts: true,
+          announcedStatus: "is.using.defs#statusUsing",
+        }),
+      ]),
+      {},
+    );
+    expect(item.includes).toStrictEqual([{ name: "P" }]);
+    expect(item.replaces).toStrictEqual([{ name: "R" }]);
+    for (const k of [
+      "$type",
+      "importSource",
+      "createdAt",
+      "updatedAt",
+      "images",
+      "details",
+      "identifiers",
+      "excludeFromCounts",
+      "announcedStatus",
+    ]) {
+      expect(item, k).not.toHaveProperty(k);
+    }
+  });
+
+  it("an unknown token does not crash", () => {
+    const [item] = deriveItems(
+      synth([rec("3a", { name: "T", kind: "is.using.defs#kindWeird" })]),
+      {},
+    );
+    expect(item.kind).toBe("weird");
+  });
+
+  describe("featured", () => {
+    const items = synth([
+      rec("3a", { name: "A" }),
+      rec("3b", { name: "B" }),
+      rec("3c", { name: "C" }),
+    ]);
+    const ov = {
+      [uri("3a")]: { photo: "a.jpg" },
+      [uri("3b")]: { photo: "b.jpg" },
+    };
+
+    it("follows the profile order", () => {
+      const s = {
+        ...items,
+        profile: profile({ featured: [uri("3b"), uri("3a")] }),
+      };
+      expect(deriveFeatured(s, deriveItems(s, ov))).toEqual(["B", "A"]);
+    });
+
+    it("skips a deleted uri, another repo's uri and an item without photo", () => {
+      const s = {
+        ...items,
+        profile: profile({
+          featured: [
+            uri("3gone"),
+            uri("3a", "did:plc:other"),
+            uri("3c"),
+            uri("3b"),
+            uri("3a"),
+          ],
+        }),
+      };
+      expect(deriveFeatured(s, deriveItems(s, ov))).toEqual(["B", "A"]);
+    });
+
+    it("skips an item that is not current", () => {
+      const s = synth(
+        [
+          rec("3a", { name: "A" }),
+          rec("3d", { name: "D", status: "is.using.defs#statusDropped" }),
+          rec("3b", { name: "B" }),
+        ],
+        profile({ featured: [uri("3d"), uri("3b"), uri("3a")] }),
+      );
+      const o = {
+        [uri("3a")]: { photo: "a.jpg" },
+        [uri("3b")]: { photo: "b.jpg" },
+        [uri("3d")]: { photo: "d.jpg" },
+      };
+      expect(deriveFeatured(s, deriveItems(s, o))).toEqual(["B", "A"]);
+    });
+
+    it("is empty without a profile", () => {
+      expect(deriveFeatured(items, deriveItems(items, ov))).toEqual([]);
+    });
+  });
+
+  describe("default slots", () => {
+    const s = synth([
+      rec("3a", { name: "A", defaultFor: ["Notes"] }),
+      rec("3b", {
+        name: "B",
+        includes: [
+          { name: "B1", defaultFor: ["Mail"] },
+          { name: "B2", defaultFor: ["Notes"] },
+        ],
+      }),
+      rec("3c", { name: "C", defaultFor: ["Browser"] }),
+    ]);
+
+    it("without a profile follow first-seen order per item", () => {
+      expect(deriveDefaultSlots(s, deriveItems(s, {}))).toEqual([
+        "Notes",
+        "Mail",
+        "Browser",
+      ]);
+    });
+
+    it("without a profile append plain-default slots not seen yet", () => {
+      expect(
+        deriveDefaultSlots(s, deriveItems(s, {}), ["browser", "Search"]),
+      ).toEqual(["Notes", "Mail", "Browser", "Search"]);
+    });
+
+    it("with a profile use defaultSlotOrder", () => {
+      const withProfile = {
+        ...s,
+        profile: profile({ defaultSlotOrder: ["Mail", "Notes"] }),
+      };
+      expect(
+        deriveDefaultSlots(withProfile, deriveItems(withProfile, {})),
+      ).toEqual(["Mail", "Notes"]);
+    });
+  });
+});
