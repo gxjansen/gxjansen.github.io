@@ -8,16 +8,16 @@
  * uses-content.ts. Enum-like fields hold short values; the records hold the
  * full tokens.
  */
-import snapshot from "./uses.snapshot.json";
-import { overrides } from "./uses-overrides";
-import { plainDefaults } from "./uses-content";
-import type { UsesPrinciple } from "./uses-content";
+import snapshot from "./uses.snapshot.json" with { type: "json" };
+import { overrides } from "./uses-overrides.ts";
+import { plainDefaults } from "./uses-content.ts";
+import type { UsesPrinciple } from "./uses-content.ts";
 import {
   deriveDefaultSlots,
   deriveFeatured,
   deriveItems,
   type UsesSnapshot,
-} from "./usesDerive";
+} from "./usesDerive.ts";
 
 export {
   principles,
@@ -26,7 +26,7 @@ export {
   plainDefaults,
   updated,
   lastReviewed,
-} from "./uses-content";
+} from "./uses-content.ts";
 export type { UsesPrinciple };
 
 export type UsesKind = "software" | "hardware" | "service";
@@ -139,6 +139,7 @@ export const plannedItems = items.filter((i) => i.status === "planned");
 export const defaultSlots: string[] = deriveDefaultSlots(
   snapshot as UsesSnapshot,
   items,
+  plainDefaults.map((p) => p.slot),
 );
 
 export interface UsesDefault {

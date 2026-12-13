@@ -13,6 +13,11 @@
  * - `url` is a public homepage or repository. Never a self-hosted instance,
  *   hostname or IP. No versions, network layout or home-security details.
  *
+ * The usesDefaults tests act as gates on PDS edits: dropping an item that
+ * still has `defaultFor`, or adding a slot missing from the profile's
+ * `defaultSlotOrder`, fails CI on the snapshot PR. Fix the record or the
+ * profile in pdsls.
+ *
  * - `traits`: filter tags (eu, openSource, selfHosted), in display order.
  * - `photo`: file name in src/assets/images/uses/. Own photos, with metadata
  *   stripped and nothing personal in frame. A vendor image only where Guido

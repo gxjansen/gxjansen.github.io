@@ -98,6 +98,8 @@ describe("uses derivation", () => {
       synth([
         rec("3a", {
           name: "Thing",
+          includes: [{ name: "P", futureKey: 1 }],
+          replaces: [{ name: "R", futureKey: 2 }],
           importSource: "is.using.defs#importUsesPage",
           updatedAt: "2026-12-14T00:00:00.000Z",
           images: [],
@@ -109,6 +111,8 @@ describe("uses derivation", () => {
       ]),
       {},
     );
+    expect(item.includes).toStrictEqual([{ name: "P" }]);
+    expect(item.replaces).toStrictEqual([{ name: "R" }]);
     for (const k of [
       "$type",
       "importSource",
@@ -122,6 +126,14 @@ describe("uses derivation", () => {
     ]) {
       expect(item, k).not.toHaveProperty(k);
     }
+  });
+
+  it("an unknown token does not crash", () => {
+    const [item] = deriveItems(
+      synth([rec("3a", { name: "T", kind: "is.using.defs#kindWeird" })]),
+      {},
+    );
+    expect(item.kind).toBe("weird");
   });
 
   describe("featured", () => {
@@ -159,6 +171,23 @@ describe("uses derivation", () => {
       expect(deriveFeatured(s, deriveItems(s, ov))).toEqual(["B", "A"]);
     });
 
+    it("skips an item that is not current", () => {
+      const s = synth(
+        [
+          rec("3a", { name: "A" }),
+          rec("3d", { name: "D", status: "is.using.defs#statusDropped" }),
+          rec("3b", { name: "B" }),
+        ],
+        profile({ featured: [uri("3d"), uri("3b"), uri("3a")] }),
+      );
+      const o = {
+        [uri("3a")]: { photo: "a.jpg" },
+        [uri("3b")]: { photo: "b.jpg" },
+        [uri("3d")]: { photo: "d.jpg" },
+      };
+      expect(deriveFeatured(s, deriveItems(s, o))).toEqual(["B", "A"]);
+    });
+
     it("is empty without a profile", () => {
       expect(deriveFeatured(items, deriveItems(items, ov))).toEqual([]);
     });
@@ -177,12 +206,18 @@ describe("uses derivation", () => {
       rec("3c", { name: "C", defaultFor: ["Browser"] }),
     ]);
 
-    it("without a profile follow first-seen defaultFor order", () => {
+    it("without a profile follow first-seen order per item", () => {
       expect(deriveDefaultSlots(s, deriveItems(s, {}))).toEqual([
         "Notes",
-        "Browser",
         "Mail",
+        "Browser",
       ]);
+    });
+
+    it("without a profile append plain-default slots not seen yet", () => {
+      expect(
+        deriveDefaultSlots(s, deriveItems(s, {}), ["browser", "Search"]),
+      ).toEqual(["Notes", "Mail", "Browser", "Search"]);
     });
 
     it("with a profile use defaultSlotOrder", () => {
