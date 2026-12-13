@@ -1,456 +1,454 @@
 {
-  "asOf": "2026-12-12",
-  "totalPlays": 33574,
+  "asOf": "2026-12-13",
+  "totalPlays": 33626,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-12T13:58:43.000Z",
+  "lastPlay": "2026-12-13T19:13:09.000Z",
   "recent": [
     {
-      "track": "Elevate",
+      "track": "Dansen Op De Vulkaan",
       "artists": [
-        "Emil Rottmayer"
+        "De Dijk"
       ],
-      "album": "1 A.M Chill Session",
-      "releaseMbId": "3a151420-8a08-4d3e-abe7-921448add9fc",
-      "playedAt": "2026-12-12T13:58:43.000Z"
+      "album": "Wakker In Een Vreemde Wereld",
+      "releaseMbId": "93127258-a302-449b-9227-e411c15a3971",
+      "playedAt": "2026-12-13T19:13:09.000Z"
     },
     {
-      "track": "Thank You (Not So Bad)",
+      "track": "Ze huilt maar ze lacht",
       "artists": [
-        "Dimitri Vegas & Like Mike, Tiësto, Dido & W&W"
+        "Maan"
       ],
-      "album": "The Annual 2025",
-      "releaseMbId": "98a87340-583a-4ff5-9481-f04600fc3ab6",
-      "playedAt": "2026-12-12T13:54:53.000Z"
+      "album": "538: Hitzone: Best of 2020",
+      "releaseMbId": "0d35bbca-fe7c-48aa-b89e-8cc05feea63f",
+      "playedAt": "2026-12-13T19:08:34.000Z"
     },
     {
-      "track": "Pink Pony Club",
+      "track": "Harder Dan Ik Hebben Kan",
       "artists": [
-        "Chappell Roan"
+        "BLØF"
       ],
-      "album": "The Rise and Fall of a Midwest Princess",
-      "playedAt": "2026-12-12T13:52:33.000Z"
+      "album": "Boven",
+      "releaseMbId": "a65bb332-d3e9-46b5-b210-2b244662c0a7",
+      "playedAt": "2026-12-13T19:05:34.000Z"
     },
     {
-      "track": "Baianá",
+      "track": "Hilversum iii",
       "artists": [
-        "Bakermat"
+        "Herman van Veen"
       ],
-      "album": "NRJ Beach Party 2020",
-      "releaseMbId": "20017dd5-d857-4975-8302-519e8df8fd79",
-      "playedAt": "2026-12-12T13:48:14.000Z"
+      "album": "In Vogelvlucht",
+      "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
+      "playedAt": "2026-12-13T19:01:17.000Z"
     },
     {
-      "track": "Papaoutai",
+      "track": "Het Is Een Nacht... (Levensecht)",
       "artists": [
-        "Stromae"
+        "Guus Meeuwis"
       ],
-      "album": "Belpop 100, volume 2: Radio 1",
-      "releaseMbId": "f5a5af29-d108-4c4f-80f6-c8c050cd2aba",
-      "playedAt": "2026-12-12T13:45:14.000Z"
+      "album": "Verbazing",
+      "playedAt": "2026-12-13T18:57:20.000Z"
     },
     {
-      "track": "Please Please Please",
+      "track": "Stiekem Gedanst",
       "artists": [
-        "Fin Argus with Sabrina Carpenter"
+        "Toontje Lager"
       ],
-      "album": "Please Please Please",
-      "playedAt": "2026-12-12T13:41:15.000Z"
+      "album": "De Jonge Jaren van Toontje Lager - 50 Jaar Nederpop",
+      "releaseMbId": "12c81267-c318-4993-8f66-50ac502bd032",
+      "playedAt": "2026-12-13T18:53:33.000Z"
     },
     {
-      "track": "Espresso",
+      "track": "Blijven Slapen",
       "artists": [
-        "Fin Argus with Sabrina Carpenter"
+        "Snelle"
       ],
-      "album": "So Fresh: Best of 2024",
-      "releaseMbId": "b2a1500d-4cb1-40cf-aef5-bc8bc3a79f73",
-      "playedAt": "2026-12-12T13:38:15.000Z"
+      "album": "Blijven Slapen",
+      "releaseMbId": "957b3191-f590-443a-895a-6e09aa857297",
+      "playedAt": "2026-12-13T18:49:59.000Z"
     },
     {
-      "track": "Ghostbusters",
+      "track": "Suzanne",
       "artists": [
-        "Ray Parker Jr."
+        "VOF de Kunst"
       ],
-      "album": "80 Totally 80s Hits",
-      "releaseMbId": "9d4e9ddc-cd5b-4a71-8271-2b047304bf49",
-      "playedAt": "2026-12-12T13:35:14.000Z"
+      "album": "Monsterhits",
+      "releaseMbId": "ff8520f1-7426-4ab9-9cd0-0e595d7cb830",
+      "playedAt": "2026-12-13T18:46:56.000Z"
     },
     {
-      "track": "Mama Laudaaa (Après Ski Edition)",
+      "track": "Opzij",
       "artists": [
-        "Almklausi"
+        "Herman van Veen"
       ],
-      "album": "Mama Laudaaa",
-      "releaseMbId": "9896d864-4073-4940-a412-02ed82f0b742",
-      "playedAt": "2026-12-12T13:27:53.000Z"
+      "album": "In Vogelvlucht",
+      "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
+      "playedAt": "2026-12-13T18:37:00.000Z"
     },
     {
-      "track": "Hollereer",
+      "track": "Kronenburg Park",
+      "artists": [
+        "Frank Boeijen Groep"
+      ],
+      "album": "Foto Van Een Mooie Dag",
+      "playedAt": "2026-12-13T18:33:45.000Z"
+    },
+    {
+      "track": "Noodgeval",
+      "artists": [
+        "Goldband"
+      ],
+      "album": "Hitzone: Best of 2022",
+      "releaseMbId": "df011b19-8f58-4e5f-80ed-d10c50622744",
+      "playedAt": "2026-12-13T18:30:25.000Z"
+    },
+    {
+      "track": "Als Ze Er Niet Is",
+      "artists": [
+        "De Dijk"
+      ],
+      "album": "Het Beste Van",
+      "releaseMbId": "36428c0d-9815-4efc-b0f9-a0d20e3d05ff",
+      "playedAt": "2026-12-13T18:26:55.000Z"
+    },
+    {
+      "track": "Liefs Uit Londen",
+      "artists": [
+        "BLØF"
+      ],
+      "album": "Helder (Live)",
+      "releaseMbId": "7441b634-12e6-4f2f-a772-dfda9bbba75a",
+      "playedAt": "2026-12-13T18:23:26.000Z"
+    },
+    {
+      "track": "Toveren",
+      "artists": [
+        "Herman van Veen"
+      ],
+      "album": "In Vogelvlucht",
+      "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
+      "playedAt": "2026-12-13T18:19:23.000Z"
+    },
+    {
+      "track": "Sterrenstof",
       "artists": [
         "De Jeugd Van Tegenwoordig"
       ],
-      "album": "Kids",
-      "playedAt": "2026-12-12T13:19:46.000Z"
+      "album": "De Lachende Derde",
+      "releaseMbId": "710c4fee-7c0d-489a-851b-877e74d2ac90",
+      "playedAt": "2026-12-13T18:15:18.000Z"
     },
     {
-      "track": "Roodkapje 2.0",
+      "track": "Rosanna",
       "artists": [
-        "Pater Moeskroen"
+        "Toto"
       ],
-      "album": "Kids",
-      "playedAt": "2026-12-12T13:15:46.000Z"
+      "album": "All In: 1978–2018",
+      "releaseMbId": "f6ccfd1b-15b1-4621-9eca-11899b6f45d5",
+      "playedAt": "2026-12-13T18:03:29.000Z"
     },
     {
-      "track": "Steve's Lava Chicken (Extended Version)",
+      "track": "Baby, Come to Me",
       "artists": [
-        "Jack Black"
+        "Patti Austin & James Ingram"
       ],
-      "album": "Kids",
-      "playedAt": "2026-12-12T13:12:24.000Z"
+      "album": "From Q, With Love",
+      "releaseMbId": "98180194-6c31-4659-a836-23b5ec49b203",
+      "playedAt": "2026-12-13T17:57:46.000Z"
     },
     {
-      "track": "Sonnentanz",
+      "track": "Down Under",
       "artists": [
-        "Klangkarussell",
-        "Will Heard"
+        "Men At Work"
       ],
-      "album": "Hed Kandi Anthems",
-      "releaseMbId": "85739936-fe42-4f01-83ce-b27c01b5301a",
-      "playedAt": "2026-12-12T13:06:33.000Z"
+      "album": "No.1 80s Billboard Hits",
+      "releaseMbId": "373d1dfd-db58-4952-b8c7-599a520aae2d",
+      "playedAt": "2026-12-13T17:54:06.000Z"
     },
     {
-      "track": "Speed Demon",
+      "track": "Truly",
+      "artists": [
+        "Lionel Richie"
+      ],
+      "album": "With Love From PolyGram: 50th Anniversary",
+      "releaseMbId": "6fadd0c0-9167-4d32-b009-63b587bb8585",
+      "playedAt": "2026-12-13T17:50:36.000Z"
+    },
+    {
+      "track": "Come On Eileen",
+      "artists": [
+        "Kevin Rowland & Dexys Midnight Runners"
+      ],
+      "album": "Too Rye Ay",
+      "playedAt": "2026-12-13T17:47:15.000Z"
+    },
+    {
+      "track": "Heartbreaker",
+      "artists": [
+        "Dionne Warwick"
+      ],
+      "album": "The #1 80s Love Album",
+      "releaseMbId": "b4da24fe-fe80-48e0-b0ab-4777215cbe90",
+      "playedAt": "2026-12-13T17:42:29.000Z"
+    },
+    {
+      "track": "Do You Really Want to Hurt Me",
+      "artists": [
+        "Culture Club"
+      ],
+      "album": "20 Ans RTL2 le Son Pop-Rock",
+      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+      "playedAt": "2026-12-13T17:38:13.000Z"
+    },
+    {
+      "track": "Hard to Say I’m Sorry / Get Away",
+      "artists": [
+        "Chicago"
+      ],
+      "album": "Now More Than Ever: The History of Chicago",
+      "releaseMbId": "87a0c3c5-9fe1-48ef-8dab-8ad827ba85d7",
+      "playedAt": "2026-12-13T17:33:43.000Z"
+    },
+    {
+      "track": "Every Breath You Take",
+      "artists": [
+        "The Police"
+      ],
+      "album": "The Best Power Ballad Album in the World…Ever!",
+      "releaseMbId": "ea5c0e11-018c-491f-86f5-438252080475",
+      "playedAt": "2026-12-13T17:28:43.000Z"
+    },
+    {
+      "track": "Gloria",
+      "artists": [
+        "Laura Branigan"
+      ],
+      "album": "Molly’s Women of Rock & Pop",
+      "releaseMbId": "53d7c349-9cd3-4668-815f-831c7c9220f1",
+      "playedAt": "2026-12-13T17:24:30.000Z"
+    },
+    {
+      "track": "Steppin’ Out",
+      "artists": [
+        "Joe Jackson"
+      ],
+      "album": "RTL2 20 ans et plus",
+      "releaseMbId": "512d34cc-edd3-4cc3-840e-23523936f247",
+      "playedAt": "2026-12-13T17:19:35.000Z"
+    },
+    {
+      "track": "Up Where We Belong",
+      "artists": [
+        "Joe Cocker & Jennifer Warnes"
+      ],
+      "album": "The #1 80s Love Album",
+      "releaseMbId": "b4da24fe-fe80-48e0-b0ab-4777215cbe90",
+      "playedAt": "2026-12-13T17:15:10.000Z"
+    },
+    {
+      "track": "Hungry Like the Wolf",
+      "artists": [
+        "Duran Duran"
+      ],
+      "album": "Driving Songs: The Collection",
+      "releaseMbId": "2ae68087-2a87-4baa-a3e0-d8a45ee3dac2",
+      "playedAt": "2026-12-13T17:11:06.000Z"
+    },
+    {
+      "track": "Africa",
+      "artists": [
+        "Toto"
+      ],
+      "album": "20 Ans RTL2 le Son Pop-Rock",
+      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+      "playedAt": "2026-12-13T17:07:36.000Z"
+    },
+    {
+      "track": "I've Never Been to Me",
+      "artists": [
+        "Charlene"
+      ],
+      "album": "Hard to Find 45s on CD, Volume 18: 70s Essentials",
+      "releaseMbId": "5eb13c9e-d613-45ae-9566-e80a394016fe",
+      "playedAt": "2026-12-13T17:02:41.000Z"
+    },
+    {
+      "track": "Ebony & Ivory",
+      "artists": [
+        "Paul McCartney"
+      ],
+      "album": "Pop Music: The Modern Era 1976–1999",
+      "releaseMbId": "23998aa7-63d3-4494-b224-8aa0f6dbebc4",
+      "playedAt": "2026-12-13T16:58:50.000Z"
+    },
+    {
+      "track": "Maneater",
+      "artists": [
+        "Hall & Oates"
+      ],
+      "album": "Best of Daryl Hall & John Oates",
+      "playedAt": "2026-12-13T16:55:08.000Z"
+    },
+    {
+      "track": "Tell Her About It",
+      "artists": [
+        "Billy Joel"
+      ],
+      "album": "Japanese Singles Collection: Greatest Hits",
+      "releaseMbId": "4eb65b0a-bc81-4d2d-a4f0-fa08b194055b",
+      "playedAt": "2026-12-13T15:24:05.000Z"
+    },
+    {
+      "track": "(Keep Feeling) Fascination (extended version)",
+      "artists": [
+        "The Human League"
+      ],
+      "album": "A Very British Synthesizer Group",
+      "releaseMbId": "8e6b9313-3bd2-40a2-a804-57fa3f890fdb",
+      "playedAt": "2026-12-13T15:20:08.000Z"
+    },
+    {
+      "track": "Joanna",
+      "artists": [
+        "Kool & the Gang"
+      ],
+      "album": "Top of the Pops '84",
+      "releaseMbId": "79282a93-0014-4bc2-abdc-2153f78b6597",
+      "playedAt": "2026-12-13T15:15:10.000Z"
+    },
+    {
+      "track": "Owner of a Lonely Heart",
+      "artists": [
+        "Deyyess"
+      ],
+      "album": "Awesome Rock",
+      "releaseMbId": "cd0eb923-089c-407a-85dc-26f818b5bfd0",
+      "playedAt": "2026-12-13T15:10:53.000Z"
+    },
+    {
+      "track": "Say Say Say",
+      "artists": [
+        "Michael Jackson & Paul McCartney"
+      ],
+      "album": "Pipes of Peace",
+      "releaseMbId": "dba0ce89-a762-448b-9549-090ed8e5fd54",
+      "playedAt": "2026-12-13T15:06:27.000Z"
+    },
+    {
+      "track": "Let’s Dance",
+      "artists": [
+        "David Bowie"
+      ],
+      "album": "Let’s Dance",
+      "releaseMbId": "baef4b2e-01d0-4dec-ad1d-b9b26d85a7e1",
+      "playedAt": "2026-12-13T15:02:26.000Z"
+    },
+    {
+      "track": "Too Shy",
+      "artists": [
+        "Kajagoogoo"
+      ],
+      "album": "Smash Hits: No. 1s",
+      "releaseMbId": "e4d579b3-b987-4fcb-9253-68731c12cdea",
+      "playedAt": "2026-12-13T14:54:55.000Z"
+    },
+    {
+      "track": "Billie Jean",
       "artists": [
         "Michael Jackson"
       ],
-      "album": "The Indispensable Collection",
-      "releaseMbId": "c06e8a09-879a-4015-9b6d-66a3fde9c3f4",
-      "playedAt": "2026-12-12T13:00:31.000Z"
+      "album": "NOW 100 Hits: Party",
+      "releaseMbId": "43f0b2e2-7900-4ef1-b06e-8afc97b5226f",
+      "playedAt": "2026-12-13T14:51:10.000Z"
     },
     {
-      "track": "Kings in Exile",
+      "track": "Is There Something I Should Know (2010 remastered version)",
       "artists": [
-        "Fritz Kalkbrenner"
+        "Duran Duran"
       ],
-      "album": "Here Today Gone Tomorrow",
-      "releaseMbId": "28a176eb-93a7-4f3b-8305-9b7608373c3a",
-      "playedAt": "2026-12-12T12:56:31.000Z"
-    },
-    {
-      "track": "The Veldt",
-      "artists": [
-        "deadmau5"
-      ],
-      "album": "5 years of mau5",
-      "releaseMbId": "452988bf-7e93-42db-a622-67c912fff56f",
-      "playedAt": "2026-12-12T12:50:23.000Z"
-    },
-    {
-      "track": "Zuckerwatte",
-      "artists": [
-        "Oliver Koletzki",
-        "Juli Holz"
-      ],
-      "album": "Großstadtmärchen",
-      "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
-      "playedAt": "2026-12-12T12:41:54.000Z"
-    },
-    {
-      "track": "What Might I Do (club mix)",
-      "artists": [
-        "Ben Pearce"
-      ],
-      "album": "Chilled House Session 2013",
-      "releaseMbId": "ba924826-8b56-4b74-8c60-866f32d4b082",
-      "playedAt": "2026-12-12T12:36:13.000Z"
-    },
-    {
-      "track": "This Is the Beginning",
-      "artists": [
-        "BOY"
-      ],
-      "album": "Mutual Friends",
-      "releaseMbId": "5f874bbf-0d37-431e-8407-832271df2933",
-      "playedAt": "2026-12-12T12:29:43.000Z"
-    },
-    {
-      "track": "Kelly Watch the Stars",
-      "artists": [
-        "Air"
-      ],
-      "album": "Moon Safari",
-      "releaseMbId": "badb712e-ab89-49a9-a690-de746d555c8f",
-      "playedAt": "2026-12-12T12:26:14.000Z"
-    },
-    {
-      "track": "Greenback Boogie",
-      "artists": [
-        "Ima Robot"
-      ],
-      "album": "Greenback Boogie - Single",
-      "releaseMbId": "d30adeaa-5ef0-4a51-bf00-5cb96da0440f",
-      "playedAt": "2026-12-12T12:22:28.000Z"
-    },
-    {
-      "track": "Hypnotized",
-      "artists": [
-        "Oliver Koletzki",
-        "Fran"
-      ],
-      "album": "Großstadtmärchen",
-      "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
-      "playedAt": "2026-12-12T12:17:19.000Z"
-    },
-    {
-      "track": "Sure I Can (Dyno remix)",
-      "artists": [
-        "Oliver Koletzki"
-      ],
-      "album": "Mayday 2010: You Make My Day",
-      "releaseMbId": "6451a690-4f4b-4ddb-80f4-5d6255bc88b3",
-      "playedAt": "2026-12-12T12:11:50.000Z"
-    },
-    {
-      "track": "Raise Your Weapon (Madeon remix)",
-      "artists": [
-        "deadmau5"
-      ],
-      "album": "5 years of mau5",
-      "releaseMbId": "452988bf-7e93-42db-a622-67c912fff56f",
-      "playedAt": "2026-12-12T12:04:34.000Z"
-    },
-    {
-      "track": "This Is Leisure",
-      "artists": [
-        "Oliver Koletzki",
-        "Mieze Katz"
-      ],
-      "album": "Großstadtmärchen",
-      "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
-      "playedAt": "2026-12-12T12:00:17.000Z"
-    },
-    {
-      "track": "Wes",
-      "artists": [
-        "Fritz Kalkbrenner"
-      ],
-      "album": "BerMuDa 2012 presents City Sound Berlin",
-      "releaseMbId": "b1b73e0d-2d22-41e3-8a95-fa9651c5c768",
-      "playedAt": "2026-12-12T11:56:22.000Z"
-    },
-    {
-      "track": "Zomer (DM Exclusive mix)",
-      "artists": [
-        "Bakermat"
-      ],
-      "album": "Vandaag",
-      "releaseMbId": "49576ac7-c046-4a7e-95f3-b95a8c059362",
-      "playedAt": "2026-12-12T11:49:01.000Z"
-    },
-    {
-      "track": "Headshaped Box",
-      "artists": [
-        "Oliver Koletzki",
-        "Kate Mosh"
-      ],
-      "album": "Großstadtmärchen",
-      "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
-      "playedAt": "2026-12-12T11:42:14.000Z"
-    },
-    {
-      "track": "So Good to Me (extended mix)",
-      "artists": [
-        "Chris Malinchak"
-      ],
-      "album": "So Good to Me",
-      "releaseMbId": "508abce9-f18f-4aa3-aed8-8cba4487dcbb",
-      "playedAt": "2026-12-12T11:37:51.000Z"
-    },
-    {
-      "track": "The Legend of Zelda (Original Mix)",
-      "artists": [
-        "Zedd, AI"
-      ],
-      "album": "House Beats Made in Germany, Vol. 2",
-      "releaseMbId": "8b0c5552-7efc-499d-948a-e4c6560c3233",
-      "playedAt": "2026-12-12T11:32:51.000Z"
-    },
-    {
-      "track": "Since You Are Gone (Daso Remix)",
-      "artists": [
-        "Oliver Koletzki"
-      ],
-      "album": "Koletzki Remixed 01",
-      "releaseMbId": "c2201730-f9cc-4b90-8e49-f0ebf5cf3a82",
-      "playedAt": "2026-12-12T11:26:34.000Z"
-    },
-    {
-      "track": "In het donker",
-      "artists": [
-        "Kadanz"
-      ],
-      "album": "De 100 beste Nederpop hits",
-      "releaseMbId": "db845cbe-41ea-4d59-9be3-7cb71ce42eb4",
-      "playedAt": "2026-12-12T11:18:35.000Z"
-    },
-    {
-      "track": "The Girl and the Robot",
-      "artists": [
-        "Röyksopp"
-      ],
-      "album": "Nordic Lights",
-      "releaseMbId": "ccce7c2c-1d11-442d-94d9-78f296292de1",
-      "playedAt": "2026-12-12T11:15:14.000Z"
-    },
-    {
-      "track": "Weil es Liebe ist",
-      "artists": [
-        "2raumwohnung"
-      ],
-      "album": "Chill Your Mind: Songs für die entspanntesten Momente: freundin MusicLounge",
-      "releaseMbId": "67d3aa49-f1fe-409f-a408-3d379bd4c6d2",
-      "playedAt": "2026-12-12T11:10:45.000Z"
-    },
-    {
-      "track": "Warschauer Straße",
-      "artists": [
-        "Oliver Koletzki"
-      ],
-      "album": "Großstadtmärchen",
-      "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
-      "playedAt": "2026-12-12T11:05:46.000Z"
-    },
-    {
-      "track": "Strobe (full length version)",
-      "artists": [
-        "deadmau5"
-      ],
-      "album": "Strobe",
-      "releaseMbId": "9fd46b90-f0d7-4e96-805e-b9e3c8261581",
-      "playedAt": "2026-12-12T10:59:42.000Z"
-    },
-    {
-      "track": "Short Skirt, Long Jacket (live)",
-      "artists": [
-        "CAKE"
-      ],
-      "album": "B-Sides and Rarities",
-      "releaseMbId": "b9f421ab-8483-4717-995c-f2ee06a9a5ab",
-      "playedAt": "2026-12-12T10:49:11.000Z"
-    },
-    {
-      "track": "Happy Up Here",
-      "artists": [
-        "Röyksopp"
-      ],
-      "album": "Junior",
-      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
-      "playedAt": "2026-12-12T10:45:55.000Z"
-    },
-    {
-      "track": "Epic (Garmiani Remix) (Mixed)",
-      "artists": [
-        "Sandro Silva, Quintino"
-      ],
-      "album": "Starred 2013",
-      "playedAt": "2026-12-12T10:43:12.000Z"
-    },
-    {
-      "track": "Fall Down",
-      "artists": [
-        "will.i.am",
-        "Miley Cyrus"
-      ],
-      "album": "#willpower",
-      "releaseMbId": "51c4d509-4fb8-4e63-8ec2-6e9374185c07",
-      "playedAt": "2026-12-12T10:40:17.000Z"
-    },
-    {
-      "track": "Kleines Zwischenspiel",
-      "artists": [
-        "Oliver Koletzki"
-      ],
-      "album": "Großstadtmärchen",
-      "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
-      "playedAt": "2026-12-12T10:35:17.000Z"
-    },
-    {
-      "track": "Midnight City",
-      "artists": [
-        "M83"
-      ],
-      "album": "NOW That’s What I Call Halloween",
-      "releaseMbId": "6614e118-dd00-4d0f-829c-67776afb7432",
-      "playedAt": "2026-12-12T10:31:56.000Z"
-    },
-    {
-      "track": "Gospel Train",
-      "artists": [
-        "[anonymous]"
-      ],
-      "album": "The Jessye Norman Collection",
-      "releaseMbId": "1c163296-f8cd-45fc-af93-13e3766a55e5",
-      "playedAt": "2026-12-12T10:25:59.000Z"
-    },
-    {
-      "track": "If I Can Dream",
-      "artists": [
-        "Elvis Presley"
-      ],
-      "album": "ELVIS (Original Motion Picture Soundtrack)",
-      "playedAt": "2026-12-11T22:44:49.000Z"
-    },
-    {
-      "track": "Never Gonna Give You Up",
-      "artists": [
-        "Rick Astley"
-      ],
-      "album": "Whenever You Need Somebody",
-      "releaseMbId": "16147b23-cced-477a-95ff-4ce9876a3812",
-      "playedAt": "2026-12-11T22:41:35.000Z"
-    },
-    {
-      "track": "Black Betty",
-      "artists": [
-        "Ram Jam"
-      ],
-      "album": "Ram Jam",
-      "releaseMbId": "c0963700-d054-4372-9a87-bfbe766d4f36",
-      "playedAt": "2026-12-11T22:38:04.000Z"
-    },
-    {
-      "track": "Gaia",
-      "artists": [
-        "Valensia"
-      ],
-      "album": "Gaia",
-      "playedAt": "2026-12-11T22:35:40.000Z"
+      "album": "Smash Hits 80s Annual",
+      "releaseMbId": "24378a02-35eb-4557-9460-7c91b6998e70",
+      "playedAt": "2026-12-13T14:46:16.000Z"
     },
     {
       "track": "Break My Stride",
       "artists": [
         "Matthew Wilder"
       ],
-      "album": "I Don't Speak The Language",
-      "releaseMbId": "712b344c-fa87-4241-bb92-cbe9728805f9",
-      "playedAt": "2026-12-11T22:29:34.000Z"
+      "album": "100 Hits: Summer",
+      "releaseMbId": "fa0e744b-efae-442f-9b71-49997e1c6a03",
+      "playedAt": "2026-12-13T14:42:02.000Z"
     },
     {
-      "track": "She",
+      "track": "Sweet Dreams (Are Made of This)",
       "artists": [
-        "Elvis Costello"
+        "Eurythmics"
       ],
-      "album": "In Motion Pictures",
-      "releaseMbId": "f1413b54-a864-465b-a56f-811410dc8b3e",
-      "playedAt": "2026-12-11T22:26:25.000Z"
+      "album": "No.1 80s Billboard Hits",
+      "releaseMbId": "373d1dfd-db58-4952-b8c7-599a520aae2d",
+      "playedAt": "2026-12-13T14:38:55.000Z"
     },
     {
-      "track": "Another Love",
+      "track": "Electric Avenue",
       "artists": [
-        "Tom Odell"
+        "Eddy Grant"
       ],
-      "album": "Long Way Down (Deluxe)",
-      "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
-      "playedAt": "2026-12-11T22:23:18.000Z"
+      "album": "The Ultimate 80’s Collection: Top of the 80’s",
+      "releaseMbId": "cd321ed6-4ab8-443b-803d-44ea7207d3e2",
+      "playedAt": "2026-12-13T14:35:24.000Z"
+    },
+    {
+      "track": "True",
+      "artists": [
+        "Spandau Ballet"
+      ],
+      "album": "Hitarchief Top 2000, Volume 7",
+      "releaseMbId": "5d395db3-46c1-42e9-9871-b10f2a31bf9a",
+      "playedAt": "2026-12-13T14:32:06.000Z"
+    },
+    {
+      "track": "Time After Time",
+      "artists": [
+        "Cyndi Lauper"
+      ],
+      "album": "100 Hits: Sunday Morning Songs",
+      "releaseMbId": "ef7bbed0-d5d8-41c0-8dbd-ab57137c4b54",
+      "playedAt": "2026-12-13T14:26:37.000Z"
+    },
+    {
+      "track": "Karma Chameleon",
+      "artists": [
+        "Culture Club"
+      ],
+      "album": "No.1 80s Billboard Hits",
+      "releaseMbId": "373d1dfd-db58-4952-b8c7-599a520aae2d",
+      "playedAt": "2026-12-13T14:22:38.000Z"
+    },
+    {
+      "track": "All Night Long (All Night)",
+      "artists": [
+        "Lionel Richie"
+      ],
+      "album": "Top 2000, Volume 10",
+      "releaseMbId": "c3649991-9235-43e1-b4b5-43d68b1f91ea",
+      "playedAt": "2026-12-13T14:18:25.000Z"
+    },
+    {
+      "track": "Total Eclipse of the Heart",
+      "artists": [
+        "Bonnie Tyler"
+      ],
+      "album": "80 Totally 80s Hits",
+      "releaseMbId": "9d4e9ddc-cd5b-4a71-8271-2b047304bf49",
+      "playedAt": "2026-12-13T14:14:05.000Z"
+    },
+    {
+      "track": "Girls Just Want to Have Fun",
+      "artists": [
+        "Cyndi Lauper"
+      ],
+      "album": "20 Ans RTL2 le Son Pop-Rock",
+      "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+      "playedAt": "2026-12-13T14:09:39.000Z"
     }
   ],
   "years": [
@@ -504,12 +502,12 @@
     },
     {
       "year": 2026,
-      "count": 457
+      "count": 509
     }
   ],
   "periods": {
     "all": {
-      "plays": 33574,
+      "plays": 33626,
       "artists": [
         {
           "name": "deadmau5",
@@ -908,7 +906,7 @@
       ]
     },
     "last7": {
-      "plays": 248,
+      "plays": 296,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -927,6 +925,10 @@
           "plays": 5
         },
         {
+          "name": "De Dijk",
+          "plays": 4
+        },
+        {
           "name": "Kelly Clarkson",
           "plays": 4
         },
@@ -939,15 +941,15 @@
           "plays": 4
         },
         {
-          "name": "The Beach Boys",
-          "plays": 4
-        },
-        {
           "name": "a‐ha",
           "plays": 3
         },
         {
           "name": "Ariana Grande",
+          "plays": 3
+        },
+        {
+          "name": "BLØF",
           "plays": 3
         },
         {
@@ -960,6 +962,18 @@
         },
         {
           "name": "Ed Sheeran",
+          "plays": 3
+        },
+        {
+          "name": "Herman van Veen",
+          "plays": 3
+        },
+        {
+          "name": "Matthew Wilder",
+          "plays": 3
+        },
+        {
+          "name": "Michael Jackson",
           "plays": 3
         },
         {
@@ -979,35 +993,19 @@
           "plays": 2
         },
         {
+          "name": "Billy Joel",
+          "plays": 2
+        },
+        {
           "name": "Cardi B",
           "plays": 2
         },
         {
-          "name": "De Dijk",
+          "name": "Culture Club",
           "plays": 2
         },
         {
-          "name": "Diplo",
-          "plays": 2
-        },
-        {
-          "name": "Elvis Costello",
-          "plays": 2
-        },
-        {
-          "name": "Elvis Presley",
-          "plays": 2
-        },
-        {
-          "name": "Fin Argus with Sabrina Carpenter",
-          "plays": 2
-        },
-        {
-          "name": "Fritz Kalkbrenner",
-          "plays": 2
-        },
-        {
-          "name": "Gwen Stefani",
+          "name": "Cyndi Lauper",
           "plays": 2
         }
       ],
@@ -1034,6 +1032,12 @@
           "artist": "Lorde",
           "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
           "plays": 4
+        },
+        {
+          "name": "Break My Stride",
+          "artist": "Matthew Wilder",
+          "releaseMbId": "fa0e744b-efae-442f-9b71-49997e1c6a03",
+          "plays": 3
         },
         {
           "name": "Christmas Lights",
@@ -1071,12 +1075,6 @@
           "name": "Black Betty",
           "artist": "Ram Jam",
           "releaseMbId": "c0963700-d054-4372-9a87-bfbe766d4f36",
-          "plays": 2
-        },
-        {
-          "name": "Break My Stride",
-          "artist": "Matthew Wilder",
-          "releaseMbId": "712b344c-fa87-4241-bb92-cbe9728805f9",
           "plays": 2
         },
         {
@@ -1180,12 +1178,6 @@
           "plays": 5
         },
         {
-          "name": "Fifty Big Ones: Greatest Hits",
-          "artist": "The Beach Boys",
-          "releaseMbId": "1ea7911b-9957-48e5-92ae-227345a74052",
-          "plays": 4
-        },
-        {
           "name": "Pure Heroine",
           "artist": "Lorde",
           "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
@@ -1195,6 +1187,12 @@
           "name": "Christmas Lights",
           "artist": "Coldplay",
           "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 3
+        },
+        {
+          "name": "In Vogelvlucht",
+          "artist": "Herman van Veen",
+          "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
           "plays": 3
         },
         {
@@ -1303,7 +1301,7 @@
       ]
     },
     "last365": {
-      "plays": 457,
+      "plays": 509,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1362,6 +1360,10 @@
           "plays": 4
         },
         {
+          "name": "De Dijk",
+          "plays": 4
+        },
+        {
           "name": "Diplo",
           "plays": 4
         },
@@ -1382,6 +1384,10 @@
           "plays": 4
         },
         {
+          "name": "Michael Jackson",
+          "plays": 4
+        },
+        {
           "name": "Nicki Minaj",
           "plays": 4
         },
@@ -1395,14 +1401,6 @@
         },
         {
           "name": "The Beach Boys",
-          "plays": 4
-        },
-        {
-          "name": "The Chainsmokers",
-          "plays": 4
-        },
-        {
-          "name": "Willy William",
           "plays": 4
         }
       ],
@@ -1446,6 +1444,12 @@
           "name": "bad guy",
           "artist": "Billie Eilish",
           "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
+          "plays": 3
+        },
+        {
+          "name": "Break My Stride",
+          "artist": "Matthew Wilder",
+          "releaseMbId": "fa0e744b-efae-442f-9b71-49997e1c6a03",
           "plays": 3
         },
         {
@@ -1526,6 +1530,12 @@
           "plays": 2
         },
         {
+          "name": "Africa",
+          "artist": "Toto",
+          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+          "plays": 2
+        },
+        {
           "name": "All I Need",
           "artist": "Stan Walker",
           "plays": 2
@@ -1533,18 +1543,6 @@
         {
           "name": "Annella - Kisse Misse 🔥 (Official Video)",
           "artist": "Annella",
-          "plays": 2
-        },
-        {
-          "name": "Another Love",
-          "artist": "Tom Odell",
-          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
-          "plays": 2
-        },
-        {
-          "name": "Be Alright",
-          "artist": "Dean Lewis",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         }
       ],
@@ -1620,6 +1618,12 @@
           "plays": 3
         },
         {
+          "name": "In Vogelvlucht",
+          "artist": "Herman van Veen",
+          "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
+          "plays": 3
+        },
+        {
           "name": "It Can't Be Christmas (Amazon Music Original)",
           "artist": "Tom Grennan",
           "plays": 3
@@ -1670,32 +1674,27 @@
           "plays": 2
         },
         {
+          "name": "20 Ans RTL2 le Son Pop-Rock",
+          "artist": "Culture Club",
+          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+          "plays": 2
+        },
+        {
+          "name": "20 Ans RTL2 le Son Pop-Rock",
+          "artist": "Toto",
+          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+          "plays": 2
+        },
+        {
           "name": "538: Hitzone: Best of 2018",
           "artist": "George Ezra",
           "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 2
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "Jonas Blue",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 2
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "Calvin Harris & Sam Smith",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 2
-        },
-        {
-          "name": "A Star Is Born Soundtrack",
-          "artist": "Lady Gaga & Bradley Cooper",
           "plays": 2
         }
       ]
     },
     "last30": {
-      "plays": 457,
+      "plays": 509,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1754,6 +1753,10 @@
           "plays": 4
         },
         {
+          "name": "De Dijk",
+          "plays": 4
+        },
+        {
           "name": "Diplo",
           "plays": 4
         },
@@ -1774,6 +1777,10 @@
           "plays": 4
         },
         {
+          "name": "Michael Jackson",
+          "plays": 4
+        },
+        {
           "name": "Nicki Minaj",
           "plays": 4
         },
@@ -1787,14 +1794,6 @@
         },
         {
           "name": "The Beach Boys",
-          "plays": 4
-        },
-        {
-          "name": "The Chainsmokers",
-          "plays": 4
-        },
-        {
-          "name": "Willy William",
           "plays": 4
         }
       ],
@@ -1838,6 +1837,12 @@
           "name": "bad guy",
           "artist": "Billie Eilish",
           "releaseMbId": "84ee82aa-d4b4-4042-bbfe-2891fe5a5bc7",
+          "plays": 3
+        },
+        {
+          "name": "Break My Stride",
+          "artist": "Matthew Wilder",
+          "releaseMbId": "fa0e744b-efae-442f-9b71-49997e1c6a03",
           "plays": 3
         },
         {
@@ -1918,6 +1923,12 @@
           "plays": 2
         },
         {
+          "name": "Africa",
+          "artist": "Toto",
+          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+          "plays": 2
+        },
+        {
           "name": "All I Need",
           "artist": "Stan Walker",
           "plays": 2
@@ -1925,18 +1936,6 @@
         {
           "name": "Annella - Kisse Misse 🔥 (Official Video)",
           "artist": "Annella",
-          "plays": 2
-        },
-        {
-          "name": "Another Love",
-          "artist": "Tom Odell",
-          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
-          "plays": 2
-        },
-        {
-          "name": "Be Alright",
-          "artist": "Dean Lewis",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         }
       ],
@@ -2012,6 +2011,12 @@
           "plays": 3
         },
         {
+          "name": "In Vogelvlucht",
+          "artist": "Herman van Veen",
+          "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
+          "plays": 3
+        },
+        {
           "name": "It Can't Be Christmas (Amazon Music Original)",
           "artist": "Tom Grennan",
           "plays": 3
@@ -2062,26 +2067,21 @@
           "plays": 2
         },
         {
+          "name": "20 Ans RTL2 le Son Pop-Rock",
+          "artist": "Culture Club",
+          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+          "plays": 2
+        },
+        {
+          "name": "20 Ans RTL2 le Son Pop-Rock",
+          "artist": "Toto",
+          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
+          "plays": 2
+        },
+        {
           "name": "538: Hitzone: Best of 2018",
           "artist": "George Ezra",
           "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 2
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "Jonas Blue",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 2
-        },
-        {
-          "name": "538: Hitzone: Best of 2018",
-          "artist": "Calvin Harris & Sam Smith",
-          "releaseMbId": "c8e227d6-a8ad-488a-a1ce-9dac516c0e49",
-          "plays": 2
-        },
-        {
-          "name": "A Star Is Born Soundtrack",
-          "artist": "Lady Gaga & Bradley Cooper",
           "plays": 2
         }
       ]
