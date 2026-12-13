@@ -10,11 +10,19 @@ import { Lexicons } from "@atproto/lexicon";
  * @typedef {{ did: string, items: SnapshotRecord[], profile: SnapshotRecord | null }} UsesSnapshot
  */
 
-const LEX_DIR = join(dirname(fileURLToPath(import.meta.url)), "lexicons", "is", "using");
+const LEX_DIR = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "lexicons",
+  "is",
+  "using",
+);
 const lexDocs = ["item", "defs", "profile"].map((n) =>
   JSON.parse(readFileSync(join(LEX_DIR, `${n}.json`), "utf-8")),
 );
 const lexicons = new Lexicons(lexDocs);
+const itemDoc = lexDocs.find((d) => d.id === "is.using.item");
+if (!itemDoc)
+  throw new Error("is.using.item lexicon missing from scripts/lexicons");
 
 /**
  * Open sets in the lexicon: a value is known when it is listed in the field's
@@ -22,12 +30,14 @@ const lexicons = new Lexicons(lexDocs);
  * @type {{ field: string, known: Set<string>, array: boolean }[]}
  */
 const TOKEN_FIELDS = (() => {
-  const props = lexDocs[0].defs.main.record.properties;
-  return ["status", "kind", "area", "contexts", "droppedReason"].map((field) => {
-    const array = props[field].type === "array";
-    const known = (array ? props[field].items : props[field]).knownValues;
-    return { field, known: new Set(known), array };
-  });
+  const props = itemDoc.defs.main.record.properties;
+  return ["status", "kind", "area", "contexts", "droppedReason"].map(
+    (field) => {
+      const array = props[field].type === "array";
+      const known = (array ? props[field].items : props[field]).knownValues;
+      return { field, known: new Set(known), array };
+    },
+  );
 })();
 
 /** @param {string} uri */
@@ -64,7 +74,9 @@ export function validateSnapshot(snapshot) {
     try {
       lexicons.assertValidRecord(nsid, rec.value);
     } catch (err) {
-      messages.push(`${rec.uri}: ${err instanceof Error ? err.message : String(err)}`);
+      messages.push(
+        `${rec.uri}: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   };
   for (const rec of snapshot.items) {
@@ -75,7 +87,9 @@ export function validateSnapshot(snapshot) {
       const values = array ? (Array.isArray(v) ? v : []) : [v];
       for (const t of values) {
         if (typeof t === "string" && !known.has(t)) {
-          messages.push(`${rec.uri}: unknown ${field} token ${JSON.stringify(t)}`);
+          messages.push(
+            `${rec.uri}: unknown ${field} token ${JSON.stringify(t)}`,
+          );
         }
       }
     }
@@ -85,11 +99,14 @@ export function validateSnapshot(snapshot) {
 }
 
 /**
- * @param {{ items: unknown[] }} prev
- * @param {{ items: unknown[] }} next
+ * @param {{ items: unknown[], profile?: unknown }} prev
+ * @param {{ items: unknown[], profile?: unknown }} next
  * @returns {string | null}
  */
 export function shrinkError(prev, next) {
+  if (prev.profile && !next.profile) {
+    return "the is.using.profile record is gone; refusing (pass --allow-shrink after checking).";
+  }
   if (next.items.length < prev.items.length) {
     return `items shrank from ${prev.items.length} to ${next.items.length}; refusing (pass --allow-shrink after checking).`;
   }

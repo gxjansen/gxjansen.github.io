@@ -9,4 +9,7 @@ export interface UsesSnapshot {
 }
 export function sortByRkey<T extends { uri: string }>(records: T[]): T[];
 export function validateSnapshot(snapshot: UsesSnapshot): string[];
-export function shrinkError(prev: { items: unknown[] }, next: { items: unknown[] }): string | null;
+export function shrinkError(
+  prev: { items: unknown[]; profile?: unknown },
+  next: { items: unknown[]; profile?: unknown },
+): string | null;

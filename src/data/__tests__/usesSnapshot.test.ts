@@ -69,4 +69,40 @@ describe("uses snapshot", () => {
     expect(shrinkError(one, two)).toBeNull();
     expect(shrinkError(two, two)).toBeNull();
   });
+
+  it("losing the profile is an error, gaining or keeping it is not", () => {
+    const profile = {
+      uri: `at://${DID}/is.using.profile/self`,
+      value: {
+        $type: "is.using.profile",
+        createdAt: "2026-12-13T00:00:00.000Z",
+      },
+    };
+    const withP = { ...snap([item("3a")]), profile };
+    const without = snap([item("3a")]);
+    expect(shrinkError(withP, without)).toEqual(expect.any(String));
+    expect(shrinkError(without, withP)).toBeNull();
+    expect(shrinkError(withP, withP)).toBeNull();
+  });
+
+  it("unknown top-level and nested fields pass validation", () => {
+    const rec = item("3a", {
+      futureField: "x",
+      includes: [{ name: "Part", futurePartField: 1 }],
+    });
+    expect(validateSnapshot(snap([rec]))).toEqual([]);
+  });
+
+  it("contexts reports only the one bad element in a mixed array", () => {
+    const rec = item("3a", {
+      contexts: [
+        "is.using.defs#contextPersonal",
+        "is.using.defs#contextBogus",
+        "is.using.defs#contextProfessional",
+      ],
+    });
+    const messages = validateSnapshot(snap([rec]));
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain("contextBogus");
+  });
 });
