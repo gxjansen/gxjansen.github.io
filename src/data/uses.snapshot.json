@@ -669,7 +669,7 @@
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3s2f",
       "value": {
-        "url": "https://mistral.ai",
+        "url": "https://mistral.ai/products/vibe/",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
         "name": "Mistral Vibe",
@@ -1932,7 +1932,7 @@
         "kind": "is.using.defs#kindSoftware",
         "name": "Affinity",
         "$type": "is.using.item",
-        "reason": "I'm on CachyOS now and Affinity still doesn't run on Linux.",
+        "reason": "I'm on CachyOS now and sadly Affinity still doesn't run on Linux.",
         "status": "is.using.defs#statusDropped",
         "endedAt": "2026-10",
         "replaces": [
