@@ -1,9 +1,285 @@
 {
-  "asOf": "2026-12-14",
-  "totalPlays": 33674,
+  "asOf": "2026-12-16",
+  "totalPlays": 33705,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-14T19:53:43.000Z",
+  "lastPlay": "2026-12-15T18:28:37.000Z",
   "recent": [
+    {
+      "track": "Gravity Falls - Main - Theme Song",
+      "artists": [
+        "[unknown]"
+      ],
+      "playedAt": "2026-12-15T18:28:37.000Z"
+    },
+    {
+      "track": "Steve's Lava Chicken (Extended Version)",
+      "artists": [
+        "Jack Black"
+      ],
+      "album": "Kids",
+      "playedAt": "2026-12-15T18:19:23.000Z"
+    },
+    {
+      "track": "It’s What I Want",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T16:02:03.024Z"
+    },
+    {
+      "track": "Silver Cruiser",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T15:57:36.408Z"
+    },
+    {
+      "track": "Miss It So Much",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T15:52:48.997Z"
+    },
+    {
+      "track": "Tricky Tricky",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T15:42:39.519Z"
+    },
+    {
+      "track": "Dead To The World",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T15:37:42.839Z"
+    },
+    {
+      "track": "Beautiful Day Without You",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T15:31:11.334Z"
+    },
+    {
+      "track": "49 Percent",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T15:26:27.584Z"
+    },
+    {
+      "track": "Follow My Ruin",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T15:22:36.243Z"
+    },
+    {
+      "track": "Röyksopp Forever",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T15:17:54.261Z"
+    },
+    {
+      "track": "Someone Like Me",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T15:12:41.314Z"
+    },
+    {
+      "track": "You Don’t Have a Clue",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T15:08:13.892Z"
+    },
+    {
+      "track": "Alpha Male",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T15:00:32.340Z"
+    },
+    {
+      "track": "Circuit Breaker",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T14:55:11.581Z"
+    },
+    {
+      "track": "Vision One",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T14:50:11.396Z"
+    },
+    {
+      "track": "This Must Be It",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T14:45:44.635Z"
+    },
+    {
+      "track": "Triumphant",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T14:41:28.721Z"
+    },
+    {
+      "track": "She's So",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "4bf190e4-46f4-35ed-914f-50737b670926",
+      "playedAt": "2026-12-15T14:33:55.564Z"
+    },
+    {
+      "track": "She’s So",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T14:28:44.100Z"
+    },
+    {
+      "track": "A Higher Place",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T14:24:19.470Z"
+    },
+    {
+      "track": "What Else Is There?",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T14:19:16.530Z"
+    },
+    {
+      "track": "Only This Moment",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "The Understanding",
+      "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+      "playedAt": "2026-12-15T14:15:30.483Z"
+    },
+    {
+      "track": "The Girl and the Robot",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T14:11:14.156Z"
+    },
+    {
+      "track": "In Space",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T14:07:52.672Z"
+    },
+    {
+      "track": "Sparks",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T14:02:35.553Z"
+    },
+    {
+      "track": "Poor Leno",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T13:58:49.094Z"
+    },
+    {
+      "track": "Remind Me",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T13:55:16.938Z"
+    },
+    {
+      "track": "Happy Up Here",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Junior",
+      "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+      "playedAt": "2026-12-15T13:52:38.095Z"
+    },
+    {
+      "track": "So Easy",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T13:48:31.366Z"
+    },
+    {
+      "track": "Eple",
+      "artists": [
+        "Röyksopp"
+      ],
+      "album": "Melody A.M.",
+      "releaseMbId": "c010abe7-8980-4df7-8d6f-82ff79985c9f",
+      "playedAt": "2026-12-15T13:44:55.601Z"
+    },
     {
       "track": "Childhood Dreams",
       "artists": [
@@ -163,271 +439,6 @@
       "album": "Hed Kandi: Ibiza 2017",
       "releaseMbId": "6c6c1cfa-03b5-47e4-8ba5-b55063501ab9",
       "playedAt": "2026-12-14T18:43:23.000Z"
-    },
-    {
-      "track": "Say It",
-      "artists": [
-        "Flume",
-        "Tove Lo"
-      ],
-      "album": "MNM Party 2016.2 - The Newest Party Hits And Hottest Party Flash Backs",
-      "releaseMbId": "ab79a14b-add1-40f3-873c-e07451d2f442",
-      "playedAt": "2026-12-14T18:39:39.000Z"
-    },
-    {
-      "track": "Fences",
-      "artists": [
-        "Alan Walker, Isabella Melkman, Katherine O'Ryan"
-      ],
-      "album": "Fences",
-      "playedAt": "2026-12-14T18:35:16.000Z"
-    },
-    {
-      "track": "Sweet Harmony",
-      "artists": [
-        "Zash"
-      ],
-      "album": "Hed Kandi: Ibiza 2017",
-      "releaseMbId": "6c6c1cfa-03b5-47e4-8ba5-b55063501ab9",
-      "playedAt": "2026-12-14T18:31:51.000Z"
-    },
-    {
-      "track": "This Girl",
-      "artists": [
-        "Kungs & Cookin’ on 3 Burners"
-      ],
-      "album": "Promo Only: Modern Rock Radio, August 2016",
-      "releaseMbId": "1ef4de7d-8937-475b-9d05-2f79a1a75b4d",
-      "playedAt": "2026-12-14T18:28:07.000Z"
-    },
-    {
-      "track": "Come to Me (Ofenbach remix)",
-      "artists": [
-        "Lily & Madeleine"
-      ],
-      "album": "Club Sounds: The Ultimate Club Dance Collection: Best of 2016",
-      "releaseMbId": "f4f7265f-4bd8-4b34-8aa0-d817102ac9d9",
-      "playedAt": "2026-12-14T18:23:57.000Z"
-    },
-    {
-      "track": "Work It Out",
-      "artists": [
-        "Tiggs da Author"
-      ],
-      "album": "Work It Out",
-      "playedAt": "2026-12-14T18:21:27.000Z"
-    },
-    {
-      "track": "Shape of you",
-      "artists": [
-        "Xandra Garsem"
-      ],
-      "album": "Starred 2017",
-      "playedAt": "2026-12-14T18:18:28.000Z"
-    },
-    {
-      "track": "Pumpin Blood (Franne remix)",
-      "artists": [
-        "NONONO"
-      ],
-      "album": "We Are Only Remixes",
-      "playedAt": "2026-12-14T18:15:29.000Z"
-    },
-    {
-      "track": "LO",
-      "artists": [
-        "We Are Diamond",
-        "Pearl Andersson"
-      ],
-      "album": "Starred 2017",
-      "playedAt": "2026-12-14T18:09:28.000Z"
-    },
-    {
-      "track": "Heartlines (MOUNT remix)",
-      "artists": [
-        "BROODS"
-      ],
-      "album": "Heartlines (MOUNT remix)",
-      "playedAt": "2026-12-14T18:06:12.000Z"
-    },
-    {
-      "track": "Hotline Bling",
-      "artists": [
-        "PARTYNEXTDOOR & Drake"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T17:19:08.000Z"
-    },
-    {
-      "track": "Phone Calls",
-      "artists": [
-        "Jackie Evans"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T17:15:10.000Z"
-    },
-    {
-      "track": "Espresso",
-      "artists": [
-        "Sabrina Carpenter"
-      ],
-      "album": "Espresso",
-      "releaseMbId": "d898d656-1934-4ea2-8d96-9ce9bc1ea583",
-      "playedAt": "2026-12-14T17:11:40.000Z"
-    },
-    {
-      "track": "The White Lotus Opening Credits Theme",
-      "artists": [
-        "Cristobal Tapia de Veer"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T17:08:44.000Z"
-    },
-    {
-      "track": "Man I Need",
-      "artists": [
-        "Olivia Dean"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T17:07:14.000Z"
-    },
-    {
-      "track": "Often (Kygo Remix)",
-      "artists": [
-        "The Weeknd & Playboi Carti"
-      ],
-      "album": "Often (Kygo Remix)",
-      "releaseMbId": "53d15c2b-57fa-4232-8fea-259b5e15292d",
-      "playedAt": "2026-12-14T17:03:53.000Z"
-    },
-    {
-      "track": "Sleep For Days (Live)",
-      "artists": [
-        "Jackie Evans"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T16:59:57.000Z"
-    },
-    {
-      "track": "Feather",
-      "artists": [
-        "Fin Argus with Sabrina Carpenter"
-      ],
-      "album": "Frühstücksmusik 2024",
-      "releaseMbId": "ab357f22-9015-4a98-a360-97a16ae6815a",
-      "playedAt": "2026-12-14T16:56:51.000Z"
-    },
-    {
-      "track": "Sally, When The Wine Runs Out",
-      "artists": [
-        "ROLE MODEL"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T16:53:51.000Z"
-    },
-    {
-      "track": "Babydoll",
-      "artists": [
-        "Jamie Miller",
-        "Antonio Cipriano"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T16:50:09.000Z"
-    },
-    {
-      "track": "Good Luck, Babe!",
-      "artists": [
-        "Chappell Roan"
-      ],
-      "album": "So Fresh: Best of 2024",
-      "releaseMbId": "b2a1500d-4cb1-40cf-aef5-bc8bc3a79f73",
-      "playedAt": "2026-12-14T16:47:02.000Z"
-    },
-    {
-      "track": "pilé x bum bum",
-      "artists": [
-        "DJ L9"
-      ],
-      "album": "Pilé x Bum Bum",
-      "playedAt": "2026-12-14T16:43:32.000Z"
-    },
-    {
-      "track": "Leave You (Piano Version)",
-      "artists": [
-        "Jackie Evans"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T16:41:47.000Z"
-    },
-    {
-      "track": "WHERE IS MY HUSBAND",
-      "artists": [
-        "RAYE"
-      ],
-      "album": "Tessa",
-      "playedAt": "2026-12-14T16:38:18.000Z"
-    },
-    {
-      "track": "A Bar Song (Tipsy) [Remix]",
-      "artists": [
-        "Shaboozey & David Guetta"
-      ],
-      "album": "A Bar Song (Tipsy) [Remix]",
-      "playedAt": "2026-12-14T16:35:01.000Z"
-    },
-    {
-      "track": "BbY WOW (John Summit Remix)",
-      "artists": [
-        "KAROL G"
-      ],
-      "album": "BbY WOW (John Summit Remix)",
-      "releaseMbId": "186f73e9-fc59-4983-8679-c9246b694a94",
-      "playedAt": "2026-12-14T16:32:08.000Z"
-    },
-    {
-      "track": "HOT TO GO!",
-      "artists": [
-        "Chappell Roan"
-      ],
-      "album": "The Rise and Fall of a Midwest Princess",
-      "releaseMbId": "bd4385fb-2c90-46ae-bc5d-a8292613f586",
-      "playedAt": "2026-12-14T16:28:33.000Z"
-    },
-    {
-      "track": "Please Please Please",
-      "artists": [
-        "Sabrina Carpenter"
-      ],
-      "album": "Please Please Please",
-      "releaseMbId": "3f591596-99ba-452c-ba57-3af5f36ed3b1",
-      "playedAt": "2026-12-14T16:25:27.000Z"
-    },
-    {
-      "track": "Pink Pony Club",
-      "artists": [
-        "Chappell Roan"
-      ],
-      "album": "The Rise and Fall of a Midwest Princess",
-      "releaseMbId": "bd4385fb-2c90-46ae-bc5d-a8292613f586",
-      "playedAt": "2026-12-14T16:22:24.000Z"
-    },
-    {
-      "track": "Dansen Op De Vulkaan",
-      "artists": [
-        "De Dijk"
-      ],
-      "album": "Wakker In Een Vreemde Wereld",
-      "releaseMbId": "93127258-a302-449b-9227-e411c15a3971",
-      "playedAt": "2026-12-13T19:13:09.000Z"
-    },
-    {
-      "track": "Ze huilt maar ze lacht",
-      "artists": [
-        "Maan"
-      ],
-      "album": "538: Hitzone: Best of 2020",
-      "releaseMbId": "0d35bbca-fe7c-48aa-b89e-8cc05feea63f",
-      "playedAt": "2026-12-13T19:08:34.000Z"
     }
   ],
   "years": [
@@ -481,12 +492,12 @@
     },
     {
       "year": 2026,
-      "count": 557
+      "count": 588
     }
   ],
   "periods": {
     "all": {
-      "plays": 33674,
+      "plays": 33705,
       "artists": [
         {
           "name": "deadmau5",
@@ -522,7 +533,7 @@
         },
         {
           "name": "Röyksopp",
-          "plays": 185
+          "plays": 214
         },
         {
           "name": "Calvin Harris",
@@ -605,14 +616,14 @@
         {
           "name": "The Girl and the Robot",
           "artist": "Röyksopp",
-          "releaseMbId": "ccce7c2c-1d11-442d-94d9-78f296292de1",
-          "plays": 68
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+          "plays": 69
         },
         {
           "name": "Happy Up Here",
           "artist": "Röyksopp",
           "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
-          "plays": 62
+          "plays": 63
         },
         {
           "name": "Midnight City",
@@ -785,6 +796,12 @@
           "plays": 87
         },
         {
+          "name": "Junior",
+          "artist": "Röyksopp",
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+          "plays": 82
+        },
+        {
           "name": "Großstadtmärchen",
           "artist": "Oliver Koletzki",
           "releaseMbId": "d61bddda-0c37-4f18-a22b-ce5f3af31985",
@@ -801,12 +818,6 @@
           "artist": "M83",
           "releaseMbId": "0b87ebcf-216b-4255-9c19-93c12861f173",
           "plays": 74
-        },
-        {
-          "name": "Junior",
-          "artist": "Röyksopp",
-          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
-          "plays": 72
         },
         {
           "name": "The Ocean EP",
@@ -885,11 +896,11 @@
       ]
     },
     "last7": {
-      "plays": 336,
+      "plays": 337,
       "artists": [
         {
-          "name": "Michael Bublé",
-          "plays": 8
+          "name": "Röyksopp",
+          "plays": 31
         },
         {
           "name": "Oliver Koletzki",
@@ -897,10 +908,6 @@
         },
         {
           "name": "ABBA",
-          "plays": 6
-        },
-        {
-          "name": "Sabrina Carpenter",
           "plays": 6
         },
         {
@@ -917,6 +924,14 @@
         },
         {
           "name": "Lorde",
+          "plays": 4
+        },
+        {
+          "name": "Michael Bublé",
+          "plays": 4
+        },
+        {
+          "name": "Sabrina Carpenter",
           "plays": 4
         },
         {
@@ -944,23 +959,11 @@
           "plays": 3
         },
         {
-          "name": "Kelly Clarkson",
-          "plays": 3
-        },
-        {
           "name": "Matthew Wilder",
           "plays": 3
         },
         {
           "name": "Michael Jackson",
-          "plays": 3
-        },
-        {
-          "name": "Pentatonix",
-          "plays": 3
-        },
-        {
-          "name": "Sia",
           "plays": 3
         },
         {
@@ -984,7 +987,15 @@
           "plays": 2
         },
         {
-          "name": "Coldplay",
+          "name": "Culture Club",
+          "plays": 2
+        },
+        {
+          "name": "Cyndi Lauper",
+          "plays": 2
+        },
+        {
+          "name": "Dashdot",
           "plays": 2
         }
       ],
@@ -1014,11 +1025,6 @@
           "plays": 3
         },
         {
-          "name": "It’s Beginning to Look a Lot Like Christmas",
-          "artist": "Michael Bublé",
-          "plays": 3
-        },
-        {
           "name": "Another Love",
           "artist": "Tom Odell",
           "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
@@ -1028,18 +1034,6 @@
           "name": "Black Betty",
           "artist": "Ram Jam",
           "releaseMbId": "c0963700-d054-4372-9a87-bfbe766d4f36",
-          "plays": 2
-        },
-        {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
-          "plays": 2
-        },
-        {
-          "name": "Christmas the Whole Year Round",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
           "plays": 2
         },
         {
@@ -1053,14 +1047,9 @@
           "plays": 2
         },
         {
-          "name": "Have Yourself a Merry Little Christmas",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
-          "plays": 2
-        },
-        {
-          "name": "Holly Jolly Christmas",
-          "artist": "Michael Bublé",
+          "name": "Happy Up Here",
+          "artist": "Röyksopp",
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
           "plays": 2
         },
         {
@@ -1075,8 +1064,8 @@
           "plays": 2
         },
         {
-          "name": "It Can't Be Christmas",
-          "artist": "Tom Grennan",
+          "name": "It’s Beginning to Look a Lot Like Christmas",
+          "artist": "Michael Bublé",
           "plays": 2
         },
         {
@@ -1088,11 +1077,6 @@
           "name": "Laat Het Vanavond Gebeuren",
           "artist": "De Dijk",
           "releaseMbId": "fbdab414-0e47-4b64-ba1e-d1abb4c604be",
-          "plays": 2
-        },
-        {
-          "name": "Merry Christmas",
-          "artist": "Ed Sheeran",
           "plays": 2
         },
         {
@@ -1129,9 +1113,56 @@
           "name": "Somewhere New (Epic Empire remix)",
           "artist": "Klingande",
           "plays": 2
+        },
+        {
+          "name": "Steve's Lava Chicken (Extended Version)",
+          "artist": "Jack Black",
+          "plays": 2
+        },
+        {
+          "name": "Take on Me",
+          "artist": "a‐ha",
+          "releaseMbId": "0a5e2dc6-800d-49e8-8476-bcc77b19d18e",
+          "plays": 2
+        },
+        {
+          "name": "The Girl and the Robot",
+          "artist": "Röyksopp",
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+          "plays": 2
+        },
+        {
+          "name": "The Unforgiven (Remastered)",
+          "artist": "Metallica",
+          "releaseMbId": "05678d96-23f6-4dae-b994-53c3ff4dede0",
+          "plays": 2
+        },
+        {
+          "name": "What's Going On",
+          "artist": "Marvin Gaye",
+          "releaseMbId": "2149d653-fd66-4f05-b6de-9b8fd8e98537",
+          "plays": 2
         }
       ],
       "albums": [
+        {
+          "name": "Junior",
+          "artist": "Röyksopp",
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+          "plays": 11
+        },
+        {
+          "name": "The Understanding",
+          "artist": "Röyksopp",
+          "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+          "plays": 10
+        },
+        {
+          "name": "Melody A.M.",
+          "artist": "Röyksopp",
+          "releaseMbId": "4bf190e4-46f4-35ed-914f-50737b670926",
+          "plays": 9
+        },
         {
           "name": "Großstadtmärchen",
           "artist": "Oliver Koletzki",
@@ -1151,11 +1182,6 @@
           "plays": 5
         },
         {
-          "name": "Kerst Vibes 2024",
-          "artist": "Michael Bublé",
-          "plays": 5
-        },
-        {
           "name": "Pure Heroine",
           "artist": "Lorde",
           "releaseMbId": "1c989e5c-3eb2-4075-b2ba-c98bcbc80047",
@@ -1165,6 +1191,11 @@
           "name": "In Vogelvlucht",
           "artist": "Herman van Veen",
           "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
+          "plays": 3
+        },
+        {
+          "name": "Kerst Vibes 2024",
+          "artist": "Michael Bublé",
           "plays": 3
         },
         {
@@ -1185,30 +1216,6 @@
           "plays": 2
         },
         {
-          "name": "Christmas (Deluxe Special Edition)",
-          "artist": "Michael Bublé",
-          "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-          "plays": 2
-        },
-        {
-          "name": "Christmas in the City (Deluxe)",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-          "plays": 2
-        },
-        {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
-          "plays": 2
-        },
-        {
-          "name": "Christmas the Whole Year Round",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
-          "plays": 2
-        },
-        {
           "name": "De Stand Van De Maan",
           "artist": "De Dijk",
           "releaseMbId": "fbdab414-0e47-4b64-ba1e-d1abb4c604be",
@@ -1220,12 +1227,6 @@
           "plays": 2
         },
         {
-          "name": "Everyday Is Christmas",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 2
-        },
-        {
           "name": "Fences",
           "artist": "Alan Walker, Isabella Melkman, Katherine O'Ryan",
           "plays": 2
@@ -1233,12 +1234,6 @@
         {
           "name": "Gaia",
           "artist": "Valensia",
-          "plays": 2
-        },
-        {
-          "name": "Have Yourself a Merry Little Christmas",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 2
         },
         {
@@ -1260,13 +1255,8 @@
           "plays": 2
         },
         {
-          "name": "It Can't Be Christmas (Amazon Music Original)",
-          "artist": "Tom Grennan",
-          "plays": 2
-        },
-        {
-          "name": "Kerst Vibes 2024",
-          "artist": "Ed Sheeran",
+          "name": "Kids",
+          "artist": "Jack Black",
           "plays": 2
         },
         {
@@ -1274,12 +1264,40 @@
           "artist": "The Doors",
           "releaseMbId": "04074f91-1b9f-4ea0-9596-61378168703f",
           "plays": 2
+        },
+        {
+          "name": "Long Way Down (Deluxe)",
+          "artist": "Tom Odell",
+          "releaseMbId": "03fa0e6e-6418-406e-8c71-f433830d92a3",
+          "plays": 2
+        },
+        {
+          "name": "Metallica (Remastered)",
+          "artist": "Metallica",
+          "releaseMbId": "05678d96-23f6-4dae-b994-53c3ff4dede0",
+          "plays": 2
+        },
+        {
+          "name": "One Step Beyond...",
+          "artist": "Madness",
+          "releaseMbId": "12f805b8-7aa0-45d1-8f5c-b640ae23f0f8",
+          "plays": 2
+        },
+        {
+          "name": "Ram Jam",
+          "artist": "Ram Jam",
+          "releaseMbId": "c0963700-d054-4372-9a87-bfbe766d4f36",
+          "plays": 2
         }
       ]
     },
     "last365": {
-      "plays": 557,
+      "plays": 588,
       "artists": [
+        {
+          "name": "Röyksopp",
+          "plays": 31
+        },
         {
           "name": "Michael Bublé",
           "plays": 10
@@ -1374,10 +1392,6 @@
         },
         {
           "name": "Nicki Minaj",
-          "plays": 4
-        },
-        {
-          "name": "Sia",
           "plays": 4
         }
       ],
@@ -1525,6 +1539,24 @@
       ],
       "albums": [
         {
+          "name": "Junior",
+          "artist": "Röyksopp",
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+          "plays": 11
+        },
+        {
+          "name": "The Understanding",
+          "artist": "Röyksopp",
+          "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+          "plays": 10
+        },
+        {
+          "name": "Melody A.M.",
+          "artist": "Röyksopp",
+          "releaseMbId": "4bf190e4-46f4-35ed-914f-50737b670926",
+          "plays": 9
+        },
+        {
           "name": "Human After All",
           "artist": "Daft Punk",
           "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
@@ -1647,31 +1679,17 @@
           "name": "100 Greatest 2020 Songs",
           "artist": "Bebe Rexha",
           "releaseMbId": "0bbfb84c-f4fb-46ff-994a-1dd3d224b67d",
-          "plays": 2
-        },
-        {
-          "name": "100 Hits Winter 2019",
-          "artist": "Martin Garrix",
-          "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-          "plays": 2
-        },
-        {
-          "name": "100 Hits Winter 2019",
-          "artist": "Alan Walker",
-          "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-          "plays": 2
-        },
-        {
-          "name": "20 Ans RTL2 le Son Pop-Rock",
-          "artist": "Culture Club",
-          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
           "plays": 2
         }
       ]
     },
     "last30": {
-      "plays": 557,
+      "plays": 588,
       "artists": [
+        {
+          "name": "Röyksopp",
+          "plays": 31
+        },
         {
           "name": "Michael Bublé",
           "plays": 10
@@ -1766,10 +1784,6 @@
         },
         {
           "name": "Nicki Minaj",
-          "plays": 4
-        },
-        {
-          "name": "Sia",
           "plays": 4
         }
       ],
@@ -1917,6 +1931,24 @@
       ],
       "albums": [
         {
+          "name": "Junior",
+          "artist": "Röyksopp",
+          "releaseMbId": "84784aba-0967-4566-9fd4-de382a561960",
+          "plays": 11
+        },
+        {
+          "name": "The Understanding",
+          "artist": "Röyksopp",
+          "releaseMbId": "1a4c78f8-ec49-30cb-97ee-cf64a95d0e12",
+          "plays": 10
+        },
+        {
+          "name": "Melody A.M.",
+          "artist": "Röyksopp",
+          "releaseMbId": "4bf190e4-46f4-35ed-914f-50737b670926",
+          "plays": 9
+        },
+        {
           "name": "Human After All",
           "artist": "Daft Punk",
           "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
@@ -2039,24 +2071,6 @@
           "name": "100 Greatest 2020 Songs",
           "artist": "Bebe Rexha",
           "releaseMbId": "0bbfb84c-f4fb-46ff-994a-1dd3d224b67d",
-          "plays": 2
-        },
-        {
-          "name": "100 Hits Winter 2019",
-          "artist": "Martin Garrix",
-          "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-          "plays": 2
-        },
-        {
-          "name": "100 Hits Winter 2019",
-          "artist": "Alan Walker",
-          "releaseMbId": "ead839e9-66cb-4ecf-a5e0-bc3a1a0691e2",
-          "plays": 2
-        },
-        {
-          "name": "20 Ans RTL2 le Son Pop-Rock",
-          "artist": "Culture Club",
-          "releaseMbId": "1ffb3073-2d2d-4597-abde-ba44928b5462",
           "plays": 2
         }
       ]
