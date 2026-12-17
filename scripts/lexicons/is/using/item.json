@@ -93,7 +93,7 @@
             "type": "string",
             "maxGraphemes": 64,
             "maxLength": 640,
-            "description": "Free-text category hint in the writer's words (e.g. 'Browser', 'Backpack', 'Boots'). Several items may share one. A display grouping only; app defaults use defaultFor."
+            "description": "Free-text category hint in the writer's words (e.g. 'Browser', 'Backpack', 'Boots'). Several items may share one. A display grouping only."
           },
           "contexts": {
             "type": "array",
@@ -101,7 +101,10 @@
             "items": {
               "type": "string",
               "maxLength": 512,
-              "knownValues": ["is.using.defs#contextProfessional", "is.using.defs#contextPersonal"]
+              "knownValues": [
+                "is.using.defs#contextProfessional",
+                "is.using.defs#contextPersonal"
+              ]
             },
             "description": "How the owner uses it: professionally, personally, or both. Set by the owner; never inferred. If absent or empty, consumers use the defaultContexts of the owner's lists that contain the item; if those are absent or disagree, the context is unspecified. A display hint for apps; it does not make anything private."
           },
@@ -115,17 +118,6 @@
               "is.using.defs#statusTrying",
               "is.using.defs#statusDropped"
             ]
-          },
-          "defaultFor": {
-            "type": "array",
-            "maxLength": 20,
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxGraphemes": 64,
-              "maxLength": 640
-            },
-            "description": "The slots this item is the owner's default for, in their own words (the /defaults convention: 'Mail client', 'Calendar', 'Notes', '2FA'). One item can fill several slots, and several items can share a slot. Consumers compare slot names case-insensitively after trimming and show every item that claims a slot. Ignored when status is planned or dropped. When the default is one part of a bundle, set it on that part in includes instead."
           },
           "reason": {
             "type": "string",

@@ -1,42 +1,42 @@
 /**
- * The /uses "Defaults" list is built from `defaultFor` on items and bundle
- * parts. Every slot in `defaultSlots` gets at least one app, every slot an
- * item names is listed, and only current items fill slots.
+ * The /uses "Defaults" list is built from the profile's `defaults`. These
+ * tests gate PDS edits: every role the profile lists keeps at least one
+ * current item, and every row on the page has an app.
  */
 import { describe, it, expect } from "vitest";
-import { defaultSlots, defaults, items, plainDefaults } from "../uses";
+import snapshot from "../uses.snapshot.json";
+import { defaults, items, plainDefaults } from "../uses";
+import type { UsesSnapshot } from "../usesDerive";
 
 const norm = (s: string) => s.trim().toLowerCase();
-const slotKeys = new Set(defaultSlots.map(norm));
-
-const claimed = items.flatMap((item) => [
-  ...(item.defaultFor ?? []).map((slot) => ({ slot, item, name: item.name })),
-  ...(item.includes ?? []).flatMap((part) =>
-    (part.defaultFor ?? []).map((slot) => ({ slot, item, name: part.name })),
-  ),
-]);
+const roles = ((snapshot as UsesSnapshot).profile?.value.defaults ?? []) as {
+  role: string;
+  items: string[];
+}[];
+const byUri = new Map(
+  (snapshot as UsesSnapshot).items.map((r) => [
+    r.uri,
+    String(r.value.status).replace("is.using.defs#status", "").toLowerCase(),
+  ]),
+);
 
 describe("uses defaults", () => {
-  it("every slot has at least one app", () => {
+  it("the profile lists roles", () => {
+    expect(roles.length).toBeGreaterThan(0);
+  });
+
+  it("every role keeps at least one current item", () => {
+    for (const r of roles) {
+      const current = r.items.filter((u) =>
+        ["using", "trying"].includes(byUri.get(u) ?? ""),
+      );
+      expect(current.length, r.role).toBeGreaterThan(0);
+    }
+  });
+
+  it("every row has at least one app", () => {
     for (const d of defaults) {
       expect(d.use.length, d.slot).toBeGreaterThan(0);
-    }
-  });
-
-  it("every slot an item or part names is in defaultSlots", () => {
-    for (const c of claimed) {
-      expect(slotKeys.has(norm(c.slot)), `${c.name}: ${c.slot}`).toBe(true);
-    }
-    for (const p of plainDefaults) {
-      expect(slotKeys.has(norm(p.slot)), `${p.name}: ${p.slot}`).toBe(true);
-    }
-  });
-
-  it("only current items fill slots", () => {
-    for (const c of claimed) {
-      expect(["using", "trying"], `${c.name}: ${c.slot}`).toContain(
-        c.item.status,
-      );
     }
   });
 
@@ -47,7 +47,10 @@ describe("uses defaults", () => {
     }
   });
 
-  it("has no duplicate slots", () => {
-    expect(slotKeys.size).toBe(defaultSlots.length);
+  it("has no duplicate roles or rows", () => {
+    const keys = roles.map((r) => norm(r.role));
+    expect(new Set(keys).size).toBe(keys.length);
+    const slots = defaults.map((d) => norm(d.slot));
+    expect(new Set(slots).size).toBe(slots.length);
   });
 });

@@ -4,7 +4,13 @@
  * site-only overrides (uses-overrides.ts). Pure functions: the build reads
  * the snapshot, never the network.
  */
-import type { UsesItem, UsesPart, UsesReplacement, UsesTrait } from "./uses";
+import type {
+  UsesDefault,
+  UsesItem,
+  UsesPart,
+  UsesReplacement,
+  UsesTrait,
+} from "./uses";
 import type {
   SnapshotRecord,
   UsesSnapshot,
@@ -17,6 +23,7 @@ export interface UsesOverride {
   traits?: UsesTrait[];
   icon?: string;
   photo?: string;
+  defaultName?: string;
 }
 
 type Obj = Record<string, unknown>;
@@ -45,7 +52,6 @@ const PLAIN_FIELDS = [
   "brand",
   "model",
   "category",
-  "defaultFor",
   "reason",
   "downside",
   "startedAt",
@@ -70,14 +76,7 @@ const mapItem = (
   }
   if (v.includes !== undefined) {
     out.includes = (v.includes as Obj[]).map(
-      (p) =>
-        pick(p, [
-          "name",
-          "brand",
-          "model",
-          "url",
-          "defaultFor",
-        ]) as unknown as UsesPart,
+      (p) => pick(p, ["name", "brand", "model", "url"]) as unknown as UsesPart,
     );
   }
   if (v.replaces !== undefined) {
@@ -88,6 +87,9 @@ const mapItem = (
   if (override?.traits !== undefined) out.traits = override.traits;
   if (override?.icon !== undefined) out.icon = override.icon;
   if (override?.photo !== undefined) out.photo = override.photo;
+  if (override?.defaultName !== undefined) {
+    out.defaultName = override.defaultName;
+  }
   return out as unknown as UsesItem;
 };
 
@@ -120,29 +122,64 @@ export function deriveFeatured(
   return names;
 }
 
+const norm = (s: string) => s.trim().toLowerCase();
+
+/** A site-only default for an app that is not an item on /uses. */
+export interface PlainDefault {
+  slot: string;
+  name: string;
+  /** Where the row goes when the profile has no such role: after this one. */
+  after?: string;
+}
+
 /**
- * Order of the slots on /defaults: the profile's `defaultSlotOrder`, else the
- * slots in first-seen order per item (its own `defaultFor`, then its parts'),
- * followed by the plain defaults' slots not seen yet.
+ * The defaults list from the profile's `defaults`. Roles keep the profile's
+ * order. A row is labelled with the role's `label`, else the site's name for a
+ * known key (`roleNames`), else the key. Items that are not an item of this
+ * snapshot (unresolved, or another repo) or not current (planned, dropped) are
+ * skipped; a role left with no items is dropped. A plain default joins the row
+ * with the same name, else becomes a row after its `after` row (or last).
  */
-export function deriveDefaultSlots(
+export function deriveDefaults(
   snapshot: UsesSnapshot,
   items: UsesItem[],
-  plainSlots: string[] = [],
-): string[] {
-  const order = snapshot.profile?.value.defaultSlotOrder;
-  if (Array.isArray(order)) return order as string[];
-  const seen = new Map<string, string>();
-  const add = (slots: string[] | undefined) => {
-    for (const slot of slots ?? []) {
-      const key = slot.trim().toLowerCase();
-      if (!seen.has(key)) seen.set(key, slot);
+  plain: PlainDefault[] = [],
+  roleNames: Record<string, string> = {},
+): UsesDefault[] {
+  const byUri = new Map(snapshot.items.map((r, i) => [r.uri, items[i]]));
+  const roles = snapshot.profile?.value.defaults;
+  const rows: (UsesDefault & { key: string })[] = [];
+  for (const role of Array.isArray(roles) ? (roles as Obj[]) : []) {
+    const key = norm(String(role.role ?? ""));
+    if (!key) continue;
+    const slot =
+      typeof role.label === "string" && role.label.trim()
+        ? role.label
+        : (roleNames[key] ?? key);
+    const use: UsesDefault["use"] = [];
+    for (const uri of Array.isArray(role.items)
+      ? (role.items as string[])
+      : []) {
+      const item = byUri.get(uri);
+      if (item?.status !== "using" && item?.status !== "trying") continue;
+      use.push({ name: item.defaultName ?? item.name, item });
     }
-  };
-  for (const item of items) {
-    add(item.defaultFor);
-    for (const part of item.includes ?? []) add(part.defaultFor);
+    if (use.length) rows.push({ key, slot, use });
   }
-  add(plainSlots);
-  return [...seen.values()];
+  for (const p of plain) {
+    const want = norm(p.slot);
+    const row = rows.find((r) => r.key === want || norm(r.slot) === want);
+    if (row) {
+      row.use.push({ name: p.name });
+      continue;
+    }
+    const at = p.after ? norm(p.after) : "";
+    const index = rows.findIndex((r) => r.key === at || norm(r.slot) === at);
+    rows.splice(index < 0 ? rows.length : index + 1, 0, {
+      key: want,
+      slot: p.slot,
+      use: [{ name: p.name }],
+    });
+  }
+  return rows.map(({ slot, use }) => ({ slot, use }));
 }

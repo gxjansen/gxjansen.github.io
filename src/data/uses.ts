@@ -3,17 +3,17 @@
  *
  * The items come from Guido's `is.using.item` records on his PDS, through the
  * committed snapshot (uses.snapshot.json) plus the site-only overrides
- * (uses-overrides.ts); see usesDerive.ts. `featured` and `defaultSlots` come
+ * (uses-overrides.ts); see usesDerive.ts. `featured` and `defaults` come
  * from his `is.using.profile` record. The hand-written page content is in
  * uses-content.ts. Enum-like fields hold short values; the records hold the
  * full tokens.
  */
 import snapshot from "./uses.snapshot.json" with { type: "json" };
 import { overrides } from "./uses-overrides.ts";
-import { plainDefaults } from "./uses-content.ts";
+import { plainDefaults, roleNames } from "./uses-content.ts";
 import type { UsesPrinciple } from "./uses-content.ts";
 import {
-  deriveDefaultSlots,
+  deriveDefaults,
   deriveFeatured,
   deriveItems,
   type UsesSnapshot,
@@ -24,6 +24,7 @@ export {
   categoryOrder,
   traitLabels,
   plainDefaults,
+  roleNames,
   updated,
   lastReviewed,
 } from "./uses-content.ts";
@@ -56,8 +57,6 @@ export interface UsesPart {
   brand?: string;
   model?: string;
   url?: string;
-  /** Slots this part fills, when the default is one part of a bundle. */
-  defaultFor?: string[];
 }
 
 export interface UsesItem {
@@ -76,8 +75,6 @@ export interface UsesItem {
   category?: string;
   contexts?: UsesContext[];
   status: UsesStatus;
-  /** Slots on the defaults list this item fills ("Mail client"). */
-  defaultFor?: string[];
   reason?: string;
   downside?: string;
   startedAt?: PartialDate;
@@ -93,6 +90,11 @@ export interface UsesItem {
    * image only where Guido chose one (interstuhl-twentyfour.jpg).
    */
   photo?: string;
+  /**
+   * Site-only: the name shown on the defaults list when it should be one part
+   * of a bundle ("Ghostty" for "Ghostty and tmux, with sesh and workmux").
+   */
+  defaultName?: string;
   /**
    * Site-only: iconify name ("simple-icons:astro", "tabler:rss") shown next to
    * the name when there is no photo. Add new names to the astro-icon include
@@ -131,40 +133,22 @@ export const currentItems = items.filter(
 export const plannedItems = items.filter((i) => i.status === "planned");
 
 /**
- * The "app defaults" list (gui.do/defaults, a slashpages.net page). Each slot
- * is filled by the items and bundle parts whose `defaultFor` names it, in
- * data order. `defaultSlots` is the profile's `defaultSlotOrder`;
- * `plainDefaults` (site-only) covers apps that are not items on /uses.
+ * The "app defaults" list (gui.do/defaults, a slashpages.net page), from the
+ * profile's `defaults`: roles in the profile's order, each with its current
+ * items in the order the profile lists them. `plainDefaults` (site-only)
+ * covers apps that are not items on /uses.
  */
-export const defaultSlots: string[] = deriveDefaultSlots(
-  snapshot as UsesSnapshot,
-  items,
-  plainDefaults.map((p) => p.slot),
-);
-
 export interface UsesDefault {
   slot: string;
   use: { name: string; item?: UsesItem }[];
 }
 
-export const defaults: UsesDefault[] = defaultSlots.map((slot) => {
-  const key = norm(slot);
-  const use: UsesDefault["use"] = [];
-  for (const item of currentItems) {
-    if (item.defaultFor?.some((s) => norm(s) === key)) {
-      use.push({ name: item.name, item });
-    }
-    for (const part of item.includes ?? []) {
-      if (part.defaultFor?.some((s) => norm(s) === key)) {
-        use.push({ name: part.name, item });
-      }
-    }
-  }
-  for (const p of plainDefaults) {
-    if (norm(p.slot) === key) use.push({ name: p.name });
-  }
-  return { slot, use };
-});
+export const defaults: UsesDefault[] = deriveDefaults(
+  snapshot as UsesSnapshot,
+  items,
+  plainDefaults,
+  roleNames,
+);
 
 /** Dropped items, in data order. */
 export const droppedItems = items.filter((i) => i.status === "dropped");

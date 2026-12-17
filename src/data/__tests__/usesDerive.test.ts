@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import snapshot from "../uses.snapshot.json";
 import { overrides } from "../uses-overrides";
-import { deriveDefaultSlots, deriveFeatured, deriveItems } from "../usesDerive";
+import { deriveDefaults, deriveFeatured, deriveItems } from "../usesDerive";
 import type { UsesSnapshot } from "../usesDerive";
 
 const snap = snapshot as UsesSnapshot;
@@ -193,41 +193,71 @@ describe("uses derivation", () => {
     });
   });
 
-  describe("default slots", () => {
-    const s = synth([
-      rec("3a", { name: "A", defaultFor: ["Notes"] }),
-      rec("3b", {
-        name: "B",
-        includes: [
-          { name: "B1", defaultFor: ["Mail"] },
-          { name: "B2", defaultFor: ["Notes"] },
+  describe("defaults", () => {
+    const names = { mail: "Mail client", notes: "Notes" };
+    const s = synth(
+      [
+        rec("3a", { name: "A" }),
+        rec("3b", { name: "B" }),
+        rec("3c", { name: "C", status: "is.using.defs#statusPlanned" }),
+        rec("3d", { name: "D", status: "is.using.defs#statusDropped" }),
+        rec("3e", { name: "E", status: "is.using.defs#statusTrying" }),
+      ],
+      profile({
+        defaults: [
+          { role: "Notes ", items: [uri("3b"), uri("3a")] },
+          { role: "mail", label: "Mail!", items: [uri("3e")] },
+          { role: "mystery-tool", items: [uri("3a")] },
+          { role: "gone", items: [uri("3c"), uri("3d"), uri("3z")] },
+          { role: "other", items: [uri("3a", "did:plc:other")] },
         ],
       }),
-      rec("3c", { name: "C", defaultFor: ["Browser"] }),
-    ]);
+    );
+    const run = (plain: Parameters<typeof deriveDefaults>[2] = []) =>
+      deriveDefaults(s, deriveItems(s, {}), plain, names).map((d) => [
+        d.slot,
+        d.use.map((u) => u.name),
+      ]);
 
-    it("without a profile follow first-seen order per item", () => {
-      expect(deriveDefaultSlots(s, deriveItems(s, {}))).toEqual([
+    it("keeps the profile order, items in listed order", () => {
+      expect(run()[0]).toEqual(["Notes", ["B", "A"]]);
+    });
+
+    it("labels with the label, else the known name, else the key", () => {
+      expect(run().map(([slot]) => slot)).toEqual([
         "Notes",
-        "Mail",
-        "Browser",
+        "Mail!",
+        "mystery-tool",
       ]);
     });
 
-    it("without a profile append plain-default slots not seen yet", () => {
-      expect(
-        deriveDefaultSlots(s, deriveItems(s, {}), ["browser", "Search"]),
-      ).toEqual(["Notes", "Mail", "Browser", "Search"]);
+    it("skips planned, dropped, missing and other-repo items and empty roles", () => {
+      expect(run().map(([slot]) => slot)).not.toContain("gone");
+      expect(run().map(([slot]) => slot)).not.toContain("other");
     });
 
-    it("with a profile use defaultSlotOrder", () => {
-      const withProfile = {
-        ...s,
-        profile: profile({ defaultSlotOrder: ["Mail", "Notes"] }),
-      };
-      expect(
-        deriveDefaultSlots(withProfile, deriveItems(withProfile, {})),
-      ).toEqual(["Mail", "Notes"]);
+    it("is empty without a profile or defaults", () => {
+      const none = synth([rec("3a", { name: "A" })]);
+      expect(deriveDefaults(none, deriveItems(none, {}))).toEqual([]);
+    });
+
+    it("joins a plain default to its role, else places it after `after`", () => {
+      expect(run([{ slot: "notes", name: "Paper" }])[0]).toEqual([
+        "Notes",
+        ["B", "A", "Paper"],
+      ]);
+      expect(run([{ slot: "Search", name: "DDG", after: "Notes" }])[1]).toEqual(
+        ["Search", ["DDG"]],
+      );
+      expect(run([{ slot: "Search", name: "DDG" }]).at(-1)).toEqual([
+        "Search",
+        ["DDG"],
+      ]);
+    });
+
+    it("uses an item's defaultName", () => {
+      const named = deriveItems(s, { [uri("3b")]: { defaultName: "Bee" } });
+      expect(deriveDefaults(s, named)[0].use[0].name).toBe("Bee");
     });
   });
 });

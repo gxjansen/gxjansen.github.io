@@ -86,9 +86,6 @@
         "category": "Personal hardware",
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Handwritten notes"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -353,10 +350,7 @@
         "downside": "A few games and the iOS tooling still need other systems. Wanted niri, but it didn't play nice with my Elgato Prompter (DisplayLink, NVIDIA) and swiping... so KDE Plasma for now.",
         "includes": [
           {
-            "name": "CachyOS",
-            "defaultFor": [
-              "OS"
-            ]
+            "name": "CachyOS"
           },
           {
             "name": "KDE Plasma"
@@ -411,9 +405,6 @@
           }
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Browser"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -456,9 +447,6 @@
           }
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Office"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -475,10 +463,7 @@
         "category": "Development",
         "includes": [
           {
-            "name": "Ghostty",
-            "defaultFor": [
-              "Terminal"
-            ]
+            "name": "Ghostty"
           },
           {
             "name": "tmux"
@@ -511,9 +496,6 @@
         "status": "is.using.defs#statusUsing",
         "category": "Development",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Code editor"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -602,9 +584,6 @@
         "status": "is.using.defs#statusTrying",
         "category": "Development",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Code hosting"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -622,9 +601,6 @@
         "downside": "Slower and less capable than the hosted models, and the GPU draws about 210 W while it runs.",
         "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Local AI"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -642,9 +618,6 @@
         "downside": "A US service, and not self-hosted. And depending on the model/provider, they might train on your data.",
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Hosted AI"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -660,9 +633,6 @@
         "status": "is.using.defs#statusUsing",
         "category": "AI (local and hosted)",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "AI coding agent"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -700,9 +670,6 @@
         ],
         "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Notes"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -719,9 +686,6 @@
         "category": "Notes and reading",
         "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "RSS"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -818,9 +782,6 @@
         ],
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Photo library"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -880,9 +841,6 @@
           }
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Audiobooks"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -940,9 +898,6 @@
           }
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Music"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -964,9 +919,6 @@
         ],
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Video"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1057,9 +1009,6 @@
         "status": "is.using.defs#statusUsing",
         "category": "Self-hosted and web",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Analytics"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1075,9 +1024,6 @@
         "status": "is.using.defs#statusUsing",
         "category": "Self-hosted and web",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Newsletter"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1144,10 +1090,7 @@
         "downside": "RawTherapee has no profile for the R6 Mark II, so I borrow one from a sibling camera.",
         "includes": [
           {
-            "name": "darktable",
-            "defaultFor": [
-              "Photo editing"
-            ]
+            "name": "darktable"
           },
           {
             "name": "RawTherapee"
@@ -1406,9 +1349,6 @@
         ],
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Social"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1451,9 +1391,6 @@
         ],
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Chat"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1522,12 +1459,6 @@
         ],
         "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Mail service",
-          "Mail client",
-          "Calendar",
-          "Contacts"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1543,9 +1474,6 @@
         "status": "is.using.defs#statusUsing",
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "Passwords"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1566,9 +1494,6 @@
           }
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "2FA"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1584,9 +1509,6 @@
         "status": "is.using.defs#statusUsing",
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "defaultFor": [
-          "2FA"
-        ],
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1957,35 +1879,205 @@
         "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f"
       ],
       "createdAt": "2026-12-13T10:06:35.985Z",
-      "defaultSlotOrder": [
-        "Mail service",
-        "Mail client",
-        "Calendar",
-        "Contacts",
-        "Notes",
-        "Handwritten notes",
-        "RSS",
-        "Browser",
-        "Search",
-        "Chat",
-        "Social",
-        "Passwords",
-        "2FA",
-        "Code editor",
-        "Terminal",
-        "Code hosting",
-        "Photo library",
-        "Photo editing",
-        "Music",
-        "Audiobooks",
-        "Video",
-        "Office",
-        "Analytics",
-        "Newsletter",
-        "Local AI",
-        "Hosted AI",
-        "AI coding agent",
-        "OS"
+      "defaults": [
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "mail-service",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "mail-client",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "calendar",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "contacts",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "notes",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "handwritten-notes",
+          "label": "Handwritten notes",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "rss",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3u2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "browser",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3f2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "chat",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3c2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "social",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "passwords",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "2fa",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f",
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "code-editor",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "terminal",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "code-hosting",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "photos",
+          "label": "Photo library",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3x2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "photo-editing",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "music",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3e2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "audiobooks",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3b2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "video",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3f2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "office",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "analytics",
+          "label": "Analytics",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3k2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "newsletter",
+          "label": "Newsletter",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3l2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "local-ai",
+          "label": "Local AI",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "hosted-ai",
+          "label": "Hosted AI",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3q2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "ai-coding-agent",
+          "label": "AI coding agent",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3r2f"
+          ]
+        },
+        {
+          "$type": "is.using.defs#defaultRole",
+          "role": "os",
+          "label": "OS",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f"
+          ]
+        }
       ]
     }
   }
