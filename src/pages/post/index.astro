@@ -6,6 +6,7 @@ import { Icon } from "astro-icon/components";
 import { format } from "date-fns";
 import { readingTimeShort } from "../../utils/readingTime";
 import { normalizeBskyUri } from "../../lib/bskyUri";
+import { engagementTotal, fetchThreadReplyCounts } from "../../lib/bskyThread";
 import { fetchEngagement } from "../../lib/sifaActivity";
 
 // components
@@ -14,8 +15,9 @@ import { isPublished } from "../../lib/isPublished";
 import { accentInk } from "../../lib/accentInk";
 
 /**
- * Below this total (likes + reposts + replies) a post shows no engagement
- * count — keeps the index honest and uncluttered. Tunable.
+ * Below this total (engagementTotal: likes + reposts + quotes + comments) a
+ * post shows no engagement count — keeps the index honest and uncluttered.
+ * Tunable.
  */
 const ENGAGEMENT_MIN = 10;
 
@@ -44,11 +46,18 @@ const atUris = [
   ),
 ];
 const engagement = await fetchEngagement(atUris);
+// Comments count the whole thread, as on the article itself.
+const threadReplies = await fetchThreadReplyCounts([...engagement.keys()]);
 
 const articles = posts.map((post, i) => {
   const norm = normalized[i];
   const counts = norm ? engagement.get(norm.atUri) : undefined;
-  const total = counts ? counts.likes + counts.reposts + counts.replies : 0;
+  const total = counts
+    ? engagementTotal({
+        ...counts,
+        threadReplies: threadReplies.get(norm!.atUri),
+      })
+    : 0;
   return {
     title: post.data.title,
     description: post.data.description,
