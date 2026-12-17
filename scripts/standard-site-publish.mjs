@@ -4,7 +4,11 @@
  * Standard.site Publish Script
  *
  * Syncs blog posts to ATProto as site.standard.document records.
- * Uses post slug as the record key for deterministic AT-URIs.
+ * Record keys are TIDs derived from slug + pubDate (standard-site-rkey.mjs),
+ * so AT-URIs stay deterministic. The lexicon declares `key: "tid"` and PDSes
+ * reject other keys. A post whose rkey changed (the old slug keys, or an
+ * edited pubDate/slug) is matched to its previous record by `path`: the new
+ * record takes over its bskyPostRef, then the old record is deleted.
  *
  * Handles:
  *   - Creating new document records for new posts
@@ -46,6 +50,7 @@
  */
 
 import { AtpAgent } from '@atproto/api';
+import { standardSiteRkey } from './standard-site-rkey.mjs';
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -241,14 +246,15 @@ async function main() {
   // Read all posts
   const slugs = await getAllPostSlugs();
   const posts = [];
-  const publishedSlugs = new Set();
+  const publishedRkeys = new Set();
 
   for (const slug of slugs) {
     try {
       const post = await readPost(slug);
       if (!post || post.isDraft) continue;
+      post.rkey = standardSiteRkey(slug, post.pubDate);
       posts.push(post);
-      publishedSlugs.add(slug);
+      publishedRkeys.add(post.rkey);
     } catch (err) {
       console.error(`  Error reading ${slug}: ${err.message}`);
     }
@@ -259,7 +265,7 @@ async function main() {
   if (dryRun) {
     console.log('\n[DRY RUN] Would sync the following posts:');
     for (const post of posts) {
-      console.log(`  + ${post.slug}: ${post.title}`);
+      console.log(`  + ${post.slug} (${post.rkey}): ${post.title}`);
     }
     console.log('\n[DRY RUN] Would also delete records for posts no longer published.');
     process.exit(0);
@@ -296,6 +302,9 @@ async function main() {
   // Get existing document records to detect deletes
   console.log('Fetching existing records...');
   const existingRecords = new Map();
+  // Same records by `path`, to find a post's previous record when its rkey
+  // changed (pre-TID slug key, or an edited pubDate/slug).
+  const existingByPath = new Map();
   let cursor;
   do {
     const res = await agent.com.atproto.repo.listRecords({
@@ -307,6 +316,7 @@ async function main() {
     for (const record of res.data.records) {
       const rkey = record.uri.split('/').pop();
       existingRecords.set(rkey, record);
+      if (record.value?.path) existingByPath.set(record.value.path, record);
     }
     cursor = res.data.cursor;
   } while (cursor);
@@ -320,15 +330,23 @@ async function main() {
   let unchanged = 0;
   let failed = 0;
 
+  // Previous records whose replacement failed to write: kept, so a failed
+  // migration never loses the record (or its in-widget bskyPostRef).
+  const keepPrevious = new Set();
+
   for (const post of posts) {
-    const rkey = post.slug;
-    const existing = existingRecords.get(rkey);
+    const rkey = post.rkey;
+    const path = `/post/${post.slug}/`;
+    const current = existingRecords.get(rkey);
+    // This post's record under an older rkey, if it has not moved yet.
+    const previous = current ? undefined : existingByPath.get(path);
+    const existing = current ?? previous;
 
     const record = {
       $type: 'site.standard.document',
       site: publicationUri,
       title: post.title,
-      path: `/post/${post.slug}/`,
+      path,
       publishedAt: new Date(post.pubDate).toISOString(),
       textContent: post.textContent.slice(0, 100000),
     };
@@ -371,7 +389,7 @@ async function main() {
         && JSON.stringify(val.tags || []) === JSON.stringify(record.tags || [])
         && JSON.stringify(val.bskyPostRef || null) === JSON.stringify(record.bskyPostRef || null);
 
-      if (same) {
+      if (same && current) {
         unchanged++;
         continue;
       }
@@ -385,22 +403,27 @@ async function main() {
         record,
       });
 
-      if (existing) {
+      if (current) {
         console.log(`  Updated: ${post.slug}`);
         updated++;
+      } else if (previous) {
+        console.log(`  Moved: ${post.slug} -> ${rkey}`);
+        created++;
       } else {
         console.log(`  Created: ${post.slug}`);
         created++;
       }
     } catch (err) {
       console.error(`  Failed ${post.slug}: ${err.message}`);
+      if (previous) keepPrevious.add(previous.uri.split('/').pop());
       failed++;
     }
   }
 
-  // Delete records for posts that no longer exist or are now drafts
+  // Delete records for posts that no longer exist or are now drafts, records
+  // left behind by a pubDate/slug change, and migrated slug-keyed records.
   for (const [rkey] of existingRecords) {
-    if (!publishedSlugs.has(rkey)) {
+    if (!publishedRkeys.has(rkey) && !keepPrevious.has(rkey)) {
       try {
         await agent.com.atproto.repo.deleteRecord({
           repo: did,
