@@ -22,6 +22,8 @@
  *     each with its own `.bsky-eng-n`, optional `.bsky-eng-label` and
  *     aria-label, rebuilt from the element's data-one/data-many attributes.
  */
+import { fetchThreadReplyCount } from "../lib/bskyThread";
+
 const KEY = "guido:postEngagement";
 const TTL = 2 * 60 * 60 * 1000; // a couple of hours
 const ENDPOINT = "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts";
@@ -32,8 +34,10 @@ type Counts = {
   replies: number;
   /** Absent in caches written before quotes were tracked. */
   quotes?: number;
+  /** All replies in the thread (article pages only; see lib/bskyThread.ts). */
+  threadReplies?: number;
 };
-type Kind = keyof Counts;
+type Kind = "likes" | "reposts" | "replies" | "quotes";
 type Cached = { counts: Record<string, Counts>; ts: number };
 
 /** Every `.bsky-eng[data-bsky-uri]` on the page (index grid OR article byline). */
@@ -68,7 +72,10 @@ function applyCounts(counts: Record<string, Counts>) {
 
 /** Update one per-kind link (article byline / comments summary) in place. */
 function applyKind(k: HTMLElement, c: Counts) {
-  const n = c[k.dataset.bskyKind as Kind];
+  const kind = k.dataset.bskyKind as Kind;
+  // "comments" on an article is the whole thread, never the direct-reply
+  // count getPosts returns: without a thread count, keep the shown number.
+  const n = kind === "replies" ? c.threadReplies : c[kind];
   if (typeof n !== "number") return;
   const word = n === 1 ? k.dataset.one : k.dataset.many;
   const num = k.querySelector<HTMLElement>(".bsky-eng-n");
@@ -102,6 +109,14 @@ function refresh() {
     ...new Set(els.map((s) => s.dataset.bskyUri).filter(Boolean)),
   ] as string[];
   if (!uris.length) return;
+  // Posts whose comment count (whole thread) is shown: the article page.
+  const threadUris = [
+    ...new Set(
+      els
+        .filter((el) => el.querySelector('[data-bsky-kind="replies"]'))
+        .map((el) => el.dataset.bskyUri),
+    ),
+  ].filter(Boolean) as string[];
 
   // Fresh only if the cache is recent AND covers every post on this page: an
   // article page caches just its own post, which must not stop the index from
@@ -109,7 +124,8 @@ function refresh() {
   const fresh =
     cached &&
     Date.now() - cached.ts < TTL &&
-    uris.every((u) => cached.counts?.[u]);
+    uris.every((u) => cached.counts?.[u]) &&
+    threadUris.every((u) => cached.counts?.[u]?.threadReplies !== undefined);
   if (fresh) return;
   const qs = uris.map((u) => `uris=${encodeURIComponent(u)}`).join("&");
 
@@ -117,7 +133,7 @@ function refresh() {
     .then((r) =>
       r.ok ? r.json() : Promise.reject(new Error(String(r.status))),
     )
-    .then((data: any) => {
+    .then(async (data: any) => {
       const counts: Record<string, Counts> = {};
       for (const p of data?.posts ?? []) {
         if (!p?.uri) continue;
@@ -129,6 +145,10 @@ function refresh() {
         };
       }
       if (!Object.keys(counts).length) return;
+      for (const u of threadUris) {
+        const n = await fetchThreadReplyCount(u);
+        if (counts[u] && n !== null) counts[u].threadReplies = n;
+      }
       applyCounts(counts);
       try {
         localStorage.setItem(

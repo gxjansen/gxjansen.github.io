@@ -330,3 +330,24 @@
 #juttu-comments a {
   text-decoration: none;
 }
+
+/* Comments first, comment box last: Juttu renders the composer above the
+   thread and rebuilds the container on every re-render, so reorder with CSS.
+   The sort buttons share the composer's action row; hidden, keeping Juttu's
+   default "Top" order, so they don't end up below the comments. */
+#juttu-comments .juttu-comments {
+  display: flex;
+  flex-direction: column;
+}
+#juttu-comments .juttu-composer {
+  order: 1;
+  margin-top: 1.5rem;
+  /* Juttu's divider separated composer from thread; the section below has
+     its own. */
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+#juttu-comments .juttu-sort-controls {
+  display: none;
+}
