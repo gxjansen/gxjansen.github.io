@@ -13,11 +13,12 @@
  * - `url` is a public homepage or repository. Never a self-hosted instance,
  *   hostname or IP. No versions, network layout or home-security details.
  *
- * The usesDefaults tests act as gates on PDS edits: dropping an item that
- * still has `defaultFor`, or adding a slot missing from the profile's
- * `defaultSlotOrder`, fails CI on the snapshot PR. Fix the record or the
- * profile in pdsls.
+ * The usesDefaults tests act as gates on PDS edits: a role in the profile's
+ * `defaults` that ends up with no current item (an item dropped or deleted)
+ * fails CI on the snapshot PR. Fix the record or the profile in pdsls.
  *
+ * - `defaultName`: the name shown on the Defaults list when the item is a
+ *   bundle and the default is one part of it ("Ghostty").
  * - `traits`: filter tags (eu, openSource, selfHosted), in display order.
  * - `photo`: file name in src/assets/images/uses/. Own photos, with metadata
  *   stripped and nothing personal in frame. A vendor image only where Guido
@@ -116,6 +117,7 @@ export const overrides: Record<string, UsesOverride> = {
   "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f": {
     traits: ["openSource"],
     icon: "simple-icons:cachyos",
+    defaultName: "CachyOS",
   },
   // chezmoi with metapac
   "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3e2f": {
@@ -141,6 +143,7 @@ export const overrides: Record<string, UsesOverride> = {
   "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f": {
     traits: ["openSource"],
     icon: "simple-icons:ghostty",
+    defaultName: "Ghostty",
   },
   // Zed
   "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f": {
@@ -294,6 +297,7 @@ export const overrides: Record<string, UsesOverride> = {
   "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f": {
     traits: ["openSource"],
     icon: "tabler:aperture",
+    defaultName: "darktable",
   },
   // OBS Studio
   "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3q2f": {

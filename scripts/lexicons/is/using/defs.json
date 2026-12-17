@@ -70,17 +70,6 @@
             "type": "ref",
             "ref": "is.using.defs#identifier"
           }
-        },
-        "defaultFor": {
-          "type": "array",
-          "maxLength": 20,
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxGraphemes": 64,
-            "maxLength": 640
-          },
-          "description": "Slots this part is the owner's default for (see is.using.item#defaultFor), when the default is one part of a bundle rather than the whole item (Ghostty inside 'Ghostty and tmux'). Same rules as the item field."
         }
       }
     },
@@ -316,6 +305,67 @@
     "importSkillList": {
       "type": "token",
       "description": "Created by moving an entry from the owner's skills list in another app."
+    },
+    "defaultRole": {
+      "type": "object",
+      "description": "One role in the owner's defaults: the job a tool does, and the owner's items that do it.",
+      "required": ["role", "items"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "A short key for the job. Use a known value when one fits; any other key is valid. Lowercase kebab-case recommended. Consumers compare keys after trimming and lowercasing.",
+          "knownValues": [
+            "browser",
+            "search",
+            "mail-client",
+            "mail-service",
+            "calendar",
+            "contacts",
+            "notes",
+            "todo",
+            "passwords",
+            "2fa",
+            "chat",
+            "video-calls",
+            "social",
+            "rss",
+            "read-later",
+            "bookmarks",
+            "music",
+            "podcasts",
+            "audiobooks",
+            "video",
+            "photos",
+            "photo-editing",
+            "cloud-storage",
+            "backup",
+            "office",
+            "code-editor",
+            "terminal",
+            "code-hosting",
+            "vpn",
+            "maps"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "maxLength": 640,
+          "description": "The owner's own wording (\"Mail service\"). When absent, clients show their own name for a known key, or the key itself."
+        },
+        "items": {
+          "type": "array",
+          "minLength": 1,
+          "maxLength": 10,
+          "items": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "description": "Ordered; DID-form at-uris to the owner's own is.using.item records."
+        }
+      }
     }
   }
 }

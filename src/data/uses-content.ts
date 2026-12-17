@@ -79,6 +79,43 @@ export const traitLabels: Record<UsesTrait, string> = {
 };
 
 /** Defaults that are not items on /uses: shown as plain text. */
-export const plainDefaults: { slot: string; name: string }[] = [
-  { slot: "Search", name: "DuckDuckGo" },
+export const plainDefaults: { slot: string; name: string; after?: string }[] = [
+  { slot: "Search", name: "DuckDuckGo", after: "Browser" },
 ];
+
+/**
+ * The site's display name for each known role key of the profile's `defaults`,
+ * used when a role has no `label`.
+ */
+export const roleNames: Record<string, string> = {
+  browser: "Browser",
+  search: "Search",
+  "mail-client": "Mail client",
+  "mail-service": "Mail service",
+  calendar: "Calendar",
+  contacts: "Contacts",
+  notes: "Notes",
+  todo: "To-do",
+  passwords: "Passwords",
+  "2fa": "2FA",
+  chat: "Chat",
+  "video-calls": "Video calls",
+  social: "Social",
+  rss: "RSS",
+  "read-later": "Read later",
+  bookmarks: "Bookmarks",
+  music: "Music",
+  podcasts: "Podcasts",
+  audiobooks: "Audiobooks",
+  video: "Video",
+  photos: "Photos",
+  "photo-editing": "Photo editing",
+  "cloud-storage": "Cloud storage",
+  backup: "Backup",
+  office: "Office",
+  "code-editor": "Code editor",
+  terminal: "Terminal",
+  "code-hosting": "Code hosting",
+  vpn: "VPN",
+  maps: "Maps",
+};

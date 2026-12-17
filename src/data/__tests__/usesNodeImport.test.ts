@@ -10,14 +10,14 @@ import { pathToFileURL } from "node:url";
 import fixture from "./fixtures/uses-items-2026-12-13.json";
 
 describe("uses.ts in plain Node", () => {
-  it("loads and exposes items, featured and defaultSlots", () => {
+  it("loads and exposes items, featured and defaults", () => {
     const file = pathToFileURL(resolve(__dirname, "../uses.ts")).href;
     const out = execFileSync(
       process.execPath,
       [
         "--input-type=module",
         "-e",
-        `const m = await import(${JSON.stringify(file)}); console.log(m.items.length, m.featured.length, m.defaultSlots.length);`,
+        `const m = await import(${JSON.stringify(file)}); console.log(m.items.length, m.featured.length, m.defaults.length);`,
       ],
       { encoding: "utf-8" },
     );
