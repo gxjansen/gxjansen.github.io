@@ -23,6 +23,7 @@
     "test:robots": "node scripts/test-robots.js",
     "validate-content": "node scripts/validate-content.js",
     "bluesky:link": "node scripts/bluesky-link.mjs",
+    "bluesky:autolink": "node scripts/bluesky-autolink.mjs",
     "standard-site:setup": "node scripts/standard-site-setup.mjs",
     "standard-site:publish": "node scripts/standard-site-publish.mjs",
     "check:trailing-slashes": "node scripts/check-trailing-slashes.js",
