@@ -9,122 +9,33 @@
 // the tests can run it offline.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  IMG_HOST,
+  firstImage,
+  isListedThing,
+  itemImageBlobUrl,
+} from "@singi-labs/using-sdk";
 
 /**
  * @typedef {{ id: string, name: string, url?: string, iconFile?: string, iconUrl?: string }} ResolvedThing
  * @typedef {{ uri: string, cid?: string, value: Record<string, unknown>, thing?: ResolvedThing, resolvedAt?: string, resolvedCid?: string, photoFile?: string }} ResolvableRecord
  */
 
-/** getItemThings takes up to 100 uris, getThings up to 25 ids. */
-export const ITEM_BATCH = 100;
-export const THING_BATCH = 25;
-
 /** Icons are small re-encoded PNGs; anything bigger is not one of ours. */
 export const ICON_MAX_BYTES = 256 * 1024;
 /** Record photos are capped at 5 MB by the lexicon. */
 export const PHOTO_MAX_BYTES = 5_000_000;
-const ICON_HOST = "img.uses.at";
 const FETCH_TIMEOUT_MS = 10_000;
 
 const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const isPng = (/** @type {Uint8Array} */ b) =>
   PNG_MAGIC.every((byte, i) => b[i] === byte);
 
-/** @param {unknown} thing */
-export function isApproved(thing) {
-  const t = /** @type {Record<string, unknown> | null | undefined} */ (thing);
-  return (
-    !!t &&
-    t.discoverable === true &&
-    (t.status === undefined || t.status === "approved")
-  );
-}
-
 /**
- * @template T
- * @param {T[]} list
- * @param {number} size
- * @returns {T[][]}
+ * Overall deadline for the whole catalog lookup. A dead host costs about 6 s
+ * per call; this bounds the run however many batches there are.
  */
-function chunk(list, size) {
-  /** @type {T[][]} */
-  const out = [];
-  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
-  return out;
-}
-
-/**
- * Looks up the catalog thing of every record. Returns uri -> thing view for
- * the records the catalog answered for, and the set of uris it could not
- * answer for (pending, index behind the PDS, failed batch). A record absent
- * from both has a definite "no approved thing".
- *
- * @param {{ uri: string, cid?: string }[]} records
- * @param {import("@singi-labs/using-sdk").UsesClient} client
- * @param {(message: string) => void} warn
- */
-export async function lookupThings(records, client, warn) {
-  /** @type {Map<string, any>} */
-  const views = new Map();
-  /** @type {Set<string>} */
-  const unknown = new Set();
-  const cidOf = new Map(records.map((r) => [r.uri, r.cid]));
-  let stop = false;
-
-  for (const batch of chunk(
-    records.map((r) => r.uri),
-    ITEM_BATCH,
-  )) {
-    if (stop) {
-      for (const uri of batch) unknown.add(uri);
-      continue;
-    }
-    const res = await client.getItemThings(batch);
-    if (!res.ok) {
-      warn(`getItemThings: ${res.error}`);
-      for (const uri of batch) unknown.add(uri);
-      // A rate limit or an outage will not clear within this run.
-      if (res.error === "rate_limited" || res.error === "unavailable")
-        stop = true;
-      continue;
-    }
-    const answered = new Set();
-    for (const entry of res.value.items) {
-      answered.add(entry.uri);
-      const cid = cidOf.get(entry.uri);
-      if (entry.pending || (entry.cid && cid && entry.cid !== cid)) {
-        unknown.add(entry.uri);
-      } else if (isApproved(entry.thing) || entry.thing?.status === "merged") {
-        views.set(entry.uri, entry.thing);
-      }
-    }
-    for (const uri of batch) if (!answered.has(uri)) unknown.add(uri);
-  }
-  return { views, unknown };
-}
-
-/**
- * Fetches the current thing for each distinct id (following a merge one
- * level). Ids the catalog does not return are absent from the map.
- *
- * @param {string[]} ids
- * @param {import("@singi-labs/using-sdk").UsesClient} client
- * @param {(message: string) => void} warn
- * @returns {Promise<Map<string, any>>}
- */
-export async function fetchThings(ids, client, warn) {
-  /** @type {Map<string, any>} */
-  const things = new Map();
-  for (const batch of chunk([...new Set(ids)], THING_BATCH)) {
-    const res = await client.getThings(batch);
-    if (!res.ok) {
-      warn(`getThings: ${res.error}`);
-      return things;
-    }
-    for (const t of res.value.things) things.set(t.id, t);
-  }
-  return things;
-}
+export const RESOLVE_DEADLINE_MS = 20_000;
 
 /**
  * Downloads a thing's icon once. Reuses the file when the icon URL has not
@@ -143,7 +54,7 @@ export async function downloadIcon(view, ctx) {
   } catch {
     return null;
   }
-  if (parsed.protocol !== "https:" || parsed.hostname !== ICON_HOST) {
+  if (parsed.protocol !== "https:" || parsed.hostname !== IMG_HOST) {
     ctx.warn(`icon for ${view.id}: refusing host ${parsed.hostname}`);
     return null;
   }
@@ -190,6 +101,7 @@ export async function downloadIcon(view, ctx) {
  *   fetch: typeof fetch,
  *   iconDir: string,
  *   now?: () => Date,
+ *   deadlineMs?: number,
  *   warn?: (message: string) => void,
  * }} deps
  * @returns {Promise<R[]>}
@@ -200,21 +112,30 @@ export async function resolveRecords(records, deps) {
   const prevByUri = new Map((deps.previous ?? []).map((r) => [r.uri, r]));
 
   /** @type {Map<string, any>} */
-  let views = new Map();
-  /** @type {Set<string>} */
-  let unknown = new Set(records.map((r) => r.uri));
-  /** @type {Map<string, any>} */
-  let things = new Map();
+  const views = new Map();
+  // Records the catalog could not answer for: pending, index behind the PDS,
+  // lookup unavailable or not reached. A record in neither set has a definite
+  // "no approved thing".
+  const unknown = new Set(records.map((r) => r.uri));
+  const cidOf = new Map(records.map((r) => [r.uri, r.cid]));
   try {
-    ({ views, unknown } = await lookupThings(records, deps.client, warn));
-    const ids = [...views.values()].map((v) =>
-      v.status === "merged" && v.mergedInto ? v.mergedInto : v.id,
+    const { items, stopped } = await deps.client.resolveItems(
+      records.map((r) => r.uri),
+      { deadlineMs: deps.deadlineMs ?? RESOLVE_DEADLINE_MS },
     );
-    things = await fetchThings(ids, deps.client, warn);
+    if (stopped) warn(`resolveItems stopped: ${stopped}`);
+    for (const item of items) {
+      const cid = cidOf.get(item.uri);
+      if (item.status === "pending" || item.status === "unavailable") continue;
+      if (item.cid && cid && item.cid !== cid) continue;
+      unknown.delete(item.uri);
+      if (item.status === "resolved" && item.thing && isListedThing(item.thing))
+        views.set(item.uri, item.thing);
+    }
   } catch (err) {
     warn(`resolve: ${err instanceof Error ? err.message : String(err)}`);
-    views = new Map();
-    unknown = new Set(records.map((r) => r.uri));
+    views.clear();
+    for (const r of records) unknown.add(r.uri);
   }
 
   /** @type {Map<string, ResolvedThing | null>} */
@@ -228,15 +149,9 @@ export async function resolveRecords(records, deps) {
         ? { thing: prev.thing, resolvedAt: prev.resolvedAt }
         : null;
 
-    const view = views.get(record.uri);
-    // A merged thing resolves to the thing it merged into; the fetched copy
-    // wins over the lookup's, and falls back to it when getThings failed.
-    const target = view
-      ? (things.get(view.status === "merged" ? view.mergedInto : view.id) ??
-        (view.status === "merged" ? undefined : view))
-      : undefined;
+    const target = views.get(record.uri);
 
-    if (target && isApproved(target) && record.cid) {
+    if (target && record.cid) {
       if (!iconCache.has(target.id)) {
         const prevThing =
           prev?.thing?.id === target.id ? prev.thing : undefined;
@@ -262,7 +177,7 @@ export async function resolveRecords(records, deps) {
         resolvedAt: same ? prev.resolvedAt : now().toISOString(),
         resolvedCid: record.cid,
       });
-    } else if ((unknown.has(record.uri) || (view && !target)) && carried) {
+    } else if (unknown.has(record.uri) && carried) {
       out.push({
         ...bare,
         thing: carried.thing,
@@ -299,10 +214,15 @@ export async function downloadPhotos(records, ctx) {
   const out = [];
   for (const record of records) {
     const { photoFile: _p, ...bare } = record;
-    const first = /** @type {any} */ (record.value.images)?.[0]?.image;
-    const cid = first?.ref?.$link;
-    const ext = PHOTO_TYPES[first?.mimeType];
-    if (typeof cid !== "string" || !/^[a-z0-9]+$/i.test(cid) || !ext) {
+    const first = firstImage(record.value);
+    const cid = first?.cid;
+    const ext = first ? PHOTO_TYPES[first.mimeType] : undefined;
+    if (
+      !first ||
+      typeof cid !== "string" ||
+      !/^[a-z0-9]+$/i.test(cid) ||
+      !ext
+    ) {
       out.push(bare);
       continue;
     }
@@ -310,9 +230,7 @@ export async function downloadPhotos(records, ctx) {
     const path = join(ctx.dir, file);
     try {
       if (!existsSync(path)) {
-        const url = new URL(`${ctx.pds}/xrpc/com.atproto.sync.getBlob`);
-        url.searchParams.set("did", ctx.did);
-        url.searchParams.set("cid", cid);
+        const url = new URL(itemImageBlobUrl(ctx.pds, ctx.did, first));
         const res = await ctx.fetch(url, {
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS * 3),
         });

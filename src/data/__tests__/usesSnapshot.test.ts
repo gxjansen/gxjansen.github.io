@@ -93,6 +93,31 @@ describe("uses snapshot", () => {
     expect(validateSnapshot(snap([rec]))).toEqual([]);
   });
 
+  it("accepts images in the JSON blob form the PDS returns", () => {
+    const rec = item("3a", {
+      images: [
+        {
+          image: {
+            $type: "blob",
+            ref: {
+              $link:
+                "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku",
+            },
+            mimeType: "image/jpeg",
+            size: 12345,
+          },
+          alt: "A desk",
+        },
+      ],
+    });
+    expect(validateSnapshot(snap([rec]))).toEqual([]);
+    expect((rec.value as Record<string, unknown>).images).toEqual([
+      expect.objectContaining({
+        image: expect.objectContaining({ $type: "blob" }),
+      }),
+    ]);
+  });
+
   it("contexts reports only the one bad element in a mixed array", () => {
     const rec = item("3a", {
       contexts: [

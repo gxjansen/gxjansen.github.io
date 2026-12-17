@@ -49,44 +49,43 @@ const PNG = Uint8Array.from([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1,
 ]);
 
-/** A client whose getItemThings answers from `byUri` and getThings from `things`. */
+/**
+ * A client whose resolveItems answers like the SDK: `byUri` holds the lookup
+ * entry per uri; a thing with status "merged" is replaced by `things[mergedInto]`.
+ */
 function client(
-  byUri: Record<string, { cid?: string; thing?: unknown; pending?: boolean }>,
-  things: Record<string, unknown> = {},
+  byUri: Record<string, { cid?: string; thing?: any; pending?: boolean }>,
+  things: Record<string, any> = {},
 ) {
-  const calls = { itemThings: 0, things: 0 };
+  const calls = { resolveItems: 0 };
   return {
     calls,
     client: {
-      getItemThings: async (uris: string[]) => {
-        calls.itemThings++;
+      resolveItems: async (uris: string[]) => {
+        calls.resolveItems++;
         return {
-          ok: true as const,
-          value: {
-            items: uris.map((u) => ({
-              uri: u,
-              pending: false,
-              thing: null,
-              ...byUri[u],
-            })),
-          },
-        };
-      },
-      getThings: async (ids: string[]) => {
-        calls.things++;
-        return {
-          ok: true as const,
-          value: { things: ids.flatMap((i) => (things[i] ? [things[i]] : [])) },
+          items: uris.map((u) => {
+            const e = byUri[u] ?? {};
+            if (e.pending) return { uri: u, status: "pending", cid: e.cid };
+            let t = e.thing;
+            if (t?.status === "merged") t = things[t.mergedInto];
+            else if (t && things[t.id]) t = things[t.id];
+            return t
+              ? { uri: u, status: "resolved", cid: e.cid, thing: t }
+              : { uri: u, status: "unmatched", cid: e.cid };
+          }),
         };
       },
     } as never,
   };
 }
 
-const down = (error = "unavailable") =>
+const down = (stopped = "unavailable") =>
   ({
-    getItemThings: async () => ({ ok: false as const, error }),
-    getThings: async () => ({ ok: false as const, error }),
+    resolveItems: async (uris: string[]) => ({
+      items: uris.map((uri) => ({ uri, status: "unavailable" })),
+      stopped,
+    }),
   }) as never;
 
 const iconFetch = (async () =>
@@ -235,7 +234,7 @@ describe("resolveRecords", () => {
       const out = await resolveRecords(edited, {
         previous,
         client: {
-          getItemThings: async () => {
+          resolveItems: async () => {
             throw new Error("boom");
           },
         } as never,
