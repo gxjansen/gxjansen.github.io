@@ -1,0 +1,106 @@
+---
+/**
+ * Split Bluesky engagement for an article's announcement post: likes,
+ * reposts, quotes and comments, each its own link and each rendered only when
+ * its build-time count is above 0. Renders nothing when every count is 0.
+ *
+ * Likes, reposts and quotes open the matching list on bsky.app: visitors are
+ * not signed in on gui.do, so liking or quoting happens there. Comments jump to
+ * the on-page #comments section, where Juttu renders the reply thread.
+ *
+ * The client refresh (src/scripts/bskyEngagement.ts) updates the digits,
+ * labels and aria-labels in place via [data-bsky-kind]. It never adds or
+ * removes an item, so a count that was 0 at build time stays hidden until the
+ * next build (no layout shift).
+ */
+import { Icon } from "astro-icon/components";
+import type { Engagement } from "../../lib/sifaActivity";
+
+interface Props {
+  /** Canonical at:// URI; the key the client refresh matches on. */
+  atUri: string;
+  /** bsky.app permalink of the post. */
+  bskyUrl: string;
+  counts: Engagement;
+  /** Show "likes"/"reposts"/... next to each number (comments section). */
+  showLabels?: boolean;
+  class?: string;
+}
+
+const {
+  atUri,
+  bskyUrl,
+  counts,
+  showLabels = false,
+  class: className,
+} = Astro.props;
+
+const items = [
+  {
+    kind: "likes",
+    n: counts.likes,
+    icon: "tabler/outline/heart",
+    href: `${bskyUrl}/liked-by`,
+    one: "like",
+    many: "likes",
+  },
+  {
+    kind: "reposts",
+    n: counts.reposts,
+    icon: "tabler/outline/repeat",
+    href: `${bskyUrl}/reposted-by`,
+    one: "repost",
+    many: "reposts",
+  },
+  {
+    kind: "quotes",
+    n: counts.quotes,
+    icon: "tabler/outline/quote",
+    href: `${bskyUrl}/quotes`,
+    one: "quote",
+    many: "quotes",
+  },
+  {
+    kind: "replies",
+    n: counts.replies,
+    icon: "tabler/outline/message-2",
+    href: "#comments",
+    one: "comment",
+    many: "comments",
+  },
+].filter((item) => item.n > 0);
+
+/** Same wording the client refresh rebuilds from the data-* attributes. */
+const ariaLabel = (n: number, one: string, many: string, external: boolean) =>
+  `${n} ${n === 1 ? one : many}${external ? " on Bluesky (opens in new tab)" : ""}`;
+---
+
+{items.length > 0 && <span
+  class:list={[
+    "bsky-eng bsky-eng--split inline-flex flex-wrap items-center gap-x-3 gap-y-1",
+    className,
+  ]}
+  data-bsky-uri={atUri}
+>
+  {items.map((item) => {
+    const external = item.kind !== "replies";
+    return <a
+      href={item.href}
+      class="bsky-eng-item inline-flex items-center gap-1 hover:underline"
+      data-bsky-kind={item.kind}
+      data-one={item.one}
+      data-many={item.many}
+      data-external={external ? "" : undefined}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      aria-label={ariaLabel(item.n, item.one, item.many, external)}
+      title={item.n === 1 ? item.one : item.many}
+    >
+      <Icon name={item.icon} class="h-4 w-4" aria-hidden="true" />
+      <span class="bsky-eng-n">{item.n}</span>
+      {showLabels && <span class="bsky-eng-label">
+        {item.n === 1 ? item.one : item.many}
+      </span>}
+    </a>;
+  })}
+</span>}

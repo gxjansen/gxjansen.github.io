@@ -13,17 +13,27 @@
  *
  * CRITICAL: this only UPDATES the count of already-rendered elements. It never
  * adds or removes one — the decision to show a count is a build-time concern
- * (the index thresholds; the article page shows any real engagement), so there
- * is no layout shift and never-rendered counts stay absent. It also touches
- * ONLY the `.bsky-eng-n` textContent and the `.bsky-eng` aria-label, so it works
- * for both the index (plain muted span) and the article byline (text inside a
- * foam link) regardless of wrapping or styling.
+ * (the index thresholds; the article page shows each kind with a count above
+ * 0), so there is no layout shift and never-rendered counts stay absent.
+ *
+ * Two shapes share the `.bsky-eng[data-bsky-uri]` hook:
+ *   - the /post/ index: one total in `.bsky-eng-n` (likes + reposts + replies);
+ *   - the article (BskyEngagement.astro): one `[data-bsky-kind]` link per kind,
+ *     each with its own `.bsky-eng-n`, optional `.bsky-eng-label` and
+ *     aria-label, rebuilt from the element's data-one/data-many attributes.
  */
 const KEY = "guido:postEngagement";
 const TTL = 2 * 60 * 60 * 1000; // a couple of hours
 const ENDPOINT = "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts";
 
-type Counts = { likes: number; reposts: number; replies: number };
+type Counts = {
+  likes: number;
+  reposts: number;
+  replies: number;
+  /** Absent in caches written before quotes were tracked. */
+  quotes?: number;
+};
+type Kind = keyof Counts;
 type Cached = { counts: Record<string, Counts>; ts: number };
 
 /** Every `.bsky-eng[data-bsky-uri]` on the page (index grid OR article byline). */
@@ -44,11 +54,33 @@ function applyCounts(counts: Record<string, Counts>) {
     if (!uri) return;
     const c = counts[uri];
     if (!c) return;
+    const kinds = el.querySelectorAll<HTMLElement>("[data-bsky-kind]");
+    if (kinds.length) {
+      kinds.forEach((k) => applyKind(k, c));
+      return;
+    }
     const total = (c.likes ?? 0) + (c.reposts ?? 0) + (c.replies ?? 0);
     const n = el.querySelector<HTMLElement>(".bsky-eng-n");
     if (n) n.textContent = String(total);
     el.setAttribute("aria-label", `${total} interactions on Bluesky`);
   });
+}
+
+/** Update one per-kind link (article byline / comments summary) in place. */
+function applyKind(k: HTMLElement, c: Counts) {
+  const n = c[k.dataset.bskyKind as Kind];
+  if (typeof n !== "number") return;
+  const word = n === 1 ? k.dataset.one : k.dataset.many;
+  const num = k.querySelector<HTMLElement>(".bsky-eng-n");
+  if (num) num.textContent = String(n);
+  const label = k.querySelector<HTMLElement>(".bsky-eng-label");
+  if (label && word) label.textContent = word;
+  if (word) {
+    const suffix =
+      k.dataset.external !== undefined ? " on Bluesky (opens in new tab)" : "";
+    k.setAttribute("aria-label", `${n} ${word}${suffix}`);
+    k.title = word;
+  }
 }
 
 function refresh() {
@@ -65,14 +97,20 @@ function refresh() {
   // Apply last-known-good totals immediately (no flash back to stale build #s).
   if (cached?.counts) applyCounts(cached.counts);
 
-  const fresh = cached && Date.now() - cached.ts < TTL;
-  if (fresh) return;
-
   // One batched getPosts call for exactly the URIs present in the DOM.
   const uris = [
     ...new Set(els.map((s) => s.dataset.bskyUri).filter(Boolean)),
   ] as string[];
   if (!uris.length) return;
+
+  // Fresh only if the cache is recent AND covers every post on this page: an
+  // article page caches just its own post, which must not stop the index from
+  // refreshing the rest.
+  const fresh =
+    cached &&
+    Date.now() - cached.ts < TTL &&
+    uris.every((u) => cached.counts?.[u]);
+  if (fresh) return;
   const qs = uris.map((u) => `uris=${encodeURIComponent(u)}`).join("&");
 
   fetch(`${ENDPOINT}?${qs}`)
@@ -87,6 +125,7 @@ function refresh() {
           likes: p.likeCount ?? 0,
           reposts: p.repostCount ?? 0,
           replies: p.replyCount ?? 0,
+          quotes: p.quoteCount ?? 0,
         };
       }
       if (!Object.keys(counts).length) return;
@@ -94,7 +133,10 @@ function refresh() {
       try {
         localStorage.setItem(
           KEY,
-          JSON.stringify({ counts, ts: Date.now() } satisfies Cached),
+          JSON.stringify({
+            counts: { ...cached?.counts, ...counts },
+            ts: Date.now(),
+          } satisfies Cached),
         );
       } catch {
         /* storage full / disabled — the in-memory update still applied */

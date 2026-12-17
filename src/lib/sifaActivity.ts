@@ -46,6 +46,7 @@ interface GetPostsResponse {
     likeCount?: number;
     repostCount?: number;
     replyCount?: number;
+    quoteCount?: number;
     embed?: EmbedView;
   }[];
 }
@@ -74,6 +75,7 @@ interface PostMeta {
   likes: number;
   reposts: number;
   replies: number;
+  quotes: number;
   image?: string;
   imageAlt?: string;
   isGif?: boolean;
@@ -184,6 +186,7 @@ async function fetchPostMeta(uris: string[]): Promise<Map<string, PostMeta>> {
           likes: p.likeCount ?? 0,
           reposts: p.repostCount ?? 0,
           replies: p.replyCount ?? 0,
+          quotes: p.quoteCount ?? 0,
           ...extractImage(p.embed),
         });
       }
@@ -199,6 +202,7 @@ export interface Engagement {
   likes: number;
   reposts: number;
   replies: number;
+  quotes: number;
 }
 
 /**
@@ -213,7 +217,12 @@ export async function fetchEngagement(
   const meta = await fetchPostMeta(uris);
   const out = new Map<string, Engagement>();
   for (const [uri, m] of meta) {
-    out.set(uri, { likes: m.likes, reposts: m.reposts, replies: m.replies });
+    out.set(uri, {
+      likes: m.likes,
+      reposts: m.reposts,
+      replies: m.replies,
+      quotes: m.quotes,
+    });
   }
   return out;
 }
