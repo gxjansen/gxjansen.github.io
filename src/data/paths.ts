@@ -35,6 +35,12 @@ export interface PagePath {
 }
 
 export const targets = {
+  "atmosphereconf-2027": {
+    href: "/atmosphereconf/",
+    heading: "AtmosphereConf 2027, Amersfoort",
+    body: "I'm one of the organisers of Europe's ATProto conference: builders, researchers, creators and policy people, 29 April - 2 May 2027. Early-goose tickets are on sale now.",
+    button: "Get your early-goose ticket",
+  },
   bookshelf: {
     href: "/bookshelf/",
     heading: "What I'm reading",

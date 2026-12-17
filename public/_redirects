@@ -36,4 +36,5 @@
 # Photos live on Grain (the Instagram archive moved there). 302 so /photos can
 # become a real page later without browsers holding on to a cached 301.
 /photos             https://grain.social/profile/gui.do 302
+/atmosphereconf    https://atmosphereconf.org 302
 /instagram          https://grain.social/profile/gui.do 302
