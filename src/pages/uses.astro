@@ -86,12 +86,26 @@ const linkify = (text: string) => {
   return out;
 };
 
-// Item photos live in src/assets/images/uses/; the data holds the file name.
-// A name without a file fails the build instead of rendering a broken image.
+// Item photos live in src/assets/images/uses/ (record photos in records/,
+// downloaded by the snapshot); the data holds the file name. A name without a
+// file fails the build instead of rendering a broken image.
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/images/uses/*.{jpg,jpeg,png,webp}",
+  "../assets/images/uses/{*,records/*}.{jpg,jpeg,png,webp}",
   { eager: true },
 );
+// Catalog icons from uses.at, copied in by the snapshot. A missing file just
+// means no icon: the page never depends on uses.at being up.
+const thingIcons = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/images/uses/things/*.png",
+  { eager: true },
+);
+const thingIcon = (item: UsesItem) =>
+  item.thing?.iconFile
+    ? thingIcons[`../assets/images/uses/things/${item.thing.iconFile}`]?.default
+    : undefined;
+// Resolved items link to their product page on uses.at.
+const thingUrl = (item: UsesItem) =>
+  item.thing ? `https://uses.at/t/${item.thing.id}` : undefined;
 const photo = (item: UsesItem) => {
   if (!item.photo) return undefined;
   const file = photoFiles[`../assets/images/uses/${item.photo}`];
@@ -272,6 +286,9 @@ const index = [
             something over something else and how I handle/accept the downsides.
             Some items link to the post where I wrote about the switch.
           </p>
+          <p>
+            <a href="https://uses.at/p/gui.do">my full stack on uses.at</a>
+          </p>
         </div>
       </div>
 
@@ -388,6 +405,14 @@ const index = [
                         aria-hidden="true"
                       />
                     )}
+                    {!item.icon && !img && thingIcon(item) && (
+                      <Image
+                        src={thingIcon(item)!}
+                        alt=""
+                        width={40}
+                        class="item-icon rounded-sm"
+                      />
+                    )}
                     <strong class="item-label font-bold"
                       >{displayName(item)}</strong
                     >
@@ -413,7 +438,9 @@ const index = [
                       href ? <a href={href}>{part}</a> : part,
                     )}
                   </p>}
-                  {(item.url || meta.length > 0 || s) && <p class="item-meta">
+                  {(item.url || meta.length > 0 || s || thingUrl(item)) && <p
+                    class="item-meta"
+                  >
                     {item.url && <a href={item.url}>{host(item.url)}</a>}
                     {meta.map((m, i) => (
                       <>
@@ -427,6 +454,12 @@ const index = [
                         <a href={s.href}
                           >Story<span class="sr-only">: {s.title}</span></a
                         >
+                      </>
+                    )}
+                    {thingUrl(item) && (
+                      <>
+                        {(item.url || meta.length > 0 || s) && " · "}
+                        <a href={thingUrl(item)}>View on uses.at</a>
                       </>
                     )}
                   </p>}

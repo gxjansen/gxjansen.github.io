@@ -3,6 +3,7 @@
   "items": [
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3j2f",
+      "cid": "bafyreicc6gusdno7ykdzdd3xuyhyq7h3bjfizn5lvpvsy34uvcc33ixrei",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
@@ -23,6 +24,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
+      "cid": "bafyreihdvr3ixm7gmovcpjpfgesam5m7qmbtd6ldlg7eo6e36u6kjdak2q",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
@@ -38,6 +40,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
+      "cid": "bafyreibeguvqgahnpe7f67oune2fvf75xpppzepjtol4mfrz3csbin2zbi",
       "value": {
         "url": "https://www.fairphone.com/the-fairphone-gen-6",
         "area": "is.using.defs#areaTech",
@@ -55,10 +58,19 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "vf7brg4mjk1k",
+        "name": "Fairphone (Gen. 6)",
+        "iconFile": "vf7brg4mjk1k.png",
+        "iconUrl": "https://img.uses.at/img/icon/vf7brg4mjk1k-ff9d825c.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.956Z",
+      "resolvedCid": "bafyreibeguvqgahnpe7f67oune2fvf75xpppzepjtol4mfrz3csbin2zbi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
+      "cid": "bafyreiff7sonwdaoes42tf3g75tbdlcn6tal4hzbtxmxllwebm3pdzjtrm",
       "value": {
         "url": "https://www.zsa.io/voyager",
         "area": "is.using.defs#areaTech",
@@ -71,10 +83,18 @@
         "downside": "Typing speed dropped while I learn the new layout.",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "et1y2tr48d00",
+        "name": "ZSA Voyager",
+        "url": "https://zsa.io/voyager"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.956Z",
+      "resolvedCid": "bafyreiff7sonwdaoes42tf3g75tbdlcn6tal4hzbtxmxllwebm3pdzjtrm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
+      "cid": "bafyreibgjguk65r643zusmjnhj763tufoggxfv323ounzawtfilcbnbssm",
       "value": {
         "url": "https://supernote.com/products/supernote-manta",
         "area": "is.using.defs#areaTech",
@@ -87,10 +107,18 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "19mz09sperzt",
+        "name": "Supernote Manta",
+        "url": "https://supernote.com/products/supernote-manta"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.956Z",
+      "resolvedCid": "bafyreibgjguk65r643zusmjnhj763tufoggxfv323ounzawtfilcbnbssm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3o2f",
+      "cid": "bafyreiajojnds7q6acw3zkefhmrcuqj5kouftpt5cae6xwtq327gflopuu",
       "value": {
         "url": "https://www.fully.com",
         "area": "is.using.defs#areaHome",
@@ -106,6 +134,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3p2f",
+      "cid": "bafyreieusinocg2yjdbuybgx3mkakmh6pqdlxvv6yixfq4zkx3ku6qipf4",
       "value": {
         "url": "https://www.aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug",
         "area": "is.using.defs#areaHome",
@@ -117,10 +146,18 @@
         "category": "Personal hardware",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "c41cpgpjs60g",
+        "name": "Aeris Muvmat",
+        "url": "https://aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.956Z",
+      "resolvedCid": "bafyreieusinocg2yjdbuybgx3mkakmh6pqdlxvv6yixfq4zkx3ku6qipf4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3q2f",
+      "cid": "bafyreigax7jrzjsuktk5lspa2ziwgh4ivtgbdzpd2ds4shalxgheu3fwf4",
       "value": {
         "url": "https://www.interstuhl.com/ia-en/products/twentyfour",
         "area": "is.using.defs#areaHome",
@@ -133,10 +170,20 @@
         "downside": "More boring compared to those hip gaming chairs, but if I sit in it I don't see the chair anyway, but do feel it ;)",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "z1nr8hzcevwg",
+        "name": "Interstuhl TWENTYFOUR",
+        "url": "https://interstuhl.com/ia-en/products/twentyfour",
+        "iconFile": "z1nr8hzcevwg.png",
+        "iconUrl": "https://img.uses.at/img/icon/z1nr8hzcevwg-8ed10bfc.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.977Z",
+      "resolvedCid": "bafyreigax7jrzjsuktk5lspa2ziwgh4ivtgbdzpd2ds4shalxgheu3fwf4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3r2f",
+      "cid": "bafyreicztoaw5eyhdyjk7slmsq72wdnzkshlwydej7f6ghi2qagnubb5bm",
       "value": {
         "url": "https://www.sony.co.uk/electronics/headband-headphones/wh-1000xm5",
         "area": "is.using.defs#areaTech",
@@ -153,10 +200,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "2btrpb25s1ys",
+        "name": "Sony WH-1000XM5",
+        "url": "https://sony.co.uk/electronics/headband-headphones/wh-1000xm5"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.977Z",
+      "resolvedCid": "bafyreicztoaw5eyhdyjk7slmsq72wdnzkshlwydej7f6ghi2qagnubb5bm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3s2f",
+      "cid": "bafyreieak6encsj7gjjkwyow6uecak67ljfewb2gf4cntpkfftp47jehmq",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
@@ -172,6 +227,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3t2f",
+      "cid": "bafyreieo63zkyho6gn2zzph7mokjlafmivgwzcoiwjzeuctqieiacj7jbu",
       "value": {
         "url": "https://www.garmin.com/nl-NL/p/884292/",
         "area": "is.using.defs#areaTech",
@@ -184,10 +240,18 @@
         "downside": "Their app ecosystem has some weird quirks and they are starting to behave like a monopolist. Especially on a watch priced like this, I'd expect to be able to use all features, not have some locked behind a paywall. I would go for an EU-based alternative next time.",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wcwt0mgrr87r",
+        "name": "Garmin epix Pro",
+        "url": "https://garmin.com/nl-NL/p/884292"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.977Z",
+      "resolvedCid": "bafyreieo63zkyho6gn2zzph7mokjlafmivgwzcoiwjzeuctqieiacj7jbu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3u2f",
+      "cid": "bafyreihjlldzyl4yysjig2tlqhpedvzvlsl7agcxvw2unruxgir55qo2dm",
       "value": {
         "url": "https://firewalla.com/products/firewalla-gold-pro",
         "area": "is.using.defs#areaTech",
@@ -201,10 +265,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "z3k3wxz24sfq",
+        "name": "Firewalla Gold Pro",
+        "url": "https://firewalla.com/products/firewalla-gold-pro",
+        "iconFile": "z3k3wxz24sfq.png",
+        "iconUrl": "https://img.uses.at/img/icon/z3k3wxz24sfq-ce5fb7b9.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:50.997Z",
+      "resolvedCid": "bafyreihjlldzyl4yysjig2tlqhpedvzvlsl7agcxvw2unruxgir55qo2dm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f",
+      "cid": "bafyreigoba3jnfems7y5ymk5jaopeipqtba6agtxc3uytcwizo5plhhzlm",
       "value": {
         "url": "https://www.home-assistant.io/green/",
         "area": "is.using.defs#areaHome",
@@ -227,10 +301,20 @@
         "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "5kp22hzgejma",
+        "name": "Home Assistant Green",
+        "url": "https://home-assistant.io/green",
+        "iconFile": "5kp22hzgejma.png",
+        "iconUrl": "https://img.uses.at/img/icon/5kp22hzgejma-de72ddf6.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.016Z",
+      "resolvedCid": "bafyreigoba3jnfems7y5ymk5jaopeipqtba6agtxc3uytcwizo5plhhzlm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3w2f",
+      "cid": "bafyreidw73wdmp22gktelbdra2oksr4hhn6vezamkb6dbjfseati526mca",
       "value": {
         "url": "https://www.homewizard.com",
         "area": "is.using.defs#areaHome",
@@ -263,6 +347,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3x2f",
+      "cid": "bafyreidypzpd5gp6gwjbcqwywebud7cim4242w7h5e7nffupheiiewlx24",
       "value": {
         "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
         "area": "is.using.defs#areaTech",
@@ -274,10 +359,20 @@
         "category": "Home",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "qbz9b28m7g76",
+        "name": "Raspberry Pi 5",
+        "url": "https://raspberrypi.com/products/raspberry-pi-5",
+        "iconFile": "qbz9b28m7g76.png",
+        "iconUrl": "https://img.uses.at/img/icon/qbz9b28m7g76-4d1d058e.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.036Z",
+      "resolvedCid": "bafyreidypzpd5gp6gwjbcqwywebud7cim4242w7h5e7nffupheiiewlx24"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3y2f",
+      "cid": "bafyreihffrdrqkrex2rj6iebksbj5u7xehx2gztbtptswu4bjdk3gijr3i",
       "value": {
         "url": "https://stagescycling.com/en_global/product/indoor-cycling/smart-bikes",
         "area": "is.using.defs#areaHome",
@@ -289,10 +384,18 @@
         "category": "Home",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "047krx688xh5",
+        "name": "Stages SB20",
+        "url": "https://stagescycling.com/en_global/product/indoor-cycling/smart-bikes"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.036Z",
+      "resolvedCid": "bafyreihffrdrqkrex2rj6iebksbj5u7xehx2gztbtptswu4bjdk3gijr3i"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3z2f",
+      "cid": "bafyreidoqm25s2pph5izxpfhwt4qvqa5krkygzbnvoj6vcx7hy5x5tp4qe",
       "value": {
         "url": "https://www.dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SP_95477.html",
         "area": "is.using.defs#areaHome",
@@ -305,10 +408,20 @@
         "downside": "My girlfriend hates it (when labels are visible anywhere).",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "g0my0sw3dnf6",
+        "name": "DYMO LabelManager 160",
+        "url": "https://dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SP_95477.html",
+        "iconFile": "g0my0sw3dnf6.png",
+        "iconUrl": "https://img.uses.at/img/icon/g0my0sw3dnf6-0f16718a.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.060Z",
+      "resolvedCid": "bafyreidoqm25s2pph5izxpfhwt4qvqa5krkygzbnvoj6vcx7hy5x5tp4qe"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt422f",
+      "cid": "bafyreibhp3awcu4vuoc6brx7yrczoidrdaqlthc6shmt2dx4dffwerob7u",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -323,6 +436,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3c2f",
+      "cid": "bafyreihzj4vofeeyw6mxdixqj5uvbgjgmxsk4yyu5odpo5kh3mzbh4fqga",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -338,6 +452,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f",
+      "cid": "bafyreifxeytft4bqzcs25pyjki34zs4esigkd6odd5lobyhxjbqnof2fwm",
       "value": {
         "url": "https://cachyos.org",
         "area": "is.using.defs#areaTech",
@@ -363,10 +478,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "5ect7yd8kt7g",
+        "name": "CachyOS",
+        "url": "https://cachyos.org/"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.060Z",
+      "resolvedCid": "bafyreifxeytft4bqzcs25pyjki34zs4esigkd6odd5lobyhxjbqnof2fwm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3e2f",
+      "cid": "bafyreifkrzs6druk5z6mdk4hnsyogyfhdmomoclnebx5bdctq2sc7fh7lq",
       "value": {
         "url": "https://www.chezmoi.io",
         "area": "is.using.defs#areaTech",
@@ -386,10 +509,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "x8v0cz4yr5ps",
+        "name": "chezmoi",
+        "url": "https://chezmoi.io/",
+        "iconFile": "x8v0cz4yr5ps.png",
+        "iconUrl": "https://img.uses.at/img/icon/x8v0cz4yr5ps-0b4b3cf6.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.078Z",
+      "resolvedCid": "bafyreifkrzs6druk5z6mdk4hnsyogyfhdmomoclnebx5bdctq2sc7fh7lq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3f2f",
+      "cid": "bafyreigqjx7tfdkitmm6xjavhokldgoawe3bcftj434o6yj7kvhqmytvwa",
       "value": {
         "url": "https://zen-browser.app",
         "area": "is.using.defs#areaTech",
@@ -406,10 +539,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "kh2ywwn0cyfa",
+        "name": "Zen Browser",
+        "url": "https://zen-browser.app/",
+        "iconFile": "kh2ywwn0cyfa.png",
+        "iconUrl": "https://img.uses.at/img/icon/kh2ywwn0cyfa-caa22946.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.097Z",
+      "resolvedCid": "bafyreigqjx7tfdkitmm6xjavhokldgoawe3bcftj434o6yj7kvhqmytvwa"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3g2f",
+      "cid": "bafyreihijupoullinxoqalqbrrzl5vb5kbi3mdj3md3k5wc6hbpvj2pgsa",
       "value": {
         "url": "https://handy.computer",
         "area": "is.using.defs#areaTech",
@@ -429,10 +572,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wnnrph64wczf",
+        "name": "Handy",
+        "url": "https://handy.computer/"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.097Z",
+      "resolvedCid": "bafyreihijupoullinxoqalqbrrzl5vb5kbi3mdj3md3k5wc6hbpvj2pgsa"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f",
+      "cid": "bafyreieupbaktt4vglytj7uw44eeiax2ktrzp3umvn4wro4xix6gk55pvm",
       "value": {
         "url": "https://www.libreoffice.org",
         "area": "is.using.defs#areaTech",
@@ -448,10 +599,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "kty6wgh7w228",
+        "name": "LibreOffice",
+        "url": "https://libreoffice.org/",
+        "iconFile": "kty6wgh7w228.png",
+        "iconUrl": "https://img.uses.at/img/icon/kty6wgh7w228-fb4426f0.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.117Z",
+      "resolvedCid": "bafyreieupbaktt4vglytj7uw44eeiax2ktrzp3umvn4wro4xix6gk55pvm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f",
+      "cid": "bafyreiazntd2uhvola5g3raiftvwlw3jbvvb37jnuwmmilufodoacv455q",
       "value": {
         "url": "https://ghostty.org",
         "area": "is.using.defs#areaTech",
@@ -482,10 +643,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "g3fa1zcbhwnr",
+        "name": "Ghostty",
+        "url": "https://ghostty.org/",
+        "iconFile": "g3fa1zcbhwnr.png",
+        "iconUrl": "https://img.uses.at/img/icon/g3fa1zcbhwnr-f231a7fc.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedCid": "bafyreiazntd2uhvola5g3raiftvwlw3jbvvb37jnuwmmilufodoacv455q"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f",
+      "cid": "bafyreieltvmomft2gioplzwrk2wrsxyatbxpe3sdve7gybc73wmyp2jgze",
       "value": {
         "url": "https://zed.dev",
         "area": "is.using.defs#areaTech",
@@ -497,10 +668,18 @@
         "category": "Development",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "cmrakwdsq7k9",
+        "name": "Zed",
+        "url": "https://zed.dev/"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedCid": "bafyreieltvmomft2gioplzwrk2wrsxyatbxpe3sdve7gybc73wmyp2jgze"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3k2f",
+      "cid": "bafyreihs2h3nsnhnxkeebbzjx2cxvhus2i65wfpi7wguhze24wu3wksbga",
       "value": {
         "url": "https://astro.build",
         "area": "is.using.defs#areaTech",
@@ -518,10 +697,18 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "mf6h2dn0hmss",
+        "name": "Astro",
+        "url": "https://astro.build/"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedCid": "bafyreihs2h3nsnhnxkeebbzjx2cxvhus2i65wfpi7wguhze24wu3wksbga"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3l2f",
+      "cid": "bafyreicfuzd2vrm2upm42cky2gxwcohykqeuub3bmmydfupgyt7yiszeem",
       "value": {
         "url": "https://docs.github.com/en/actions/hosting-your-own-runners",
         "area": "is.using.defs#areaTech",
@@ -559,6 +746,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3n2f",
+      "cid": "bafyreibimt4vzb52gp3ktwdgpt7epqwdmo4dm5jaoldr33pumdql4s2cv4",
       "value": {
         "url": "https://termux.dev",
         "area": "is.using.defs#areaTech",
@@ -570,7 +758,16 @@
         "category": "Development",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "2qm10pm8qaf0",
+        "name": "Termux",
+        "url": "https://termux.dev/",
+        "iconFile": "2qm10pm8qaf0.png",
+        "iconUrl": "https://img.uses.at/img/icon/2qm10pm8qaf0-3cf5d876.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.177Z",
+      "resolvedCid": "bafyreibimt4vzb52gp3ktwdgpt7epqwdmo4dm5jaoldr33pumdql4s2cv4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f",
@@ -589,6 +786,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f",
+      "cid": "bafyreig7muthsxc2kki7ojl4qkpqelnt6bzplps3pjtrd6aszvs2amzhtm",
       "value": {
         "url": "https://ollama.com",
         "area": "is.using.defs#areaTech",
@@ -602,10 +800,20 @@
         "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "mrjcvtx2b62k",
+        "name": "Ollama",
+        "url": "https://ollama.com/",
+        "iconFile": "mrjcvtx2b62k.png",
+        "iconUrl": "https://img.uses.at/img/icon/mrjcvtx2b62k-e47ca3f6.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.219Z",
+      "resolvedCid": "bafyreig7muthsxc2kki7ojl4qkpqelnt6bzplps3pjtrd6aszvs2amzhtm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3q2f",
+      "cid": "bafyreidxdj7unjrpqmvyo6pjk5vznukcuvli6hulqylhjhhjjux2koqvwi",
       "value": {
         "url": "https://openrouter.ai",
         "area": "is.using.defs#areaTech",
@@ -619,10 +827,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "stbt3ya293q2",
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/",
+        "iconFile": "stbt3ya293q2.png",
+        "iconUrl": "https://img.uses.at/img/icon/stbt3ya293q2-03e0d078.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.242Z",
+      "resolvedCid": "bafyreidxdj7unjrpqmvyo6pjk5vznukcuvli6hulqylhjhhjjux2koqvwi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3r2f",
+      "cid": "bafyreiekd7446axcialhkjjw6jfuotcfva6iud5vojwhtn772evlocs7im",
       "value": {
         "url": "https://opencode.ai",
         "area": "is.using.defs#areaTech",
@@ -634,7 +852,16 @@
         "category": "AI (local and hosted)",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "ns2ej1a67j90",
+        "name": "OpenCode",
+        "url": "https://opencode.ai/",
+        "iconFile": "ns2ej1a67j90.png",
+        "iconUrl": "https://img.uses.at/img/icon/ns2ej1a67j90-f3a1b820.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.262Z",
+      "resolvedCid": "bafyreiekd7446axcialhkjjw6jfuotcfva6iud5vojwhtn772evlocs7im"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3s2f",
@@ -653,6 +880,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f",
+      "cid": "bafyreigyrminyhtoyhwk5kuj4k5hg2up3t4o433epsstqeeuv342jhdrqe",
       "value": {
         "url": "https://obsidian.md",
         "area": "is.using.defs#areaTech",
@@ -671,10 +899,20 @@
         "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "3nn16chcfc0s",
+        "name": "Obsidian",
+        "url": "https://obsidian.md/",
+        "iconFile": "3nn16chcfc0s.png",
+        "iconUrl": "https://img.uses.at/img/icon/3nn16chcfc0s-5049f6e3.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.309Z",
+      "resolvedCid": "bafyreigyrminyhtoyhwk5kuj4k5hg2up3t4o433epsstqeeuv342jhdrqe"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3u2f",
+      "cid": "bafyreifoid6lsappl22uykdfe4p23yjhbdjbva5wgg2k2jbb362m743tuu",
       "value": {
         "url": "https://freshrss.org",
         "area": "is.using.defs#areaTech",
@@ -687,10 +925,20 @@
         "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "pyd8jrpma9zm",
+        "name": "FreshRSS",
+        "url": "https://freshrss.org/",
+        "iconFile": "pyd8jrpma9zm.png",
+        "iconUrl": "https://img.uses.at/img/icon/pyd8jrpma9zm-ce21ed06.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.328Z",
+      "resolvedCid": "bafyreifoid6lsappl22uykdfe4p23yjhbdjbva5wgg2k2jbb362m743tuu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3v2f",
+      "cid": "bafyreifvw2yqghgaioxckaactfdwpqyrhasabnlmt4pa4yxyaihgvlrpqe",
       "value": {
         "url": "https://www.synology.com",
         "area": "is.using.defs#areaTech",
@@ -716,6 +964,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3w2f",
+      "cid": "bafyreigsreirvv35q3ext5dd4e6ika4j2ytdkaqjiekjhjqbdmtioh4hty",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
@@ -765,6 +1014,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3x2f",
+      "cid": "bafyreibdljtwbqeadbnhdwboylzeztjxjumv2hse65i4sskb2w5j327suq",
       "value": {
         "url": "https://immich.app",
         "area": "is.using.defs#areaTech",
@@ -783,10 +1033,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "cwv3dwmrxz75",
+        "name": "Immich",
+        "url": "https://immich.app/",
+        "iconFile": "cwv3dwmrxz75.png",
+        "iconUrl": "https://img.uses.at/img/icon/cwv3dwmrxz75-54840f85.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.347Z",
+      "resolvedCid": "bafyreibdljtwbqeadbnhdwboylzeztjxjumv2hse65i4sskb2w5j327suq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv372f",
+      "cid": "bafyreifovid765vo6dxxubpyo6joxnm2lvcrnfee32j5m3tofsli2qxufm",
       "value": {
         "url": "https://www.plex.tv",
         "area": "is.using.defs#areaTech",
@@ -805,10 +1065,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "cf1dgn3twzgd",
+        "name": "Plex",
+        "url": "https://plex.tv/plexamp",
+        "iconFile": "cf1dgn3twzgd.png",
+        "iconUrl": "https://img.uses.at/img/icon/cf1dgn3twzgd-b06714b5.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.366Z",
+      "resolvedCid": "bafyreifovid765vo6dxxubpyo6joxnm2lvcrnfee32j5m3tofsli2qxufm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3a2f",
+      "cid": "bafyreihyo2biyphfu6nhe73o5wudoraurkscaajftkqx4xct33xdacg7ou",
       "value": {
         "url": "https://www.nvidia.com/en-us/shield/",
         "area": "is.using.defs#areaHome",
@@ -823,10 +1093,18 @@
         "downside": "Old; no update from NVIDIA in sight.",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "32wzn4jjjbe8",
+        "name": "NVIDIA SHIELD TV Pro",
+        "url": "https://nvidia.com/en-us/shield"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.366Z",
+      "resolvedCid": "bafyreihyo2biyphfu6nhe73o5wudoraurkscaajftkqx4xct33xdacg7ou"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3b2f",
+      "cid": "bafyreidtr6l7lll2j2aar7hbhb4gqqr2emfngwyzqnko5l4iwq3frfnhhm",
       "value": {
         "url": "https://www.audiobookshelf.org",
         "area": "is.using.defs#areaTech",
@@ -842,10 +1120,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "a3qysk75htwq",
+        "name": "Audiobookshelf",
+        "url": "https://audiobookshelf.org/",
+        "iconFile": "a3qysk75htwq.png",
+        "iconUrl": "https://img.uses.at/img/icon/a3qysk75htwq-e70c1986.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.386Z",
+      "resolvedCid": "bafyreidtr6l7lll2j2aar7hbhb4gqqr2emfngwyzqnko5l4iwq3frfnhhm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3c2f",
+      "cid": "bafyreiapv65v3uyzciga3mwnlibrqcke4dgys5bx5a3vnj6s2rx6wg4ts4",
       "value": {
         "url": "https://github.com/QuantumBadger/RedReader",
         "area": "is.using.defs#areaTech",
@@ -861,10 +1149,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "ese2wp690033",
+        "name": "RedReader",
+        "url": "https://github.com/QuantumBadger/RedReader"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.386Z",
+      "resolvedCid": "bafyreiapv65v3uyzciga3mwnlibrqcke4dgys5bx5a3vnj6s2rx6wg4ts4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3d2f",
+      "cid": "bafyreigfooicjuytgttbgugljtjhfhfri6zoezwcrfsdwt6jz3szb5mv54",
       "value": {
         "url": "https://symfonium.app",
         "area": "is.using.defs#areaTech",
@@ -880,10 +1176,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wa1j2nhprm4c",
+        "name": "Symfonium",
+        "url": "https://symfonium.app/",
+        "iconFile": "wa1j2nhprm4c.png",
+        "iconUrl": "https://img.uses.at/img/icon/wa1j2nhprm4c-8b498be5.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.407Z",
+      "resolvedCid": "bafyreigfooicjuytgttbgugljtjhfhfri6zoezwcrfsdwt6jz3szb5mv54"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3e2f",
+      "cid": "bafyreigsg4l2vjo44a4zqu5e42xx5mfgutn5hp2uabobdnwp3osg4bzyru",
       "value": {
         "url": "https://www.plex.tv/plexamp/",
         "area": "is.using.defs#areaTech",
@@ -899,10 +1205,19 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "m8113sv8t2ns",
+        "name": "Plexamp",
+        "iconFile": "m8113sv8t2ns.png",
+        "iconUrl": "https://img.uses.at/img/icon/m8113sv8t2ns-b06714b5.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.427Z",
+      "resolvedCid": "bafyreigsg4l2vjo44a4zqu5e42xx5mfgutn5hp2uabobdnwp3osg4bzyru"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3f2f",
+      "cid": "bafyreih3yb6p3thnjdnjlvos4axb6r6pnalmrxtdkeqet2ppvshlguqzay",
       "value": {
         "url": "https://grayjay.app",
         "area": "is.using.defs#areaTech",
@@ -920,10 +1235,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "k61thbyka6dv",
+        "name": "Grayjay",
+        "url": "https://grayjay.app/",
+        "iconFile": "k61thbyka6dv.png",
+        "iconUrl": "https://img.uses.at/img/icon/k61thbyka6dv-eabc41b5.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.451Z",
+      "resolvedCid": "bafyreih3yb6p3thnjdnjlvos4axb6r6pnalmrxtdkeqet2ppvshlguqzay"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3g2f",
+      "cid": "bafyreigszb5gzvu3zkxdu5kpmua27dbpn5rblgwczq7x2m4t3bk2i2vpom",
       "value": {
         "url": "https://npo.nl/start",
         "area": "is.using.defs#areaTech",
@@ -940,10 +1265,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "0ptfvpk3jnmp",
+        "name": "NPO Start",
+        "url": "https://npo.nl/start"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.451Z",
+      "resolvedCid": "bafyreigszb5gzvu3zkxdu5kpmua27dbpn5rblgwczq7x2m4t3bk2i2vpom"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3h2f",
+      "cid": "bafyreiff3tb2xezvohwjhm57vznfczz4kchrnwlgt3i4mbeakqd34jioda",
       "value": {
         "url": "https://www.hetzner.com",
         "area": "is.using.defs#areaTech",
@@ -956,10 +1289,20 @@
         "storyUrl": "https://gui.do/post/self-hosted-github-runner-vps/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "metwwkhy3q6r",
+        "name": "Hetzner",
+        "url": "https://hetzner.com/",
+        "iconFile": "metwwkhy3q6r.png",
+        "iconUrl": "https://img.uses.at/img/icon/metwwkhy3q6r-27672e99.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.470Z",
+      "resolvedCid": "bafyreiff3tb2xezvohwjhm57vznfczz4kchrnwlgt3i4mbeakqd34jioda"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3i2f",
+      "cid": "bafyreidsmhvresgorhpuaba35qhs5l4cfe3ly3vjaip4zcygcykze52rba",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
@@ -980,6 +1323,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3j2f",
+      "cid": "bafyreigeuzoia5c2j6bx7p3mmgrfpuadvmogmrkdhyvpabjsaivkgtcuqm",
       "value": {
         "area": "is.using.defs#areaTech",
         "name": "Self-hosted podcast feeds",
@@ -999,6 +1343,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3k2f",
+      "cid": "bafyreia4cuai74ghj2o3arohibzfgcuommsir7qqnircoa6gienze7d5vy",
       "value": {
         "url": "https://umami.is",
         "area": "is.using.defs#areaTech",
@@ -1010,10 +1355,20 @@
         "category": "Self-hosted and web",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "dd8wz3ezn11f",
+        "name": "Umami",
+        "url": "https://umami.is/",
+        "iconFile": "dd8wz3ezn11f.png",
+        "iconUrl": "https://img.uses.at/img/icon/dd8wz3ezn11f-961609c4.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.491Z",
+      "resolvedCid": "bafyreia4cuai74ghj2o3arohibzfgcuommsir7qqnircoa6gienze7d5vy"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3l2f",
+      "cid": "bafyreig4htv6hd7swrsarrrtuxjbv2wuiqoxkddkrxt6mbzaew7ad2riuu",
       "value": {
         "url": "https://listmonk.app",
         "area": "is.using.defs#areaTech",
@@ -1025,10 +1380,20 @@
         "category": "Self-hosted and web",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "17gfn8dadwgf",
+        "name": "Listmonk",
+        "url": "https://listmonk.app/",
+        "iconFile": "17gfn8dadwgf.png",
+        "iconUrl": "https://img.uses.at/img/icon/17gfn8dadwgf-9ed2fa07.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.510Z",
+      "resolvedCid": "bafyreig4htv6hd7swrsarrrtuxjbv2wuiqoxkddkrxt6mbzaew7ad2riuu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3m2f",
+      "cid": "bafyreibshgw4pwwq3y5t37ui5gjd3oyy7ncthohsjvwy4xvxbilrze57mi",
       "value": {
         "url": "https://grafana.com",
         "area": "is.using.defs#areaTech",
@@ -1040,7 +1405,16 @@
         "category": "Self-hosted and web",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "hpb2he5vjvga",
+        "name": "Grafana",
+        "url": "https://grafana.com/",
+        "iconFile": "hpb2he5vjvga.png",
+        "iconUrl": "https://img.uses.at/img/icon/hpb2he5vjvga-c63dc5e3.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.528Z",
+      "resolvedCid": "bafyreibshgw4pwwq3y5t37ui5gjd3oyy7ncthohsjvwy4xvxbilrze57mi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3n2f",
@@ -1063,6 +1437,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3o2f",
+      "cid": "bafyreifbdxa4652u2gxvhrcfjdzij3c2mzrqdt34dsdkf4nfccygubes4a",
       "value": {
         "url": "https://www.netlify.com",
         "area": "is.using.defs#areaTech",
@@ -1074,10 +1449,20 @@
         "category": "Self-hosted and web",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "0hmw4hdjvnw2",
+        "name": "Netlify",
+        "url": "https://netlify.com/",
+        "iconFile": "0hmw4hdjvnw2.png",
+        "iconUrl": "https://img.uses.at/img/icon/0hmw4hdjvnw2-7394cb13.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.545Z",
+      "resolvedCid": "bafyreifbdxa4652u2gxvhrcfjdzij3c2mzrqdt34dsdkf4nfccygubes4a"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f",
+      "cid": "bafyreibnmti2fris3ot2gszm5il56aye2pamo2zzh4wmghvwdlbxxdxvpi",
       "value": {
         "url": "https://www.darktable.org",
         "area": "is.using.defs#areaCreative",
@@ -1103,10 +1488,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "d60rqv7ympy7",
+        "name": "darktable",
+        "url": "https://darktable.org/",
+        "iconFile": "d60rqv7ympy7.png",
+        "iconUrl": "https://img.uses.at/img/icon/d60rqv7ympy7-810759ba.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.563Z",
+      "resolvedCid": "bafyreibnmti2fris3ot2gszm5il56aye2pamo2zzh4wmghvwdlbxxdxvpi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3q2f",
+      "cid": "bafyreihczouptor73ctdpv4kh5a4u3mwy7shcnjvxhc4h2hmjhegtkkfqi",
       "value": {
         "url": "https://obsproject.com",
         "area": "is.using.defs#areaCreative",
@@ -1118,10 +1513,20 @@
         "category": "Photo, video and streaming",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "hwd61cvt2sqb",
+        "name": "OBS Studio",
+        "url": "https://obsproject.com/",
+        "iconFile": "hwd61cvt2sqb.png",
+        "iconUrl": "https://img.uses.at/img/icon/hwd61cvt2sqb-6717cde0.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.581Z",
+      "resolvedCid": "bafyreihczouptor73ctdpv4kh5a4u3mwy7shcnjvxhc4h2hmjhegtkkfqi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3r2f",
+      "cid": "bafyreifq4ltnekjl6lkot45xaazjrincgcvebnv6rjat7x5fcvbbye3fm4",
       "value": {
         "url": "https://www.canon-europe.com/cameras/eos-r6-mark-ii/",
         "area": "is.using.defs#areaCreative",
@@ -1157,10 +1562,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wta0y7t79v5z",
+        "name": "Canon EOS R6 Mark II",
+        "url": "https://canon-europe.com/cameras/eos-r6-mark-ii"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.581Z",
+      "resolvedCid": "bafyreifq4ltnekjl6lkot45xaazjrincgcvebnv6rjat7x5fcvbbye3fm4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3s2f",
+      "cid": "bafyreigt2owte2nxlcm32354hdzeooy5wktlscigxhgux7qjwcbvdqdxrm",
       "value": {
         "url": "https://www.sony.co.uk/electronics/cyber-shot-compact-cameras/dsc-rx100m5",
         "area": "is.using.defs#areaCreative",
@@ -1174,10 +1587,17 @@
         "downside": "Runs hot, but I solved that with a heatsink and a bolted-on mini fan.",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "0djwp8d6mrq5",
+        "name": "Sony RX100 V"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.581Z",
+      "resolvedCid": "bafyreigt2owte2nxlcm32354hdzeooy5wktlscigxhgux7qjwcbvdqdxrm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3t2f",
+      "cid": "bafyreiashdjfc3pqy7t7ut74fwtprqis4hot2aonubipr7uu4n67bv4hya",
       "value": {
         "url": "https://rode.com/en-nl/products/procaster",
         "area": "is.using.defs#areaCreative",
@@ -1206,10 +1626,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "1zmfgxrfwqb6",
+        "name": "RØDE Procaster",
+        "url": "https://rode.com/en-nl/products/procaster",
+        "iconFile": "1zmfgxrfwqb6.png",
+        "iconUrl": "https://img.uses.at/img/icon/1zmfgxrfwqb6-4089146a.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.600Z",
+      "resolvedCid": "bafyreiashdjfc3pqy7t7ut74fwtprqis4hot2aonubipr7uu4n67bv4hya"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3u2f",
+      "cid": "bafyreifjwl62k6cfui5iyjnwvtgfmmg6hdgylgx7hj4hnsa4l7jfo4jk7m",
       "value": {
         "url": "https://www.elgato.com/eu/en/p/key-light",
         "area": "is.using.defs#areaCreative",
@@ -1238,10 +1668,19 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "7dx5z7jrm1k9",
+        "name": "Elgato Key Light",
+        "iconFile": "7dx5z7jrm1k9.png",
+        "iconUrl": "https://img.uses.at/img/icon/7dx5z7jrm1k9-cfa62047.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.618Z",
+      "resolvedCid": "bafyreifjwl62k6cfui5iyjnwvtgfmmg6hdgylgx7hj4hnsa4l7jfo4jk7m"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3v2f",
+      "cid": "bafyreiahx3io3z22ml4775hcraepr5k5blc6xqkxobahem6cvmfdeufqcu",
       "value": {
         "url": "https://www.elgato.com/eu/en/p/stream-deck-xl",
         "area": "is.using.defs#areaTech",
@@ -1265,10 +1704,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "ravn00z2t2e1",
+        "name": "Elgato Stream Deck XL",
+        "url": "https://elgato.com/eu/en/p/stream-deck-xl",
+        "iconFile": "ravn00z2t2e1.png",
+        "iconUrl": "https://img.uses.at/img/icon/ravn00z2t2e1-cfa62047.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.637Z",
+      "resolvedCid": "bafyreiahx3io3z22ml4775hcraepr5k5blc6xqkxobahem6cvmfdeufqcu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3w2f",
+      "cid": "bafyreifzc6btcvqk4nucxdkzpyfpqwhco5qkhhp7bi5ccmaefai74wp3ly",
       "value": {
         "url": "https://store.steampowered.com",
         "area": "is.using.defs#areaTech",
@@ -1280,10 +1729,20 @@
         "category": "Gaming",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "08cbqcmmqs2k",
+        "name": "Steam",
+        "url": "https://store.steampowered.com/",
+        "iconFile": "08cbqcmmqs2k.png",
+        "iconUrl": "https://img.uses.at/img/icon/08cbqcmmqs2k-a7d33848.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.656Z",
+      "resolvedCid": "bafyreifzc6btcvqk4nucxdkzpyfpqwhco5qkhhp7bi5ccmaefai74wp3ly"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw362f",
+      "cid": "bafyreicwq4wdh7c4hvr4thfmwwgsglmuml4bqrvqca5owowbtbae75wm7a",
       "value": {
         "url": "https://batocera.org",
         "area": "is.using.defs#areaHome",
@@ -1305,10 +1764,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "9t16bhgrdz81",
+        "name": "Batocera",
+        "url": "https://batocera.org/",
+        "iconFile": "9t16bhgrdz81.png",
+        "iconUrl": "https://img.uses.at/img/icon/9t16bhgrdz81-fdf16e43.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.677Z",
+      "resolvedCid": "bafyreicwq4wdh7c4hvr4thfmwwgsglmuml4bqrvqca5owowbtbae75wm7a"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw372f",
+      "cid": "bafyreifyvwd36ygkd5s6jynd7zl53ks6mcstpy536z6md3aic5em7eqmhm",
       "value": {
         "url": "https://www.minecraft.net/en-us/download/server/bedrock",
         "area": "is.using.defs#areaHome",
@@ -1320,10 +1789,18 @@
         "category": "Gaming",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "rh81cce45v2j",
+        "name": "Minecraft Bedrock Dedicated Server",
+        "url": "https://minecraft.net/en-us/download/server/bedrock"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.677Z",
+      "resolvedCid": "bafyreifyvwd36ygkd5s6jynd7zl53ks6mcstpy536z6md3aic5em7eqmhm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f",
+      "cid": "bafyreibutpl6mrkqxpb7myhhwx52umc37oa5diderbng72fhyfooh2m6ui",
       "value": {
         "url": "https://bsky.app",
         "area": "is.using.defs#areaTech",
@@ -1350,10 +1827,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "rz9fcbbxk3cb",
+        "name": "Bluesky",
+        "url": "https://bsky.app/",
+        "iconFile": "rz9fcbbxk3cb.png",
+        "iconUrl": "https://img.uses.at/img/icon/rz9fcbbxk3cb-9e1caf3e.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.701Z",
+      "resolvedCid": "bafyreibutpl6mrkqxpb7myhhwx52umc37oa5diderbng72fhyfooh2m6ui"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3b2f",
+      "cid": "bafyreib3hwvolhit6f4777zbotzv2ye7kopf463lg2uoitt2sgyheucrxq",
       "value": {
         "url": "https://sifa.id",
         "area": "is.using.defs#areaTech",
@@ -1370,10 +1857,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "1cwexf4rfxk8",
+        "name": "Sifa",
+        "url": "https://sifa.id/",
+        "iconFile": "1cwexf4rfxk8.png",
+        "iconUrl": "https://img.uses.at/img/icon/1cwexf4rfxk8-d7c5cf08.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.728Z",
+      "resolvedCid": "bafyreib3hwvolhit6f4777zbotzv2ye7kopf463lg2uoitt2sgyheucrxq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3c2f",
+      "cid": "bafyreiajoygosvb6a3arfrbcyl56wvtijbftym775nv2a5yiri2brww3n4",
       "value": {
         "url": "https://signal.org",
         "area": "is.using.defs#areaTech",
@@ -1392,10 +1889,20 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "5nprp4xf0ce3",
+        "name": "Signal",
+        "url": "https://signal.org/",
+        "iconFile": "5nprp4xf0ce3.png",
+        "iconUrl": "https://img.uses.at/img/icon/5nprp4xf0ce3-13a2ffac.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.746Z",
+      "resolvedCid": "bafyreiajoygosvb6a3arfrbcyl56wvtijbftym775nv2a5yiri2brww3n4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3d2f",
+      "cid": "bafyreifx2nmvsranr3k35bbp5vqkxfs5ed6munja2eytg43myiq6drerze",
       "value": {
         "url": "https://www.whatsapp.com",
         "area": "is.using.defs#areaTech",
@@ -1407,10 +1914,20 @@
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "xvqcm9sj7j0e",
+        "name": "WhatsApp",
+        "url": "https://whatsapp.com/",
+        "iconFile": "xvqcm9sj7j0e.png",
+        "iconUrl": "https://img.uses.at/img/icon/xvqcm9sj7j0e-ced55654.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.768Z",
+      "resolvedCid": "bafyreifx2nmvsranr3k35bbp5vqkxfs5ed6munja2eytg43myiq6drerze"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3e2f",
+      "cid": "bafyreigzqx24n6jveqy2spqcybeheldhbksj4cwobzptepcyujw322rzji",
       "value": {
         "url": "https://telegram.org",
         "area": "is.using.defs#areaTech",
@@ -1422,10 +1939,20 @@
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "vmj02nn6qpv1",
+        "name": "Telegram",
+        "url": "https://telegram.org/",
+        "iconFile": "vmj02nn6qpv1.png",
+        "iconUrl": "https://img.uses.at/img/icon/vmj02nn6qpv1-3154f485.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.789Z",
+      "resolvedCid": "bafyreigzqx24n6jveqy2spqcybeheldhbksj4cwobzptepcyujw322rzji"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3f2f",
+      "cid": "bafyreibgw2xsztx6yzv3oucy6ylwn73fvmpuvt32p665vtrtf7d7a3kxd4",
       "value": {
         "url": "https://marque.at",
         "area": "is.using.defs#areaTech",
@@ -1438,10 +1965,20 @@
         "downside": "The company behind it is not in the EU.",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "vm1sna76xt7s",
+        "name": "Marque",
+        "url": "https://marque.at/",
+        "iconFile": "vm1sna76xt7s.png",
+        "iconUrl": "https://img.uses.at/img/icon/vm1sna76xt7s-66525ed1.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.810Z",
+      "resolvedCid": "bafyreibgw2xsztx6yzv3oucy6ylwn73fvmpuvt32p665vtrtf7d7a3kxd4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f",
+      "cid": "bafyreigcj6x52nqtctg6xatzotgsrog7nybnzgyemgo6uyhamm53xmh4bi",
       "value": {
         "url": "https://www.fastmail.com",
         "area": "is.using.defs#areaTech",
@@ -1460,10 +1997,20 @@
         "storyUrl": "https://gui.do/post/practical-guide-to-building-antifragile-tech-stack/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "0e4m8rcb0hbz",
+        "name": "Fastmail",
+        "url": "https://fastmail.com/",
+        "iconFile": "0e4m8rcb0hbz.png",
+        "iconUrl": "https://img.uses.at/img/icon/0e4m8rcb0hbz-49eea874.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.830Z",
+      "resolvedCid": "bafyreigcj6x52nqtctg6xatzotgsrog7nybnzgyemgo6uyhamm53xmh4bi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f",
+      "cid": "bafyreic4gjthpc5a7cbjq5qak7w7phy2zz7rgbnqkzcwtabh2eo63jbflq",
       "value": {
         "url": "https://bitwarden.com",
         "area": "is.using.defs#areaTech",
@@ -1475,10 +2022,20 @@
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "35nvdx13acnd",
+        "name": "Bitwarden",
+        "url": "https://bitwarden.com/",
+        "iconFile": "35nvdx13acnd.png",
+        "iconUrl": "https://img.uses.at/img/icon/35nvdx13acnd-da8a70e7.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.850Z",
+      "resolvedCid": "bafyreic4gjthpc5a7cbjq5qak7w7phy2zz7rgbnqkzcwtabh2eo63jbflq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f",
+      "cid": "bafyreid7qeh5t3433fwxoqct5th3ft57az64sxq62llq3wrij7gzlhfmmq",
       "value": {
         "url": "https://getaegis.app",
         "area": "is.using.defs#areaTech",
@@ -1495,10 +2052,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "n62tv5ad2b3x",
+        "name": "Aegis Authenticator",
+        "url": "https://getaegis.app/"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.850Z",
+      "resolvedCid": "bafyreid7qeh5t3433fwxoqct5th3ft57az64sxq62llq3wrij7gzlhfmmq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f",
+      "cid": "bafyreieylfbxgc7gri22yhivpwzkaitxfc254ko7jn3cbqxae4wezsoemq",
       "value": {
         "url": "https://www.yubico.com",
         "area": "is.using.defs#areaTech",
@@ -1510,10 +2075,20 @@
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "6x56p05tf3c6",
+        "name": "YubiKey",
+        "url": "https://yubico.com/",
+        "iconFile": "6x56p05tf3c6.png",
+        "iconUrl": "https://img.uses.at/img/icon/6x56p05tf3c6-af857711.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.873Z",
+      "resolvedCid": "bafyreieylfbxgc7gri22yhivpwzkaitxfc254ko7jn3cbqxae4wezsoemq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3k2f",
+      "cid": "bafyreibbkld43azjpaxzhz2a4cryv44ub3xauj7hqul2gsfaclf5mkf3la",
       "value": {
         "url": "https://www.fairphone.com/fairbuds-xl",
         "area": "is.using.defs#areaTech",
@@ -1532,10 +2107,20 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "9sfttgj4h2gy",
+        "name": "Fairphone Fairbuds XL",
+        "url": "https://fairphone.com/fairbuds-xl",
+        "iconFile": "9sfttgj4h2gy.png",
+        "iconUrl": "https://img.uses.at/img/icon/9sfttgj4h2gy-ff9d825c.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.894Z",
+      "resolvedCid": "bafyreibbkld43azjpaxzhz2a4cryv44ub3xauj7hqul2gsfaclf5mkf3la"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3l2f",
+      "cid": "bafyreicioh4q7ssv44fxn3mq6gpbol76dkpxikkgz37tn3ngruyxfbbkuq",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
@@ -1580,6 +2165,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3n2f",
+      "cid": "bafyreidrbgrdebawwhgejsgqrssk5yf56lfr5idchqmkerqm3vtmrkxhlu",
       "value": {
         "url": "https://jellyfin.org",
         "area": "is.using.defs#areaTech",
@@ -1596,10 +2182,18 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "8wgn7swz9pv0",
+        "name": "Jellyfin",
+        "url": "https://jellyfin.org/"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.894Z",
+      "resolvedCid": "bafyreidrbgrdebawwhgejsgqrssk5yf56lfr5idchqmkerqm3vtmrkxhlu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3o2f",
+      "cid": "bafyreihmv4x7vfscsypya3hncea6t3yj3yyv4qynahmrc47u4cuogzjyxu",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1614,6 +2208,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3p2f",
+      "cid": "bafyreiedao4fyumrodecf4t4sqg5rjgdkprerbmzpqddgsp7hfyburkjym",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1628,6 +2223,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3q2f",
+      "cid": "bafyreie2zxj2st5ymgummqdn4nqmtn4bpodsotnjcnzwitxrwdj3id5rbe",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
@@ -1641,6 +2237,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3r2f",
+      "cid": "bafyreiaeowbnu2gtgmc3bxvv4mpcpglnipcld6n36pi3nitmnaxtmqajsm",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1663,6 +2260,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3s2f",
+      "cid": "bafyreieeagxzqdyvzan7x4d7ofo6w4zc7asocs5h36jsgwocav5zdoj7fq",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1677,6 +2275,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3t2f",
+      "cid": "bafyreihkbqxmcyhyetxag5onztvz6smp66tcwbulrahvn3r3hbx6z3xrdy",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1696,6 +2295,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3u2f",
+      "cid": "bafyreig6e3yfyp3rdij3sq2zgg652bhz6nhqhcns7kh4n5k42cfscveiuu",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1721,6 +2321,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3v2f",
+      "cid": "bafyreigunqglddvdyveojpyozgxrlm3yfb3j7kcllpjvcs74n5tvsbpkfq",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
@@ -1743,6 +2344,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3w2f",
+      "cid": "bafyreidv273yxbtz4vdy7itjd3ep5y6yovlv53gz4dycvygqeuuzbbdgyi",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1757,6 +2359,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx362f",
+      "cid": "bafyreiebocbjmnkkxpqjwgul4mgklnhg74cqnblyshllr4kmmso72duyf4",
       "value": {
         "url": "https://arc.net",
         "area": "is.using.defs#areaTech",
@@ -1768,10 +2371,20 @@
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage",
         "droppedReason": "is.using.defs#droppedReplaced"
-      }
+      },
+      "thing": {
+        "id": "bhn0dw53bvvv",
+        "name": "Arc",
+        "url": "https://arc.net/",
+        "iconFile": "bhn0dw53bvvv.png",
+        "iconUrl": "https://img.uses.at/img/icon/bhn0dw53bvvv-bf0b9b30.png"
+      },
+      "resolvedAt": "2026-12-17T19:57:51.913Z",
+      "resolvedCid": "bafyreiebocbjmnkkxpqjwgul4mgklnhg74cqnblyshllr4kmmso72duyf4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx372f",
+      "cid": "bafyreienam5u3lqz7qhef4ggfclis4oejtybtzgnxcpqgghgnm4jbxxjzy",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1787,6 +2400,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3a2f",
+      "cid": "bafyreibr2don4gva2xiid4yjhzenivathweg3kizrbfyzkql7gd4b4gazu",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1802,6 +2416,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3b2f",
+      "cid": "bafyreiatoucgs74nm63vm6cbc2jdg7vltx27i4ybbepj5gsobbqpnsf7fe",
       "value": {
         "area": "is.using.defs#areaCreative",
         "kind": "is.using.defs#kindService",
@@ -1817,6 +2432,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3c2f",
+      "cid": "bafyreifuncjx7mbsml5pub26dcpau7yljao2qezcpnrw4m7frhtsxo6cvq",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
@@ -1832,6 +2448,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3d2f",
+      "cid": "bafyreiadmcumj2sduixfztfoa23f5en47ms4jqtbr2dwebktmgx42ebed4",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
@@ -2079,6 +2696,7 @@
           ]
         }
       ]
-    }
+    },
+    "cid": "bafyreic4wuifo6tffgj2pk7dwomoqx3dgusye6ct3btb36dh2x6dveykva"
   }
 }

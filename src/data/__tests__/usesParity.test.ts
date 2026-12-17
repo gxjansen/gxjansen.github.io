@@ -14,7 +14,10 @@ const snap = snapshot as UsesSnapshot;
 
 describe("uses parity with the 2026-12-13 hand-written data", () => {
   const derived = deriveItems(snap, overrides);
-  const items = derived.map(({ defaultName: _defaultName, ...rest }) => rest);
+  // `thing` comes from uses.at, after the fixture was frozen.
+  const items = derived.map(
+    ({ defaultName: _defaultName, thing: _thing, ...rest }) => rest,
+  );
   // The fixture predates the profile's `defaults`: defaultFor moved there.
   const expected = fixture.items.map((item) => {
     const { defaultFor: _defaultFor, ...rest } = item as Record<

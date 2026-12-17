@@ -86,7 +86,20 @@ const mapItem = (
   }
   if (override?.traits !== undefined) out.traits = override.traits;
   if (override?.icon !== undefined) out.icon = override.icon;
-  if (override?.photo !== undefined) out.photo = override.photo;
+  // The record's own first image wins; the override is the fallback until
+  // the owner's photos are on the records.
+  const photo = record.photoFile ?? override?.photo;
+  if (photo !== undefined) out.photo = photo;
+  // A resolution only counts for the record version it was made for.
+  if (record.thing && record.resolvedCid === record.cid) {
+    const { id, name, url, iconFile } = record.thing;
+    out.thing = {
+      id,
+      name,
+      ...(url ? { url } : {}),
+      ...(iconFile ? { iconFile } : {}),
+    };
+  }
   if (override?.defaultName !== undefined) {
     out.defaultName = override.defaultName;
   }
