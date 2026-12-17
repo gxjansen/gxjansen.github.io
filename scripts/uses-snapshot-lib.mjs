@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Lexicons } from "@atproto/lexicon";
+import { Lexicons, jsonToLex } from "@atproto/lexicon";
 
 /**
  * @typedef {{ uri: string, value: Record<string, unknown> }} SnapshotRecord
@@ -72,7 +72,12 @@ export function validateSnapshot(snapshot) {
    */
   const check = (nsid, rec) => {
     try {
-      lexicons.assertValidRecord(nsid, rec.value);
+      // Records are stored in JSON form ({ $type: "blob", ref: { $link } });
+      // the lexicon validator expects the lex form (BlobRef).
+      lexicons.assertValidRecord(
+        nsid,
+        jsonToLex(/** @type {never} */ (rec.value)),
+      );
     } catch (err) {
       messages.push(
         `${rec.uri}: ${err instanceof Error ? err.message : String(err)}`,
