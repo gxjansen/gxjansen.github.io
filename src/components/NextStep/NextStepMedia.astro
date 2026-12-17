@@ -15,6 +15,7 @@ import headshotSpeaker from "@images/headshot/08.02.2022_Spryker_CEO_0278.jpg";
 import headshotContact from "@images/headshot/08.02.2022_Spryker_CEO_2669.jpg";
 import crocafe from "@images/crocafe.webp";
 import couch from "@images/guido-couch.jpg";
+import guusBiking from "@images/guus-biking.svg";
 import { getReading } from "../../lib/bookhive";
 import { getPhotoGalleries } from "../../lib/grainPhotos";
 import { domainOverrides } from "@data/domains";
@@ -124,6 +125,13 @@ const brandTiles: Partial<Record<TargetKey, { icons: string[]; bg: string }>> =
     },
   };
 
+// Mascot or logo art on its own tile (transparent bg = sits on the card).
+const logoTiles: Partial<
+  Record<TargetKey, { src: ImageMetadata; bg: string }>
+> = {
+  "atmosphereconf-2027": { src: guusBiking, bg: "" },
+};
+
 const icons: Partial<Record<TargetKey, string>> = {
   uses: "tabler/outline/tools",
   green: "tabler/outline/world",
@@ -168,6 +176,7 @@ const projectLogos =
 const photo = photos[targetKey];
 const chipList = (chips[targetKey] ?? []).slice(0, 10);
 const brand = brandTiles[targetKey];
+const logoTile = logoTiles[targetKey];
 const icon = icons[targetKey];
 const frame = "aspect-[4/3] w-full overflow-hidden rounded-2xl";
 ---
@@ -269,6 +278,22 @@ const frame = "aspect-[4/3] w-full overflow-hidden rounded-2xl";
     </span>)}
     <span
       class="from-base-900 pointer-events-none absolute inset-x-0 bottom-0 h-8 rounded-b-2xl bg-gradient-to-t to-transparent dark:from-black/40"
+    />
+  </div>
+) : logoTile ? (
+  <div
+    class:list={[
+      "relative aspect-[4/5] w-full overflow-hidden rounded-2xl",
+      logoTile.bg,
+    ]}
+    aria-hidden="true"
+  >
+    <Image
+      src={logoTile.src}
+      alt=""
+      widths={[240, 480]}
+      sizes="14rem"
+      class="absolute inset-0 size-full object-contain"
     />
   </div>
 ) : brand ? (

@@ -1,0 +1,203 @@
+---
+title: "Credible user exit is the missing option in platform regulation"
+description: "Platforms treat fines as a price, and you can't leave without losing your network. A credible exit changes that. Number portability and AT Protocol show it works, from a European Parliament roundtable."
+pubDate: 2026-12-17T13:29:00+01:00
+heroImage: ./dfom-brussels-builders.jpg
+heroImageAlt: "The four builders in front of the European Parliament's Spinelli building in Brussels at night."
+authors:
+  - gxjansen
+categories:
+  - AT Protocol
+  - Privacy
+next:
+  - atmosphereconf-2027
+  - newsletter
+draft: false
+---
+
+import { Image } from "astro:assets";
+import regulationDiagram from "./dfom-drift-1-regulation.png";
+import exitDiagram from "./dfom-drift-2-exit-v4.png";
+
+<aside class="border-base-300 bg-base-50 dark:border-base-700 dark:bg-base-900 my-8 rounded-xl border p-6">
+
+<p class="mb-2 text-sm font-bold tracking-wide uppercase">In short</p>
+
+- Fines don't change what platforms do: the incentive stays and users can't leave, so they've got no seat at the table.
+- A credible exit means your network and data travel with you when you leave a platform, so you staying a user has to be earned.
+- Number portability and AT Protocol show it works: rules open the door, builders build the exits.
+
+</aside>
+
+_Regulators and politicians in country after country keep saying versions of the same thing which is that platforms treat fines as a price and re-engineer around the rules:_
+
+- **US, July 2019.** FTC commissioner Rebecca Kelly Slaughter dissented from the USD 5 billion Facebook settlement, warning that the market may read a penalty at that level as one that "makes a violation profitable" ([FTC statement, PDF](https://www.ftc.gov/system/files/documents/public_statements/1536918/182_3109_slaughter_statement_on_facebook_7-24-19.pdf)).
+- **EU, February 2022.** Margrethe Vestager noted that Apple would rather keep paying periodic fines than comply with a Dutch competition authority decision ([TechCrunch](https://techcrunch.com/2022/02/23/vestager-apple/)).
+- **EU, April 2025.** The Commission fined Meta EUR 200 million under the Digital Markets Act for its "consent or pay" model. Meta had already changed the model in November 2024 (web price from EUR 9.99 to 5.99, plus a less personalized ads option) and the new model is still under assessment ([European Commission press release](https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1085)).
+- **Australia, December 2026.** Communications Minister Anika Wells was reported accusing platforms of doing "the absolute bare minimum" ([The Next Web](https://thenextweb.com/news/tiktok-esafety-first-fine-australia-under-16-ban)).
+- **Netherlands.** This week in the Netherlands, MPs are openly fed up with the cat-and-mouse game: [the NOS piece](https://nos.nl/artikel/2643039-kamerleden-ontevreden-over-kat-en-muisspel-op-sociale-media-word-er-beetje-chagrijnig-van) (in Dutch) covers children's online safety on Snapchat, TikTok and Meta, and MP Queeny Rajkowski put it bluntly: "ik word er een beetje chagrijnig van" (I'm getting a bit grumpy about it).
+
+<p class="my-8 text-2xl font-bold">See a pattern here?</p>
+
+## Fines don't change the incentive, platforms hunt the line
+
+IMHO it's because the (financial) incentives of these (VC backed) platforms mostly point one way: growth, pleasing shareholders by squeezing value out of users. At some point the pool of new users tends to dry up, so the easiest place to find more money tends to be the users a platform already has, and those users can't leave because their friends and colleagues are still there. Users who are used to many of these products being free and mostly pay nothing.
+
+Famously the users of these platforms [aren't the customer but the product](https://www.forbes.com/sites/marketshare/2012/03/05/if-youre-not-paying-for-it-you-become-the-product/), meaning the platforms need to find other ways to make money, often not in ways that are great for their ~~product~~ users.
+
+Then (often EU) regulators draw a line, platforms press/lobby against it, sometimes get fined, take a small step back. But the direction they move in never changes. Fines punish bad behaviour without removing the incentive behind it.
+
+Just like most people's driving speed is "at or just below the ~~fine~~ speed limit", social platforms keep hunting for the "just not bad enough to get fined" line. And in most discussions between the regulators, and the platform lobbyist, the user doesn't have a seat at that table. And: users can't realistically walk away from using the platform either, so they can't really penalise bad platform behaviour.
+
+<Image
+  src={regulationDiagram}
+  alt={`Diagram: an axis from user-centered design on the left to enshittification on the right. A dashed regulatory line marks where "too bad" starts, Big Tech presses against it, and a euro coin reads "fine: pay it, move on".`}
+  class="my-8 w-full rounded-md md:!max-w-none"
+/>
+
+The regulations draw a line and most platforms press right up to it. Or cross it, pay the fine (many years later) and keep drifting right.
+
+Cory Doctorow (who coined the term enshittification) names interoperability as one of the remedies, alongside competition, regulation and worker power. Let's focus on the interop part, because that's the one we can actually build today.
+
+## When terms change, you stay anyway
+
+Imagine a big platform like LinkedIn or Etsy changing their terms tomorrow in a way that would allow them to take everything you've ever posted and put that into their own free AI training material, forever, and the only way out is leaving the platform completely.
+
+You won't leave them. Maybe you'll post an angry message about it on Bluesky. But you won't cancel your account.
+
+Not because you like the platform. You won't, because these are the companies that hold the keys to your friends, family and business contacts. Or maybe they even ARE your business. Leaving means leaving behind your whole network and your only way to reach them, and nobody does that over a terms change.
+
+And you don't have to imagine this scenario, because the above is not a hypothetical scenario: it already happened. Twice. This quarter.
+
+<details class="border-base-300 dark:border-base-700 my-6 rounded-xl border p-4">
+<summary class="cursor-pointer font-bold">LinkedIn and Etsy changed terms for AI training</summary>
+
+- Since November, LinkedIn trains its generative AI on EU profiles, posts and CVs by default. Opting out is a buried settings toggle, it isn't retroactive (what's trained stays trained), and the data flows to Microsoft. You probably agreed without reading. You might be reading this on LinkedIn right now.
+- This week, Etsy's new Terms of Use take effect: your photos, listings and reviews are licensed for AI training, perpetual and irrevocable, shared with third-party "partners and vendors". Accepting means keeping your shop open. Seller backlash forced a rewrite on 23 November that kept the training right and quietly dropped the opt-out mention. If you're in the EEA or UK, you get a GDPR objection. That's it.
+
+</details>
+
+So yeah, the platforms can do whatever, you won't leave them.
+
+## A credible exit changes the math
+
+But I think we can change that.
+
+Maybe not the bad incentives, but the part where users are a stable factor. And we don't do that by replacing rules or fines, but by adding something to them: a credible exit. A fine is set by regulators and can be lobbied against (often after the fact). An exit is decided by users (and can happen very quickly). With a real exit, your account moves with its network: say Bluesky does something people don't like, you can move to Eurosky or mu.social and keep your followers and contacts. Not everyone will move, but enough people, often enough, that companies think twice before a bad decision. The power sits partly in the option itself: a looming threat that doesn't have to materialise every time.
+
+The protocols and methods to do this exist today. I'm one of the hundreds of people [building software](https://atstore.fyi/) on it.
+
+<h2 id="mechanism">What would a credible exit look like?</h2>
+
+<aside class="border-base-300 bg-base-50 dark:border-base-700 dark:bg-base-900 my-8 rounded-xl border p-6">
+
+"Credible exit" is the term the open social web world (atproto, the protocol Bluesky runs on) uses for what makes leaving _real_ instead of just _possible_. The [Bluesky and AT Protocol paper](https://arxiv.org/pdf/2402.03239) uses the term, and the conditions are simple:
+
+1. **Your network travels with you.** Identity, contacts or followers, content.
+2. **No platform cooperation needed.** You hold the keys and the data, so the platform can't block or erase you.
+3. **A working destination exists.** Another provider can serve the same network on the same protocol or standard.
+4. **No harder than joining.** Symmetry.
+
+"Possible" is the legal right on paper. "Credible" means it works well enough that people actually _could_ do it.
+
+</aside>
+
+Well, first the EUlaphant in the room:
+
+### A GDPR export is not an exit
+
+Technically, GDPR gives you data portability. Practically, a GDPR CSV export is not a credible exit.
+
+My own LinkedIn export: 7,259 connections. Of those, 124 include an e-mail address. That's under 2%. The rest are just names and profile links, nothing I can find these people by anywhere else. So yes I have an export, but I have no way to contact anyone, reducing its usefulness to practically nothing.
+
+And from 20 December 2026, LinkedIn removes e-mail, company and title from the connections export (it's on [LinkedIn's help page](https://www.linkedin.com/help/linkedin/answer/a1339364/downloading-your-account-data)). That 2% becomes zero. There's a legitimate reason connections aren't fully exportable: the privacy of all those other people. But yeah, implementing this also conveniently makes exiting LinkedIn that much harder.
+
+|                          | A GDPR export                                                                                 | A credible exit                           |
+| ------------------------ | --------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Your contacts            | Names and profile links; under 2% have an e-mail address (own LinkedIn export: 124 of 7,259)  | Your whole network, intact                |
+| Who decides what you get | The platform (LinkedIn removes e-mail, company and title from the export on 20 December 2026) | You hold the keys and the data            |
+| Where it goes            | A file                                                                                        | Another provider serving the same network |
+| Effort                   | Rebuild your network by hand                                                                  | No harder than joining                    |
+
+The answer is a graph that you as a user control: an account on your own server. Because the value is NOT the CSV with the jobs you had. **The value IS the network.**
+
+### The option to leave matters even when few use it
+
+I've done 10+ years of user research on websites and webshops, and I learned that once people get used to a certain pattern, it's EXTREMELY hard to get them to change. Even when the product gets worse. So no, most people will never move, only a fraction will.
+
+Today they don't leave because leaving means losing their network. With a real exit that changes: if a company messes up (say Bluesky does something people don't like) users can move to Eurosky or mu.social. Not everyone will, but enough to make companies think twice. Part of the power sits in the option itself: it works as a looming threat that doesn't materialise every time, just often enough that bad decisions get held back or reconsidered. How much of it works that way, I can't prove.
+
+**With a credible exit, staying becomes something the platform has to keep earning.** The ability to walk raises the cost of every bad decision.
+
+<Image
+  src={exitDiagram}
+  alt={`Diagram: a horizontal axis running from user-centred design on the left to enshittification on the right, with a circle labelled Big Tech sitting on it; a left-pointing arrow reads "leaving is possible: bad features cost users" and a right-pointing arrow reads "growth incentives squeeze users". A dashed regulatory line marked "too bad" stands to the right of the circle, with a dashed ghost circle at that line showing its previous position: Big Tech has moved left, away from the line.`}
+  class="my-8 w-full rounded-md md:!max-w-none"
+/>
+
+Adding a credible exit doesn't make the pull to the right disappear, but does add a pull to the left: bad features now cost users, so platforms need to be more balanced for their users.
+
+### Number portability already works at scale
+
+And this too isn't hypothetical, we already have real exits working at scale, just not in social media. Take mobile number portability: in the Netherlands (that has about 18M residents), COIN, the Dutch number portability registry, counted 1,204,132 mobile number portings in its [annual report 2025](https://jaarbeeld.coin.nl/COIN_Jaarbeeld_2025-RGB.pdf) (in Dutch). Number portability is mandated, and it works: you change provider, keep your number, and you can still call and text all your contacts. I know phone numbers are not social media, but it happens at least: people do move when they can keep their contacts.
+
+Imagine social media working like number portability: a market where leaving is possible and staying is earned.
+
+### The same exit can also work for social media. Today
+
+You don't have to imagine it, it already works: [AT Protocol](https://atproto.com) is an open protocol, and it works like a phone number: you can change provider and keep your address ánd your contacts. Your account lives on a PDS (a personal data server you can swap out) and apps read from it. Apps like Bluesky, [mu.social](https://mu.social), [Skywalker](https://play.google.com/store/apps/details?id=com.gmail.mfnboer.skywalker), [Northsky](https://northsky.app/) and [hundreds of others](https://atstore.fyi/apps?in=apps%2Fbluesky%2Fclient) all run on the same protocol, so you can switch between them. And accounts can move between providers like [Eurosky](https://eurosky.social) and [oso.social](https://oso.social), connections intact, followers barely noticing. No export, no CSV, no starting from zero.
+
+Think of [your data being inside a cabinet](/post/atproto-series-01-you-dont-own-your-network/). The apps you can give access to (a part of) your cabinet, but they don't own the data. And you can easily move your cabinet to another building if you like, and all apps and connections can still find you.
+
+|                 | Mobile number                                                  | Social account on AT Protocol                    |
+| --------------- | -------------------------------------------------------------- | ------------------------------------------------ |
+| What you change | provider                                                       | provider or app                                  |
+| What you keep   | your number and contacts: you can still call and text everyone | your account, followers, content and connections |
+| Why it works    | mandated by law                                                | built into the protocol, no mandate              |
+
+<h2 id="brussels">Brussels roundtable</h2>
+
+On 1 December 2026, I sat in a roundtable in the European Parliament on [Digital Freedom of Movement](https://digitalfreedomofmovement.eu/), hosted by MEP Alex Agius Saliba and chaired by Robin Berjon of Eurosky. Digital Freedom of Movement is our push to make moving between online services as normal as moving between mobile providers: your account, your data, your connections, portable by default.
+
+About 30 people joined: Commission staff, civil society, builders. I was one of four builders in the room, and there was a [builders' position paper](https://digitalfreedomofmovement.eu/) arguing for the model: your account on a PDS, built on a common standard, so the exit can indeed stay credible.
+
+![The four builders in front of the European Parliament's Spinelli building in Brussels at night.](./dfom-brussels-builders.jpg)
+
+### Interoperability framed as a consumer right, not a feature
+
+One idea that kept coming up was interoperability as a consumer right. Not as a technical feature, not as a niche demand from protocol nerds ( 👀 ), but something consumers should simply have. The building blocks to make this happen are known: a PDS to hold your account, user agents (the apps you actually use), and open standards covering both interconnection and data transfer. None of this needs to be invented. But it DOES need to be adopted. And Big Tech doesn't have incentives to do so, so other things need to happen.
+
+### The barrier to entry is people, not product
+
+Today, a startup must first become a data aggregator before it can start a social platform. The barrier to entry is accumulating enough people that the product becomes usable at all, not (just) building a good product.
+
+### The rules won't help yet
+
+The [Digital Fairness Act](https://commission.europa.eu/law/law-topic/consumer-protection-law/digital-fairness-act_en) (DFA), the EU's new consumer-protection law proposed on 11 November 2026, has no immediate hooks for taking your account and connections to another service.
+
+And as a reminder, this isn't news from the room: the Commission's [DMA review of 28 April 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0123), its check on whether the Digital Markets Act should cover more, declined to extend the Article 7 interop duty from messaging to social networks, calling it "premature."
+
+<details class="border-base-300 dark:border-base-700 my-6 rounded-xl border p-4">
+<summary class="cursor-pointer font-bold">EU messaging interoperability: some connected, most declined</summary>
+
+Today only messaging apps have to be able to talk to each other, think WhatsApp and Messenger. Those obligations applied from March 2024, but nobody could actually connect until November 2025, when the first connections arrived: two apps, BirdyChat (since renamed Balsio) and Haiket. Group chats started rolling out on 4 December 2026, with only Balsio live so far, while Signal and Threema publicly declined to connect.
+
+</details>
+
+So the exit won't appear by itself: Big Tech has no incentive to build it, and so far regulation hasn't required it. Which is why rules and builders have to move together, regulation opens the door (and the fines stay), builders build the actual exits. Our ask in the builders' paper is the same app-to-app interop for social networks, plus data portability.
+
+## Let's build this future together
+
+That's a future I'd love to help build: a web where leaving is possible and staying is earned. The gap right now is that nobody requires exits today: builders are building them already, in the open, but regulators arrive years late and incumbents are not going to build the door out of their own product. Builders can build that exit now, policymakers can require it, and the next generation gets the option to walk away from whatever platform comes next.
+
+<aside class="border-base-300 bg-base-50 dark:border-base-700 dark:bg-base-900 my-8 rounded-xl border p-6">
+
+### Get started on the Atmosphere
+
+**If you want to try it:** your account lives on a server you can pick, and swap later. Create one at [Eurosky](https://eurosky.tech/accounts) (free, run by a Dutch non-profit, EU-hosted) or another provider like oso.social. Or start on Bluesky's default server and move later; your handle and followers come along. Own a domain? Set it as your handle (Settings -> Account -> Handle -> "I have my own domain", one DNS record) so your address is yours wherever your account lives.
+
+**If you want to build:** the official tutorials at [atproto.com/guides/tutorials](https://atproto.com/guides/tutorials) are good. OAuth with Node.js, Build-a-Bot, or the Statusphere example app, which gets you your first custom Lexicon and a live feed.
+
+</aside>
+
+So I'm curious: which platform are you most locked into right now, and which one would you want a credible exit for first? (If it's LinkedIn: get yourself a [Sifa ID](https://sifa.id) account today!)
