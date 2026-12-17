@@ -44,7 +44,9 @@ Guido X Jansen's personal site. Astro 7, Tailwind v4 (Vite plugin), MDX, React i
 
 ## Events snapshot
 
-`.github/workflows/events-snapshot.yml` runs daily (05:17 UTC), runs `npm run events:snapshot` to refresh the snapshot from Guido's AT Protocol records, and opens a data-only PR that auto-merges after checks. The same run refreshes `src/data/pds-fingerprints.json` (`scripts/pds-fingerprints.mjs`, hashes of the collections /verify and /domains load at build time), so a changed record there also produces that PR and a deploy. A new PDS-driven page adds its collection as a key in that file. It needs the `EVENTS_SNAPSHOT_TOKEN` secret.
+`.github/workflows/events-snapshot.yml` runs daily (05:17 UTC), runs `npm run events:snapshot` to refresh the snapshot from Guido's AT Protocol records, and opens a data-only PR that auto-merges after checks. The same run refreshes `src/data/pds-fingerprints.json` (`scripts/pds-fingerprints.mjs`, hashes of the collections /verify and /domains load at build time), so a changed record there also produces that PR and a deploy. A new PDS-driven page adds its collection as a key in that file. It also refreshes `src/data/grain-latest.json` (`scripts/snapshot-grain.mjs`, the newest Grain galleries by date; the archive is imported and backdated, so a render can't find them without a full scan). It needs the `EVENTS_SNAPSHOT_TOKEN` secret.
+
+The /now Code card and homepage code rows come from GitHub (public events of `gxjansen`, Singi Labs included) and Tangled (repos declared by gui.do and singi.dev, read from tangled.org Atom feeds) in `src/lib/codeActivity.ts`, not from Sifa, which never sees pushes. An optional `GITHUB_TOKEN` env var lifts GitHub's 60 requests/hour unauthenticated limit.
 
 The same workflow's `bluesky-links` job runs `scripts/bluesky-autolink.mjs`: it finds Guido's earliest own Bluesky post linking to each post from the last 120 days without `blueskyUri`, writes the at:// URI into the frontmatter and opens an auto-merging PR. Juttu comments need the matching `bskyPostRef` on the `site.standard.document` record, which `standard-site-publish.mjs` writes on the next production build.
 
