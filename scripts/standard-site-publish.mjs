@@ -329,6 +329,7 @@ async function main() {
   let deleted = 0;
   let unchanged = 0;
   let failed = 0;
+  let rejected = 0;
 
   // Previous records whose replacement failed to write: kept, so a failed
   // migration never loses the record (or its in-widget bskyPostRef).
@@ -417,6 +418,7 @@ async function main() {
       console.error(`  Failed ${post.slug}: ${err.message}`);
       if (previous) keepPrevious.add(previous.uri.split('/').pop());
       failed++;
+      if (isRejection(err)) rejected++;
     }
   }
 
@@ -435,12 +437,27 @@ async function main() {
       } catch (err) {
         console.error(`  Failed to delete ${rkey}: ${err.message}`);
         failed++;
+        if (isRejection(err)) rejected++;
       }
     }
   }
 
   console.log(`\n${'='.repeat(50)}`);
   console.log(`Created: ${created}, Updated: ${updated}, Unchanged: ${unchanged}, Deleted: ${deleted}, Failed: ${failed}`);
+
+  // A rejected write means the records or this script are out of step with the
+  // PDS or the lexicon, and every later build would fail the same way. Fail the
+  // build so it gets noticed. Network and server errors stay warnings: a PDS
+  // outage must not block a deploy.
+  if (rejected > 0) {
+    console.error(`Error: the PDS rejected ${rejected} write(s), see "Failed" above.`);
+    process.exit(1);
+  }
+}
+
+/** True for a 4xx XRPC response: the PDS refused the request itself. */
+function isRejection(err) {
+  return typeof err?.status === 'number' && err.status >= 400 && err.status < 500;
 }
 
 main().catch(err => {
