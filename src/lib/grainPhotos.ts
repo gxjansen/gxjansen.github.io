@@ -16,6 +16,7 @@
 
 import type { ActivityItem } from "@data/homeContent";
 import { formatMonthYearShort } from "../utils/dates";
+import grainLatest from "@data/grain-latest.json";
 
 const GUIDO_DID = "did:plc:45uheisi25szrjvjurfpritx";
 const PDS = "https://chaga.us-west.host.bsky.network";
@@ -51,46 +52,54 @@ interface RawGalleryRecord {
 
 // Serve a blob straight from Guido's PDS via Bluesky's image CDN (his PDS is on
 // bsky.network, so this works and keeps images "owned"). The blob CID is the
-// last path segment of Grain's CDN URL; fall back to Grain's URL if it isn't
-// parseable.
+// last path segment of Grain's CDN URL (".../<cid>.jpg", formerly
+// ".../<cid>@jpeg"); fall back to Grain's URL if it isn't parseable.
 const bskyCdn = (cid: string, size: "feed_thumbnail" | "feed_fullsize") =>
   `https://cdn.bsky.app/img/${size}/plain/${GUIDO_DID}/${cid}@jpeg`;
 
-function ownedImage(
+export function ownedImage(
   grainUrl: string | undefined,
   size: "feed_thumbnail" | "feed_fullsize",
 ): string {
   if (!grainUrl) return "";
-  const cid = grainUrl.match(/\/(baf[a-z0-9]+)(?:@[a-z]+)?\/?$/i)?.[1];
+  const cid = grainUrl.match(/\/(baf[a-z0-9]+)(?:[@.][a-z]+)?\/?$/i)?.[1];
   return cid ? bskyCdn(cid, size) : grainUrl;
 }
 
-// Every gallery ref (uri + createdAt) from the PDS, following the cursor.
-// listRecords pages at 100; capped so a huge archive can't run away (~2100
-// galleries ≈ 21 pages).
-async function listGalleryRefs(): Promise<
-  { uri: string; createdAt: string }[]
-> {
-  const all: { uri: string; createdAt: string }[] = [];
-  let cursor: string | undefined;
-  for (let page = 0; page < 25; page++) {
-    const url =
-      `${PDS}/xrpc/com.atproto.repo.listRecords` +
-      `?repo=${GUIDO_DID}&collection=${GALLERY_COLLECTION}&limit=100` +
-      (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`listRecords ${res.status}`);
-    const data = (await res.json()) as {
-      records?: RawGalleryRecord[];
-      cursor?: string;
-    };
-    for (const r of data.records ?? []) {
-      all.push({ uri: r.uri, createdAt: r.value?.createdAt ?? "" });
-    }
-    cursor = data.cursor;
-    if (!cursor || !data.records?.length) break;
+type GalleryRef = { uri: string; createdAt: string };
+
+// The newest page of gallery records (newest record key first). Galleries are
+// backdated to their original post date and the archive was imported in bulk,
+// so key order is not date order: the newest by date sit anywhere in 3000+
+// records. The daily snapshot (scripts/snapshot-grain.mjs ->
+// src/data/grain-latest.json) holds those; this page adds whatever was posted
+// since it last ran.
+async function listNewestRefs(): Promise<GalleryRef[]> {
+  const url =
+    `${PDS}/xrpc/com.atproto.repo.listRecords` +
+    `?repo=${GUIDO_DID}&collection=${GALLERY_COLLECTION}&limit=100`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error(`listRecords ${res.status}`);
+  const data = (await res.json()) as { records?: RawGalleryRecord[] };
+  return (data.records ?? []).map((r) => ({
+    uri: r.uri,
+    createdAt: r.value?.createdAt ?? "",
+  }));
+}
+
+/** Newest `limit` refs by createdAt from the snapshot plus the live page. */
+export function newestRefs(
+  live: GalleryRef[],
+  snapshot: GalleryRef[],
+  limit: number,
+): GalleryRef[] {
+  const byUri = new Map<string, GalleryRef>();
+  for (const r of [...snapshot, ...live]) {
+    if (!Number.isNaN(Date.parse(r.createdAt))) byUri.set(r.uri, r);
   }
-  return all;
+  return [...byUri.values()]
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+    .slice(0, limit);
 }
 
 // Resolve one gallery's photos + metadata via the Grain AppView. Null on any
@@ -98,7 +107,8 @@ async function listGalleryRefs(): Promise<
 async function fetchGallery(uri: string): Promise<PhotoGallery | null> {
   try {
     const res = await fetch(
-      `${APPVIEW}/xrpc/social.grain.unspecced.getGallery?gallery=${encodeURIComponent(uri)}`,
+      `${APPVIEW}/xrpc/social.grain.gallery.getGallery?gallery=${encodeURIComponent(uri)}`,
+      { signal: AbortSignal.timeout(8000) },
     );
     if (!res.ok) return null;
     const g = ((await res.json()) as { gallery?: any }).gallery;
@@ -141,11 +151,14 @@ async function fetchGallery(uri: string): Promise<PhotoGallery | null> {
  */
 export async function getPhotoGalleries(limit = 12): Promise<PhotoGallery[]> {
   try {
-    const refs = (await listGalleryRefs())
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .slice(0, limit);
+    // A failed live read still leaves the snapshot to render.
+    const live = await listNewestRefs().catch(() => []);
+    // A few spares in case a snapshot gallery was deleted since.
+    const refs = newestRefs(live, grainLatest.galleries, limit + 5);
     const galleries = await Promise.all(refs.map((r) => fetchGallery(r.uri)));
-    return galleries.filter((g): g is PhotoGallery => g !== null);
+    return galleries
+      .filter((g): g is PhotoGallery => g !== null)
+      .slice(0, limit);
   } catch {
     return [];
   }
