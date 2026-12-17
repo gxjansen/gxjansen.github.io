@@ -16,6 +16,7 @@ import {
 } from "@singi-labs/sifa-sdk/query/fetchers";
 import { formatRelativeTime, resolveCardUrl } from "@singi-labs/sifa-sdk";
 import { activitySeed, type ActivityItem } from "@data/homeContent";
+import { getCodeActivity } from "./codeActivity";
 
 const SIFA_BASE = "https://sifa.id";
 const HANDLE = "gui.do";
@@ -231,43 +232,53 @@ export async function fetchEngagement(
  * Recent non-post activity, several items per category (Reviews, Code, Events),
  * fetched per-category so each surfaces regardless of post frequency or age,
  * then merged newest-first. Never throws.
+ *
+ * Code comes from GitHub and Tangled directly (lib/codeActivity): Sifa only
+ * sees repo records in Guido's PDS, not pushes or Singi Labs repos. Sifa's
+ * Code category is the fallback when both hosts fail.
  */
 async function fetchRecentNonPosts(): Promise<ActivityItem[]> {
   // Per-category counts. Generous enough to fill the /now bento cards; the
   // homepage feed scrolls, so extra items there just add variety.
+  const CODE_ROWS = 12;
   const cats: [string, number][] = [
     ["Reviews", 12],
-    ["Code", 12],
     ["Events", 8],
   ];
-  const lists = await Promise.all(
-    cats.map(async ([category, n]) => {
-      try {
-        const r = await fetchActivityFeed({ baseUrl: SIFA_BASE }, HANDLE, {
-          category,
-          limit: n + 2,
-        });
-        const seen = new Set<string>();
-        return (r?.items ?? [])
-          .map((raw: RawActivity) => ({
-            at: new Date(raw.indexedAt).getTime() || 0,
-            item: mapItem(raw),
-          }))
-          .filter((x): x is { at: number; item: ActivityItem } => {
-            if (!x.item) return false;
-            const key = (x.item.title ?? x.item.text ?? "").toLowerCase();
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
-          })
-          .slice(0, n);
-      } catch {
-        return [];
-      }
-    }),
-  );
-  return lists
-    .flat()
+  const fromSifa = async (
+    category: string,
+    n: number,
+  ): Promise<{ at: number; item: ActivityItem }[]> => {
+    try {
+      const r = await fetchActivityFeed({ baseUrl: SIFA_BASE }, HANDLE, {
+        category,
+        limit: n + 2,
+      });
+      const seen = new Set<string>();
+      return (r?.items ?? [])
+        .map((raw: RawActivity) => ({
+          at: new Date(raw.indexedAt).getTime() || 0,
+          item: mapItem(raw),
+        }))
+        .filter((x): x is { at: number; item: ActivityItem } => {
+          if (!x.item) return false;
+          const key = (x.item.title ?? x.item.text ?? "").toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .slice(0, n);
+    } catch {
+      return [];
+    }
+  };
+  const [code, ...lists] = await Promise.all([
+    getCodeActivity(CODE_ROWS).then((rows) =>
+      rows.length ? rows : fromSifa("Code", CODE_ROWS),
+    ),
+    ...cats.map(([category, n]) => fromSifa(category, n)),
+  ]);
+  return [...code, ...lists.flat()]
     .sort((a, b) => b.at - a.at)
     .map((x) => x.item as ActivityItem);
 }

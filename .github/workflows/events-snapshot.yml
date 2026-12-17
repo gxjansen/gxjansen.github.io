@@ -8,7 +8,8 @@ name: Events snapshot
 # The same PR carries src/data/pds-fingerprints.json: hashes of the PDS
 # collections that pages load at build time (/verify, /domains). A changed
 # record there changes its hash, so those pages also refresh within a day,
-# without a build on days nothing changed.
+# without a build on days nothing changed. It also carries
+# src/data/grain-latest.json, the newest Grain galleries for the /now photos.
 #
 # The PR is pushed and opened with EVENTS_SNAPSHOT_TOKEN, a fine-grained
 # personal access token (this repo only; Contents and Pull requests: read and
@@ -62,11 +63,16 @@ jobs:
         run: node scripts/snapshot-events.mjs
       - name: Refresh PDS fingerprints (/verify, /domains)
         run: node scripts/pds-fingerprints.mjs
+      # A Grain failure leaves the old list in place (the live read still
+      # picks up new galleries), so it never blocks the events refresh.
+      - name: Refresh newest Grain galleries (/now photos)
+        continue-on-error: true
+        run: node scripts/snapshot-grain.mjs
       - name: Open PR when the records changed
         env:
           GH_TOKEN: ${{ secrets.EVENTS_SNAPSHOT_TOKEN }}
         run: |
-          if git diff --quiet -- src/data/events.snapshot.json src/data/pds-fingerprints.json; then
+          if git diff --quiet -- src/data/events.snapshot.json src/data/pds-fingerprints.json src/data/grain-latest.json; then
             echo "No record changes."
             exit 0
           fi
@@ -78,7 +84,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add src/data/events.snapshot.json src/data/pds-fingerprints.json
+          git add src/data/events.snapshot.json src/data/pds-fingerprints.json src/data/grain-latest.json
           git commit -m "chore(data): refresh snapshots from atproto records"
           git push -u origin "$branch"
           gh pr create --base master --head "$branch" \
