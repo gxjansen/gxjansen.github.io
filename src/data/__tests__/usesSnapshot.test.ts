@@ -111,7 +111,7 @@ describe("uses snapshot", () => {
       ],
     });
     expect(validateSnapshot(snap([rec]))).toEqual([]);
-    expect(rec.value.images).toEqual([
+    expect((rec.value as Record<string, unknown>).images).toEqual([
       expect.objectContaining({
         image: expect.objectContaining({ $type: "blob" }),
       }),
