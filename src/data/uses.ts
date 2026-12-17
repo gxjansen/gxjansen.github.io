@@ -59,6 +59,15 @@ export interface UsesPart {
   url?: string;
 }
 
+/** The uses.at catalog thing an item resolved to, from the snapshot. */
+export interface UsesThing {
+  id: string;
+  name: string;
+  url?: string;
+  /** File name in src/assets/images/uses/things/. */
+  iconFile?: string;
+}
+
 export interface UsesItem {
   /** The thing, or the bundle as a whole. Not the use: that goes in `usedAs`. */
   name: string;
@@ -85,11 +94,17 @@ export interface UsesItem {
   /** Site-only, not a record field: filter tags, see `UsesTrait`. */
   traits?: UsesTrait[];
   /**
-   * Site-only, not a record field: file name in src/assets/images/uses/.
-   * Own photos, with metadata stripped and nothing personal in frame. A vendor
+   * File name in src/assets/images/uses/: the record's first image
+   * (records/<cid>.jpg, downloaded by the snapshot) or else a site-only
+   * override. Own photos, with metadata stripped and nothing personal in frame. A vendor
    * image only where Guido chose one (interstuhl-twentyfour.jpg).
    */
   photo?: string;
+  /**
+   * From uses.at, not a record field: the approved catalog thing this item
+   * resolved to. Absent when uses.at has no match or was unreachable.
+   */
+  thing?: UsesThing;
   /**
    * Site-only: the name shown on the defaults list when it should be one part
    * of a bundle ("Ghostty" for "Ghostty and tmux, with sesh and workmux").

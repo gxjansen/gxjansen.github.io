@@ -9,13 +9,23 @@
 // outside the lexicon's knownValues) or a shrinking item count exits non-zero
 // and leaves the snapshot untouched. --allow-shrink bypasses only the shrink
 // guard.
+//
+// After that, an optional resolve step (scripts/uses-resolve-lib.mjs) asks
+// uses.at for the catalog thing of each item and copies icons and record
+// photos into src/assets/images/uses/. It never fails the run: when uses.at
+// is down, items keep their previous resolution while their record cid is
+// unchanged, and the rest stay unresolved.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createUsesClient } from "@singi-labs/using-sdk";
 import { sortByRkey, validateSnapshot, shrinkError } from "./uses-snapshot-lib.mjs";
+import { resolveRecords, downloadPhotos } from "./uses-resolve-lib.mjs";
 
 const DID = "did:plc:45uheisi25szrjvjurfpritx";
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "src/data/uses.snapshot.json");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = join(ROOT, "src/data/uses.snapshot.json");
+const ASSETS = join(ROOT, "src/assets/images/uses");
 
 const pdsCache = new Map();
 async function resolvePds(did) {
@@ -80,7 +90,7 @@ async function getProfile(did) {
   return JSON.parse(text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " "));
 }
 
-const slim = (records) => records.map((r) => ({ uri: r.uri, value: r.value }));
+const slim = (records) => records.map((r) => ({ uri: r.uri, cid: r.cid, value: r.value }));
 
 const items = await listAll(DID, "is.using.item");
 const profileRec = await getProfile(DID);
@@ -105,5 +115,27 @@ if (existsSync(OUT) && !process.argv.includes("--allow-shrink")) {
   }
 }
 
+const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf-8")) : null;
+const warn = (message) => console.warn(`resolve: ${message}`);
+snapshot.items = await resolveRecords(snapshot.items, {
+  previous: previous?.items,
+  client: createUsesClient(
+    process.env.USES_AT_BASE_URL ? { baseUrl: process.env.USES_AT_BASE_URL } : {},
+  ),
+  fetch,
+  iconDir: join(ASSETS, "things"),
+  warn,
+});
+snapshot.items = await downloadPhotos(snapshot.items, {
+  did: DID,
+  pds: await resolvePds(DID),
+  dir: ASSETS,
+  fetch,
+  warn,
+});
+
 writeFileSync(OUT, JSON.stringify(snapshot, null, 2) + "\n");
-console.log(`snapshot: ${snapshot.items.length} items, profile ${snapshot.profile ? "yes" : "no"}`);
+const resolved = snapshot.items.filter((r) => r.thing).length;
+console.log(
+  `snapshot: ${snapshot.items.length} items (${resolved} resolved on uses.at), profile ${snapshot.profile ? "yes" : "no"}`,
+);
