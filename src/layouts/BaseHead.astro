@@ -9,6 +9,7 @@ import Seo from "@components/Seo/Seo.astro";
 
 // data
 import standardSiteConfig from "@config/standardSite.json";
+import { standardSiteRkey } from "../../scripts/standard-site-rkey.mjs";
 import { CONFIG } from "../config"; // Use .env for indexing
 import type { EventData, PresentationData, CommunityData } from "@js/jsonLD";
 
@@ -156,11 +157,14 @@ Astro.csp?.insertScriptHash(scriptHash(themeInit));
 <link rel="me" href="https://bsky.app/profile/gui.do" />
 
 {/* Standard.site document verification (AT Protocol long-form publishing) */}
+{/* The rkey is the TID standard-site-publish.mjs writes the record under. */}
 {standardSiteConfig.enabled &&
   type === "blog" &&
+  postFrontmatter?.pubDate &&
   (() => {
     const slug = Astro.url.pathname.replace(/^\/post\//, "").replace(/\/$/, "");
-    const href = `at://${standardSiteConfig.did}/site.standard.document/${slug}`;
+    const rkey = standardSiteRkey(slug, postFrontmatter.pubDate);
+    const href = `at://${standardSiteConfig.did}/site.standard.document/${rkey}`;
     return <link rel="site.standard.document" href={href} />;
   })()}
 
