@@ -17,12 +17,12 @@
  * 0), so there is no layout shift and never-rendered counts stay absent.
  *
  * Two shapes share the `.bsky-eng[data-bsky-uri]` hook:
- *   - the /post/ index: one total in `.bsky-eng-n` (likes + reposts + replies);
+ *   - the /post/ index: one total in `.bsky-eng-n` (engagementTotal);
  *   - the article (BskyEngagement.astro): one `[data-bsky-kind]` link per kind,
  *     each with its own `.bsky-eng-n`, optional `.bsky-eng-label` and
  *     aria-label, rebuilt from the element's data-one/data-many attributes.
  */
-import { fetchThreadReplyCount } from "../lib/bskyThread";
+import { engagementTotal, fetchThreadReplyCounts } from "../lib/bskyThread";
 
 const KEY = "guido:postEngagement";
 const TTL = 2 * 60 * 60 * 1000; // a couple of hours
@@ -34,7 +34,7 @@ type Counts = {
   replies: number;
   /** Absent in caches written before quotes were tracked. */
   quotes?: number;
-  /** All replies in the thread (article pages only; see lib/bskyThread.ts). */
+  /** All replies in the thread (see lib/bskyThread.ts). */
   threadReplies?: number;
 };
 type Kind = "likes" | "reposts" | "replies" | "quotes";
@@ -63,7 +63,7 @@ function applyCounts(counts: Record<string, Counts>) {
       kinds.forEach((k) => applyKind(k, c));
       return;
     }
-    const total = (c.likes ?? 0) + (c.reposts ?? 0) + (c.replies ?? 0);
+    const total = engagementTotal(c);
     const n = el.querySelector<HTMLElement>(".bsky-eng-n");
     if (n) n.textContent = String(total);
     el.setAttribute("aria-label", `${total} interactions on Bluesky`);
@@ -109,23 +109,13 @@ function refresh() {
     ...new Set(els.map((s) => s.dataset.bskyUri).filter(Boolean)),
   ] as string[];
   if (!uris.length) return;
-  // Posts whose comment count (whole thread) is shown: the article page.
-  const threadUris = [
-    ...new Set(
-      els
-        .filter((el) => el.querySelector('[data-bsky-kind="replies"]'))
-        .map((el) => el.dataset.bskyUri),
-    ),
-  ].filter(Boolean) as string[];
-
   // Fresh only if the cache is recent AND covers every post on this page: an
   // article page caches just its own post, which must not stop the index from
   // refreshing the rest.
   const fresh =
     cached &&
     Date.now() - cached.ts < TTL &&
-    uris.every((u) => cached.counts?.[u]) &&
-    threadUris.every((u) => cached.counts?.[u]?.threadReplies !== undefined);
+    uris.every((u) => cached.counts?.[u]?.threadReplies !== undefined);
   if (fresh) return;
   const qs = uris.map((u) => `uris=${encodeURIComponent(u)}`).join("&");
 
@@ -145,10 +135,8 @@ function refresh() {
         };
       }
       if (!Object.keys(counts).length) return;
-      for (const u of threadUris) {
-        const n = await fetchThreadReplyCount(u);
-        if (counts[u] && n !== null) counts[u].threadReplies = n;
-      }
+      const threads = await fetchThreadReplyCounts(Object.keys(counts));
+      for (const [u, n] of threads) counts[u].threadReplies = n;
       applyCounts(counts);
       try {
         localStorage.setItem(

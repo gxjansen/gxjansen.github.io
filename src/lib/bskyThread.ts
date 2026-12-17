@@ -41,3 +41,32 @@ export async function fetchThreadReplyCount(
     return null;
   }
 }
+
+/** Thread reply counts for several posts, fetched in parallel. Failures are left out. */
+export async function fetchThreadReplyCounts(
+  atUris: string[],
+): Promise<Map<string, number>> {
+  const out = new Map<string, number>();
+  await Promise.all(
+    [...new Set(atUris)].map(async (uri) => {
+      const n = await fetchThreadReplyCount(uri);
+      if (n !== null) out.set(uri, n);
+    }),
+  );
+  return out;
+}
+
+/**
+ * The one "interactions" total, used by the /post/ overview and summed the
+ * same way as the article's split counts: likes + reposts + quotes + every
+ * comment in the thread (direct replies when no thread count is known).
+ */
+export function engagementTotal(c: {
+  likes: number;
+  reposts: number;
+  replies: number;
+  quotes?: number;
+  threadReplies?: number;
+}): number {
+  return c.likes + c.reposts + (c.quotes ?? 0) + (c.threadReplies ?? c.replies);
+}
