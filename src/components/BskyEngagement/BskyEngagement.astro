@@ -24,6 +24,8 @@ interface Props {
   counts: Engagement;
   /** Show "likes"/"reposts"/... next to each number (comments section). */
   showLabels?: boolean;
+  /** Drop the site's rotating colored link underline (byline). */
+  plain?: boolean;
   class?: string;
 }
 
@@ -32,6 +34,7 @@ const {
   bskyUrl,
   counts,
   showLabels = false,
+  plain = false,
   class: className,
 } = Astro.props;
 
@@ -86,7 +89,10 @@ const ariaLabel = (n: number, one: string, many: string, external: boolean) =>
     const external = item.kind !== "replies";
     return <a
       href={item.href}
-      class="bsky-eng-item inline-flex items-center gap-1 hover:underline"
+      class:list={[
+        "bsky-eng-item inline-flex items-center gap-1 hover:underline",
+        plain && "no-random-underline",
+      ]}
       data-bsky-kind={item.kind}
       data-one={item.one}
       data-many={item.many}
