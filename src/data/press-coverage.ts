@@ -432,9 +432,9 @@ export const pressCoverage: PressCoverage[] = [
     articleUrl: "",
     personOrganization: "Marc Nederbergh for CleverTV",
   },
-  // Webdesigner magazine (NL print, 2010): exact issue months unknown,
-  // scans date from August 2010. Days only order the cards; the page
-  // shows month and year.
+  // Webdesigner magazine (NL print, 2010). Issue months are unknown except
+  // for the Meet Magento report (May 2010); the other scans date from
+  // August 2010. Days only order the cards; the page shows month and year.
   {
     title: "Je eigen webwinkel met Magento – deel 2",
     language: "dutch",
@@ -466,7 +466,7 @@ export const pressCoverage: PressCoverage[] = [
   {
     title: "Meet Magento 2010",
     language: "dutch",
-    publicationDate: "2010-08-01",
+    publicationDate: "2010-05-10",
     youtubeLink: "",
     spotifyEmbedId: "",
     articleUrl: "/press/webdesigner-2010-meet-magento.pdf",
@@ -546,15 +546,6 @@ export const pressCoverage: PressCoverage[] = [
     coverImage: "/images/podcasts/magetalk-45-episode.jpg",
     articleUrl: "",
     personOrganization: "Phillip Jackson and Kalen Jordan",
-  },
-  {
-    title: "Meet Magento 2010",
-    language: "dutch",
-    publicationDate: "2010-05-10",
-    youtubeLink: "",
-    spotifyEmbedId: "",
-    articleUrl: "https://app.box.com/shared/oxkxju58xd",
-    personOrganization: "Webdesigner Magazine",
   },
   {
     title:
