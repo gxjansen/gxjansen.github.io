@@ -24,29 +24,58 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
-      "cid": "bafyreihdvr3ixm7gmovcpjpfgesam5m7qmbtd6ldlg7eo6e36u6kjdak2q",
+      "cid": "bafyreih36pqihrzr5yvcwncgg4g3ht5qh3ibqqugtyj2eefzuxqlfmxy3a",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "ThinkPad X1 Carbon",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "ThinkPad X1 Carbon",
+            "image": {
+              "ref": {
+                "$link": "bafkreib2bvdlixupfghm4vrhikrjcmycemidkndqkuazgl45gc3lr5c2ru"
+              },
+              "size": 159897,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "A second-hand laptop that runs Linux without fuss. It syncs with the desktop and attaches to the same tmux sessions.",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
         "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "photoFile": "records/bafkreib2bvdlixupfghm4vrhikrjcmycemidkndqkuazgl45gc3lr5c2ru.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
-      "cid": "bafyreibeguvqgahnpe7f67oune2fvf75xpppzepjtol4mfrz3csbin2zbi",
+      "cid": "bafyreiex7xw2yfofgmfmxwbezp5fxdx4cwdnon4iot42cailvvlpmiiw5e",
       "value": {
         "url": "https://www.fairphone.com/the-fairphone-gen-6",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Fairphone 6",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Fairphone 6",
+            "image": {
+              "ref": {
+                "$link": "bafkreico7xwnwmbiwtp5asxk2nnq6r6axbrbhf7yhtnbpgg3flig5jl6ku"
+              },
+              "size": 135738,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "Repairable and ethically sourced. The phone it replaced was dying (well, mainly its battery).",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
@@ -65,18 +94,33 @@
         "iconFile": "vf7brg4mjk1k.png",
         "iconUrl": "https://img.uses.at/img/icon/vf7brg4mjk1k-ff9d825c.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
-      "resolvedCid": "bafyreibeguvqgahnpe7f67oune2fvf75xpppzepjtol4mfrz3csbin2zbi"
+      "resolvedAt": "2026-12-20T10:47:04.435Z",
+      "resolvedCid": "bafyreiex7xw2yfofgmfmxwbezp5fxdx4cwdnon4iot42cailvvlpmiiw5e",
+      "photoFile": "records/bafkreico7xwnwmbiwtp5asxk2nnq6r6axbrbhf7yhtnbpgg3flig5jl6ku.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
-      "cid": "bafyreiff7sonwdaoes42tf3g75tbdlcn6tal4hzbtxmxllwebm3pdzjtrm",
+      "cid": "bafyreigzjjicsbyiwxvgefrrchvblx77rpycthlyznnmivk7b4y6rhwpse",
       "value": {
         "url": "https://www.zsa.io/voyager",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "ZSA Voyager",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "ZSA Voyager",
+            "image": {
+              "ref": {
+                "$link": "bafkreidxtz6yxt57jllj7zdli7zrul7eikt7m5pyacrpjcisagayknpkmq"
+              },
+              "size": 190470,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "A split, programmable keyboard that I'm still learning Colemak DH on.",
         "status": "is.using.defs#statusTrying",
         "category": "Personal hardware",
@@ -87,20 +131,37 @@
       "thing": {
         "id": "et1y2tr48d00",
         "name": "ZSA Voyager",
-        "url": "https://zsa.io/voyager"
+        "url": "https://zsa.io/voyager",
+        "iconFile": "et1y2tr48d00.png",
+        "iconUrl": "https://img.uses.at/img/icon/et1y2tr48d00-9957b6a4.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
-      "resolvedCid": "bafyreiff7sonwdaoes42tf3g75tbdlcn6tal4hzbtxmxllwebm3pdzjtrm"
+      "resolvedAt": "2026-12-20T10:47:05.712Z",
+      "resolvedCid": "bafyreigzjjicsbyiwxvgefrrchvblx77rpycthlyznnmivk7b4y6rhwpse",
+      "photoFile": "records/bafkreidxtz6yxt57jllj7zdli7zrul7eikt7m5pyacrpjcisagayknpkmq.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
-      "cid": "bafyreibgjguk65r643zusmjnhj763tufoggxfv323ounzawtfilcbnbssm",
+      "cid": "bafyreiawge5wwy2bcpr5h4uzotzancfqevv3v57zw2utr3riasxk5d3oru",
       "value": {
         "url": "https://supernote.com/products/supernote-manta",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Supernote Manta",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Supernote Manta",
+            "image": {
+              "ref": {
+                "$link": "bafkreia7l3nzpmqccwkknfon2ssgowa3py377uo6hmsunle6hujukcinsi"
+              },
+              "size": 117862,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "An e-ink tablet for handwritten notes and e-books that syncs to my own server instead of the vendor cloud.",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
@@ -111,10 +172,13 @@
       "thing": {
         "id": "19mz09sperzt",
         "name": "Supernote Manta",
-        "url": "https://supernote.com/products/supernote-manta"
+        "url": "https://supernote.com/products/supernote-manta",
+        "iconFile": "19mz09sperzt.png",
+        "iconUrl": "https://img.uses.at/img/icon/19mz09sperzt-7d259622.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
-      "resolvedCid": "bafyreibgjguk65r643zusmjnhj763tufoggxfv323ounzawtfilcbnbssm"
+      "resolvedAt": "2026-12-20T10:47:06.004Z",
+      "resolvedCid": "bafyreiawge5wwy2bcpr5h4uzotzancfqevv3v57zw2utr3riasxk5d3oru",
+      "photoFile": "records/bafkreia7l3nzpmqccwkknfon2ssgowa3py377uo6hmsunle6hujukcinsi.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3o2f",
@@ -130,7 +194,14 @@
         "category": "Personal hardware",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "x1kq0b3mxws9",
+        "name": "Fully Jarvis L-shaped standing desk",
+        "url": "https://fully.com/"
+      },
+      "resolvedAt": "2026-12-20T10:47:06.004Z",
+      "resolvedCid": "bafyreiajojnds7q6acw3zkefhmrcuqj5kouftpt5cae6xwtq327gflopuu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3p2f",
@@ -150,20 +221,37 @@
       "thing": {
         "id": "c41cpgpjs60g",
         "name": "Aeris Muvmat",
-        "url": "https://aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug"
+        "url": "https://aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug",
+        "iconFile": "c41cpgpjs60g.png",
+        "iconUrl": "https://img.uses.at/img/icon/c41cpgpjs60g-6639f390.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
+      "resolvedAt": "2026-12-20T10:47:06.100Z",
       "resolvedCid": "bafyreieusinocg2yjdbuybgx3mkakmh6pqdlxvv6yixfq4zkx3ku6qipf4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3q2f",
-      "cid": "bafyreigax7jrzjsuktk5lspa2ziwgh4ivtgbdzpd2ds4shalxgheu3fwf4",
+      "cid": "bafyreidrkvxkszegydzkpshxwv7hinwboxh7zdixemddy5c4qz3v3v7wsa",
       "value": {
         "url": "https://www.interstuhl.com/ia-en/products/twentyfour",
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
         "name": "Interstuhl TWENTYFOUR",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Interstuhl TWENTYFOUR",
+            "image": {
+              "ref": {
+                "$link": "bafkreiewbwcoc5fmie75h6pliqtie4dmuwmm4xpczjsmq6engxiulankna"
+              },
+              "size": 49716,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "credit": "Interstuhl",
+            "source": "is.using.defs#imageSourceVendor"
+          }
+        ],
         "reason": "I sit at my desk a lot. Not 24 hours, but I still really needed this to be a good one. I like my back not hurting all the time ;) The seat and back covers come off for cleaning!",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
@@ -178,8 +266,9 @@
         "iconFile": "z1nr8hzcevwg.png",
         "iconUrl": "https://img.uses.at/img/icon/z1nr8hzcevwg-8ed10bfc.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.977Z",
-      "resolvedCid": "bafyreigax7jrzjsuktk5lspa2ziwgh4ivtgbdzpd2ds4shalxgheu3fwf4"
+      "resolvedAt": "2026-12-20T10:47:06.101Z",
+      "resolvedCid": "bafyreidrkvxkszegydzkpshxwv7hinwboxh7zdixemddy5c4qz3v3v7wsa",
+      "photoFile": "records/bafkreiewbwcoc5fmie75h6pliqtie4dmuwmm4xpczjsmq6engxiulankna.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3r2f",
@@ -278,13 +367,27 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f",
-      "cid": "bafyreigoba3jnfems7y5ymk5jaopeipqtba6agtxc3uytcwizo5plhhzlm",
+      "cid": "bafyreihaw4daznn2gpm3zbwy3gbcvnle5bq5nrcpbb4igqmi7n7qgavo6m",
       "value": {
         "url": "https://www.home-assistant.io/green/",
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
         "name": "Home Assistant Green with a Zigbee and Thread (Matter) stick",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Home Assistant Green with a Zigbee and Thread (Matter) stick",
+            "image": {
+              "ref": {
+                "$link": "bafkreibpc7sfp4retydx2l6k4cprz4vcf4s7ina4bcdys6g4siknwcymhq"
+              },
+              "size": 61720,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "Central hub for all home-based automations, without any reliance on the internet. It's a dedicated box, so I can reboot my other machines freely.",
         "status": "is.using.defs#statusUsing",
         "category": "Home",
@@ -309,8 +412,9 @@
         "iconFile": "5kp22hzgejma.png",
         "iconUrl": "https://img.uses.at/img/icon/5kp22hzgejma-de72ddf6.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.016Z",
-      "resolvedCid": "bafyreigoba3jnfems7y5ymk5jaopeipqtba6agtxc3uytcwizo5plhhzlm"
+      "resolvedAt": "2026-12-20T10:47:06.101Z",
+      "resolvedCid": "bafyreihaw4daznn2gpm3zbwy3gbcvnle5bq5nrcpbb4igqmi7n7qgavo6m",
+      "photoFile": "records/bafkreibpc7sfp4retydx2l6k4cprz4vcf4s7ina4bcdys6g4siknwcymhq.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3w2f",
@@ -343,17 +447,40 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "24s3135622jq",
+        "name": "HomeWizard P1 meter, water meter and plugs",
+        "url": "https://homewizard.com/",
+        "iconFile": "24s3135622jq.png",
+        "iconUrl": "https://img.uses.at/img/icon/24s3135622jq-a95d1337.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:06.197Z",
+      "resolvedCid": "bafyreidw73wdmp22gktelbdra2oksr4hhn6vezamkb6dbjfseati526mca"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3x2f",
-      "cid": "bafyreidypzpd5gp6gwjbcqwywebud7cim4242w7h5e7nffupheiiewlx24",
+      "cid": "bafyreihcp34lcfclavngknisx2grkijrimoddfht3x6w2crimt572pai6i",
       "value": {
         "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Raspberry Pi 5",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Raspberry Pi 5",
+            "image": {
+              "ref": {
+                "$link": "bafkreiegvpx5rlashfl47anmcmlk23adhpridef3bpb46igkplwl2rizhy"
+              },
+              "size": 143903,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "It runs some of my containers to take the load off the NAS. Especially for write-heavy containers it's nice to be able to bring down the HDD noise from the NAS (the RPi has an NVMe drive that doesn't make any noise).",
         "status": "is.using.defs#statusUsing",
         "category": "Home",
@@ -367,8 +494,9 @@
         "iconFile": "qbz9b28m7g76.png",
         "iconUrl": "https://img.uses.at/img/icon/qbz9b28m7g76-4d1d058e.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.036Z",
-      "resolvedCid": "bafyreidypzpd5gp6gwjbcqwywebud7cim4242w7h5e7nffupheiiewlx24"
+      "resolvedAt": "2026-12-20T10:47:06.197Z",
+      "resolvedCid": "bafyreihcp34lcfclavngknisx2grkijrimoddfht3x6w2crimt572pai6i",
+      "photoFile": "records/bafkreiegvpx5rlashfl47anmcmlk23adhpridef3bpb46igkplwl2rizhy.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3y2f",
@@ -395,13 +523,27 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3z2f",
-      "cid": "bafyreidoqm25s2pph5izxpfhwt4qvqa5krkygzbnvoj6vcx7hy5x5tp4qe",
+      "cid": "bafyreicqy4deya3iop3zf46mihb7gonwqg3nas3mouahqqsgi7uivueluy",
       "value": {
         "url": "https://www.dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SP_95477.html",
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
         "name": "DYMO LabelManager 160",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "DYMO LabelManager 160",
+            "image": {
+              "ref": {
+                "$link": "bafkreicmxurrmqmx2otzyfrs55jqh2deieeepvnxg4lbkmbi6oqqxjslqy"
+              },
+              "size": 164995,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "I love it because (afterwards) it helps me find things much faster.",
         "status": "is.using.defs#statusUsing",
         "category": "Home",
@@ -416,8 +558,9 @@
         "iconFile": "g0my0sw3dnf6.png",
         "iconUrl": "https://img.uses.at/img/icon/g0my0sw3dnf6-0f16718a.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.060Z",
-      "resolvedCid": "bafyreidoqm25s2pph5izxpfhwt4qvqa5krkygzbnvoj6vcx7hy5x5tp4qe"
+      "resolvedAt": "2026-12-20T10:47:06.197Z",
+      "resolvedCid": "bafyreicqy4deya3iop3zf46mihb7gonwqg3nas3mouahqqsgi7uivueluy",
+      "photoFile": "records/bafkreicmxurrmqmx2otzyfrs55jqh2deieeepvnxg4lbkmbi6oqqxjslqy.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt422f",
@@ -482,9 +625,11 @@
       "thing": {
         "id": "5ect7yd8kt7g",
         "name": "CachyOS",
-        "url": "https://cachyos.org/"
+        "url": "https://cachyos.org/",
+        "iconFile": "5ect7yd8kt7g.png",
+        "iconUrl": "https://img.uses.at/img/icon/5ect7yd8kt7g-1f641b8b.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.060Z",
+      "resolvedAt": "2026-12-20T10:47:06.388Z",
       "resolvedCid": "bafyreifxeytft4bqzcs25pyjki34zs4esigkd6odd5lobyhxjbqnof2fwm"
     },
     {
@@ -576,9 +721,11 @@
       "thing": {
         "id": "wnnrph64wczf",
         "name": "Handy",
-        "url": "https://handy.computer/"
+        "url": "https://handy.computer/",
+        "iconFile": "wnnrph64wczf.png",
+        "iconUrl": "https://img.uses.at/img/icon/wnnrph64wczf-8d90d69b.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.097Z",
+      "resolvedAt": "2026-12-20T10:47:06.484Z",
       "resolvedCid": "bafyreihijupoullinxoqalqbrrzl5vb5kbi3mdj3md3k5wc6hbpvj2pgsa"
     },
     {
@@ -672,9 +819,11 @@
       "thing": {
         "id": "cmrakwdsq7k9",
         "name": "Zed",
-        "url": "https://zed.dev/"
+        "url": "https://zed.dev/",
+        "iconFile": "cmrakwdsq7k9.png",
+        "iconUrl": "https://img.uses.at/img/icon/cmrakwdsq7k9-a4d09354.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedAt": "2026-12-20T10:47:06.587Z",
       "resolvedCid": "bafyreieltvmomft2gioplzwrk2wrsxyatbxpe3sdve7gybc73wmyp2jgze"
     },
     {
@@ -701,9 +850,11 @@
       "thing": {
         "id": "mf6h2dn0hmss",
         "name": "Astro",
-        "url": "https://astro.build/"
+        "url": "https://astro.build/",
+        "iconFile": "mf6h2dn0hmss.png",
+        "iconUrl": "https://img.uses.at/img/icon/mf6h2dn0hmss-093e5154.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedAt": "2026-12-20T10:47:06.685Z",
       "resolvedCid": "bafyreihs2h3nsnhnxkeebbzjx2cxvhus2i65wfpi7wguhze24wu3wksbga"
     },
     {
@@ -731,6 +882,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3m2f",
+      "cid": "bafyreigkuwgfxf6a67qaig6qrh7iqik5jbpkswtzg7xw24pg6zrdqcxfry",
       "value": {
         "url": "https://codeberg.org",
         "area": "is.using.defs#areaTech",
@@ -738,11 +890,24 @@
         "name": "Codeberg",
         "$type": "is.using.item",
         "reason": "A non-profit, EU-based forge for private repos and my synced dotfiles. Planning to move to Tangled once it supports private repos.",
-        "status": "is.using.defs#statusUsing",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2026-12",
         "category": "Development",
+        "checkedAt": "2026-12-17T19:16:59.516Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "importSource": "is.using.defs#importUsesPage"
-      }
+        "updatedAt": "2026-12-17T19:17:00.512Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      },
+      "thing": {
+        "id": "fr6g9p5ehdxr",
+        "name": "Codeberg",
+        "url": "https://codeberg.org/",
+        "iconFile": "fr6g9p5ehdxr.png",
+        "iconUrl": "https://img.uses.at/img/icon/fr6g9p5ehdxr-17143c89.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:06.783Z",
+      "resolvedCid": "bafyreigkuwgfxf6a67qaig6qrh7iqik5jbpkswtzg7xw24pg6zrdqcxfry"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3n2f",
@@ -771,6 +936,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f",
+      "cid": "bafyreig4qwewltdw6yaevm3dvoqfmxp6fusmjmlmhh5t37tpp5kxymyksm",
       "value": {
         "url": "https://tangled.org",
         "area": "is.using.defs#areaTech",
@@ -778,11 +944,22 @@
         "name": "Tangled",
         "$type": "is.using.item",
         "reason": "A git forge built on AT Protocol. My atproto.nl site deploys from there.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "Development",
+        "checkedAt": "2026-12-17T19:16:39.861Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-17T19:16:40.278Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wedqmx7fyrdt",
+        "name": "Tangled",
+        "url": "https://tangled.org/",
+        "iconFile": "wedqmx7fyrdt.png",
+        "iconUrl": "https://img.uses.at/img/icon/wedqmx7fyrdt-ec4720d7.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:06.885Z",
+      "resolvedCid": "bafyreig4qwewltdw6yaevm3dvoqfmxp6fusmjmlmhh5t37tpp5kxymyksm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f",
@@ -865,18 +1042,30 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3s2f",
+      "cid": "bafyreihdol2xqcemi2xbscb7y3wqii75pq2fjmebtr24ebbsl277khmrpu",
       "value": {
-        "url": "https://mistral.ai",
+        "url": "https://mistral.ai/products/vibe/",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
         "name": "Mistral Vibe",
         "$type": "is.using.item",
         "reason": "For mobile one-off questions an AI answers better than a search engine. Mistral is French/EU.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "AI (local and hosted)",
+        "checkedAt": "2026-12-17T20:57:28.682Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-17T20:57:29.090Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "a8sfpagb4pcr",
+        "name": "Mistral Vibe",
+        "url": "https://mistral.ai/",
+        "iconFile": "a8sfpagb4pcr.png",
+        "iconUrl": "https://img.uses.at/img/icon/a8sfpagb4pcr-599c5c2c.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:06.982Z",
+      "resolvedCid": "bafyreihdol2xqcemi2xbscb7y3wqii75pq2fjmebtr24ebbsl277khmrpu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f",
@@ -960,7 +1149,16 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "xxypztyr999x",
+        "name": "Synology NAS",
+        "url": "https://synology.com/",
+        "iconFile": "xxypztyr999x.png",
+        "iconUrl": "https://img.uses.at/img/icon/xxypztyr999x-648e4004.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:07.081Z",
+      "resolvedCid": "bafyreifvw2yqghgaioxckaactfdwpqyrhasabnlmt4pa4yxyaihgvlrpqe"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3w2f",
@@ -1097,9 +1295,11 @@
       "thing": {
         "id": "32wzn4jjjbe8",
         "name": "NVIDIA SHIELD TV Pro",
-        "url": "https://nvidia.com/en-us/shield"
+        "url": "https://nvidia.com/en-us/shield",
+        "iconFile": "32wzn4jjjbe8.png",
+        "iconUrl": "https://img.uses.at/img/icon/32wzn4jjjbe8-9dfd1cb0.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.366Z",
+      "resolvedAt": "2026-12-20T10:47:07.181Z",
       "resolvedCid": "bafyreihyo2biyphfu6nhe73o5wudoraurkscaajftkqx4xct33xdacg7ou"
     },
     {
@@ -1269,9 +1469,11 @@
       "thing": {
         "id": "0ptfvpk3jnmp",
         "name": "NPO Start",
-        "url": "https://npo.nl/start"
+        "url": "https://npo.nl/start",
+        "iconFile": "0ptfvpk3jnmp.png",
+        "iconUrl": "https://img.uses.at/img/icon/0ptfvpk3jnmp-c23199a6.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.451Z",
+      "resolvedAt": "2026-12-20T10:47:07.279Z",
       "resolvedCid": "bafyreigszb5gzvu3zkxdu5kpmua27dbpn5rblgwczq7x2m4t3bk2i2vpom"
     },
     {
@@ -1418,20 +1620,23 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3n2f",
+      "cid": "bafyreidw3dufbiqxkvg3hh6cq7z6m4zv43zlivhkgeenfvvszbowv7w5tm",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
         "name": "Kairos (my own scheduler)",
         "$type": "is.using.item",
         "reason": "A small service I wrote that plans tasks and habits into free time in my Fastmail calendar, based on all kinds of weekly time goals, recurring tasks, todo trackers etc.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "Self-hosted and web",
         "replaces": [
           {
             "name": "Reclaim.ai"
           }
         ],
+        "checkedAt": "2026-12-17T19:16:47.162Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-17T19:16:47.535Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -2056,9 +2261,11 @@
       "thing": {
         "id": "n62tv5ad2b3x",
         "name": "Aegis Authenticator",
-        "url": "https://getaegis.app/"
+        "url": "https://getaegis.app/",
+        "iconFile": "n62tv5ad2b3x.png",
+        "iconUrl": "https://img.uses.at/img/icon/n62tv5ad2b3x-25061b81.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.850Z",
+      "resolvedAt": "2026-12-20T10:47:07.378Z",
       "resolvedCid": "bafyreid7qeh5t3433fwxoqct5th3ft57az64sxq62llq3wrij7gzlhfmmq"
     },
     {
@@ -2142,6 +2349,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3m2f",
+      "cid": "bafyreiheaif5vvkhcffh7br2433h255hyk75oiro5fddpq65ze53a7em5i",
       "value": {
         "url": "https://tangled.org",
         "area": "is.using.defs#areaTech",
@@ -2149,7 +2357,7 @@
         "name": "Tangled",
         "$type": "is.using.item",
         "reason": "Planned: move my GitHub and Codeberg repos once Tangled supports private repos (and project boards).",
-        "status": "is.using.defs#statusPlanned",
+        "status": "is.using.defs#statusUsing",
         "category": "Development",
         "replaces": [
           {
@@ -2159,9 +2367,21 @@
             "name": "Codeberg"
           }
         ],
+        "checkedAt": "2026-12-17T19:16:59.516Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "startedAt": "2026-12",
+        "updatedAt": "2026-12-17T19:16:59.884Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wedqmx7fyrdt",
+        "name": "Tangled",
+        "url": "https://tangled.org/",
+        "iconFile": "wedqmx7fyrdt.png",
+        "iconUrl": "https://img.uses.at/img/icon/wedqmx7fyrdt-ec4720d7.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:07.378Z",
+      "resolvedCid": "bafyreiheaif5vvkhcffh7br2433h255hyk75oiro5fddpq65ze53a7em5i"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3n2f",
@@ -2186,9 +2406,11 @@
       "thing": {
         "id": "8wgn7swz9pv0",
         "name": "Jellyfin",
-        "url": "https://jellyfin.org/"
+        "url": "https://jellyfin.org/",
+        "iconFile": "8wgn7swz9pv0.png",
+        "iconUrl": "https://img.uses.at/img/icon/8wgn7swz9pv0-c63644ef.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.894Z",
+      "resolvedAt": "2026-12-20T10:47:07.477Z",
       "resolvedCid": "bafyreidrbgrdebawwhgejsgqrssk5yf56lfr5idchqmkerqm3vtmrkxhlu"
     },
     {
@@ -2465,13 +2687,14 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3e2f",
+      "cid": "bafyreihi5quqaq5tjmo7s5okahta5ifxuask4lax2aivievywa3mfhmzua",
       "value": {
         "url": "https://affinity.studio",
         "area": "is.using.defs#areaCreative",
         "kind": "is.using.defs#kindSoftware",
         "name": "Affinity",
         "$type": "is.using.item",
-        "reason": "I'm on CachyOS now and Affinity still doesn't run on Linux.",
+        "reason": "I'm on CachyOS now and sadly Affinity still doesn't run on Linux.",
         "status": "is.using.defs#statusDropped",
         "endedAt": "2026-10",
         "replaces": [
@@ -2481,13 +2704,196 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "c1bgd0fqn5h6",
+        "name": "Affinity",
+        "url": "https://affinity.studio/",
+        "iconFile": "c1bgd0fqn5h6.png",
+        "iconUrl": "https://img.uses.at/img/icon/c1bgd0fqn5h6-cfe6395e.png"
+      },
+      "resolvedAt": "2026-12-20T10:47:07.575Z",
+      "resolvedCid": "bafyreihi5quqaq5tjmo7s5okahta5ifxuask4lax2aivievywa3mfhmzua"
     }
   ],
   "profile": {
     "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.profile/self",
+    "cid": "bafyreic4wuifo6tffgj2pk7dwomoqx3dgusye6ct3btb36dh2x6dveykva",
     "value": {
       "$type": "is.using.profile",
+      "defaults": [
+        {
+          "role": "mail-service",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "role": "mail-client",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "role": "calendar",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "role": "contacts",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
+          ]
+        },
+        {
+          "role": "notes",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f"
+          ]
+        },
+        {
+          "role": "handwritten-notes",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f"
+          ],
+          "label": "Handwritten notes"
+        },
+        {
+          "role": "rss",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3u2f"
+          ]
+        },
+        {
+          "role": "browser",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3f2f"
+          ]
+        },
+        {
+          "role": "chat",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3c2f"
+          ]
+        },
+        {
+          "role": "social",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f"
+          ]
+        },
+        {
+          "role": "passwords",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f"
+          ]
+        },
+        {
+          "role": "2fa",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f",
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f"
+          ]
+        },
+        {
+          "role": "code-editor",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f"
+          ]
+        },
+        {
+          "role": "terminal",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f"
+          ]
+        },
+        {
+          "role": "code-hosting",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f"
+          ]
+        },
+        {
+          "role": "photos",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3x2f"
+          ],
+          "label": "Photo library"
+        },
+        {
+          "role": "photo-editing",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f"
+          ]
+        },
+        {
+          "role": "music",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3e2f"
+          ]
+        },
+        {
+          "role": "audiobooks",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3b2f"
+          ]
+        },
+        {
+          "role": "video",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3f2f"
+          ]
+        },
+        {
+          "role": "office",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f"
+          ]
+        },
+        {
+          "role": "analytics",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3k2f"
+          ],
+          "label": "Analytics"
+        },
+        {
+          "role": "newsletter",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3l2f"
+          ],
+          "label": "Newsletter"
+        },
+        {
+          "role": "local-ai",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f"
+          ],
+          "label": "Local AI"
+        },
+        {
+          "role": "hosted-ai",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3q2f"
+          ],
+          "label": "Hosted AI"
+        },
+        {
+          "role": "ai-coding-agent",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3r2f"
+          ],
+          "label": "AI coding agent"
+        },
+        {
+          "role": "os",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f"
+          ],
+          "label": "OS"
+        }
+      ],
       "featured": [
         "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
         "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
@@ -2496,207 +2902,7 @@
         "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f"
       ],
       "createdAt": "2026-12-13T10:06:35.985Z",
-      "defaults": [
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "mail-service",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "mail-client",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "calendar",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "contacts",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "notes",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "handwritten-notes",
-          "label": "Handwritten notes",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "rss",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3u2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "browser",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3f2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "chat",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3c2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "social",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "passwords",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "2fa",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f",
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "code-editor",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "terminal",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "code-hosting",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "photos",
-          "label": "Photo library",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3x2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "photo-editing",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "music",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3e2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "audiobooks",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3b2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "video",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3f2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "office",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "analytics",
-          "label": "Analytics",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3k2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "newsletter",
-          "label": "Newsletter",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3l2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "local-ai",
-          "label": "Local AI",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "hosted-ai",
-          "label": "Hosted AI",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3q2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "ai-coding-agent",
-          "label": "AI coding agent",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3r2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
-          "role": "os",
-          "label": "OS",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f"
-          ]
-        }
-      ]
-    },
-    "cid": "bafyreic4wuifo6tffgj2pk7dwomoqx3dgusye6ct3btb36dh2x6dveykva"
+      "updatedAt": "2026-12-17T15:32:24.476Z"
+    }
   }
 }
