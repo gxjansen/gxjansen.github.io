@@ -179,8 +179,13 @@ export async function validateExternalContent(
       );
     }
 
-    // Validate articles
-    if (item.articleUrl && !item.youtubeLink && !item.spotifyEmbedId) {
+    // Validate articles (root-relative URLs are scans hosted on this site)
+    if (
+      item.articleUrl &&
+      !item.articleUrl.startsWith("/") &&
+      !item.youtubeLink &&
+      !item.spotifyEmbedId
+    ) {
       const result = await validateArticleUrl(item.articleUrl);
       results.push(result);
       if (result.available) available++;
