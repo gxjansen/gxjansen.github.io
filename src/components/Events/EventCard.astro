@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import type { Event } from "../../utils/eventUtils";
-import { flagImage as loadFlag } from "../../lib/flags";
+import { flagImage as loadFlag, flagName } from "../../lib/flags";
 import { formatShortDate } from "../../utils/dates";
 
 interface Props extends Event {
@@ -49,6 +49,10 @@ const wrapperClasses = linkUrl ? "cursor-pointer" : "";
 
 // Load country flag if country code is provided
 const flagImage = country ? loadFlag(country) : null;
+// The flag sits in a fixed, clipped box with font-size 0 so a failed load
+// shows nothing: Firefox renders a broken image's alt text inline and
+// ignores its width and height.
+const flagAlt = country ? `Flag of ${flagName(country)}` : "";
 
 // Format date
 const eventDate = formatShortDate(date);
@@ -113,14 +117,18 @@ const eventDate = formatShortDate(date);
         >
           <div class="flex items-center gap-1">
             {flagImage ? (
-              <Image
-                src={flagImage}
-                alt={`Flag of ${country}`}
-                width={16}
-                height={12}
-                class="mb-0 inline-block rounded-xs mix-blend-multiply dark:mix-blend-screen"
-                loading="lazy"
-              />
+              <span
+                class="inline-flex h-3 w-4 shrink-0 overflow-hidden text-[0px]"
+              >
+                <Image
+                  src={flagImage}
+                  alt={flagAlt}
+                  width={16}
+                  height={12}
+                  class="mb-0 inline-block rounded-xs mix-blend-multiply dark:mix-blend-screen"
+                  loading="lazy"
+                />
+              </span>
             ) : (
               <span>🌎</span>
             )}
