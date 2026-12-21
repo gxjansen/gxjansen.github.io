@@ -1,9 +1,70 @@
 {
-  "asOf": "2026-12-20",
-  "totalPlays": 33939,
+  "asOf": "2026-12-21",
+  "totalPlays": 33946,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-20T10:01:13.000Z",
+  "lastPlay": "2026-12-20T19:49:48.904Z",
   "recent": [
+    {
+      "track": "Honolulu",
+      "artists": [
+        "Harris Heller"
+      ],
+      "album": "Neko",
+      "releaseMbId": "c0a52eff-8ebd-4047-9c3f-4d5077ffce2f",
+      "playedAt": "2026-12-20T19:49:48.904Z"
+    },
+    {
+      "track": "Coding Music - Synthwave Beats To Program",
+      "artists": [
+        "Lofi Girl"
+      ],
+      "album": "Lofi Girl",
+      "playedAt": "2026-12-20T15:20:33.035Z"
+    },
+    {
+      "track": "Coding Music - Synthwave Beats To Program",
+      "artists": [
+        "Lofi Girl"
+      ],
+      "album": "Lofi Girl",
+      "playedAt": "2026-12-20T13:45:20.540Z"
+    },
+    {
+      "track": "Christmas Boogie (One Little Kiss)",
+      "artists": [
+        "Joe Bonamassa"
+      ],
+      "album": "Christmas Boogie",
+      "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+      "playedAt": "2026-12-20T11:53:40.000Z"
+    },
+    {
+      "track": "Christmas Boogie (One Little Kiss)",
+      "artists": [
+        "Joe Bonamassa"
+      ],
+      "album": "Christmas Boogie",
+      "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+      "playedAt": "2026-12-20T11:47:07.546Z"
+    },
+    {
+      "track": "Candy Cane Lane",
+      "artists": [
+        "Sia"
+      ],
+      "album": "Everyday Is Christmas",
+      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+      "playedAt": "2026-12-20T11:47:03.000Z"
+    },
+    {
+      "track": "Candy Cane Lane",
+      "artists": [
+        "Sia"
+      ],
+      "album": "Everyday Is Christmas",
+      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+      "playedAt": "2026-12-20T11:44:20.659Z"
+    },
     {
       "track": "miss this christmas (Amazon Music Original)",
       "artists": [
@@ -380,70 +441,6 @@
       "album": "Holiday Spirits",
       "releaseMbId": "ff026852-5125-4a27-8f8e-8ad2e4beec90",
       "playedAt": "2026-12-19T19:50:38.000Z"
-    },
-    {
-      "track": "You Make It Feel Like Christmas",
-      "artists": [
-        "Gwen Stefani",
-        "Blake Shelton"
-      ],
-      "album": "You Make It Feel Like Christmas",
-      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-      "playedAt": "2026-12-19T19:46:45.000Z"
-    },
-    {
-      "track": "You Make It Feel Like Christmas (Feat. Blake Shelton)",
-      "artists": [
-        "Gwen Stefani"
-      ],
-      "album": "You Make It Feel Like Christmas",
-      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-      "playedAt": "2026-12-19T19:44:18.632Z"
-    },
-    {
-      "track": "Jingle Bells",
-      "artists": [
-        "Michael Bublé",
-        "The Puppini Sisters"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-19T19:44:15.000Z"
-    },
-    {
-      "track": "Jingle Bells (feat. The Puppini Sisters)",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-19T19:41:39.329Z"
-    },
-    {
-      "track": "One More Sleep",
-      "artists": [
-        "Leona Lewis"
-      ],
-      "album": "One More Sleep",
-      "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
-      "playedAt": "2026-12-19T19:41:34.000Z"
-    },
-    {
-      "track": "One More Sleep",
-      "artists": [
-        "Leona Lewis"
-      ],
-      "album": "One More Sleep",
-      "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
-      "playedAt": "2026-12-19T19:37:37.664Z"
-    },
-    {
-      "track": "Shake Up Christmas",
-      "artists": [
-        "Train"
-      ],
-      "album": "Qmusic Kerst Top 40 (2023)",
-      "playedAt": "2026-12-19T19:37:34.000Z"
     }
   ],
   "years": [
@@ -497,12 +494,12 @@
     },
     {
       "year": 2026,
-      "count": 822
+      "count": 829
     }
   ],
   "periods": {
     "all": {
-      "plays": 33939,
+      "plays": 33946,
       "artists": [
         {
           "name": "deadmau5",
@@ -901,14 +898,22 @@
       ]
     },
     "last7": {
-      "plays": 365,
+      "plays": 320,
       "artists": [
         {
           "name": "Röyksopp",
           "plays": 29
         },
         {
+          "name": "Lofi Girl",
+          "plays": 7
+        },
+        {
           "name": "Michael Bublé",
+          "plays": 7
+        },
+        {
+          "name": "Sia",
           "plays": 7
         },
         {
@@ -924,10 +929,6 @@
           "plays": 5
         },
         {
-          "name": "Lofi Girl",
-          "plays": 5
-        },
-        {
           "name": "Olivia Rodrigo",
           "plays": 5
         },
@@ -937,10 +938,6 @@
         },
         {
           "name": "Sabrina Carpenter",
-          "plays": 5
-        },
-        {
-          "name": "Sia",
           "plays": 5
         },
         {
@@ -965,10 +962,6 @@
         },
         {
           "name": "Ariana Grande",
-          "plays": 3
-        },
-        {
-          "name": "Herman van Veen",
           "plays": 3
         },
         {
@@ -1002,9 +995,18 @@
         {
           "name": "Ali Gaggl",
           "plays": 2
+        },
+        {
+          "name": "Annella",
+          "plays": 2
         }
       ],
       "tracks": [
+        {
+          "name": "Coding Music - Synthwave Beats To Program",
+          "artist": "Lofi Girl",
+          "plays": 4
+        },
         {
           "name": "BbY WOW (John Summit Remix)",
           "artist": "KAROL G",
@@ -1115,9 +1117,21 @@
           "plays": 2
         },
         {
+          "name": "Candy Cane Lane",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 2
+        },
+        {
           "name": "Christmas (Baby Please Come Home)",
           "artist": "Lady Antebellum",
           "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
+          "plays": 2
+        },
+        {
+          "name": "Christmas Boogie (One Little Kiss)",
+          "artist": "Joe Bonamassa",
+          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
           "plays": 2
         },
         {
@@ -1127,24 +1141,8 @@
           "plays": 2
         },
         {
-          "name": "Coding Music - Synthwave Beats To Program",
-          "artist": "Lofi Girl",
-          "plays": 2
-        },
-        {
           "name": "Cruel Heart",
           "artist": "Novastar",
-          "plays": 2
-        },
-        {
-          "name": "Delight (Original Mix)",
-          "artist": "Jamie Berry, Octavia Rose",
-          "plays": 2
-        },
-        {
-          "name": "Diamond Heart",
-          "artist": "Alan Walker & Sophia Somajo",
-          "releaseMbId": "d8b28c39-5c09-4c7e-8d0e-2f27636ba6c8",
           "plays": 2
         }
       ],
@@ -1168,6 +1166,12 @@
           "plays": 9
         },
         {
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 7
+        },
+        {
           "name": "You Make It Feel Like Christmas",
           "artist": "Gwen Stefani",
           "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
@@ -1177,12 +1181,6 @@
           "name": "Christmas Party",
           "artist": "The Monkees",
           "releaseMbId": "112f10a6-c882-412d-9a6e-22e49fef7df1",
-          "plays": 5
-        },
-        {
-          "name": "Everyday Is Christmas",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 5
         },
         {
@@ -1203,6 +1201,11 @@
           "plays": 4
         },
         {
+          "name": "Lofi Girl",
+          "artist": "Lofi Girl",
+          "plays": 4
+        },
+        {
           "name": "The Rise and Fall of a Midwest Princess",
           "artist": "Chappell Roan",
           "releaseMbId": "bd4385fb-2c90-46ae-bc5d-a8292613f586",
@@ -1212,12 +1215,6 @@
           "name": "BbY WOW (John Summit Remix)",
           "artist": "KAROL G",
           "releaseMbId": "186f73e9-fc59-4983-8679-c9246b694a94",
-          "plays": 3
-        },
-        {
-          "name": "In Vogelvlucht",
-          "artist": "Herman van Veen",
-          "releaseMbId": "7edf8023-6e17-43d2-b37f-4640fbdde0be",
           "plays": 3
         },
         {
@@ -1299,7 +1296,7 @@
       ]
     },
     "last365": {
-      "plays": 822,
+      "plays": 829,
       "artists": [
         {
           "name": "Röyksopp",
@@ -1314,6 +1311,10 @@
           "plays": 13
         },
         {
+          "name": "Sia",
+          "plays": 11
+        },
+        {
           "name": "Ariana Grande",
           "plays": 9
         },
@@ -1323,10 +1324,6 @@
         },
         {
           "name": "Sabrina Carpenter",
-          "plays": 9
-        },
-        {
-          "name": "Sia",
           "plays": 9
         },
         {
@@ -1348,6 +1345,10 @@
         {
           "name": "Oliver Koletzki",
           "plays": 8
+        },
+        {
+          "name": "Lofi Girl",
+          "plays": 7
         },
         {
           "name": "Olivia Rodrigo",
@@ -1387,10 +1388,6 @@
         },
         {
           "name": "John Legend",
-          "plays": 5
-        },
-        {
-          "name": "Lofi Girl",
           "plays": 5
         },
         {
@@ -1479,6 +1476,11 @@
           "plays": 4
         },
         {
+          "name": "Coding Music - Synthwave Beats To Program",
+          "artist": "Lofi Girl",
+          "plays": 4
+        },
+        {
           "name": "Delight (Original Mix)",
           "artist": "Jamie Berry, Octavia Rose",
           "plays": 4
@@ -1538,11 +1540,6 @@
           "artist": "MEDUZA & Goodboys",
           "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 4
-        },
-        {
-          "name": "Quarter Past Midnight",
-          "artist": "Bastille",
-          "plays": 4
         }
       ],
       "albums": [
@@ -1564,6 +1561,12 @@
           "plays": 10
         },
         {
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 9
+        },
+        {
           "name": "Melody A.M.",
           "artist": "Röyksopp",
           "releaseMbId": "4bf190e4-46f4-35ed-914f-50737b670926",
@@ -1580,12 +1583,6 @@
           "artist": "Gwen Stefani",
           "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
           "plays": 8
-        },
-        {
-          "name": "Everyday Is Christmas",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 7
         },
         {
           "name": "Christmas (Deluxe Special Edition)",
@@ -1695,7 +1692,7 @@
       ]
     },
     "last30": {
-      "plays": 822,
+      "plays": 829,
       "artists": [
         {
           "name": "Röyksopp",
@@ -1710,6 +1707,10 @@
           "plays": 13
         },
         {
+          "name": "Sia",
+          "plays": 11
+        },
+        {
           "name": "Ariana Grande",
           "plays": 9
         },
@@ -1719,10 +1720,6 @@
         },
         {
           "name": "Sabrina Carpenter",
-          "plays": 9
-        },
-        {
-          "name": "Sia",
           "plays": 9
         },
         {
@@ -1744,6 +1741,10 @@
         {
           "name": "Oliver Koletzki",
           "plays": 8
+        },
+        {
+          "name": "Lofi Girl",
+          "plays": 7
         },
         {
           "name": "Olivia Rodrigo",
@@ -1783,10 +1784,6 @@
         },
         {
           "name": "John Legend",
-          "plays": 5
-        },
-        {
-          "name": "Lofi Girl",
           "plays": 5
         },
         {
@@ -1875,6 +1872,11 @@
           "plays": 4
         },
         {
+          "name": "Coding Music - Synthwave Beats To Program",
+          "artist": "Lofi Girl",
+          "plays": 4
+        },
+        {
           "name": "Delight (Original Mix)",
           "artist": "Jamie Berry, Octavia Rose",
           "plays": 4
@@ -1934,11 +1936,6 @@
           "artist": "MEDUZA & Goodboys",
           "releaseMbId": "bb7a4b1e-dd17-44ec-9f76-730147d797a2",
           "plays": 4
-        },
-        {
-          "name": "Quarter Past Midnight",
-          "artist": "Bastille",
-          "plays": 4
         }
       ],
       "albums": [
@@ -1960,6 +1957,12 @@
           "plays": 10
         },
         {
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 9
+        },
+        {
           "name": "Melody A.M.",
           "artist": "Röyksopp",
           "releaseMbId": "4bf190e4-46f4-35ed-914f-50737b670926",
@@ -1976,12 +1979,6 @@
           "artist": "Gwen Stefani",
           "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
           "plays": 8
-        },
-        {
-          "name": "Everyday Is Christmas",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 7
         },
         {
           "name": "Christmas (Deluxe Special Edition)",
