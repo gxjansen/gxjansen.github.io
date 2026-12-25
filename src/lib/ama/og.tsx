@@ -148,7 +148,7 @@ export function OgFeedStack() {
       persona: findP("Honeybee"),
     },
     {
-      q: "Discord, Slack, or a forum for a 200-person dev community?",
+      q: "Discord, Slack, Colibri, or a forum for a dev community of 200?",
       variant: variants[1],
       persona: findP("Owl"),
     },
