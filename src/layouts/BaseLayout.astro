@@ -121,9 +121,13 @@ Astro.csp?.insertScriptHash(scriptHash(errorTracking));
 
     <EnvironmentBanner />
 
+    {/* Nav sits outside the z-base wrapper: inside it, its z-30 would be
+        capped by the wrapper's stacking context and the footer (z-10) would
+        paint over open dropdowns. */}
+    <Nav />
+
     {/* Main content */}
     <div class="z-base relative flex-1">
-      <Nav />
       <div class="site-container px-4">
         <main id="main-content" class="transition-ready">
           <slot />
