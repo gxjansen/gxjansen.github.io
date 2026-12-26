@@ -2,6 +2,7 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import SocialLinks from "@components/SocialLinks/SocialLinks.astro";
 import { socialLinks } from "../data/socialLinks";
+import { business } from "@data/business";
 
 const CAL = "https://cal.gui.do/u/gxjansen/30min";
 
@@ -79,6 +80,30 @@ const socials = [
         <span class="hand-note">or find me here</span>
         <SocialLinks location="contact" context="contact" links={socials} />
       </div>
+
+      <!-- ============ BUSINESS DETAILS ============ -->
+      <section class="mt-14" aria-labelledby="business-details-heading">
+        <h2
+          id="business-details-heading"
+          class="text-base-500 mb-3 text-xs font-bold tracking-[0.08em] uppercase"
+        >
+          Business details
+        </h2>
+        <dl
+          class="text-base-700 dark:text-base-300 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm"
+        >
+          <dt class="text-base-500 dark:text-base-400">Name</dt>
+          <dd>{business.name}</dd>
+          <dt class="text-base-500 dark:text-base-400">Legal form</dt>
+          <dd>{business.legalForm}</dd>
+          <dt class="text-base-500 dark:text-base-400">
+            Chamber of Commerce (KvK)
+          </dt>
+          <dd>{business.kvk}</dd>
+          <dt class="text-base-500 dark:text-base-400">VAT ID</dt>
+          <dd>{business.vatId}</dd>
+        </dl>
+      </section>
     </section>
   </div>
 </BaseLayout>

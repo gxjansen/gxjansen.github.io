@@ -10,6 +10,7 @@ import { getLocaleFromUrl } from "@js/localeUtils";
 import { getTranslatedData } from "@js/translationUtils";
 
 import { yearsBuilding } from "@data/siteStats";
+import { business } from "@data/business";
 
 // data
 const currLocale = getLocaleFromUrl(Astro.url);
@@ -131,9 +132,17 @@ const columns: {
     <div
       class="border-base-200/60 dark:border-base-800/60 text-base-500 dark:text-base-500 mt-12 border-t pt-6 text-sm"
     >
-      <p>
-        &copy; {today.getFullYear()}{" "}{siteData.name}. All rights reserved.
-      </p>
+      <div class="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-4">
+        <p>
+          &copy; {today.getFullYear()}{" "}{siteData.name}. All rights reserved.
+        </p>
+        <p>
+          <abbr title="Dutch Chamber of Commerce (Kamer van Koophandel)"
+            >KvK</abbr
+          >
+          {business.kvk} · VAT ID {business.vatId}
+        </p>
+      </div>
     </div>
   </div>
 </footer>
