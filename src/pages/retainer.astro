@@ -16,6 +16,7 @@ import chrisImage from "@assets/images/testimonials/chris.webp";
 import svitlanaImage from "@assets/images/testimonials/svitlana.webp";
 
 import { talksCount, countryCount, yearsBuilding } from "@data/siteStats";
+import { business } from "@data/business";
 
 // Next intake close date, computed at build time. End of current month, rolling
 // to end of next month if fewer than 7 days remain (avoids fake-urgency
@@ -1292,6 +1293,16 @@ const testimonials = [
           </div>
         </div>
       </div>
+
+      <p
+        class="text-base-500 dark:text-base-400 mx-auto mt-10 max-w-3xl text-center text-sm"
+      >
+        {business.name} ·
+        <abbr title="Dutch Chamber of Commerce (Kamer van Koophandel)"
+          >KvK</abbr
+        >
+        {business.kvk} · VAT ID {business.vatId}
+      </p>
     </section>
   </div>
 </BaseLayout>
