@@ -41,8 +41,9 @@ describe("BaseLayout", () => {
             ></div>
           </div>
 
+          <nav></nav>
+
           <div class="relative z-base flex-1">
-            <nav></nav>
             <div class="site-container px-4">
               <main id="main-content" class="transition-ready">
                 <slot></slot>
