@@ -1,9 +1,256 @@
 {
-  "asOf": "2026-12-26",
-  "totalPlays": 34184,
+  "asOf": "2026-12-27",
+  "totalPlays": 34212,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-25T13:32:23.000Z",
+  "lastPlay": "2026-12-26T14:43:48.898Z",
   "recent": [
+    {
+      "track": "Christmas Without You",
+      "artists": [
+        "Onerepublic"
+      ],
+      "album": "Qmusic Kerst Top 40 (2023)",
+      "playedAt": "2026-12-26T14:43:48.898Z"
+    },
+    {
+      "track": "Santa’s Coming for Us",
+      "artists": [
+        "Sia"
+      ],
+      "album": "Everyday Is Christmas",
+      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+      "playedAt": "2026-12-26T14:43:44.000Z"
+    },
+    {
+      "track": "White December",
+      "artists": [
+        "Kylie Minogue"
+      ],
+      "album": "Kylie Christmas (Fully Wrapped)",
+      "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+      "playedAt": "2026-12-26T14:40:11.000Z"
+    },
+    {
+      "track": "White December",
+      "artists": [
+        "Kylie Minogue"
+      ],
+      "album": "Kylie Christmas (Fully Wrapped)",
+      "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+      "playedAt": "2026-12-26T14:37:14.505Z"
+    },
+    {
+      "track": "Do They Know Its Christmas?",
+      "artists": [
+        "Band Aid"
+      ],
+      "album": "Do They Know It's Christmas",
+      "playedAt": "2026-12-26T14:37:11.000Z"
+    },
+    {
+      "track": "Santa Tell Me",
+      "artists": [
+        "Ariana Grande"
+      ],
+      "album": "Qmusic Kerst Top 40 (2023)",
+      "playedAt": "2026-12-26T14:33:23.000Z"
+    },
+    {
+      "track": "Christmas Lights",
+      "artists": [
+        "Coldplay"
+      ],
+      "album": "Christmas Lights",
+      "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+      "playedAt": "2026-12-26T14:29:58.000Z"
+    },
+    {
+      "track": "Christmas Lights",
+      "artists": [
+        "Coldplay"
+      ],
+      "album": "Christmas Lights",
+      "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+      "playedAt": "2026-12-26T14:25:35.448Z"
+    },
+    {
+      "track": "Merry Christmas",
+      "artists": [
+        "Ed Sheeran"
+      ],
+      "album": "Kerst Vibes 2024",
+      "playedAt": "2026-12-26T14:25:28.000Z"
+    },
+    {
+      "track": "Merry Christmas Baby",
+      "artists": [
+        "Bruce Springsteen"
+      ],
+      "album": "The Christmas Tracks",
+      "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
+      "playedAt": "2026-12-26T14:22:00.000Z"
+    },
+    {
+      "track": "Santa, Can’t You Hear Me (live)",
+      "artists": [
+        "Kelly Clarkson & Ariana Grande"
+      ],
+      "album": "Santa, Can’t You Hear Me (live)",
+      "playedAt": "2026-12-26T14:17:10.000Z"
+    },
+    {
+      "track": "It Can't Be Christmas",
+      "artists": [
+        "Tom Grennan"
+      ],
+      "album": "It Can't Be Christmas (Amazon Music Original)",
+      "playedAt": "2026-12-26T14:13:23.000Z"
+    },
+    {
+      "track": "It Can't Be Christmas",
+      "artists": [
+        "Tom Grennan"
+      ],
+      "album": "It Can't Be Christmas (Amazon Music Original)",
+      "playedAt": "2026-12-26T14:10:13.208Z"
+    },
+    {
+      "track": "take me home (4 christmas)",
+      "artists": [
+        "Olivia Rodrigo"
+      ],
+      "album": "take me home (4 christmas)",
+      "releaseMbId": "09388b00-8298-4acc-a26c-bccf3afaf57d",
+      "playedAt": "2026-12-26T14:10:02.000Z"
+    },
+    {
+      "track": "Santa Be Good to My Baby",
+      "artists": [
+        "Pentatonix"
+      ],
+      "album": "Christmas in the City (Deluxe)",
+      "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+      "playedAt": "2026-12-26T14:07:04.000Z"
+    },
+    {
+      "track": "One More Sleep",
+      "artists": [
+        "Leona Lewis"
+      ],
+      "album": "One More Sleep",
+      "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+      "playedAt": "2026-12-26T14:04:05.000Z"
+    },
+    {
+      "track": "Christmas in the City",
+      "artists": [
+        "Pentatonix"
+      ],
+      "album": "Christmas in the City (Deluxe)",
+      "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+      "playedAt": "2026-12-26T14:00:06.000Z"
+    },
+    {
+      "track": "What Christmas Means To Me",
+      "artists": [
+        "John Legend"
+      ],
+      "album": "A Legendary Christmas - Target Edition",
+      "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
+      "playedAt": "2026-12-26T13:56:47.000Z"
+    },
+    {
+      "track": "You Make It Feel Like Christmas",
+      "artists": [
+        "Gwen Stefani",
+        "Blake Shelton"
+      ],
+      "album": "You Make It Feel Like Christmas",
+      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+      "playedAt": "2026-12-26T13:53:58.000Z"
+    },
+    {
+      "track": "You Make It Feel Like Christmas (Feat. Blake Shelton)",
+      "artists": [
+        "Gwen Stefani"
+      ],
+      "album": "You Make It Feel Like Christmas",
+      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+      "playedAt": "2026-12-26T13:51:41.077Z"
+    },
+    {
+      "track": "Blue Christmas",
+      "artists": [
+        "Kelly Clarkson"
+      ],
+      "album": "Wrapped in Red",
+      "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+      "playedAt": "2026-12-26T13:51:28.000Z"
+    },
+    {
+      "track": "Present Without a Bow",
+      "artists": [
+        "Kacey Musgraves",
+        "Leon Bridges"
+      ],
+      "album": "A Very Kacey Christmas",
+      "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
+      "playedAt": "2026-12-26T13:48:36.000Z"
+    },
+    {
+      "track": "Present Without a Bow",
+      "artists": [
+        "Kacey Musgraves feat. Leon Bridges"
+      ],
+      "album": "A Very Kacey Christmas",
+      "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
+      "playedAt": "2026-12-26T13:44:52.861Z"
+    },
+    {
+      "track": "Snowman",
+      "artists": [
+        "Sia"
+      ],
+      "album": "Everyday Is Christmas",
+      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+      "playedAt": "2026-12-26T13:44:43.000Z"
+    },
+    {
+      "track": "Run Run Rudolph",
+      "artists": [
+        "Kelly Clarkson"
+      ],
+      "album": "Wrapped in Red",
+      "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+      "playedAt": "2026-12-26T13:41:58.000Z"
+    },
+    {
+      "track": "Run Run Rudolph",
+      "artists": [
+        "Kelly Clarkson"
+      ],
+      "album": "Wrapped in Red",
+      "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+      "playedAt": "2026-12-26T13:39:43.086Z"
+    },
+    {
+      "track": "Christmas the Whole Year Round",
+      "artists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "Christmas the Whole Year Round",
+      "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+      "playedAt": "2026-12-26T13:39:30.000Z"
+    },
+    {
+      "track": "Christmas the Whole Year Round",
+      "artists": [
+        "Sabrina Carpenter"
+      ],
+      "album": "Christmas the Whole Year Round",
+      "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+      "playedAt": "2026-12-26T13:37:11.397Z"
+    },
     {
       "track": "Santa’s Coming for Us",
       "artists": [
@@ -197,253 +444,6 @@
       "album": "Something About Christmas Time",
       "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
       "playedAt": "2026-12-25T12:35:31.000Z"
-    },
-    {
-      "track": "Christmas Time (ft. Ingrid Michaelson)",
-      "artists": [
-        "Rob Thomas"
-      ],
-      "album": "Something About Christmas Time",
-      "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-      "playedAt": "2026-12-25T12:32:08.900Z"
-    },
-    {
-      "track": "Christmas in the City",
-      "artists": [
-        "Pentatonix"
-      ],
-      "album": "Christmas in the City (Deluxe)",
-      "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-      "playedAt": "2026-12-25T12:32:01.000Z"
-    },
-    {
-      "track": "All I Want For Christmas Is You",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-25T12:28:42.000Z"
-    },
-    {
-      "track": "All I Want For Christmas Is You",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-25T12:25:52.603Z"
-    },
-    {
-      "track": "Santa Claus Is Coming To Town",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-25T12:25:48.000Z"
-    },
-    {
-      "track": "Santa Claus Is Coming To Town",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-25T12:23:02.206Z"
-    },
-    {
-      "track": "It Can't Be Christmas",
-      "artists": [
-        "Tom Grennan"
-      ],
-      "album": "It Can't Be Christmas (Amazon Music Original)",
-      "playedAt": "2026-12-25T12:22:56.000Z"
-    },
-    {
-      "track": "Merry Christmas",
-      "artists": [
-        "Ed Sheeran"
-      ],
-      "album": "Kerst Vibes 2024",
-      "playedAt": "2026-12-25T12:19:34.000Z"
-    },
-    {
-      "track": "Merry Christmas Baby",
-      "artists": [
-        "Bruce Springsteen"
-      ],
-      "album": "The Christmas Tracks",
-      "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
-      "playedAt": "2026-12-25T12:16:05.000Z"
-    },
-    {
-      "track": "Santa Be Good to My Baby",
-      "artists": [
-        "Pentatonix"
-      ],
-      "album": "Christmas in the City (Deluxe)",
-      "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-      "playedAt": "2026-12-25T12:11:15.000Z"
-    },
-    {
-      "track": "Last Christmas",
-      "artists": [
-        "Gwen Stefani"
-      ],
-      "album": "You Make It Feel Like Christmas",
-      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-      "playedAt": "2026-12-25T12:08:07.000Z"
-    },
-    {
-      "track": "Last Christmas",
-      "artists": [
-        "Gwen Stefani"
-      ],
-      "album": "You Make It Feel Like Christmas",
-      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-      "playedAt": "2026-12-25T12:03:42.938Z"
-    },
-    {
-      "track": "Run Rudolph Run",
-      "artists": [
-        "Foo Fighters"
-      ],
-      "album": "Run Rudolph Run",
-      "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-      "playedAt": "2026-12-25T12:03:35.000Z"
-    },
-    {
-      "track": "Run Rudolph Run",
-      "artists": [
-        "Foo Fighters"
-      ],
-      "album": "Run Rudolph Run",
-      "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-      "playedAt": "2026-12-25T12:01:10.438Z"
-    },
-    {
-      "track": "Underneath The Tree",
-      "artists": [
-        "Kelly Clarkson"
-      ],
-      "album": "Qmusic Kerst Top 40 (2023)",
-      "playedAt": "2026-12-25T12:01:04.000Z"
-    },
-    {
-      "track": "It Feels Like Christmas",
-      "artists": [
-        "Fall Out Boy"
-      ],
-      "album": "It Feels Like Christmas",
-      "releaseMbId": "b62f58af-63c3-43c4-a566-0f9fd575de7e",
-      "playedAt": "2026-12-25T11:57:15.000Z"
-    },
-    {
-      "track": "Christmas Isn’t Christmas ’Til You Get Here",
-      "artists": [
-        "Kylie Minogue"
-      ],
-      "album": "Kylie Christmas (Fully Wrapped)",
-      "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
-      "playedAt": "2026-12-25T11:54:57.000Z"
-    },
-    {
-      "track": "Holly Jolly Christmas",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Kerst Vibes 2024",
-      "playedAt": "2026-12-25T11:51:58.000Z"
-    },
-    {
-      "track": "Santa, Can’t You Hear Me (live)",
-      "artists": [
-        "Kelly Clarkson & Ariana Grande"
-      ],
-      "album": "Santa, Can’t You Hear Me (live)",
-      "playedAt": "2026-12-25T11:49:58.000Z"
-    },
-    {
-      "track": "Santa, Can’t You Hear Me (live)",
-      "artists": [
-        "Kelly Clarkson & Ariana Grande"
-      ],
-      "album": "Santa, Can’t You Hear Me (live)",
-      "playedAt": "2026-12-25T11:46:18.363Z"
-    },
-    {
-      "track": "Do They Know Its Christmas?",
-      "artists": [
-        "Band Aid"
-      ],
-      "album": "Do They Know It's Christmas",
-      "playedAt": "2026-12-25T11:46:12.000Z"
-    },
-    {
-      "track": "Jingle Bells",
-      "artists": [
-        "Michael Bublé",
-        "The Puppini Sisters"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-25T11:42:24.000Z"
-    },
-    {
-      "track": "Jingle Bells (feat. The Puppini Sisters)",
-      "artists": [
-        "Michael Bublé"
-      ],
-      "album": "Christmas (Deluxe Special Edition)",
-      "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-      "playedAt": "2026-12-25T11:39:45.257Z"
-    },
-    {
-      "track": "Christmas Wish",
-      "artists": [
-        "Straight No Chaser"
-      ],
-      "album": "Holiday Spirits",
-      "releaseMbId": "ff026852-5125-4a27-8f8e-8ad2e4beec90",
-      "playedAt": "2026-12-25T11:39:42.000Z"
-    },
-    {
-      "track": "take me home (4 christmas)",
-      "artists": [
-        "Olivia Rodrigo"
-      ],
-      "album": "take me home (4 christmas)",
-      "releaseMbId": "09388b00-8298-4acc-a26c-bccf3afaf57d",
-      "playedAt": "2026-12-25T11:35:55.000Z"
-    },
-    {
-      "track": "You Make It Feel Like Christmas",
-      "artists": [
-        "Gwen Stefani",
-        "Blake Shelton"
-      ],
-      "album": "You Make It Feel Like Christmas",
-      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-      "playedAt": "2026-12-25T11:32:52.000Z"
-    },
-    {
-      "track": "You Make It Feel Like Christmas (Feat. Blake Shelton)",
-      "artists": [
-        "Gwen Stefani"
-      ],
-      "album": "You Make It Feel Like Christmas",
-      "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-      "playedAt": "2026-12-25T11:30:27.397Z"
-    },
-    {
-      "track": "Snowman",
-      "artists": [
-        "Sia"
-      ],
-      "album": "Everyday Is Christmas",
-      "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-      "playedAt": "2026-12-25T11:30:22.000Z"
     }
   ],
   "years": [
@@ -497,12 +497,12 @@
     },
     {
       "year": 2026,
-      "count": 1067
+      "count": 1095
     }
   ],
   "periods": {
     "all": {
-      "plays": 34184,
+      "plays": 34212,
       "artists": [
         {
           "name": "deadmau5",
@@ -901,15 +901,11 @@
       ]
     },
     "last7": {
-      "plays": 299,
+      "plays": 269,
       "artists": [
         {
           "name": "Michael Bublé",
-          "plays": 33
-        },
-        {
-          "name": "Sia",
-          "plays": 19
+          "plays": 27
         },
         {
           "name": "Jax Jones",
@@ -924,55 +920,43 @@
           "plays": 15
         },
         {
-          "name": "Gwen Stefani",
-          "plays": 14
+          "name": "Sia",
+          "plays": 15
         },
         {
           "name": "Pentatonix",
-          "plays": 13
+          "plays": 14
+        },
+        {
+          "name": "Gwen Stefani",
+          "plays": 12
         },
         {
           "name": "Kylie Minogue",
-          "plays": 12
+          "plays": 11
         },
         {
           "name": "Rob Thomas",
-          "plays": 12
-        },
-        {
-          "name": "John Legend",
-          "plays": 11
+          "plays": 10
         },
         {
           "name": "Olivia Rodrigo",
-          "plays": 11
+          "plays": 9
         },
         {
           "name": "Sabrina Carpenter",
           "plays": 9
         },
         {
-          "name": "Lady Antebellum",
+          "name": "Coldplay",
           "plays": 8
         },
         {
-          "name": "Joe Bonamassa",
-          "plays": 7
-        },
-        {
-          "name": "Bruce Springsteen",
-          "plays": 6
-        },
-        {
-          "name": "Coldplay",
-          "plays": 6
+          "name": "John Legend",
+          "plays": 8
         },
         {
           "name": "Foo Fighters",
-          "plays": 6
-        },
-        {
-          "name": "Ingrid Michaelson",
           "plays": 6
         },
         {
@@ -984,7 +968,7 @@
           "plays": 6
         },
         {
-          "name": "Kelly Clarkson & Ariana Grande",
+          "name": "Lady Antebellum",
           "plays": 6
         },
         {
@@ -992,16 +976,32 @@
           "plays": 6
         },
         {
-          "name": "Leona Lewis",
-          "plays": 6
+          "name": "Ariana Grande",
+          "plays": 5
         },
         {
-          "name": "Lofi Girl",
-          "plays": 6
+          "name": "Bruce Springsteen",
+          "plays": 5
+        },
+        {
+          "name": "Ingrid Michaelson",
+          "plays": 5
+        },
+        {
+          "name": "Joe Bonamassa",
+          "plays": 5
+        },
+        {
+          "name": "Kelly Clarkson & Ariana Grande",
+          "plays": 5
+        },
+        {
+          "name": "Leona Lewis",
+          "plays": 5
         },
         {
           "name": "Stevie Wonder",
-          "plays": 6
+          "plays": 5
         }
       ],
       "tracks": [
@@ -1012,45 +1012,21 @@
           "plays": 18
         },
         {
-          "name": "Christmas (Baby Please Come Home)",
-          "artist": "Lady Antebellum",
-          "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
           "plays": 8
         },
         {
-          "name": "miss this christmas (Amazon Music Original)",
-          "artist": "Olivia Rodrigo",
-          "releaseMbId": "c77279d5-ad0c-4d8e-b198-e7dd1964379f",
+          "name": "Santa Be Good to My Baby",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
           "plays": 8
         },
         {
           "name": "Santa Claus Is Coming To Town",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-          "plays": 8
-        },
-        {
-          "name": "Christmas Boogie (One Little Kiss)",
-          "artist": "Joe Bonamassa",
-          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
-          "plays": 7
-        },
-        {
-          "name": "Santa Be Good to My Baby",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-          "plays": 7
-        },
-        {
-          "name": "Santa’s Coming for Us",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 7
-        },
-        {
-          "name": "Snowman",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 7
         },
         {
@@ -1060,9 +1036,9 @@
           "plays": 6
         },
         {
-          "name": "Bring Me Love",
-          "artist": "John Legend",
-          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
+          "name": "Christmas (Baby Please Come Home)",
+          "artist": "Lady Antebellum",
+          "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
           "plays": 6
         },
         {
@@ -1072,56 +1048,9 @@
           "plays": 6
         },
         {
-          "name": "Christmas Isn’t Christmas ’Til You Get Here",
-          "artist": "Kylie Minogue",
-          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
-          "plays": 6
-        },
-        {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
-          "plays": 6
-        },
-        {
-          "name": "Christmas Time",
-          "artist": "Rob Thomas",
-          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-          "plays": 6
-        },
-        {
-          "name": "Christmas Time (ft. Ingrid Michaelson)",
-          "artist": "Rob Thomas",
-          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-          "plays": 6
-        },
-        {
-          "name": "Christmastime",
-          "artist": "Stevie Wonder",
-          "releaseMbId": "a0fc6c07-1284-4e70-9aa0-d0b28c8e7bb5",
-          "plays": 6
-        },
-        {
-          "name": "Holly Jolly Christmas",
-          "artist": "Michael Bublé",
-          "plays": 6
-        },
-        {
-          "name": "Last Christmas",
-          "artist": "Gwen Stefani",
-          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-          "plays": 6
-        },
-        {
-          "name": "Merry Christmas Baby",
-          "artist": "Bruce Springsteen",
-          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
-          "plays": 6
-        },
-        {
-          "name": "One More Sleep",
-          "artist": "Leona Lewis",
-          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "name": "miss this christmas (Amazon Music Original)",
+          "artist": "Olivia Rodrigo",
+          "releaseMbId": "c77279d5-ad0c-4d8e-b198-e7dd1964379f",
           "plays": 6
         },
         {
@@ -1149,9 +1078,80 @@
           "plays": 6
         },
         {
-          "name": "Santa, Can’t You Hear Me (live)",
-          "artist": "Kelly Clarkson & Ariana Grande",
+          "name": "Santa’s Coming for Us",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 6
+        },
+        {
+          "name": "Snowman",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 6
+        },
+        {
+          "name": "White December",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 6
+        },
+        {
+          "name": "Blue Christmas",
+          "artist": "Kelly Clarkson",
+          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+          "plays": 5
+        },
+        {
+          "name": "Christmas Boogie (One Little Kiss)",
+          "artist": "Joe Bonamassa",
+          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+          "plays": 5
+        },
+        {
+          "name": "Christmas Isn’t Christmas ’Til You Get Here",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 5
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 5
+        },
+        {
+          "name": "Christmas Time",
+          "artist": "Rob Thomas",
+          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
+          "plays": 5
+        },
+        {
+          "name": "Christmas Time (ft. Ingrid Michaelson)",
+          "artist": "Rob Thomas",
+          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
+          "plays": 5
+        },
+        {
+          "name": "Christmastime",
+          "artist": "Stevie Wonder",
+          "releaseMbId": "a0fc6c07-1284-4e70-9aa0-d0b28c8e7bb5",
+          "plays": 5
+        },
+        {
+          "name": "Holly Jolly Christmas",
+          "artist": "Michael Bublé",
+          "plays": 5
+        },
+        {
+          "name": "It Can't Be Christmas",
+          "artist": "Tom Grennan",
+          "plays": 5
+        },
+        {
+          "name": "Merry Christmas Baby",
+          "artist": "Bruce Springsteen",
+          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
+          "plays": 5
         }
       ],
       "albums": [
@@ -1159,12 +1159,6 @@
           "name": "Christmas (Deluxe Special Edition)",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
-          "plays": 22
-        },
-        {
-          "name": "Everyday Is Christmas",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 19
         },
         {
@@ -1174,63 +1168,57 @@
           "plays": 18
         },
         {
-          "name": "You Make It Feel Like Christmas",
-          "artist": "Gwen Stefani",
-          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-          "plays": 14
+          "name": "Everyday Is Christmas",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 15
         },
         {
           "name": "Christmas in the City (Deluxe)",
           "artist": "Pentatonix",
           "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-          "plays": 13
+          "plays": 14
+        },
+        {
+          "name": "You Make It Feel Like Christmas",
+          "artist": "Gwen Stefani",
+          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+          "plays": 12
         },
         {
           "name": "Kylie Christmas (Fully Wrapped)",
           "artist": "Kylie Minogue",
           "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
-          "plays": 12
-        },
-        {
-          "name": "Something About Christmas Time",
-          "artist": "Rob Thomas",
-          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-          "plays": 12
-        },
-        {
-          "name": "A Legendary Christmas - Target Edition",
-          "artist": "John Legend",
-          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
-          "plays": 11
-        },
-        {
-          "name": "Kerst Vibes 2024",
-          "artist": "Michael Bublé",
           "plays": 11
         },
         {
           "name": "Wrapped in Red",
           "artist": "Kelly Clarkson",
           "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+          "plays": 11
+        },
+        {
+          "name": "Something About Christmas Time",
+          "artist": "Rob Thomas",
+          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
           "plays": 10
         },
         {
-          "name": "miss this christmas (Amazon Music Original)",
-          "artist": "Olivia Rodrigo",
-          "releaseMbId": "c77279d5-ad0c-4d8e-b198-e7dd1964379f",
+          "name": "A Legendary Christmas - Target Edition",
+          "artist": "John Legend",
+          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
           "plays": 8
         },
         {
-          "name": "On This Winter’s Night",
-          "artist": "Lady Antebellum",
-          "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
           "plays": 8
         },
         {
-          "name": "Christmas Boogie",
-          "artist": "Joe Bonamassa",
-          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
-          "plays": 7
+          "name": "Kerst Vibes 2024",
+          "artist": "Michael Bublé",
+          "plays": 8
         },
         {
           "name": "A Very Kacey Christmas",
@@ -1245,65 +1233,77 @@
           "plays": 6
         },
         {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "name": "miss this christmas (Amazon Music Original)",
+          "artist": "Olivia Rodrigo",
+          "releaseMbId": "c77279d5-ad0c-4d8e-b198-e7dd1964379f",
           "plays": 6
+        },
+        {
+          "name": "On This Winter’s Night",
+          "artist": "Lady Antebellum",
+          "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
+          "plays": 6
+        },
+        {
+          "name": "Run Rudolph Run",
+          "artist": "Foo Fighters",
+          "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
+          "plays": 6
+        },
+        {
+          "name": "Christmas Boogie",
+          "artist": "Joe Bonamassa",
+          "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+          "plays": 5
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 5
         },
         {
           "name": "Christmas Time",
           "artist": "Stevie Wonder",
           "releaseMbId": "a0fc6c07-1284-4e70-9aa0-d0b28c8e7bb5",
-          "plays": 6
+          "plays": 5
+        },
+        {
+          "name": "It Can't Be Christmas (Amazon Music Original)",
+          "artist": "Tom Grennan",
+          "plays": 5
         },
         {
           "name": "One More Sleep",
           "artist": "Leona Lewis",
           "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
-          "plays": 6
+          "plays": 5
         },
         {
-          "name": "Run Rudolph Run",
-          "artist": "Foo Fighters",
-          "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-          "plays": 6
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Ariana Grande",
+          "plays": 5
         },
         {
           "name": "Santa, Can’t You Hear Me (live)",
           "artist": "Kelly Clarkson & Ariana Grande",
-          "plays": 6
+          "plays": 5
         },
         {
           "name": "The Christmas Tracks",
           "artist": "Bruce Springsteen",
           "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
-          "plays": 6
-        },
-        {
-          "name": "Have Yourself a Merry Little Christmas",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 5
         },
         {
-          "name": "It Can't Be Christmas (Amazon Music Original)",
-          "artist": "Tom Grennan",
-          "plays": 5
-        },
-        {
-          "name": "Qmusic Kerst Top 40 (2023)",
-          "artist": "Ariana Grande",
-          "plays": 5
-        },
-        {
-          "name": "Qmusic Kerst Top 40 (2023)",
-          "artist": "Kelly Clarkson",
-          "plays": 5
+          "name": "Do They Know It's Christmas",
+          "artist": "Band Aid",
+          "plays": 4
         }
       ]
     },
     "last365": {
-      "plays": 1067,
+      "plays": 1095,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1315,10 +1315,14 @@
         },
         {
           "name": "Sia",
-          "plays": 24
+          "plays": 26
         },
         {
           "name": "Kelly Clarkson",
+          "plays": 23
+        },
+        {
+          "name": "Gwen Stefani",
           "plays": 20
         },
         {
@@ -1330,23 +1334,27 @@
           "plays": 19
         },
         {
-          "name": "Gwen Stefani",
+          "name": "Pentatonix",
           "plays": 18
         },
         {
-          "name": "Pentatonix",
-          "plays": 16
-        },
-        {
           "name": "Sabrina Carpenter",
-          "plays": 16
+          "plays": 18
         },
         {
           "name": "Olivia Rodrigo",
-          "plays": 15
+          "plays": 16
         },
         {
           "name": "Ariana Grande",
+          "plays": 14
+        },
+        {
+          "name": "Kylie Minogue",
+          "plays": 14
+        },
+        {
+          "name": "John Legend",
           "plays": 13
         },
         {
@@ -1358,15 +1366,11 @@
           "plays": 13
         },
         {
-          "name": "John Legend",
-          "plays": 12
-        },
-        {
-          "name": "Kylie Minogue",
-          "plays": 12
-        },
-        {
           "name": "Coldplay",
+          "plays": 12
+        },
+        {
+          "name": "Tom Grennan",
           "plays": 10
         },
         {
@@ -1374,7 +1378,15 @@
           "plays": 9
         },
         {
+          "name": "Leona Lewis",
+          "plays": 9
+        },
+        {
           "name": "5 Seconds of Summer",
+          "plays": 8
+        },
+        {
+          "name": "Bruce Springsteen",
           "plays": 8
         },
         {
@@ -1386,23 +1398,11 @@
           "plays": 8
         },
         {
-          "name": "Lady Antebellum",
+          "name": "Kacey Musgraves",
           "plays": 8
         },
         {
-          "name": "Leona Lewis",
-          "plays": 8
-        },
-        {
-          "name": "Lofi Girl",
-          "plays": 8
-        },
-        {
-          "name": "Oliver Koletzki",
-          "plays": 8
-        },
-        {
-          "name": "Tom Grennan",
+          "name": "Kelly Clarkson & Ariana Grande",
           "plays": 8
         }
       ],
@@ -1417,6 +1417,11 @@
           "name": "Christmas Lights",
           "artist": "Coldplay",
           "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 12
+        },
+        {
+          "name": "It Can't Be Christmas",
+          "artist": "Tom Grennan",
           "plays": 10
         },
         {
@@ -1436,9 +1441,33 @@
           "plays": 9
         },
         {
+          "name": "One More Sleep",
+          "artist": "Leona Lewis",
+          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "plays": 9
+        },
+        {
+          "name": "Santa Be Good to My Baby",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 9
+        },
+        {
           "name": "Santa Claus Is Coming To Town",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+          "plays": 9
+        },
+        {
+          "name": "Santa’s Coming for Us",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 9
+        },
+        {
+          "name": "Snowman",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 9
         },
         {
@@ -1454,14 +1483,21 @@
           "plays": 8
         },
         {
-          "name": "Have Yourself a Merry Little Christmas",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
+          "name": "Christmas in the City",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
           "plays": 8
         },
         {
-          "name": "It Can't Be Christmas",
-          "artist": "Tom Grennan",
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 8
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 8
         },
         {
@@ -1471,27 +1507,31 @@
           "plays": 8
         },
         {
-          "name": "One More Sleep",
-          "artist": "Leona Lewis",
-          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "name": "Merry Christmas Baby",
+          "artist": "Bruce Springsteen",
+          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
           "plays": 8
         },
         {
-          "name": "Santa Be Good to My Baby",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "name": "Present Without a Bow",
+          "artist": "Kacey Musgraves",
+          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
           "plays": 8
         },
         {
-          "name": "Santa’s Coming for Us",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "name": "Run Run Rudolph",
+          "artist": "Kelly Clarkson",
+          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
           "plays": 8
         },
         {
-          "name": "Snowman",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "name": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "plays": 8
+        },
+        {
+          "name": "Santa, Can’t You Hear Me (live)",
+          "artist": "Kelly Clarkson & Ariana Grande",
           "plays": 8
         },
         {
@@ -1500,56 +1540,16 @@
           "plays": 8
         },
         {
+          "name": "White December",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 8
+        },
+        {
           "name": "All I Want For Christmas Is You",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
           "plays": 7
-        },
-        {
-          "name": "Christmas in the City",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-          "plays": 7
-        },
-        {
-          "name": "Christmas Time",
-          "artist": "Rob Thomas",
-          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-          "plays": 7
-        },
-        {
-          "name": "Merry Christmas Baby",
-          "artist": "Bruce Springsteen",
-          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
-          "plays": 7
-        },
-        {
-          "name": "Present Without a Bow",
-          "artist": "Kacey Musgraves",
-          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
-          "plays": 7
-        },
-        {
-          "name": "Run Rudolph Run",
-          "artist": "Foo Fighters",
-          "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-          "plays": 7
-        },
-        {
-          "name": "Santa Tell Me",
-          "artist": "Ariana Grande",
-          "plays": 7
-        },
-        {
-          "name": "Santa, Can’t You Hear Me (live)",
-          "artist": "Kelly Clarkson & Ariana Grande",
-          "plays": 7
-        },
-        {
-          "name": "Blue Christmas",
-          "artist": "Kelly Clarkson",
-          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
-          "plays": 6
         }
       ],
       "albums": [
@@ -1563,7 +1563,13 @@
           "name": "Everyday Is Christmas",
           "artist": "Sia",
           "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 22
+          "plays": 24
+        },
+        {
+          "name": "You Make It Feel Like Christmas",
+          "artist": "Gwen Stefani",
+          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+          "plays": 20
         },
         {
           "name": "Red Devils 2018",
@@ -1577,16 +1583,28 @@
           "plays": 18
         },
         {
-          "name": "You Make It Feel Like Christmas",
-          "artist": "Gwen Stefani",
-          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-          "plays": 18
-        },
-        {
           "name": "Christmas in the City (Deluxe)",
           "artist": "Pentatonix",
           "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 17
+        },
+        {
+          "name": "Wrapped in Red",
+          "artist": "Kelly Clarkson",
+          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
           "plays": 15
+        },
+        {
+          "name": "Kylie Christmas (Fully Wrapped)",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 14
+        },
+        {
+          "name": "A Legendary Christmas - Target Edition",
+          "artist": "John Legend",
+          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
+          "plays": 13
         },
         {
           "name": "Something About Christmas Time",
@@ -1595,21 +1613,9 @@
           "plays": 13
         },
         {
-          "name": "A Legendary Christmas - Target Edition",
-          "artist": "John Legend",
-          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
-          "plays": 12
-        },
-        {
-          "name": "Kylie Christmas (Fully Wrapped)",
-          "artist": "Kylie Minogue",
-          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
-          "plays": 12
-        },
-        {
-          "name": "Wrapped in Red",
-          "artist": "Kelly Clarkson",
-          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
           "plays": 12
         },
         {
@@ -1619,9 +1625,8 @@
           "plays": 11
         },
         {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "name": "It Can't Be Christmas (Amazon Music Original)",
+          "artist": "Tom Grennan",
           "plays": 10
         },
         {
@@ -1643,9 +1648,27 @@
           "plays": 9
         },
         {
+          "name": "One More Sleep",
+          "artist": "Leona Lewis",
+          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "plays": 9
+        },
+        {
+          "name": "A Very Kacey Christmas",
+          "artist": "Kacey Musgraves",
+          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
+          "plays": 8
+        },
+        {
           "name": "Christmas Boogie",
           "artist": "Joe Bonamassa",
           "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+          "plays": 8
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
           "plays": 8
         },
         {
@@ -1661,48 +1684,25 @@
           "plays": 8
         },
         {
-          "name": "It Can't Be Christmas (Amazon Music Original)",
-          "artist": "Tom Grennan",
-          "plays": 8
-        },
-        {
           "name": "On This Winter’s Night",
           "artist": "Lady Antebellum",
           "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
           "plays": 8
         },
         {
-          "name": "One More Sleep",
-          "artist": "Leona Lewis",
-          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Ariana Grande",
           "plays": 8
         },
         {
           "name": "Qmusic Kerst Top 40 (2023)",
           "artist": "Kelly Clarkson",
           "plays": 8
-        },
-        {
-          "name": "A Very Kacey Christmas",
-          "artist": "Kacey Musgraves",
-          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
-          "plays": 7
-        },
-        {
-          "name": "Qmusic Kerst Top 40 (2023)",
-          "artist": "Ariana Grande",
-          "plays": 7
-        },
-        {
-          "name": "Run Rudolph Run",
-          "artist": "Foo Fighters",
-          "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-          "plays": 7
         }
       ]
     },
     "last30": {
-      "plays": 1067,
+      "plays": 1095,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1714,10 +1714,14 @@
         },
         {
           "name": "Sia",
-          "plays": 24
+          "plays": 26
         },
         {
           "name": "Kelly Clarkson",
+          "plays": 23
+        },
+        {
+          "name": "Gwen Stefani",
           "plays": 20
         },
         {
@@ -1729,23 +1733,27 @@
           "plays": 19
         },
         {
-          "name": "Gwen Stefani",
+          "name": "Pentatonix",
           "plays": 18
         },
         {
-          "name": "Pentatonix",
-          "plays": 16
-        },
-        {
           "name": "Sabrina Carpenter",
-          "plays": 16
+          "plays": 18
         },
         {
           "name": "Olivia Rodrigo",
-          "plays": 15
+          "plays": 16
         },
         {
           "name": "Ariana Grande",
+          "plays": 14
+        },
+        {
+          "name": "Kylie Minogue",
+          "plays": 14
+        },
+        {
+          "name": "John Legend",
           "plays": 13
         },
         {
@@ -1757,15 +1765,11 @@
           "plays": 13
         },
         {
-          "name": "John Legend",
-          "plays": 12
-        },
-        {
-          "name": "Kylie Minogue",
-          "plays": 12
-        },
-        {
           "name": "Coldplay",
+          "plays": 12
+        },
+        {
+          "name": "Tom Grennan",
           "plays": 10
         },
         {
@@ -1773,7 +1777,15 @@
           "plays": 9
         },
         {
+          "name": "Leona Lewis",
+          "plays": 9
+        },
+        {
           "name": "5 Seconds of Summer",
+          "plays": 8
+        },
+        {
+          "name": "Bruce Springsteen",
           "plays": 8
         },
         {
@@ -1785,23 +1797,11 @@
           "plays": 8
         },
         {
-          "name": "Lady Antebellum",
+          "name": "Kacey Musgraves",
           "plays": 8
         },
         {
-          "name": "Leona Lewis",
-          "plays": 8
-        },
-        {
-          "name": "Lofi Girl",
-          "plays": 8
-        },
-        {
-          "name": "Oliver Koletzki",
-          "plays": 8
-        },
-        {
-          "name": "Tom Grennan",
+          "name": "Kelly Clarkson & Ariana Grande",
           "plays": 8
         }
       ],
@@ -1816,6 +1816,11 @@
           "name": "Christmas Lights",
           "artist": "Coldplay",
           "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "plays": 12
+        },
+        {
+          "name": "It Can't Be Christmas",
+          "artist": "Tom Grennan",
           "plays": 10
         },
         {
@@ -1835,9 +1840,33 @@
           "plays": 9
         },
         {
+          "name": "One More Sleep",
+          "artist": "Leona Lewis",
+          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "plays": 9
+        },
+        {
+          "name": "Santa Be Good to My Baby",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 9
+        },
+        {
           "name": "Santa Claus Is Coming To Town",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
+          "plays": 9
+        },
+        {
+          "name": "Santa’s Coming for Us",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "plays": 9
+        },
+        {
+          "name": "Snowman",
+          "artist": "Sia",
+          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
           "plays": 9
         },
         {
@@ -1853,14 +1882,21 @@
           "plays": 8
         },
         {
-          "name": "Have Yourself a Merry Little Christmas",
-          "artist": "Sabrina Carpenter",
-          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
+          "name": "Christmas in the City",
+          "artist": "Pentatonix",
+          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
           "plays": 8
         },
         {
-          "name": "It Can't Be Christmas",
-          "artist": "Tom Grennan",
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
+          "plays": 8
+        },
+        {
+          "name": "Have Yourself a Merry Little Christmas",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "8412bcc5-fa98-4307-ade1-179f843c3d4f",
           "plays": 8
         },
         {
@@ -1870,27 +1906,31 @@
           "plays": 8
         },
         {
-          "name": "One More Sleep",
-          "artist": "Leona Lewis",
-          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "name": "Merry Christmas Baby",
+          "artist": "Bruce Springsteen",
+          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
           "plays": 8
         },
         {
-          "name": "Santa Be Good to My Baby",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "name": "Present Without a Bow",
+          "artist": "Kacey Musgraves",
+          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
           "plays": 8
         },
         {
-          "name": "Santa’s Coming for Us",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "name": "Run Run Rudolph",
+          "artist": "Kelly Clarkson",
+          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
           "plays": 8
         },
         {
-          "name": "Snowman",
-          "artist": "Sia",
-          "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
+          "name": "Santa Tell Me",
+          "artist": "Ariana Grande",
+          "plays": 8
+        },
+        {
+          "name": "Santa, Can’t You Hear Me (live)",
+          "artist": "Kelly Clarkson & Ariana Grande",
           "plays": 8
         },
         {
@@ -1899,56 +1939,16 @@
           "plays": 8
         },
         {
+          "name": "White December",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 8
+        },
+        {
           "name": "All I Want For Christmas Is You",
           "artist": "Michael Bublé",
           "releaseMbId": "979bff72-5fdf-4540-8a09-fa92f5658044",
           "plays": 7
-        },
-        {
-          "name": "Christmas in the City",
-          "artist": "Pentatonix",
-          "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
-          "plays": 7
-        },
-        {
-          "name": "Christmas Time",
-          "artist": "Rob Thomas",
-          "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-          "plays": 7
-        },
-        {
-          "name": "Merry Christmas Baby",
-          "artist": "Bruce Springsteen",
-          "releaseMbId": "f169f494-018f-466b-9a8c-2712bf261da8",
-          "plays": 7
-        },
-        {
-          "name": "Present Without a Bow",
-          "artist": "Kacey Musgraves",
-          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
-          "plays": 7
-        },
-        {
-          "name": "Run Rudolph Run",
-          "artist": "Foo Fighters",
-          "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-          "plays": 7
-        },
-        {
-          "name": "Santa Tell Me",
-          "artist": "Ariana Grande",
-          "plays": 7
-        },
-        {
-          "name": "Santa, Can’t You Hear Me (live)",
-          "artist": "Kelly Clarkson & Ariana Grande",
-          "plays": 7
-        },
-        {
-          "name": "Blue Christmas",
-          "artist": "Kelly Clarkson",
-          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
-          "plays": 6
         }
       ],
       "albums": [
@@ -1962,7 +1962,13 @@
           "name": "Everyday Is Christmas",
           "artist": "Sia",
           "releaseMbId": "e17e55cc-d752-4fe5-b97c-4ad2ca6cfbf5",
-          "plays": 22
+          "plays": 24
+        },
+        {
+          "name": "You Make It Feel Like Christmas",
+          "artist": "Gwen Stefani",
+          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
+          "plays": 20
         },
         {
           "name": "Red Devils 2018",
@@ -1976,16 +1982,28 @@
           "plays": 18
         },
         {
-          "name": "You Make It Feel Like Christmas",
-          "artist": "Gwen Stefani",
-          "releaseMbId": "06859998-e0c9-42da-9ae0-d553f1f3a319",
-          "plays": 18
-        },
-        {
           "name": "Christmas in the City (Deluxe)",
           "artist": "Pentatonix",
           "releaseMbId": "e8955fd3-4e4e-4921-8eb4-1f15ad08fb62",
+          "plays": 17
+        },
+        {
+          "name": "Wrapped in Red",
+          "artist": "Kelly Clarkson",
+          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
           "plays": 15
+        },
+        {
+          "name": "Kylie Christmas (Fully Wrapped)",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 14
+        },
+        {
+          "name": "A Legendary Christmas - Target Edition",
+          "artist": "John Legend",
+          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
+          "plays": 13
         },
         {
           "name": "Something About Christmas Time",
@@ -1994,21 +2012,9 @@
           "plays": 13
         },
         {
-          "name": "A Legendary Christmas - Target Edition",
-          "artist": "John Legend",
-          "releaseMbId": "142c8ab6-f999-4480-b953-379ec836e108",
-          "plays": 12
-        },
-        {
-          "name": "Kylie Christmas (Fully Wrapped)",
-          "artist": "Kylie Minogue",
-          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
-          "plays": 12
-        },
-        {
-          "name": "Wrapped in Red",
-          "artist": "Kelly Clarkson",
-          "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
+          "name": "Christmas Lights",
+          "artist": "Coldplay",
+          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
           "plays": 12
         },
         {
@@ -2018,9 +2024,8 @@
           "plays": 11
         },
         {
-          "name": "Christmas Lights",
-          "artist": "Coldplay",
-          "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
+          "name": "It Can't Be Christmas (Amazon Music Original)",
+          "artist": "Tom Grennan",
           "plays": 10
         },
         {
@@ -2042,9 +2047,27 @@
           "plays": 9
         },
         {
+          "name": "One More Sleep",
+          "artist": "Leona Lewis",
+          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "plays": 9
+        },
+        {
+          "name": "A Very Kacey Christmas",
+          "artist": "Kacey Musgraves",
+          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
+          "plays": 8
+        },
+        {
           "name": "Christmas Boogie",
           "artist": "Joe Bonamassa",
           "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
+          "plays": 8
+        },
+        {
+          "name": "Christmas the Whole Year Round",
+          "artist": "Sabrina Carpenter",
+          "releaseMbId": "039b027a-a82a-4b72-9aa3-f8c5470c5931",
           "plays": 8
         },
         {
@@ -2060,43 +2083,20 @@
           "plays": 8
         },
         {
-          "name": "It Can't Be Christmas (Amazon Music Original)",
-          "artist": "Tom Grennan",
-          "plays": 8
-        },
-        {
           "name": "On This Winter’s Night",
           "artist": "Lady Antebellum",
           "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
           "plays": 8
         },
         {
-          "name": "One More Sleep",
-          "artist": "Leona Lewis",
-          "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Ariana Grande",
           "plays": 8
         },
         {
           "name": "Qmusic Kerst Top 40 (2023)",
           "artist": "Kelly Clarkson",
           "plays": 8
-        },
-        {
-          "name": "A Very Kacey Christmas",
-          "artist": "Kacey Musgraves",
-          "releaseMbId": "1ce3ae0d-0293-4d4e-90aa-80a395da1087",
-          "plays": 7
-        },
-        {
-          "name": "Qmusic Kerst Top 40 (2023)",
-          "artist": "Ariana Grande",
-          "plays": 7
-        },
-        {
-          "name": "Run Rudolph Run",
-          "artist": "Foo Fighters",
-          "releaseMbId": "24872395-7524-4f16-a689-4e86f454d97f",
-          "plays": 7
         }
       ]
     }
