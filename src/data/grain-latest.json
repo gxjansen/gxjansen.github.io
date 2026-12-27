@@ -1,6 +1,10 @@
 {
   "galleries": [
     {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/social.grain.gallery/3n5liauj2rn3c",
+      "createdAt": "2026-12-26T16:01:28.433Z"
+    },
+    {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/social.grain.gallery/3n5ekrr57eaa5",
       "createdAt": "2026-12-23T21:58:04.639Z"
     },
@@ -155,10 +159,6 @@
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/social.grain.gallery/3mwiqsucy4o23",
       "createdAt": "2026-05-07T20:52:26.515Z"
-    },
-    {
-      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/social.grain.gallery/3mwiqrhsh5w23",
-      "createdAt": "2026-05-07T09:33:09.059Z"
     }
   ]
 }
