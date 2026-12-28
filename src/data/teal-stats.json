@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "totalPlays": 34212,
   "firstPlay": "2006-07-04T00:08:24.000Z",
   "lastPlay": "2026-12-26T14:43:48.898Z",
@@ -901,7 +901,7 @@
       ]
     },
     "last7": {
-      "plays": 269,
+      "plays": 266,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1702,7 +1702,7 @@
       ]
     },
     "last30": {
-      "plays": 1095,
+      "plays": 1075,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1789,10 +1789,6 @@
           "plays": 8
         },
         {
-          "name": "Daft Punk",
-          "plays": 8
-        },
-        {
           "name": "Joe Bonamassa",
           "plays": 8
         },
@@ -1802,6 +1798,10 @@
         },
         {
           "name": "Kelly Clarkson & Ariana Grande",
+          "plays": 8
+        },
+        {
+          "name": "Lady Antebellum",
           "plays": 8
         }
       ],
@@ -2077,12 +2077,6 @@
           "plays": 8
         },
         {
-          "name": "Human After All",
-          "artist": "Daft Punk",
-          "releaseMbId": "e2b832c5-65cb-496d-801b-9d24c9b85a90",
-          "plays": 8
-        },
-        {
           "name": "On This Winter’s Night",
           "artist": "Lady Antebellum",
           "releaseMbId": "69c22a58-a2e7-4b5e-a33c-c223ba765ef1",
@@ -2096,6 +2090,11 @@
         {
           "name": "Qmusic Kerst Top 40 (2023)",
           "artist": "Kelly Clarkson",
+          "plays": 8
+        },
+        {
+          "name": "Santa, Can’t You Hear Me (live)",
+          "artist": "Kelly Clarkson & Ariana Grande",
           "plays": 8
         }
       ]
