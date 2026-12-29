@@ -34,6 +34,8 @@ const ROUTES = [
   "/post/",
   "/categories/technology/",
   "/post/better-not-waste-it/",
+  // A post with an "On this page" index (h2 + h3 entries).
+  "/post/doom-over-at-protocol/",
 ];
 
 const THEMES = ["light", "dark"] as const;
