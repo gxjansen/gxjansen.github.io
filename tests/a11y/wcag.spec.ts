@@ -34,7 +34,7 @@ const ROUTES = [
   "/post/",
   "/categories/technology/",
   "/post/better-not-waste-it/",
-  // A post with an "On this page" index (h2 + h3 entries).
+  // A post with an "On this page" index.
   "/post/doom-over-at-protocol/",
 ];
 

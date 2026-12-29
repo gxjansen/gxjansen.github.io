@@ -8,7 +8,7 @@ const h = (depth: number, text: string, slug = text.toLowerCase()) => ({
 });
 
 describe("tocItems", () => {
-  it("keeps h2 and h3, drops h1 and h4+", () => {
+  it("keeps h2 only", () => {
     const items = tocItems([
       h(1, "Title"),
       h(2, "Intro"),
@@ -16,27 +16,16 @@ describe("tocItems", () => {
       h(4, "Deep"),
       h(2, "Outro"),
     ]);
-    expect(items.map((i) => i.id)).toEqual(["intro", "detail", "outro"]);
-  });
-
-  it("marks headings deeper than the shallowest level as sub", () => {
-    const items = tocItems([h(2, "A"), h(3, "B"), h(2, "C")]);
     expect(items).toEqual([
-      { id: "a", name: "A" },
-      { id: "b", name: "B", sub: true },
-      { id: "c", name: "C" },
+      { id: "intro", name: "Intro" },
+      { id: "outro", name: "Outro" },
     ]);
   });
 
-  it("treats h3-only articles as top level", () => {
-    const items = tocItems([h(3, "A"), h(3, "B")]);
-    expect(items.every((i) => !i.sub)).toBe(true);
-  });
-
-  it("returns nothing for fewer than two usable headings", () => {
+  it("returns nothing for fewer than two h2s", () => {
     expect(tocItems([])).toEqual([]);
     expect(tocItems([h(2, "Only")])).toEqual([]);
-    expect(tocItems([h(1, "Title"), h(2, "Only")])).toEqual([]);
+    expect(tocItems([h(2, "Only"), h(3, "A"), h(3, "B")])).toEqual([]);
   });
 
   it("skips headings without a slug or text", () => {
