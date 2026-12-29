@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getEntries } from "astro:content";
 import { Image, Picture } from "astro:assets";
+import type { MarkdownHeading } from "astro";
 
 // main layout
 import BaseLayout from "./BaseLayout.astro";
@@ -14,6 +15,7 @@ import { itemsForPost } from "@data/uses";
 import AuthorByline from "@components/Author/AuthorByline.astro";
 import AuthorBioBox from "@components/Author/AuthorBioBox.astro";
 import Breadcrumb from "@components/Breadcrumb/Breadcrumb.astro";
+import PageIndexNav from "@components/PageIndex/PageIndexNav.astro";
 
 // utils
 import { formatDate } from "@js/textUtils";
@@ -21,6 +23,7 @@ import { getLocaleFromUrl } from "@js/localeUtils";
 import { useTranslations } from "@js/translationUtils";
 import { filterCategoriesByCount } from "@js/blogUtils";
 import { readingTime } from "../utils/readingTime";
+import { tocItems } from "../utils/toc";
 import { normalizeBskyUri } from "../lib/bskyUri";
 import { fetchEngagement } from "../lib/sifaActivity";
 import { fetchThreadReplyCount } from "../lib/bskyThread";
@@ -30,9 +33,15 @@ import Button from "@components/Button/Button.astro";
 interface Props {
   post: CollectionEntry<"post">;
   allPosts: CollectionEntry<"post">[];
+  /** Headings from `render(post)`; feeds the "On this page" index. */
+  headings?: MarkdownHeading[];
 }
 
-const { post, allPosts } = Astro.props;
+const { post, allPosts, headings = [] } = Astro.props;
+
+// "On this page": a sticky strip under the site nav on small screens, a
+// sticky rail left of the article from xl up. Empty for short articles.
+const toc = tocItems(headings);
 
 // At most one extra block per post: the /uses items that cite this post,
 // else the colophon for posts about the site, else an AMA prompt.
@@ -272,8 +281,16 @@ const filteredCategories = filterCategoriesByCount(categories, allPosts);
 
   <!-- article content -->
   <div class="mt-10 w-full px-4">
-    <div class="mx-auto max-w-2xl">
-      <div class="text-base-900 dark:text-base-100 text-base">
+    <!-- From xl up a three-column grid keeps the article centred at the same
+         width while the index sits in the left gutter. -->
+    <div
+      class:list={[
+        "post-body mx-auto max-w-2xl",
+        { "has-toc": toc.length > 0 },
+      ]}
+    >
+      {toc.length > 0 && <PageIndexNav items={toc} rail class="mb-8" />}
+      <div class="post-main text-base-900 dark:text-base-100 text-base">
         {updatedDate && <div class="mb-6 italic">
           <time
             datetime={
@@ -295,7 +312,9 @@ const filteredCategories = filterCategoriesByCount(categories, allPosts);
         </section>
         <p class="article-signature" aria-hidden="true">— Guido</p>
       </div>
+    </div>
 
+    <div class="mx-auto max-w-2xl">
       {(relatedTools.length > 0 || relatedColophon) && <div
         class="mx-auto mt-12 max-w-2xl"
       >
@@ -411,6 +430,40 @@ const filteredCategories = filterCategoriesByCount(categories, allPosts);
     initBskyEngagement();
   </script>
   <style>
+    @reference "../styles/tailwind.css";
+
+    /* "On this page" rail. From xl the body becomes a three-column grid:
+       the index left, the article in the middle at its usual 42rem, an
+       empty balancing column right. The root font is fluid (22.4px from
+       1024px up), so 42rem is ~940px and the gutters only balance on wide
+       screens; on narrower ones the rail keeps its minimum and the article
+       sits a little right of centre. Below xl PageIndexNav is a sticky
+       strip above the article. */
+    @media (min-width: 80rem) {
+      .post-body.has-toc {
+        @apply grid max-w-none gap-x-10;
+        grid-template-columns: minmax(10rem, 1fr) minmax(0, 42rem) minmax(
+            0,
+            1fr
+          );
+      }
+      /* Numeric lines, not named areas: the CSS minifier drops the spaces
+         in grid-template-areas strings and browsers then ignore them. */
+      .post-body.has-toc > :global(.page-index.rail) {
+        @apply mb-0 w-full max-w-[13rem] justify-self-end;
+        grid-area: 1 / 1 / 2 / 2;
+      }
+      .post-body.has-toc > :global(.page-index.rail li a) {
+        @apply text-[0.85rem] leading-snug;
+      }
+      .post-body.has-toc > :global(.page-index.rail li.sub a) {
+        @apply text-[0.8rem];
+      }
+      .post-body.has-toc > .post-main {
+        grid-area: 1 / 2 / 2 / 3;
+      }
+    }
+
     /* Combined subscriber-count link in the byline (paired-dot cue + tooltip). */
     .count-link {
       color: inherit;
