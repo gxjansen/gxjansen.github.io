@@ -5,12 +5,14 @@
  * that needs the grid from PageIndex.astro, so use that for rail pages.
  * The link of the section in view is marked.
  *
- * Each item's `id` must match an element id on the page. Without JS the
- * links still work. Scripts that hide sections dispatch
- * `page-index:refresh` on `document` so hidden sections drop out too.
+ * Each item's `id` must match an element id on the page. Items with `sub`
+ * are nested entries (h3 under an h2): indented in the rail, left out of the
+ * strip. Without JS the links still work. Scripts that hide sections
+ * dispatch `page-index:refresh` on `document` so hidden sections drop out
+ * too.
  */
 interface Props {
-  items: { id: string; name: string }[];
+  items: { id: string; name: string; sub?: boolean }[];
   label?: string;
   rail?: boolean;
   class?: string;
@@ -32,7 +34,7 @@ const headingId = "page-index-h";
 >
   <p id={headingId} class="page-index-h">{label}</p>
   <ul>
-    {items.map((item) => <li>
+    {items.map((item) => <li class:list={{ sub: item.sub }}>
       <a href={`#${item.id}`} class="no-underline">{item.name}</a>
     </li>)}
   </ul>
@@ -41,33 +43,39 @@ const headingId = "page-index-h";
 <script>
   const nav = document.querySelector<HTMLElement>("[data-page-index]");
   const links = [...(nav?.querySelectorAll<HTMLAnchorElement>("a") ?? [])];
-  const sections = links
-    .map((a) => document.getElementById(a.hash.slice(1)))
-    .filter((s): s is HTMLElement => s !== null);
+  const entries = links.flatMap((link) => {
+    const section = document.getElementById(link.hash.slice(1));
+    return section ? [{ link, section }] : [];
+  });
   let current: HTMLAnchorElement | undefined;
   let queued = false;
 
   const update = () => {
     queued = false;
     const line = window.innerHeight * 0.3;
-    let active: HTMLElement | undefined;
-    for (const s of sections) {
-      if (s.hidden) continue;
-      if (s.getBoundingClientRect().top <= line) active = s;
+    let link: HTMLAnchorElement | undefined;
+    for (const e of entries) {
+      // Skip hidden sections and links the current layout does not show
+      // (sub items in the strip), so the mark falls back to the parent.
+      if (e.section.hidden || e.link.offsetParent === null) continue;
+      if (e.section.getBoundingClientRect().top <= line) link = e.link;
     }
-    const link = active
-      ? links.find((a) => a.hash === `#${active.id}`)
-      : undefined;
     if (link === current) return;
     current?.removeAttribute("aria-current");
     current = link;
     if (!link || !nav) return;
     link.setAttribute("aria-current", "location");
-    // Keep the marked link visible in the horizontal strip.
+    // Keep the marked link visible: in the horizontal strip, or in a rail
+    // taller than the viewport (it scrolls inside its own box).
     const strip = nav.querySelector("ul");
     if (strip && strip.scrollWidth > strip.clientWidth) {
       strip.scrollTo({
         left: link.offsetLeft - strip.clientWidth / 2 + link.offsetWidth / 2,
+        behavior: "smooth",
+      });
+    } else if (nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTo({
+        top: link.offsetTop - nav.clientHeight / 2 + link.offsetHeight / 2,
         behavior: "smooth",
       });
     }
@@ -80,14 +88,13 @@ const headingId = "page-index-h";
   };
 
   const refresh = () => {
-    for (const a of links) {
-      const target = document.getElementById(a.hash.slice(1));
-      a.parentElement!.hidden = target?.hidden ?? false;
+    for (const e of entries) {
+      e.link.parentElement!.hidden = e.section.hidden;
     }
     queue();
   };
 
-  if (nav && sections.length > 0) {
+  if (nav && entries.length > 0) {
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     document.addEventListener("page-index:refresh", refresh);
@@ -115,7 +122,8 @@ const headingId = "page-index-h";
     /* Fade the right edge so the strip reads as scrollable. */
     mask-image: linear-gradient(to right, #000 85%, transparent);
   }
-  .page-index li[hidden] {
+  .page-index li[hidden],
+  .page-index li.sub {
     display: none;
   }
   /* `li a` and the no-underline class keep the content-link underline and
@@ -132,8 +140,12 @@ const headingId = "page-index-h";
       scroll-padding-top: 6rem;
     }
     .page-index.rail {
-      @apply top-24 mt-0 block self-start rounded-none border-0 bg-transparent px-0 backdrop-blur-none dark:bg-transparent;
+      @apply top-24 mt-0 block self-start overflow-y-auto rounded-none border-0 bg-transparent px-0 backdrop-blur-none dark:bg-transparent;
       grid-area: rail;
+      /* Long indexes scroll inside the rail instead of running off screen. */
+      max-height: calc(100vh - 7rem);
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
     }
     .rail .page-index-h {
       @apply text-base-600 dark:text-base-400 not-sr-only mb-2 block text-xs font-bold tracking-[0.08em] uppercase;
@@ -150,6 +162,12 @@ const headingId = "page-index-h";
     }
     .rail li:has(a[aria-current]) {
       @apply border-gold-light dark:border-gold;
+    }
+    .rail li.sub:not([hidden]) {
+      @apply block pl-6;
+    }
+    .rail li.sub a {
+      @apply text-[0.875rem];
     }
   }
 </style>
