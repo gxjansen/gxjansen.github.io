@@ -1,22 +1,57 @@
 ---
+/**
+ * Click-to-load SlideShare embed. Nothing is requested from slideshare.net
+ * until the visitor presses the button; the iframe is created then.
+ */
 interface Props {
   slideshareKey: string;
+  /** Describes the slides, e.g. "Slides: <talk title>". */
+  title: string;
 }
 
-const { slideshareKey } = Astro.props;
+const { slideshareKey, title } = Astro.props;
+const embedSrc = `https://www.slideshare.net/slideshow/embed_code/key/${encodeURIComponent(slideshareKey)}?hostedIn=slideshare&page=upload`;
 ---
 
 <div class="mb-12">
   <h2 class="h3 mb-4">Slides</h2>
   <div
-    class="relative rounded-lg pb-[56.25%]"
-    id={`slide-container-${slideshareKey}`}
+    class="slide-embed bg-base-200 dark:bg-base-800 relative rounded-lg pb-[56.25%]"
+    data-embed-src={embedSrc}
+    data-title={title}
   >
-    <iframe
-      src={`https://www.slideshare.net/slideshow/embed_code/key/${slideshareKey}?hostedIn=slideshare&page=upload`}
-      class="bg-base-200 dark:bg-base-800 absolute top-0 left-0 h-full w-full rounded-lg border-none"
-      allowfullscreen
-      loading="lazy"
-    ></iframe>
+    <button
+      type="button"
+      class="slide-embed-load text-base-900 dark:text-base-100 hover:bg-base-300 dark:hover:bg-base-700 absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-lg font-semibold underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-500)] motion-reduce:transition-none"
+    >
+      Load slides from SlideShare
+    </button>
   </div>
 </div>
+
+<script>
+  // Create the SlideShare iframe only after the visitor asks for it. A bundled
+  // module with listeners, not inline handlers, so the hash-based CSP allows it.
+  document
+    .querySelectorAll<HTMLButtonElement>(".slide-embed .slide-embed-load")
+    .forEach((button) => {
+      button.addEventListener(
+        "click",
+        () => {
+          const container = button.closest<HTMLElement>(".slide-embed");
+          const src = container?.dataset.embedSrc;
+          if (!container || !src) return;
+
+          const iframe = document.createElement("iframe");
+          iframe.src = src;
+          iframe.title = container.dataset.title || "Slides on SlideShare";
+          iframe.allowFullscreen = true;
+          iframe.className =
+            "absolute top-0 left-0 h-full w-full rounded-lg border-none";
+          button.replaceWith(iframe);
+          iframe.focus();
+        },
+        { once: true },
+      );
+    });
+</script>
