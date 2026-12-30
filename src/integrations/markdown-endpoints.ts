@@ -119,6 +119,7 @@ function isContentPage(pathname: string): boolean {
     "appearances/",
     "contact/",
     "retainer/",
+    "training/",
     "post/",
     "events/",
     "presentations/",

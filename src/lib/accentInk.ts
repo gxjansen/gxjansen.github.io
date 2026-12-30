@@ -24,8 +24,8 @@ import type { Accent } from "../data/homeContent";
  * moves to the dark-mode brand teal step `--color-primary-400` (#54a3c2).
  *
  * The tint behind the text keeps using `--ac`, so the cards look the same.
- * Consumed by `.art .tg`, `.art .read`, `.proj .nm` and `.proj .st` in
- * src/styles/components/home.css.
+ * Consumed by `.art .tg`, `.art .read`, `.proj .nm`, `.proj .st`,
+ * `.tcourse .tlevel` and `.tcourse .tbook` in src/styles/components/home.css.
  */
 const LIGHT_INK: Record<Accent, string> = {
   foam: "var(--color-pine)",

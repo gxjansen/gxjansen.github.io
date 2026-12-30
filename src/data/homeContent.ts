@@ -159,10 +159,14 @@ export const engagements: Engagement[] = [
     cta: "Talk about a retainer",
     url: "/retainer/",
   },
-  // The Training engagement card is temporarily hidden while the /training
-  // pages are drafted out (see restore runbook). Restore by re-adding it
-  // below the Retainer card (iris accent, icon tabler/outline/bolt, url
-  // "/training/", cta "Book a training").
+  {
+    t: "Training",
+    d: "Bespoke in-company workshops on Agentic Engineering or Building on AT Protocol. Public cohorts run a few times a year.",
+    icon: "tabler/outline/bolt",
+    accent: "iris",
+    cta: "Book a training",
+    url: "/training/",
+  },
   {
     t: "Event speaker",
     d: `Keynotes and workshops at your conference, company event or developer meetup. ${countryCount} countries, ${speakingCount} talks so far.`,
