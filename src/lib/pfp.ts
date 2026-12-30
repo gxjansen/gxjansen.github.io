@@ -19,8 +19,8 @@ import { GUIDO_DID, loadCollection } from "./pds/loader";
 
 export const PFP_SINCE = "2026-11-10T00:00:00Z";
 export const GRAIN_GALLERY_COLLECTION = "social.grain.gallery";
-const ITEM_COLLECTION = "social.grain.gallery.item";
-const PHOTO_COLLECTION = "social.grain.photo";
+export const GRAIN_ITEM_COLLECTION = "social.grain.gallery.item";
+export const GRAIN_PHOTO_COLLECTION = "social.grain.photo";
 
 export interface PfpEntry {
   /** Record key of the social.grain.photo record. */
@@ -98,12 +98,12 @@ async function loadTaggedPfps(): Promise<PfpEntry[]> {
       ...opts,
     }),
     loadCollection({
-      collection: ITEM_COLLECTION,
+      collection: GRAIN_ITEM_COLLECTION,
       schema: itemSchema,
       ...opts,
     }),
     loadCollection({
-      collection: PHOTO_COLLECTION,
+      collection: GRAIN_PHOTO_COLLECTION,
       schema: photoSchema,
       ...opts,
     }),
@@ -154,12 +154,12 @@ export async function loadRecentPhotos(count = 12): Promise<GrainPhoto[]> {
       ...opts,
     }),
     loadCollection({
-      collection: ITEM_COLLECTION,
+      collection: GRAIN_ITEM_COLLECTION,
       schema: itemSchema,
       ...opts,
     }),
     loadCollection({
-      collection: PHOTO_COLLECTION,
+      collection: GRAIN_PHOTO_COLLECTION,
       schema: photoSchema,
       ...opts,
     }),

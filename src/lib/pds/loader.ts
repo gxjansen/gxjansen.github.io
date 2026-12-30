@@ -9,6 +9,12 @@
  * - Outage (PDS or PLC unreachable, timeouts, 5xx, 429) is retried, then falls
  *   back to the last good copy in `.pds-cache/` with a loud warning, so a PDS
  *   hiccup never blocks an unrelated deploy. With no cached copy it throws.
+ * - Shrink (a live read that comes back empty, or with less than half of a
+ *   cached copy of at least 10 records) is treated like an outage: serve the
+ *   cache, warn, leave the cache file alone. Records moved into a private
+ *   space or a PDS problem look exactly like this, and accepting the read
+ *   would publish an emptied page and overwrite the last good copy. Pass
+ *   `allowShrink` or set ALLOW_SHRINK=1 for an intentional delete.
  *
  * The cache dir survives between builds through the local Netlify plugin in
  * netlify/plugins/pds-cache (and actions/cache in CI). Every successful live
@@ -19,6 +25,10 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import type { z } from "astro/zod";
+import {
+  allowShrinkFromEnv,
+  isSuspiciousShrink,
+} from "../../../scripts/pds-shrink.mjs";
 
 export const GUIDO_DID = "did:plc:45uheisi25szrjvjurfpritx";
 const PLC_DIRECTORY = "https://plc.directory";
@@ -35,7 +45,8 @@ export interface PdsRecord<T> {
 
 export interface LoadResult<T> {
   records: PdsRecord<T>[];
-  /** "live" from the PDS, or "cache" when the PDS was unreachable. */
+  /** "live" from the PDS, or "cache" when the PDS was unreachable or a
+   * live read dropped suspiciously (see the shrink guard above). */
   source: "live" | "cache";
   /** When the records were fetched from the PDS (ISO 8601). */
   fetchedAt: string;
@@ -62,6 +73,12 @@ export interface LoadOptions<S extends z.ZodType> {
   since?: string;
   /** Stop after this many records (newest first). */
   limit?: number;
+  /**
+   * Accept a live read that dropped to zero or lost most of the cached
+   * records (an intentional bulk delete). ALLOW_SHRINK=1 does the same for
+   * every collection in the build.
+   */
+  allowShrink?: boolean;
 }
 
 const TID_CHARS = "234567abcdefghijklmnopqrstuvwxyz";
@@ -260,10 +277,26 @@ async function readCache(file: string): Promise<CacheFile | null> {
   }
 }
 
-async function recordFallback(
-  dir: string,
-  entry: { collection: string; fetchedAt: string; reason: string },
-): Promise<void> {
+interface FallbackEntry {
+  collection: string;
+  fetchedAt: string;
+  reason: string;
+}
+
+/**
+ * Fallbacks of parallel loads are appended one at a time: each append reads,
+ * extends and rewrites fallbacks.json, so overlapping appends would drop
+ * entries.
+ */
+let fallbackWrites: Promise<void> = Promise.resolve();
+
+function recordFallback(dir: string, entry: FallbackEntry): Promise<void> {
+  const write = fallbackWrites.then(() => appendFallback(dir, entry));
+  fallbackWrites = write.catch(() => {});
+  return write;
+}
+
+async function appendFallback(dir: string, entry: FallbackEntry) {
   const file = path.join(dir, "fallbacks.json");
   let list: unknown[] = [];
   try {
@@ -272,21 +305,37 @@ async function recordFallback(
     // first fallback in this build
   }
   list.push(entry);
+  await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(file, JSON.stringify(list, null, 2));
 }
 
-function warnLoudly(collection: string, fetchedAt: string, reason: string) {
+type FallbackKind = "outage" | "shrink";
+
+function warnLoudly(
+  collection: string,
+  fetchedAt: string,
+  reason: string,
+  kind: FallbackKind = "outage",
+) {
   const line = "!".repeat(72);
+  const [headline, title, advice] =
+    kind === "shrink"
+      ? [
+          "PDS RECORDS DROPPED",
+          "PDS records dropped",
+          "If the records were removed on purpose, rebuild with ALLOW_SHRINK=1.",
+        ]
+      : ["PDS UNREACHABLE", "PDS unreachable", "Rebuild once the PDS is back."];
   console.warn(
     `\n${line}\n` +
-      `PDS UNREACHABLE: ${collection} is built from cached data fetched ${fetchedAt}.\n` +
+      `${headline}: ${collection} is built from cached data fetched ${fetchedAt}.\n` +
       `Reason: ${reason}\n` +
-      `The page shows the last good copy. Rebuild once the PDS is back.\n` +
+      `The page shows the last good copy. ${advice}\n` +
       `${line}\n`,
   );
   if (process.env.GITHUB_ACTIONS) {
     console.log(
-      `::warning title=PDS unreachable::${collection} built from cache (${fetchedAt}): ${reason}`,
+      `::warning title=${title}::${collection} built from cache (${fetchedAt}): ${reason}`,
     );
   }
 }
@@ -359,6 +408,34 @@ async function load<S extends z.ZodType>(
   }
 
   const records = validate(collection, schema, raw, "the PDS");
+
+  if (!opts.allowShrink && !allowShrinkFromEnv()) {
+    const cached = await readCache(file);
+    const before = cached?.records?.length ?? 0;
+    if (cached && isSuspiciousShrink(before, raw.length)) {
+      const reason =
+        `live read returned ${raw.length} record(s), the cached copy has ${before}; ` +
+        `kept the cached copy (ALLOW_SHRINK=1 accepts the drop)`;
+      const cachedRecords = validate(
+        collection,
+        schema,
+        cached.records,
+        "the cache",
+      );
+      warnLoudly(collection, cached.fetchedAt, reason, "shrink");
+      await recordFallback(cacheDir, {
+        collection,
+        fetchedAt: cached.fetchedAt,
+        reason,
+      });
+      return {
+        records: cachedRecords,
+        source: "cache",
+        fetchedAt: cached.fetchedAt,
+      };
+    }
+  }
+
   const fetchedAt = new Date().toISOString();
   await writeCache(file, { did, collection, fetchedAt, records: raw });
   return { records, source: "live", fetchedAt };
@@ -368,4 +445,5 @@ async function load<S extends z.ZodType>(
 export function resetPdsLoaderForTests(): void {
   pdsByDid.clear();
   inFlight.clear();
+  fallbackWrites = Promise.resolve();
 }

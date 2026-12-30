@@ -20,5 +20,10 @@
     "since": "2026-11-10T00:00:00Z",
     "records": 54,
     "sha256": "5a5e94420edf54a29ea0741bf6e32dca4da4288bd6e2ef62e38592fba71d3ef4"
+  },
+  "social.grain.photo": {
+    "since": "2026-11-10T00:00:00Z",
+    "records": 54,
+    "sha256": "755bf4d5051f5ad334455e8e56f56312ba21b8376ee1e09c6035a05543361a16"
   }
 }

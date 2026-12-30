@@ -165,6 +165,130 @@ describe("loadCollection", () => {
     ).rejects.toThrow(PdsSchemaError);
   });
 
+  describe("shrink guard", () => {
+    const primeCache = async (n: number) => {
+      const records = Array.from({ length: n }, (_, i) =>
+        record(`r${i}`, { name: `N${i}` }),
+      );
+      await loadCollection(
+        opts(fakeFetch([{ records }]) as unknown as typeof fetch),
+      );
+      resetPdsLoaderForTests();
+    };
+    const cacheFile = () =>
+      path.join(
+        cacheDir,
+        fs
+          .readdirSync(cacheDir)
+          .find((f) => f.endsWith(".json") && f !== "fallbacks.json")!,
+      );
+    const cachedCount = () =>
+      JSON.parse(fs.readFileSync(cacheFile(), "utf8")).records.length;
+
+    afterEach(() => {
+      delete process.env.ALLOW_SHRINK;
+    });
+
+    it("serves the cache when a live read comes back empty", async () => {
+      await primeCache(3);
+      const empty = fakeFetch([{ records: [] }]);
+      const res = await loadCollection(opts(empty as unknown as typeof fetch));
+      expect(res.source).toBe("cache");
+      expect(res.records).toHaveLength(3);
+      expect(cachedCount()).toBe(3);
+      expect(console.warn).toHaveBeenCalledWith(
+        expect.stringContaining("PDS RECORDS DROPPED"),
+      );
+      const fallbacks = JSON.parse(
+        fs.readFileSync(path.join(cacheDir, "fallbacks.json"), "utf8"),
+      );
+      expect(fallbacks).toHaveLength(1);
+      expect(fallbacks[0].collection).toBe(COLLECTION);
+      expect(fallbacks[0].reason).toMatch(/returned 0 record\(s\).*has 3/);
+    });
+
+    it("serves the cache when more than half of 10+ records vanish", async () => {
+      await primeCache(20);
+      const few = fakeFetch([
+        {
+          records: [record("r0", { name: "N0" }), record("r1", { name: "N1" })],
+        },
+      ]);
+      const res = await loadCollection(opts(few as unknown as typeof fetch));
+      expect(res.source).toBe("cache");
+      expect(res.records).toHaveLength(20);
+      expect(cachedCount()).toBe(20);
+    });
+
+    it("accepts a small drop and rewrites the cache", async () => {
+      await primeCache(3);
+      const fewer = fakeFetch([{ records: [record("r0", { name: "N0" })] }]);
+      const res = await loadCollection(opts(fewer as unknown as typeof fetch));
+      expect(res.source).toBe("live");
+      expect(res.records).toHaveLength(1);
+      expect(cachedCount()).toBe(1);
+      expect(fs.existsSync(path.join(cacheDir, "fallbacks.json"))).toBe(false);
+    });
+
+    it("accepts an empty read when allowShrink is set", async () => {
+      await primeCache(3);
+      const empty = fakeFetch([{ records: [] }]);
+      const res = await loadCollection({
+        ...opts(empty as unknown as typeof fetch),
+        allowShrink: true,
+      });
+      expect(res.source).toBe("live");
+      expect(res.records).toHaveLength(0);
+      expect(cachedCount()).toBe(0);
+    });
+
+    it("accepts an empty read with ALLOW_SHRINK=1", async () => {
+      await primeCache(3);
+      process.env.ALLOW_SHRINK = "1";
+      const empty = fakeFetch([{ records: [] }]);
+      const res = await loadCollection(opts(empty as unknown as typeof fetch));
+      expect(res.source).toBe("live");
+      expect(cachedCount()).toBe(0);
+    });
+
+    it("accepts an empty read when there is no cache", async () => {
+      const empty = fakeFetch([{ records: [] }]);
+      const res = await loadCollection(opts(empty as unknown as typeof fetch));
+      expect(res.source).toBe("live");
+      expect(res.records).toHaveLength(0);
+    });
+  });
+
+  it("keeps every fallback when parallel loads fall back at once", async () => {
+    const collections = ["dev.example.a", "dev.example.b", "dev.example.c"];
+    for (const collection of collections) {
+      await loadCollection({
+        ...opts(
+          fakeFetch([
+            { records: [record("a", { name: "A" })] },
+          ]) as unknown as typeof fetch,
+        ),
+        collection,
+      });
+    }
+    resetPdsLoaderForTests();
+    const down = fakeFetch(() => json({}, 503));
+    await Promise.all(
+      collections.map((collection) =>
+        loadCollection({
+          ...opts(down as unknown as typeof fetch),
+          collection,
+        }),
+      ),
+    );
+    const fallbacks = JSON.parse(
+      fs.readFileSync(path.join(cacheDir, "fallbacks.json"), "utf8"),
+    );
+    expect(
+      fallbacks.map((f: { collection: string }) => f.collection).sort(),
+    ).toEqual(collections);
+  });
+
   it("shares one fetch between callers in the same build", async () => {
     const f = fakeFetch([{ records: [record("a", { name: "A" })] }]);
     const [a, b] = await Promise.all([

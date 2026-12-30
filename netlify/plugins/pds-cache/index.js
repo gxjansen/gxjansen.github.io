@@ -1,7 +1,8 @@
 /**
  * Keeps `.pds-cache/` (last good PDS data, written by src/lib/pds/loader.ts)
  * in the Netlify build cache, so a build during a PDS outage can fall back to
- * it. Also turns the loader's fallback log into a deploy notice, so a deploy
+ * it (or keep the last good copy when a live read comes back empty). Also
+ * turns the loader's fallback log into a deploy notice, so a deploy
  * built from cached data doesn't look like a normal green build.
  */
 import { readFile, rm } from "node:fs/promises";
@@ -33,8 +34,8 @@ export const onPostBuild = async ({ utils }) => {
       (f) => `- ${f.collection}: cached copy from ${f.fetchedAt} (${f.reason})`,
     );
     utils.status.show({
-      title: "PDS unreachable: built from cached data",
-      summary: `${fallbacks.length} collection(s) came from the build cache. Redeploy once the PDS is back.`,
+      title: "PDS unreachable or records dropped: built from cached data",
+      summary: `${fallbacks.length} collection(s) came from the build cache. Redeploy once the PDS is back, or with ALLOW_SHRINK=1 if records were removed on purpose.`,
       text: lines.join("\n"),
     });
     await rm(FALLBACKS, { force: true });
