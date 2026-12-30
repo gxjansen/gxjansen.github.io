@@ -35,7 +35,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
       <div class="max-w-2xl">
         <div class="prose dark:prose-invert max-w-none">
           <p class="text-base-600 dark:text-base-400 text-sm">
-            <em>Last updated: 31 May 2026</em>
+            <em>Last updated: 30 December 2026</em>
           </p>
 
           <h2>Website analytics</h2>
@@ -60,11 +60,20 @@ import BaseLayout from "@layouts/BaseLayout.astro";
           <h2>Cookies</h2>
           <p>
             <strong>This site sets no cookies.</strong> No first-party cookies,
-            no tracking cookies, no consent banner because there's nothing to
-            consent to. Embedded third-party content (YouTube via
-            youtube-nocookie.com, Spotify, Transistor.fm) may set cookies only
-            after you interact with it. Those are controlled by the embedding
-            service, not by me.
+            no tracking cookies, no consent banner: there's nothing to consent
+            to.
+          </p>
+          <p>
+            Embedded talk videos and slides load nothing from YouTube or
+            SlideShare until you click. Video thumbnails are the exception: they
+            load from i.ytimg.com (Google) when the page opens, so Google sees
+            your IP address. Clicking play loads the player from
+            youtube-nocookie.com, which then talks to Google (google.com,
+            gstatic.com, googlevideo.com, googleapis.com). Slides load only
+            after clicking "Load slides from SlideShare", after which SlideShare
+            adds its own cookie consent, error tracking and analytics. Any
+            cookies set after a click are controlled by YouTube or SlideShare,
+            not by me.
           </p>
 
           <h2>Global Privacy Control (GPC)</h2>
