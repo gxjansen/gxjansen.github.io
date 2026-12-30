@@ -1,9 +1,25 @@
 {
-  "asOf": "2026-12-29",
-  "totalPlays": 34212,
+  "asOf": "2026-12-30",
+  "totalPlays": 34214,
   "firstPlay": "2006-07-04T00:08:24.000Z",
-  "lastPlay": "2026-12-26T14:43:48.898Z",
+  "lastPlay": "2026-12-29T18:58:34.625Z",
   "recent": [
+    {
+      "track": "Coding Music - Synthwave Beats To Program",
+      "artists": [
+        "Lofi Girl"
+      ],
+      "album": "Lofi Girl",
+      "playedAt": "2026-12-29T18:58:34.625Z"
+    },
+    {
+      "track": "Coding Music - Synthwave Beats To Program",
+      "artists": [
+        "Lofi Girl"
+      ],
+      "album": "Lofi Girl",
+      "playedAt": "2026-12-29T14:51:37.288Z"
+    },
     {
       "track": "Christmas Without You",
       "artists": [
@@ -425,25 +441,6 @@
       "album": "Wrapped in Red",
       "releaseMbId": "35df9598-17bd-4f96-9372-02e19383ccff",
       "playedAt": "2026-12-25T12:42:31.000Z"
-    },
-    {
-      "track": "Christmas Lights",
-      "artists": [
-        "Coldplay"
-      ],
-      "album": "Christmas Lights",
-      "releaseMbId": "f58c85ae-04d5-4495-835e-857bf79b0924",
-      "playedAt": "2026-12-25T12:40:03.000Z"
-    },
-    {
-      "track": "Christmas Time",
-      "artists": [
-        "Rob Thomas",
-        "Ingrid Michaelson"
-      ],
-      "album": "Something About Christmas Time",
-      "releaseMbId": "1bf06d28-114e-42c9-9c01-d6301ae5f5a2",
-      "playedAt": "2026-12-25T12:35:31.000Z"
     }
   ],
   "years": [
@@ -497,12 +494,12 @@
     },
     {
       "year": 2026,
-      "count": 1095
+      "count": 1097
     }
   ],
   "periods": {
     "all": {
-      "plays": 34212,
+      "plays": 34214,
       "artists": [
         {
           "name": "deadmau5",
@@ -901,19 +898,11 @@
       ]
     },
     "last7": {
-      "plays": 205,
+      "plays": 159,
       "artists": [
         {
           "name": "Michael Bublé",
           "plays": 20
-        },
-        {
-          "name": "Jax Jones",
-          "plays": 18
-        },
-        {
-          "name": "RAYE",
-          "plays": 18
         },
         {
           "name": "Sia",
@@ -980,10 +969,6 @@
           "plays": 4
         },
         {
-          "name": "Goldband",
-          "plays": 4
-        },
-        {
           "name": "Ingrid Michaelson",
           "plays": 4
         },
@@ -1002,15 +987,21 @@
         {
           "name": "Blake Shelton",
           "plays": 3
+        },
+        {
+          "name": "Joe Bonamassa",
+          "plays": 3
+        },
+        {
+          "name": "Kelly Clarkson & Ariana Grande",
+          "plays": 3
+        },
+        {
+          "name": "Leona Lewis",
+          "plays": 3
         }
       ],
       "tracks": [
-        {
-          "name": "You Don’t Know Me",
-          "artist": "Jax Jones",
-          "releaseMbId": "61b0e97e-4d27-47f6-b8de-43e2a1ea9def",
-          "plays": 18
-        },
         {
           "name": "Christmas Lights",
           "artist": "Coldplay",
@@ -1151,15 +1142,15 @@
           "artist": "Joe Bonamassa",
           "releaseMbId": "9d5202f3-9a41-4034-a866-0f2fba969c79",
           "plays": 3
+        },
+        {
+          "name": "Christmas Isn’t Christmas ’Til You Get Here",
+          "artist": "Kylie Minogue",
+          "releaseMbId": "f7d7471d-42c6-44b8-9c32-812ede61fc44",
+          "plays": 3
         }
       ],
       "albums": [
-        {
-          "name": "Red Devils 2018",
-          "artist": "Jax Jones",
-          "releaseMbId": "61b0e97e-4d27-47f6-b8de-43e2a1ea9def",
-          "plays": 18
-        },
         {
           "name": "Christmas (Deluxe Special Edition)",
           "artist": "Michael Bublé",
@@ -1299,11 +1290,16 @@
           "artist": "Leona Lewis",
           "releaseMbId": "5e30999a-3bfd-4434-b79e-4343937b1f3f",
           "plays": 3
+        },
+        {
+          "name": "Qmusic Kerst Top 40 (2023)",
+          "artist": "Onerepublic",
+          "plays": 3
         }
       ]
     },
     "last365": {
-      "plays": 1095,
+      "plays": 1097,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1370,6 +1366,10 @@
           "plays": 12
         },
         {
+          "name": "Lofi Girl",
+          "plays": 10
+        },
+        {
           "name": "Tom Grennan",
           "plays": 10
         },
@@ -1399,10 +1399,6 @@
         },
         {
           "name": "Kacey Musgraves",
-          "plays": 8
-        },
-        {
-          "name": "Kelly Clarkson & Ariana Grande",
           "plays": 8
         }
       ],
@@ -1702,7 +1698,7 @@
       ]
     },
     "last30": {
-      "plays": 1001,
+      "plays": 919,
       "artists": [
         {
           "name": "Michael Bublé",
@@ -1714,7 +1710,7 @@
         },
         {
           "name": "Sia",
-          "plays": 26
+          "plays": 25
         },
         {
           "name": "Kelly Clarkson",
@@ -1749,10 +1745,6 @@
           "plays": 14
         },
         {
-          "name": "Ariana Grande",
-          "plays": 13
-        },
-        {
           "name": "John Legend",
           "plays": 13
         },
@@ -1761,11 +1753,15 @@
           "plays": 13
         },
         {
+          "name": "Ariana Grande",
+          "plays": 12
+        },
+        {
           "name": "Coldplay",
           "plays": 12
         },
         {
-          "name": "Parov Stelar",
+          "name": "Lofi Girl",
           "plays": 10
         },
         {
@@ -1774,6 +1770,10 @@
         },
         {
           "name": "Leona Lewis",
+          "plays": 9
+        },
+        {
+          "name": "Parov Stelar",
           "plays": 9
         },
         {
@@ -1798,10 +1798,6 @@
         },
         {
           "name": "Leon Bridges",
-          "plays": 8
-        },
-        {
-          "name": "Lofi Girl",
           "plays": 8
         }
       ],
