@@ -206,9 +206,7 @@ export function ogImageForPath(pathname: string): string {
   // Explicit single-page cards.
   if (p === "/") return "/og/home.png";
   if (p === "/retainer") return "/og/retainer.png";
-  // /training is temporarily hidden (its OG card is disabled in
-  // /og/[...path].png.ts). Restore this line when the page returns:
-  // if (p === "/training") return "/og/training.png";
+  if (p === "/training") return "/og/training.png";
   if (p === "/bookshelf") return "/og/bookshelf.png";
 
   // Landing pages (presentations index lives at /presentations).

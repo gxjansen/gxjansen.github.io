@@ -38,24 +38,6 @@
   status = 200
   force = true
 
-# Temporarily hidden page: /training is drafted out of the build
-# (src/pages/_training.astro, _training/). These 302 (temporary) redirects keep
-# old/inbound links working by sending them to /contact until the page is
-# restored. They must precede the trailing-slash splat below so the now-missing
-# paths don't 301 into a broken "/path//".
-# To restore: delete this block and un-hide the pages (see restore runbook).
-[[redirects]]
-  from = "/training"
-  to = "/contact/"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/training/*"
-  to = "/contact/"
-  status = 302
-  force = true
-
 # Function configuration
 [build.environment]
   NODE_VERSION = "24.16.0"

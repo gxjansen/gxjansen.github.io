@@ -58,6 +58,11 @@ const navConfig = [
     text: "Work with me",
     dropdown: [
       {
+        text: "Training",
+        link: "/training",
+        icon: "tabler/outline/school",
+      },
+      {
         text: "Advisory",
         link: "/retainer",
         icon: "tabler/outline/briefcase",
