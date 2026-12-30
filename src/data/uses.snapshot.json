@@ -24,29 +24,58 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
-      "cid": "bafyreihdvr3ixm7gmovcpjpfgesam5m7qmbtd6ldlg7eo6e36u6kjdak2q",
+      "cid": "bafyreih36pqihrzr5yvcwncgg4g3ht5qh3ibqqugtyj2eefzuxqlfmxy3a",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "ThinkPad X1 Carbon",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "ThinkPad X1 Carbon",
+            "image": {
+              "ref": {
+                "$link": "bafkreib2bvdlixupfghm4vrhikrjcmycemidkndqkuazgl45gc3lr5c2ru"
+              },
+              "size": 159897,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "A second-hand laptop that runs Linux without fuss. It syncs with the desktop and attaches to the same tmux sessions.",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
         "storyUrl": "https://gui.do/post/bigtech-independence-update-cleaning-house-for-local-ai/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "photoFile": "records/bafkreib2bvdlixupfghm4vrhikrjcmycemidkndqkuazgl45gc3lr5c2ru.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
-      "cid": "bafyreibeguvqgahnpe7f67oune2fvf75xpppzepjtol4mfrz3csbin2zbi",
+      "cid": "bafyreiex7xw2yfofgmfmxwbezp5fxdx4cwdnon4iot42cailvvlpmiiw5e",
       "value": {
         "url": "https://www.fairphone.com/the-fairphone-gen-6",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Fairphone 6",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Fairphone 6",
+            "image": {
+              "ref": {
+                "$link": "bafkreico7xwnwmbiwtp5asxk2nnq6r6axbrbhf7yhtnbpgg3flig5jl6ku"
+              },
+              "size": 135738,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "Repairable and ethically sourced. The phone it replaced was dying (well, mainly its battery).",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
@@ -65,42 +94,76 @@
         "iconFile": "vf7brg4mjk1k.png",
         "iconUrl": "https://img.uses.at/img/icon/vf7brg4mjk1k-ff9d825c.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
-      "resolvedCid": "bafyreibeguvqgahnpe7f67oune2fvf75xpppzepjtol4mfrz3csbin2zbi"
+      "resolvedAt": "2026-12-30T21:07:23.120Z",
+      "resolvedCid": "bafyreiex7xw2yfofgmfmxwbezp5fxdx4cwdnon4iot42cailvvlpmiiw5e",
+      "photoFile": "records/bafkreico7xwnwmbiwtp5asxk2nnq6r6axbrbhf7yhtnbpgg3flig5jl6ku.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
-      "cid": "bafyreiff7sonwdaoes42tf3g75tbdlcn6tal4hzbtxmxllwebm3pdzjtrm",
+      "cid": "bafyreibxvsfxqmkhwgap7qxu7bklcxbrvnsjtofl6qtztpkdun5gacpgiu",
       "value": {
         "url": "https://www.zsa.io/voyager",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "ZSA Voyager",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "ZSA Voyager",
+            "image": {
+              "ref": {
+                "$link": "bafkreidxtz6yxt57jllj7zdli7zrul7eikt7m5pyacrpjcisagayknpkmq"
+              },
+              "size": 190470,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "A split, programmable keyboard that I'm still learning Colemak DH on.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
         "downside": "Typing speed dropped while I learn the new layout.",
+        "checkedAt": "2026-12-28T14:37:36.289Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-28T14:37:36.669Z",
         "importSource": "is.using.defs#importUsesPage"
       },
       "thing": {
         "id": "et1y2tr48d00",
         "name": "ZSA Voyager",
-        "url": "https://zsa.io/voyager"
+        "url": "https://zsa.io/voyager",
+        "iconFile": "et1y2tr48d00.png",
+        "iconUrl": "https://img.uses.at/img/icon/et1y2tr48d00-9957b6a4.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
-      "resolvedCid": "bafyreiff7sonwdaoes42tf3g75tbdlcn6tal4hzbtxmxllwebm3pdzjtrm"
+      "resolvedAt": "2026-12-30T21:07:23.867Z",
+      "resolvedCid": "bafyreibxvsfxqmkhwgap7qxu7bklcxbrvnsjtofl6qtztpkdun5gacpgiu",
+      "photoFile": "records/bafkreidxtz6yxt57jllj7zdli7zrul7eikt7m5pyacrpjcisagayknpkmq.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
-      "cid": "bafyreibgjguk65r643zusmjnhj763tufoggxfv323ounzawtfilcbnbssm",
+      "cid": "bafyreiawge5wwy2bcpr5h4uzotzancfqevv3v57zw2utr3riasxk5d3oru",
       "value": {
         "url": "https://supernote.com/products/supernote-manta",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Supernote Manta",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Supernote Manta",
+            "image": {
+              "ref": {
+                "$link": "bafkreia7l3nzpmqccwkknfon2ssgowa3py377uo6hmsunle6hujukcinsi"
+              },
+              "size": 117862,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "An e-ink tablet for handwritten notes and e-books that syncs to my own server instead of the vendor cloud.",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
@@ -111,10 +174,13 @@
       "thing": {
         "id": "19mz09sperzt",
         "name": "Supernote Manta",
-        "url": "https://supernote.com/products/supernote-manta"
+        "url": "https://supernote.com/products/supernote-manta",
+        "iconFile": "19mz09sperzt.png",
+        "iconUrl": "https://img.uses.at/img/icon/19mz09sperzt-7d259622.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
-      "resolvedCid": "bafyreibgjguk65r643zusmjnhj763tufoggxfv323ounzawtfilcbnbssm"
+      "resolvedAt": "2026-12-30T21:07:24.383Z",
+      "resolvedCid": "bafyreiawge5wwy2bcpr5h4uzotzancfqevv3v57zw2utr3riasxk5d3oru",
+      "photoFile": "records/bafkreia7l3nzpmqccwkknfon2ssgowa3py377uo6hmsunle6hujukcinsi.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3o2f",
@@ -130,7 +196,16 @@
         "category": "Personal hardware",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "x1kq0b3mxws9",
+        "name": "Fully Jarvis L-shaped standing desk",
+        "url": "https://fully.com/",
+        "iconFile": "x1kq0b3mxws9.png",
+        "iconUrl": "https://img.uses.at/img/icon/x1kq0b3mxws9-9230e447.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:24.562Z",
+      "resolvedCid": "bafyreiajojnds7q6acw3zkefhmrcuqj5kouftpt5cae6xwtq327gflopuu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3p2f",
@@ -150,20 +225,37 @@
       "thing": {
         "id": "c41cpgpjs60g",
         "name": "Aeris Muvmat",
-        "url": "https://aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug"
+        "url": "https://aeris.de/en/products/aeris-muvmat-schwarz-ohne-bezug",
+        "iconFile": "c41cpgpjs60g.png",
+        "iconUrl": "https://img.uses.at/img/icon/c41cpgpjs60g-6639f390.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.956Z",
+      "resolvedAt": "2026-12-30T21:07:24.735Z",
       "resolvedCid": "bafyreieusinocg2yjdbuybgx3mkakmh6pqdlxvv6yixfq4zkx3ku6qipf4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3q2f",
-      "cid": "bafyreigax7jrzjsuktk5lspa2ziwgh4ivtgbdzpd2ds4shalxgheu3fwf4",
+      "cid": "bafyreidrkvxkszegydzkpshxwv7hinwboxh7zdixemddy5c4qz3v3v7wsa",
       "value": {
         "url": "https://www.interstuhl.com/ia-en/products/twentyfour",
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
         "name": "Interstuhl TWENTYFOUR",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Interstuhl TWENTYFOUR",
+            "image": {
+              "ref": {
+                "$link": "bafkreiewbwcoc5fmie75h6pliqtie4dmuwmm4xpczjsmq6engxiulankna"
+              },
+              "size": 49716,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "credit": "Interstuhl",
+            "source": "is.using.defs#imageSourceVendor"
+          }
+        ],
         "reason": "I sit at my desk a lot. Not 24 hours, but I still really needed this to be a good one. I like my back not hurting all the time ;) The seat and back covers come off for cleaning!",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
@@ -178,8 +270,9 @@
         "iconFile": "z1nr8hzcevwg.png",
         "iconUrl": "https://img.uses.at/img/icon/z1nr8hzcevwg-8ed10bfc.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.977Z",
-      "resolvedCid": "bafyreigax7jrzjsuktk5lspa2ziwgh4ivtgbdzpd2ds4shalxgheu3fwf4"
+      "resolvedAt": "2026-12-30T21:07:24.735Z",
+      "resolvedCid": "bafyreidrkvxkszegydzkpshxwv7hinwboxh7zdixemddy5c4qz3v3v7wsa",
+      "photoFile": "records/bafkreiewbwcoc5fmie75h6pliqtie4dmuwmm4xpczjsmq6engxiulankna.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3r2f",
@@ -204,9 +297,11 @@
       "thing": {
         "id": "2btrpb25s1ys",
         "name": "Sony WH-1000XM5",
-        "url": "https://sony.co.uk/electronics/headband-headphones/wh-1000xm5"
+        "url": "https://sony.co.uk/electronics/headband-headphones/wh-1000xm5",
+        "iconFile": "2btrpb25s1ys.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q41187-412d4184.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.977Z",
+      "resolvedAt": "2026-12-30T21:07:24.912Z",
       "resolvedCid": "bafyreicztoaw5eyhdyjk7slmsq72wdnzkshlwydej7f6ghi2qagnubb5bm"
     },
     {
@@ -227,27 +322,37 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3t2f",
-      "cid": "bafyreieo63zkyho6gn2zzph7mokjlafmivgwzcoiwjzeuctqieiacj7jbu",
+      "cid": "bafyreihoj2zscp4cn2g3i5dfuhh27e7ixwieb4ycfxdtihk5avcd2ofi3q",
       "value": {
         "url": "https://www.garmin.com/nl-NL/p/884292/",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Garmin Epix Pro",
         "$type": "is.using.item",
+        "brand": "Garmin",
+        "model": "epix Pro (Gen 2) 47 mm Sapphire",
         "reason": "A very good product and fun to customize the dials yourself.",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
         "downside": "Their app ecosystem has some weird quirks and they are starting to behave like a monopolist. Especially on a watch priced like this, I'd expect to be able to use all features, not have some locked behind a paywall. I would go for an EU-based alternative next time.",
+        "includes": [
+          {
+            "name": "Titanium Quickfit strap"
+          }
+        ],
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-28T14:28:22.124Z",
         "importSource": "is.using.defs#importUsesPage"
       },
       "thing": {
         "id": "wcwt0mgrr87r",
         "name": "Garmin epix Pro",
-        "url": "https://garmin.com/nl-NL/p/884292"
+        "url": "https://garmin.com/nl-NL/p/884292",
+        "iconFile": "wcwt0mgrr87r.png",
+        "iconUrl": "https://img.uses.at/img/icon/wcwt0mgrr87r-caba5ca8.png"
       },
-      "resolvedAt": "2026-12-17T19:57:50.977Z",
-      "resolvedCid": "bafyreieo63zkyho6gn2zzph7mokjlafmivgwzcoiwjzeuctqieiacj7jbu"
+      "resolvedAt": "2026-12-30T21:07:25.087Z",
+      "resolvedCid": "bafyreihoj2zscp4cn2g3i5dfuhh27e7ixwieb4ycfxdtihk5avcd2ofi3q"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3u2f",
@@ -278,13 +383,27 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f",
-      "cid": "bafyreigoba3jnfems7y5ymk5jaopeipqtba6agtxc3uytcwizo5plhhzlm",
+      "cid": "bafyreihaw4daznn2gpm3zbwy3gbcvnle5bq5nrcpbb4igqmi7n7qgavo6m",
       "value": {
         "url": "https://www.home-assistant.io/green/",
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
         "name": "Home Assistant Green with a Zigbee and Thread (Matter) stick",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Home Assistant Green with a Zigbee and Thread (Matter) stick",
+            "image": {
+              "ref": {
+                "$link": "bafkreibpc7sfp4retydx2l6k4cprz4vcf4s7ina4bcdys6g4siknwcymhq"
+              },
+              "size": 61720,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "Central hub for all home-based automations, without any reliance on the internet. It's a dedicated box, so I can reboot my other machines freely.",
         "status": "is.using.defs#statusUsing",
         "category": "Home",
@@ -309,8 +428,9 @@
         "iconFile": "5kp22hzgejma.png",
         "iconUrl": "https://img.uses.at/img/icon/5kp22hzgejma-de72ddf6.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.016Z",
-      "resolvedCid": "bafyreigoba3jnfems7y5ymk5jaopeipqtba6agtxc3uytcwizo5plhhzlm"
+      "resolvedAt": "2026-12-30T21:07:25.087Z",
+      "resolvedCid": "bafyreihaw4daznn2gpm3zbwy3gbcvnle5bq5nrcpbb4igqmi7n7qgavo6m",
+      "photoFile": "records/bafkreibpc7sfp4retydx2l6k4cprz4vcf4s7ina4bcdys6g4siknwcymhq.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3w2f",
@@ -343,17 +463,40 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "24s3135622jq",
+        "name": "HomeWizard P1 meter, water meter and plugs",
+        "url": "https://homewizard.com/",
+        "iconFile": "24s3135622jq.png",
+        "iconUrl": "https://img.uses.at/img/icon/24s3135622jq-a95d1337.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:25.270Z",
+      "resolvedCid": "bafyreidw73wdmp22gktelbdra2oksr4hhn6vezamkb6dbjfseati526mca"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3x2f",
-      "cid": "bafyreidypzpd5gp6gwjbcqwywebud7cim4242w7h5e7nffupheiiewlx24",
+      "cid": "bafyreihcp34lcfclavngknisx2grkijrimoddfht3x6w2crimt572pai6i",
       "value": {
         "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Raspberry Pi 5",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Raspberry Pi 5",
+            "image": {
+              "ref": {
+                "$link": "bafkreiegvpx5rlashfl47anmcmlk23adhpridef3bpb46igkplwl2rizhy"
+              },
+              "size": 143903,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "It runs some of my containers to take the load off the NAS. Especially for write-heavy containers it's nice to be able to bring down the HDD noise from the NAS (the RPi has an NVMe drive that doesn't make any noise).",
         "status": "is.using.defs#statusUsing",
         "category": "Home",
@@ -367,8 +510,9 @@
         "iconFile": "qbz9b28m7g76.png",
         "iconUrl": "https://img.uses.at/img/icon/qbz9b28m7g76-4d1d058e.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.036Z",
-      "resolvedCid": "bafyreidypzpd5gp6gwjbcqwywebud7cim4242w7h5e7nffupheiiewlx24"
+      "resolvedAt": "2026-12-30T21:07:25.270Z",
+      "resolvedCid": "bafyreihcp34lcfclavngknisx2grkijrimoddfht3x6w2crimt572pai6i",
+      "photoFile": "records/bafkreiegvpx5rlashfl47anmcmlk23adhpridef3bpb46igkplwl2rizhy.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3y2f",
@@ -388,20 +532,36 @@
       "thing": {
         "id": "047krx688xh5",
         "name": "Stages SB20",
-        "url": "https://stagescycling.com/en_global/product/indoor-cycling/smart-bikes"
+        "url": "https://stagescycling.com/en_global/product/indoor-cycling/smart-bikes",
+        "iconFile": "047krx688xh5.png",
+        "iconUrl": "https://img.uses.at/img/icon/047krx688xh5-7695f03b.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.036Z",
+      "resolvedAt": "2026-12-30T21:07:25.442Z",
       "resolvedCid": "bafyreihffrdrqkrex2rj6iebksbj5u7xehx2gztbtptswu4bjdk3gijr3i"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3z2f",
-      "cid": "bafyreidoqm25s2pph5izxpfhwt4qvqa5krkygzbnvoj6vcx7hy5x5tp4qe",
+      "cid": "bafyreicqy4deya3iop3zf46mihb7gonwqg3nas3mouahqqsgi7uivueluy",
       "value": {
         "url": "https://www.dymo.com/label-makers-printers/labelmanager-label-makers/dymo-labelmanager-160-portable-label-maker/SP_95477.html",
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
         "name": "DYMO LabelManager 160",
         "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "DYMO LabelManager 160",
+            "image": {
+              "ref": {
+                "$link": "bafkreicmxurrmqmx2otzyfrs55jqh2deieeepvnxg4lbkmbi6oqqxjslqy"
+              },
+              "size": 164995,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceOwn"
+          }
+        ],
         "reason": "I love it because (afterwards) it helps me find things much faster.",
         "status": "is.using.defs#statusUsing",
         "category": "Home",
@@ -416,8 +576,9 @@
         "iconFile": "g0my0sw3dnf6.png",
         "iconUrl": "https://img.uses.at/img/icon/g0my0sw3dnf6-0f16718a.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.060Z",
-      "resolvedCid": "bafyreidoqm25s2pph5izxpfhwt4qvqa5krkygzbnvoj6vcx7hy5x5tp4qe"
+      "resolvedAt": "2026-12-30T21:07:25.442Z",
+      "resolvedCid": "bafyreicqy4deya3iop3zf46mihb7gonwqg3nas3mouahqqsgi7uivueluy",
+      "photoFile": "records/bafkreicmxurrmqmx2otzyfrs55jqh2deieeepvnxg4lbkmbi6oqqxjslqy.jpg"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt422f",
@@ -482,9 +643,11 @@
       "thing": {
         "id": "5ect7yd8kt7g",
         "name": "CachyOS",
-        "url": "https://cachyos.org/"
+        "url": "https://cachyos.org/",
+        "iconFile": "5ect7yd8kt7g.png",
+        "iconUrl": "https://img.uses.at/img/icon/5ect7yd8kt7g-1f641b8b.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.060Z",
+      "resolvedAt": "2026-12-30T21:07:25.787Z",
       "resolvedCid": "bafyreifxeytft4bqzcs25pyjki34zs4esigkd6odd5lobyhxjbqnof2fwm"
     },
     {
@@ -552,7 +715,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3g2f",
-      "cid": "bafyreihijupoullinxoqalqbrrzl5vb5kbi3mdj3md3k5wc6hbpvj2pgsa",
+      "cid": "bafyreiaploht432twgsmzfpafivgbkqzuocrdoo44qetrn4p3bxs463d5i",
       "value": {
         "url": "https://handy.computer",
         "area": "is.using.defs#areaTech",
@@ -560,7 +723,7 @@
         "name": "Handy",
         "$type": "is.using.item",
         "reason": "Local speech-to-text, so my voice never leaves the machine.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "OS and desktop",
         "replaces": [
           {
@@ -570,16 +733,20 @@
             "name": "typing by hand"
           }
         ],
+        "checkedAt": "2026-12-28T14:37:37.082Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-28T14:37:37.504Z",
         "importSource": "is.using.defs#importUsesPage"
       },
       "thing": {
         "id": "wnnrph64wczf",
         "name": "Handy",
-        "url": "https://handy.computer/"
+        "url": "https://handy.computer/",
+        "iconFile": "wnnrph64wczf.png",
+        "iconUrl": "https://img.uses.at/img/icon/wnnrph64wczf-8d90d69b.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.097Z",
-      "resolvedCid": "bafyreihijupoullinxoqalqbrrzl5vb5kbi3mdj3md3k5wc6hbpvj2pgsa"
+      "resolvedAt": "2026-12-30T21:07:25.959Z",
+      "resolvedCid": "bafyreiaploht432twgsmzfpafivgbkqzuocrdoo44qetrn4p3bxs463d5i"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f",
@@ -672,9 +839,11 @@
       "thing": {
         "id": "cmrakwdsq7k9",
         "name": "Zed",
-        "url": "https://zed.dev/"
+        "url": "https://zed.dev/",
+        "iconFile": "cmrakwdsq7k9.png",
+        "iconUrl": "https://img.uses.at/img/icon/cmrakwdsq7k9-a4d09354.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedAt": "2026-12-30T21:07:26.133Z",
       "resolvedCid": "bafyreieltvmomft2gioplzwrk2wrsxyatbxpe3sdve7gybc73wmyp2jgze"
     },
     {
@@ -701,9 +870,11 @@
       "thing": {
         "id": "mf6h2dn0hmss",
         "name": "Astro",
-        "url": "https://astro.build/"
+        "url": "https://astro.build/",
+        "iconFile": "mf6h2dn0hmss.png",
+        "iconUrl": "https://img.uses.at/img/icon/mf6h2dn0hmss-093e5154.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.136Z",
+      "resolvedAt": "2026-12-30T21:07:26.306Z",
       "resolvedCid": "bafyreihs2h3nsnhnxkeebbzjx2cxvhus2i65wfpi7wguhze24wu3wksbga"
     },
     {
@@ -731,6 +902,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3m2f",
+      "cid": "bafyreigkuwgfxf6a67qaig6qrh7iqik5jbpkswtzg7xw24pg6zrdqcxfry",
       "value": {
         "url": "https://codeberg.org",
         "area": "is.using.defs#areaTech",
@@ -738,11 +910,24 @@
         "name": "Codeberg",
         "$type": "is.using.item",
         "reason": "A non-profit, EU-based forge for private repos and my synced dotfiles. Planning to move to Tangled once it supports private repos.",
-        "status": "is.using.defs#statusUsing",
+        "status": "is.using.defs#statusDropped",
+        "endedAt": "2026-12",
         "category": "Development",
+        "checkedAt": "2026-12-17T19:16:59.516Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
-        "importSource": "is.using.defs#importUsesPage"
-      }
+        "updatedAt": "2026-12-17T19:17:00.512Z",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      },
+      "thing": {
+        "id": "fr6g9p5ehdxr",
+        "name": "Codeberg",
+        "url": "https://codeberg.org/",
+        "iconFile": "fr6g9p5ehdxr.png",
+        "iconUrl": "https://img.uses.at/img/icon/fr6g9p5ehdxr-17143c89.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:26.487Z",
+      "resolvedCid": "bafyreigkuwgfxf6a67qaig6qrh7iqik5jbpkswtzg7xw24pg6zrdqcxfry"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3n2f",
@@ -768,21 +953,6 @@
       },
       "resolvedAt": "2026-12-17T19:57:51.177Z",
       "resolvedCid": "bafyreibimt4vzb52gp3ktwdgpt7epqwdmo4dm5jaoldr33pumdql4s2cv4"
-    },
-    {
-      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f",
-      "value": {
-        "url": "https://tangled.org",
-        "area": "is.using.defs#areaTech",
-        "kind": "is.using.defs#kindService",
-        "name": "Tangled",
-        "$type": "is.using.item",
-        "reason": "A git forge built on AT Protocol. My atproto.nl site deploys from there.",
-        "status": "is.using.defs#statusTrying",
-        "category": "Development",
-        "createdAt": "2026-12-13T09:52:40.528Z",
-        "importSource": "is.using.defs#importUsesPage"
-      }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f",
@@ -865,18 +1035,30 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3s2f",
+      "cid": "bafyreihdol2xqcemi2xbscb7y3wqii75pq2fjmebtr24ebbsl277khmrpu",
       "value": {
-        "url": "https://mistral.ai",
+        "url": "https://mistral.ai/products/vibe/",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindService",
         "name": "Mistral Vibe",
         "$type": "is.using.item",
         "reason": "For mobile one-off questions an AI answers better than a search engine. Mistral is French/EU.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "AI (local and hosted)",
+        "checkedAt": "2026-12-17T20:57:28.682Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-17T20:57:29.090Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "a8sfpagb4pcr",
+        "name": "Mistral Vibe",
+        "url": "https://mistral.ai/",
+        "iconFile": "a8sfpagb4pcr.png",
+        "iconUrl": "https://img.uses.at/img/icon/a8sfpagb4pcr-599c5c2c.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:26.665Z",
+      "resolvedCid": "bafyreihdol2xqcemi2xbscb7y3wqii75pq2fjmebtr24ebbsl277khmrpu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f",
@@ -960,7 +1142,16 @@
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "xxypztyr999x",
+        "name": "Synology NAS",
+        "url": "https://synology.com/",
+        "iconFile": "xxypztyr999x.png",
+        "iconUrl": "https://img.uses.at/img/icon/xxypztyr999x-648e4004.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:26.841Z",
+      "resolvedCid": "bafyreifvw2yqghgaioxckaactfdwpqyrhasabnlmt4pa4yxyaihgvlrpqe"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3w2f",
@@ -1097,9 +1288,11 @@
       "thing": {
         "id": "32wzn4jjjbe8",
         "name": "NVIDIA SHIELD TV Pro",
-        "url": "https://nvidia.com/en-us/shield"
+        "url": "https://nvidia.com/en-us/shield",
+        "iconFile": "32wzn4jjjbe8.png",
+        "iconUrl": "https://img.uses.at/img/icon/32wzn4jjjbe8-9dfd1cb0.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.366Z",
+      "resolvedAt": "2026-12-30T21:07:27.012Z",
       "resolvedCid": "bafyreihyo2biyphfu6nhe73o5wudoraurkscaajftkqx4xct33xdacg7ou"
     },
     {
@@ -1269,9 +1462,11 @@
       "thing": {
         "id": "0ptfvpk3jnmp",
         "name": "NPO Start",
-        "url": "https://npo.nl/start"
+        "url": "https://npo.nl/start",
+        "iconFile": "0ptfvpk3jnmp.png",
+        "iconUrl": "https://img.uses.at/img/icon/0ptfvpk3jnmp-c23199a6.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.451Z",
+      "resolvedAt": "2026-12-30T21:07:27.187Z",
       "resolvedCid": "bafyreigszb5gzvu3zkxdu5kpmua27dbpn5rblgwczq7x2m4t3bk2i2vpom"
     },
     {
@@ -1418,20 +1613,23 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3n2f",
+      "cid": "bafyreidw3dufbiqxkvg3hh6cq7z6m4zv43zlivhkgeenfvvszbowv7w5tm",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
         "name": "Kairos (my own scheduler)",
         "$type": "is.using.item",
         "reason": "A small service I wrote that plans tasks and habits into free time in my Fastmail calendar, based on all kinds of weekly time goals, recurring tasks, todo trackers etc.",
-        "status": "is.using.defs#statusTrying",
+        "status": "is.using.defs#statusUsing",
         "category": "Self-hosted and web",
         "replaces": [
           {
             "name": "Reclaim.ai"
           }
         ],
+        "checkedAt": "2026-12-17T19:16:47.162Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-17T19:16:47.535Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -1566,9 +1764,11 @@
       "thing": {
         "id": "wta0y7t79v5z",
         "name": "Canon EOS R6 Mark II",
-        "url": "https://canon-europe.com/cameras/eos-r6-mark-ii"
+        "url": "https://canon-europe.com/cameras/eos-r6-mark-ii",
+        "iconFile": "wta0y7t79v5z.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q62621-e10e8634.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.581Z",
+      "resolvedAt": "2026-12-30T21:07:27.361Z",
       "resolvedCid": "bafyreifq4ltnekjl6lkot45xaazjrincgcvebnv6rjat7x5fcvbbye3fm4"
     },
     {
@@ -1590,9 +1790,11 @@
       },
       "thing": {
         "id": "0djwp8d6mrq5",
-        "name": "Sony RX100 V"
+        "name": "Sony RX100 V",
+        "iconFile": "0djwp8d6mrq5.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q41187-412d4184.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.581Z",
+      "resolvedAt": "2026-12-30T21:07:27.536Z",
       "resolvedCid": "bafyreigt2owte2nxlcm32354hdzeooy5wktlscigxhgux7qjwcbvdqdxrm"
     },
     {
@@ -1793,9 +1995,11 @@
       "thing": {
         "id": "rh81cce45v2j",
         "name": "Minecraft Bedrock Dedicated Server",
-        "url": "https://minecraft.net/en-us/download/server/bedrock"
+        "url": "https://minecraft.net/en-us/download/server/bedrock",
+        "iconFile": "rh81cce45v2j.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q1129295-8c05f3dd.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.677Z",
+      "resolvedAt": "2026-12-30T21:07:27.708Z",
       "resolvedCid": "bafyreifyvwd36ygkd5s6jynd7zl53ks6mcstpy536z6md3aic5em7eqmhm"
     },
     {
@@ -2010,17 +2214,18 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f",
-      "cid": "bafyreic4gjthpc5a7cbjq5qak7w7phy2zz7rgbnqkzcwtabh2eo63jbflq",
+      "cid": "bafyreibtl2ngxjyxv4x4qmiqzov7vpul3mc45zm6yq6gxay3trm3xz42zq",
       "value": {
         "url": "https://bitwarden.com",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindSoftware",
         "name": "Bitwarden",
         "$type": "is.using.item",
-        "reason": "An open source password manager with an export I can leave with.",
+        "reason": "An open source password manager with an export I could leave with (e.g. to Vaultwarden if I'm going selfhosted)",
         "status": "is.using.defs#statusUsing",
         "category": "Communication and privacy",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-30T10:57:23.276Z",
         "importSource": "is.using.defs#importUsesPage"
       },
       "thing": {
@@ -2030,8 +2235,8 @@
         "iconFile": "35nvdx13acnd.png",
         "iconUrl": "https://img.uses.at/img/icon/35nvdx13acnd-da8a70e7.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.850Z",
-      "resolvedCid": "bafyreic4gjthpc5a7cbjq5qak7w7phy2zz7rgbnqkzcwtabh2eo63jbflq"
+      "resolvedAt": "2026-12-30T21:07:27.708Z",
+      "resolvedCid": "bafyreibtl2ngxjyxv4x4qmiqzov7vpul3mc45zm6yq6gxay3trm3xz42zq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f",
@@ -2056,9 +2261,11 @@
       "thing": {
         "id": "n62tv5ad2b3x",
         "name": "Aegis Authenticator",
-        "url": "https://getaegis.app/"
+        "url": "https://getaegis.app/",
+        "iconFile": "n62tv5ad2b3x.png",
+        "iconUrl": "https://img.uses.at/img/icon/n62tv5ad2b3x-25061b81.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.850Z",
+      "resolvedAt": "2026-12-30T21:07:27.885Z",
       "resolvedCid": "bafyreid7qeh5t3433fwxoqct5th3ft57az64sxq62llq3wrij7gzlhfmmq"
     },
     {
@@ -2142,6 +2349,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3m2f",
+      "cid": "bafyreiheaif5vvkhcffh7br2433h255hyk75oiro5fddpq65ze53a7em5i",
       "value": {
         "url": "https://tangled.org",
         "area": "is.using.defs#areaTech",
@@ -2149,7 +2357,7 @@
         "name": "Tangled",
         "$type": "is.using.item",
         "reason": "Planned: move my GitHub and Codeberg repos once Tangled supports private repos (and project boards).",
-        "status": "is.using.defs#statusPlanned",
+        "status": "is.using.defs#statusUsing",
         "category": "Development",
         "replaces": [
           {
@@ -2159,9 +2367,21 @@
             "name": "Codeberg"
           }
         ],
+        "checkedAt": "2026-12-17T19:16:59.516Z",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "startedAt": "2026-12",
+        "updatedAt": "2026-12-17T19:16:59.884Z",
         "importSource": "is.using.defs#importUsesPage"
-      }
+      },
+      "thing": {
+        "id": "wedqmx7fyrdt",
+        "name": "Tangled",
+        "url": "https://tangled.org/",
+        "iconFile": "wedqmx7fyrdt.png",
+        "iconUrl": "https://img.uses.at/img/icon/wedqmx7fyrdt-ec4720d7.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:28.059Z",
+      "resolvedCid": "bafyreiheaif5vvkhcffh7br2433h255hyk75oiro5fddpq65ze53a7em5i"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3n2f",
@@ -2186,9 +2406,11 @@
       "thing": {
         "id": "8wgn7swz9pv0",
         "name": "Jellyfin",
-        "url": "https://jellyfin.org/"
+        "url": "https://jellyfin.org/",
+        "iconFile": "8wgn7swz9pv0.png",
+        "iconUrl": "https://img.uses.at/img/icon/8wgn7swz9pv0-c63644ef.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.894Z",
+      "resolvedAt": "2026-12-30T21:07:28.237Z",
       "resolvedCid": "bafyreidrbgrdebawwhgejsgqrssk5yf56lfr5idchqmkerqm3vtmrkxhlu"
     },
     {
@@ -2448,30 +2670,36 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3d2f",
-      "cid": "bafyreiadmcumj2sduixfztfoa23f5en47ms4jqtbr2dwebktmgx42ebed4",
+      "cid": "bafyreidwfb2ghbkljfivaxexsgah3tlyljhqgxmdkxh74lm2vynoal2imu",
       "value": {
+        "url": "https://support.apple.com/en-us/111837",
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Mac mini",
         "$type": "is.using.item",
-        "reason": "One machine for everything, and no macOS lock-in.",
+        "brand": "Apple",
+        "model": "Mac Mini M2 Pro, 10‑core CPU, 16‑core GPU, 16‑core Neural Engine, 16 GB RAM, 1TB SSD",
+        "reason": "Was my main driver for a while before I switched to CachyOS on PC. Sill in use as development box for iOS apps.",
         "status": "is.using.defs#statusDropped",
         "usedAs": "daily workstation",
         "endedAt": "2026-10",
+        "category": "Development",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-30T13:29:03.061Z",
         "importSource": "is.using.defs#importUsesPage",
         "droppedReason": "is.using.defs#droppedReplaced"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3e2f",
+      "cid": "bafyreihi5quqaq5tjmo7s5okahta5ifxuask4lax2aivievywa3mfhmzua",
       "value": {
         "url": "https://affinity.studio",
         "area": "is.using.defs#areaCreative",
         "kind": "is.using.defs#kindSoftware",
         "name": "Affinity",
         "$type": "is.using.item",
-        "reason": "I'm on CachyOS now and Affinity still doesn't run on Linux.",
+        "reason": "I'm on CachyOS now and sadly Affinity still doesn't run on Linux.",
         "status": "is.using.defs#statusDropped",
         "endedAt": "2026-10",
         "replaces": [
@@ -2481,222 +2709,1390 @@
         ],
         "createdAt": "2026-12-13T09:52:40.528Z",
         "importSource": "is.using.defs#importUsesPage"
+      },
+      "thing": {
+        "id": "c1bgd0fqn5h6",
+        "name": "Affinity",
+        "url": "https://affinity.studio/",
+        "iconFile": "c1bgd0fqn5h6.png",
+        "iconUrl": "https://img.uses.at/img/icon/c1bgd0fqn5h6-cfe6395e.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:28.409Z",
+      "resolvedCid": "bafyreihi5quqaq5tjmo7s5okahta5ifxuask4lax2aivievywa3mfhmzua"
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n54dghndn2ub",
+      "cid": "bafyreidlr5ru7r2uwuguovabbf6ky4ta35d3tc4v7x6ase44uqc26aeayu",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "2007 desktop workstation",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusDropped",
+        "usedAs": "workstation",
+        "endedAt": "2010",
+        "category": "Computers",
+        "includes": [
+          {
+            "name": "Asrock 939Dual-SATA2",
+            "brand": "Asrock",
+            "model": "939Dual-SATA2"
+          },
+          {
+            "name": "AMD Athlon 64 X2 4200+",
+            "brand": "AMD",
+            "model": "Athlon 64 X2 4200+"
+          },
+          {
+            "name": "Asus GeForce 7300 GS",
+            "brand": "Asus",
+            "model": "GeForce 7300 GS"
+          },
+          {
+            "name": "2 GB DDR RAM"
+          },
+          {
+            "name": "Maxtor 250 GB SATA II",
+            "brand": "Maxtor"
+          },
+          {
+            "name": "DVD rewriter with LightScribe"
+          },
+          {
+            "name": "Thermaltake Tsunami VA3000SWA",
+            "brand": "Thermaltake",
+            "model": "Tsunami VA3000SWA"
+          },
+          {
+            "name": "Cooler Master Real Power 550W",
+            "brand": "Cooler Master",
+            "model": "Real Power 550W"
+          },
+          {
+            "name": "17-inch TFT monitor"
+          }
+        ],
+        "checkedAt": "2026-12-20T13:01:08.000Z",
+        "createdAt": "2026-12-20T15:25:11.479Z",
+        "startedAt": "2006",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n54dghndn3ub",
+      "cid": "bafyreieqlh24xlhhhhw24iul7vz5q7g23oj6wyd755zwugglsn5goz4c4i",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Media Center PC",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusDropped",
+        "usedAs": "Media Center and FTP server",
+        "endedAt": "2009",
+        "category": "Computers",
+        "includes": [
+          {
+            "name": "AMD 2500+",
+            "brand": "AMD"
+          },
+          {
+            "name": "512 MB DDR RAM"
+          },
+          {
+            "name": "80 GB and 250 GB hard drives"
+          },
+          {
+            "name": "NVIDIA GeForce FX 5700LE 256 MB",
+            "brand": "NVIDIA",
+            "model": "GeForce FX 5700LE"
+          },
+          {
+            "name": "DVD reader"
+          },
+          {
+            "name": "2x Hauppauge WinTV-PVR-150 MCE",
+            "brand": "Hauppauge",
+            "model": "WinTV-PVR-150 MCE"
+          }
+        ],
+        "checkedAt": "2026-12-20T13:01:08.000Z",
+        "createdAt": "2026-12-20T15:25:11.481Z",
+        "startedAt": "2005",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n54dghndn4ub",
+      "cid": "bafyreid6adjpmqzi7ehwg4zkhz4dzurf37vhrfxfugxomi66y76tweq7ey",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Creative Labs CT4810",
+        "$type": "is.using.item",
+        "brand": "Creative Labs",
+        "model": "CT4810",
+        "status": "is.using.defs#statusDropped",
+        "usedAs": "sound card",
+        "endedAt": "2004",
+        "category": "Computer parts",
+        "checkedAt": "2026-12-20T13:01:08.000Z",
+        "createdAt": "2026-12-20T15:25:11.482Z",
+        "startedAt": "1999",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedOutgrown"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n54dghndn5ub",
+      "cid": "bafyreibcfw3j5j4xcw4i5xpj3jvx2v5ae2jiwfd6ospoi4tnm6qkysc7he",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "MSI K7T Pro2",
+        "$type": "is.using.item",
+        "brand": "MSI",
+        "model": "K7T Pro2",
+        "status": "is.using.defs#statusDropped",
+        "usedAs": "motherboard",
+        "endedAt": "2003",
+        "category": "Computer parts",
+        "checkedAt": "2026-12-20T13:01:08.000Z",
+        "createdAt": "2026-12-20T15:25:11.483Z",
+        "startedAt": "2000",
+        "importSource": "is.using.defs#importUsesPage",
+        "droppedReason": "is.using.defs#droppedReplaced"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5l5erzzgceo",
+      "cid": "bafyreicb3vxk7obtbeovklqvj5av3w2rpsudxokd2cpmu63yag4lcavsnq",
+      "value": {
+        "url": "https://www.ifixit.com/products/essential-electronics-toolkit",
+        "kind": "is.using.defs#kindHardware",
+        "name": "iFixit Essential Electronics Toolkit",
+        "$type": "is.using.item",
+        "brand": "iFixit",
+        "images": [
+          {
+            "alt": "Top-down view of the toolkit when opened",
+            "image": {
+              "ref": {
+                "$link": "bafkreibtqhfqutrx3mvliqkk7ur7u4kalha5mjoefxahbe6slxxkzd2uhe"
+              },
+              "size": 140466,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceVendor"
+          }
+        ],
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "contexts": [
+          "is.using.defs#contextPersonal"
+        ],
+        "checkedAt": "2026-12-26T12:46:48.887Z",
+        "createdAt": "2026-12-26T12:46:48.887Z",
+        "updatedAt": "2026-12-26T12:48:52.577Z"
+      },
+      "thing": {
+        "id": "8rdz22fh5hj6",
+        "name": "iFixit Essential Electronics Toolkit",
+        "url": "https://ifixit.com/products/essential-electronics-toolkit",
+        "iconFile": "8rdz22fh5hj6.png",
+        "iconUrl": "https://img.uses.at/img/icon/8rdz22fh5hj6-a8510772.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:28.586Z",
+      "resolvedCid": "bafyreicb3vxk7obtbeovklqvj5av3w2rpsudxokd2cpmu63yag4lcavsnq",
+      "photoFile": "records/bafkreibtqhfqutrx3mvliqkk7ur7u4kalha5mjoefxahbe6slxxkzd2uhe.jpg"
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5qdjgdwrklz",
+      "cid": "bafyreieetgziuqhzrfbtt427mtxsazy63wbtvj2rvuait6o3zslcg544hm",
+      "value": {
+        "url": "https://www.logitechg.com/en-us/shop/p/g502-x-wired-lightforce.910-006136",
+        "kind": "is.using.defs#kindHardware",
+        "name": "G502 X LIGHTSPEED Wired Mouse",
+        "$type": "is.using.item",
+        "brand": "Logitech",
+        "model": "G502X",
+        "reason": "It's great to have a couple of customizable buttons on a mouse for frequent actions like switching spaces, prev/next, copy/paste, screenshots etc.. In general the mouse is very smooth and light (no heavy batteries) and the cord is quite long.",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "contexts": [
+          "is.using.defs#contextProfessional",
+          "is.using.defs#contextPersonal"
+        ],
+        "checkedAt": "2026-12-28T14:20:05.173Z",
+        "createdAt": "2026-12-28T14:20:05.173Z",
+        "updatedAt": "2026-12-30T12:19:59.943Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5tskzdkacc7",
+      "cid": "bafyreidkmw5ujjlviwnp4ihqkbdk6zvltqg7r5gjh7vcal6ks5kqb57jjq",
+      "value": {
+        "url": "https://bookhive.buzz/",
+        "kind": "is.using.defs#kindService",
+        "name": "Bookhive",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "checkedAt": "2026-12-29T23:27:23.979Z",
+        "createdAt": "2026-12-29T23:27:23.979Z"
+      },
+      "thing": {
+        "id": "95b5pwv7eyc1",
+        "name": "Bookhive",
+        "url": "https://bookhive.buzz/",
+        "iconFile": "95b5pwv7eyc1.png",
+        "iconUrl": "https://img.uses.at/img/icon/95b5pwv7eyc1-89ced413.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:28.761Z",
+      "resolvedCid": "bafyreidkmw5ujjlviwnp4ihqkbdk6zvltqg7r5gjh7vcal6ks5kqb57jjq"
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5tsl53nycc7",
+      "cid": "bafyreicdtg6gug6pms2lrnl6m2i6u6kw7ncok77kfpa73nqndppj7rda7q",
+      "value": {
+        "url": "https://colibri.social/",
+        "kind": "is.using.defs#kindService",
+        "name": "Colibri",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "checkedAt": "2026-12-29T23:27:28.297Z",
+        "createdAt": "2026-12-29T23:27:28.297Z"
+      },
+      "thing": {
+        "id": "hcs0njbjf7ka",
+        "name": "Colibri",
+        "url": "https://colibri.social/",
+        "iconFile": "hcs0njbjf7ka.png",
+        "iconUrl": "https://img.uses.at/img/icon/hcs0njbjf7ka-a430646a.png"
+      },
+      "resolvedAt": "2026-12-30T21:07:28.936Z",
+      "resolvedCid": "bafyreicdtg6gug6pms2lrnl6m2i6u6kw7ncok77kfpa73nqndppj7rda7q"
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uxltxrakke",
+      "cid": "bafyreifyh6jia4xkonfc7w7dmmv5y766ry4neqkcjyhcgcjc3rbz2bmjfi",
+      "value": {
+        "url": "https://www.ikea.com/us/en/p/alpstuga-air-quality-sensor-smart-70609396/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Alpstuga",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Alpstuga",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:30:00.348Z",
+        "createdAt": "2026-12-30T10:30:00.348Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uxqpinycke",
+      "cid": "bafyreihdp7doewthgktvjbouyr2gfiqvr7ujcqh3dbahgwym6x5ocs4qdu",
+      "value": {
+        "url": "https://www.ikea.com/nl/nl/p/liljebagge-radiator-thermostaat-wit-smart-80622062/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Liljebagge",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Liljebagge",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:32:43.818Z",
+        "createdAt": "2026-12-30T10:32:43.818Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uykso7r2ke",
+      "cid": "bafyreih7dgzgtcavkqrnkn3kv5zy4f76nz462vpxbuihb52ud6klye5sum",
+      "value": {
+        "url": "https://www.ikea.com/us/en/p/timmerflotte-temperature-humidity-sensor-smart-50618957/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Timmerflotte",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Timmerflotte",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:47:19.558Z",
+        "createdAt": "2026-12-30T10:47:19.558Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uylsulgske",
+      "cid": "bafyreigoagen2koukochfdupjcfwruo2huagbmxkm4we7au5qoord6q7xu",
+      "value": {
+        "url": "https://www.ikea.com/us/en/p/klippbok-water-leak-sensor-smart-50617769/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Klippbok",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Klippbok",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:47:53.324Z",
+        "createdAt": "2026-12-30T10:47:53.324Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uymvzap26w",
+      "cid": "bafyreig63ofg6jlrybilnwn2ti5u4wvn7gzy2bx3aezv7l32xpguoqudui",
+      "value": {
+        "url": "https://www.ikea.com/us/en/p/myggspray-wireless-motion-sensor-smart-80619451/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Myggspray",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Myggspray",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:48:30.166Z",
+        "createdAt": "2026-12-30T10:48:30.166Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uynz3nos6w",
+      "cid": "bafyreihq6bk7lzdw7src3ex47wn5obbra3wfbxwoxsff3262z5mdftg54q",
+      "value": {
+        "url": "https://www.ikea.com/us/en/p/bilresa-remote-control-kit-dual-button-mixed-colors-70617891/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Bilresa",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Bilresa",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:49:06.951Z",
+        "createdAt": "2026-12-30T10:49:06.951Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uyro47uc6w",
+      "cid": "bafyreicm3uimq4xxuvkrcerrc5ctstkzad3gwbncotmssludxrfvdzvgbe",
+      "value": {
+        "url": "https://www.ikea.com/nl/nl/p/grillplats-stekker-smart-60604238/",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ikea Grillplats",
+        "$type": "is.using.item",
+        "brand": "Ikea",
+        "model": "Grillplats",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "checkedAt": "2026-12-30T10:51:09.651Z",
+        "createdAt": "2026-12-30T10:51:09.651Z",
+        "startedAt": "2026-10",
+        "updatedAt": "2026-12-30T12:21:59.919Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uz63orwk6w",
+      "cid": "bafyreigthp4p5gg6lpdvsw2cx7vb2pbzwgojynbbpqa4pj4nuscxrie3t4",
+      "value": {
+        "url": "https://www.germnetwork.com/",
+        "kind": "is.using.defs#kindSoftware",
+        "name": "Germ Network",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Communication and privacy",
+        "checkedAt": "2026-12-30T10:58:06.548Z",
+        "createdAt": "2026-12-30T10:58:06.548Z"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obkzm",
+      "cid": "bafyreifhtjafad2m5aowomfj5iaq253xmta4euohi7v7pzfdvcjkjhf6au",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "iPad 7",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.094Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oblzm",
+      "cid": "bafyreieuu5yijwd56gchkkdzztbhi6dlbmqbv3bs2zgm6fxdl3jcej25uy",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung Galaxy Tab A8",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.094Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obmzm",
+      "cid": "bafyreibvjleqcdrblgeir3t4hlegko3rlkp4f57bmqqf5zkcjxzfoybqqm",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Home Assistant Voice Preview Edition",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.095Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obnzm",
+      "cid": "bafyreibgtvt4oavqrnibng3ug4dmynsphxhphoelddo7iohn2zoqyjeeri",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "ThirdReality water leak detectors",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.096Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obozm",
+      "cid": "bafyreibg6pxx6cyjfp4zh63vyb74xoykdcy2rmil6zmtw3gz235pjavnjq",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Trust COSensor-EM",
+        "$type": "is.using.item",
+        "brand": "Trust",
+        "model": "COSensor-EM",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.097Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obpzm",
+      "cid": "bafyreibysgqp2r4y5igunqtprcb2yzytfbr3txecd3v2mku6xv3f2ufbve",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Shelly relays",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.097Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obqzm",
+      "cid": "bafyreiexceapzwujyhmkj6jvkxv3oh25gwarsfymbdas5fu44ppq5wddvm",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Philips Hue",
+        "$type": "is.using.item",
+        "brand": "Philips",
+        "model": "Hue",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.097Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obrzm",
+      "cid": "bafyreigzvsu447fomqlf5u6g4dermmxqq4gxdqjzaqf4tbx7jimwqrevqy",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Lametric Time",
+        "$type": "is.using.item",
+        "brand": "LaMetric",
+        "model": "TIME",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.098Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obszm",
+      "cid": "bafyreif7ti3re252xpuhlc2tfr6cjgyzidc2vap6npknzqzvjphedtsuma",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Nodo OpenTherm Gateway WiFi",
+        "$type": "is.using.item",
+        "brand": "Nodo",
+        "model": "OpenTherm Gateway",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.098Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obtzm",
+      "cid": "bafyreic3nr5vudeldl5ypccsph7gr64cwkuadffsvlxairq6e74qbpjxm4",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Apollo AIR-1",
+        "$type": "is.using.item",
+        "brand": "Apollo Automation",
+        "model": "AIR-1",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.098Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obuzm",
+      "cid": "bafyreidixlridgo72ttdgpr4cyvxmmjiriirbmzfymw2v2xdfhorvflxm4",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Dreame L50 Pro Ultra",
+        "$type": "is.using.item",
+        "brand": "Dreame",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.099Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obvzm",
+      "cid": "bafyreihvb5uvwynr7jfn6pmsf5zxw772kucqdxrcw4e7j27ucyx6anychu",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Apple TV HD",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.099Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obwzm",
+      "cid": "bafyreibkgloyshlf37ruuqrigutuxx2sdppgzape5ni4wajpfcyndsblgq",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Apple TV 4K",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.100Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obxzm",
+      "cid": "bafyreidwrpso3sjmwf77tbvmt5a43gxzuqsz3ajxziinby56wgdmgqlv4a",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Bose Soundbar 500",
+        "$type": "is.using.item",
+        "brand": "Bose",
+        "model": "Bose Soundbar 500",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.100Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obyzm",
+      "cid": "bafyreigg74hhbvn5cc5wxi3fbtt44ugfx53mxoxf4nry4kiu26bpahqcbq",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung QE65S90FTAXXN",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.100Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obzzm",
+      "cid": "bafyreibjnlyjpinlmluuxvxkpc6himy7aqbjgb7xujnkyepq3kftw2ms6i",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung Q990F soundbar",
+        "$type": "is.using.item",
+        "brand": "Samsung",
+        "model": "Q990F",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.100Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc2zm",
+      "cid": "bafyreicfxqq2gpvxtx2afoclsscjzrctxsiyvrjffyx6byzb7pydyog4ve",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "IKEA SYMFONISK Bookshelf",
+        "$type": "is.using.item",
+        "brand": "Sonos",
+        "model": "SYMFONISK Bookshelf",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.100Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc3zm",
+      "cid": "bafyreicrlkfoayrdf5yvznpnao3bdkstlmrqyvdklcqjzkqhwlwkjzm42q",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Philips Screeneo Beam",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.101Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc4zm",
+      "cid": "bafyreih2j6cb23qesikt2u7ex4vvazdcft5z6h2gpn3glueqrfliyc5nq4",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Raspberry Pi Zero 2 + Pirate Audio HAT",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.101Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc5zm",
+      "cid": "bafyreigoxkbku2hz5qaqeb4d36ijrmpmbi7ji4xbq3qzsaiityxp4z6efa",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Sony PlayStation 4",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.101Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc6zm",
+      "cid": "bafyreiainpfh35gwhjjj5typcnxyxduflxqce2cj535hjke2rvu623xdry",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Ember Mug 2",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.101Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc7zm",
+      "cid": "bafyreierdsg6oriesjh5k5w7f2bcsxfwpzoroazl7xg25gtsp4r6svtbma",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Sony KD-55AF8",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Media",
+        "createdAt": "2026-12-30T14:51:17.102Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocazm",
+      "cid": "bafyreihwehrbdwaksrcqgjlamuc5vbmm4hy7cny6apz6znhg3sthu4vxmq",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Canon 430EXII Speedlite",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "createdAt": "2026-12-30T14:51:17.102Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocbzm",
+      "cid": "bafyreih7kv5un4hk6zdkzhtkgmzuq73bjempivt3jfjcrtrfhmrlbfclhy",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Osbot Tiny 4K",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "createdAt": "2026-12-30T14:51:17.102Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724occzm",
+      "cid": "bafyreihn7r37ndyb4kkh3wwi4mlavirywccqsslzevzaarsxbwvaqyyd6a",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "NEEWER RGB1 Light Stick",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "createdAt": "2026-12-30T14:51:17.102Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocdzm",
+      "cid": "bafyreib3xqzbu7nt7srom2m2a6snlx2wjja7ozdk4flb3h5cumfxrzdj5y",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Lumecube LC-PANELMINI1",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "createdAt": "2026-12-30T14:51:17.102Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocezm",
+      "cid": "bafyreiakxdw6422ehkyt6szunumpw5ogukcipcm6dwo4ybamd7pjc3bez4",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Calibrite Display 123",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "createdAt": "2026-12-30T14:51:17.103Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocfzm",
+      "cid": "bafyreicfxccgmotnioyou6464xjbb7jnl234bmrylaqirr2pnw36u2x444",
+      "value": {
+        "area": "is.using.defs#areaCreative",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Logitech Spotlight",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Studio and presenting",
+        "createdAt": "2026-12-30T14:51:17.103Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocgzm",
+      "cid": "bafyreihvtbtvtrm5c6dbu2eb54lto2g7feycgoebdmbyuoygr6nqxsf6xa",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Logitech MX Keys",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.103Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ochzm",
+      "cid": "bafyreidr3bhzjzfirgbukxtvaebix5zmammkpo6pqlqkw62xtrqbjcqtv4",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Philips 328E1CA",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.103Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocizm",
+      "cid": "bafyreic4uhxkox5pc3wubmpw6vmwnzj6n6gjr7zjxvc4aqvtxpqmybwuay",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "MSI MAG321CURV",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.104Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocjzm",
+      "cid": "bafyreieizatlkhkydpn6ef34hg6wqquceozvxjsxmbu7tv3e7bqamifsce",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung U28D590D",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.104Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ockzm",
+      "cid": "bafyreiewqzccveu7zkb2o2nuczknpghdcxglom3ylhd2dfrfj6vtqymng4",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "XTORM Power Bank NOVA Pro",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.104Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oclzm",
+      "cid": "bafyreia74q7itgzd42aojkuokjbawlq6t4x7qtus6usxs2dgk4o3efaqqi",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Xtorm Fuel Series 5 Power Bank",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Personal hardware",
+        "createdAt": "2026-12-30T14:51:17.105Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocmzm",
+      "cid": "bafyreiarx7fljtoga7cnccasfmprb4dlj6nfnb4zkuh6p7u3zr7zeedgke",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Worx WX108 Drill",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "createdAt": "2026-12-30T14:51:17.105Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocnzm",
+      "cid": "bafyreihprrcrhrtti2m75atzv76kgej4ajvy2yd3uvori6etvoijpoyk34",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Worx WX027.9 Light",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "createdAt": "2026-12-30T14:51:17.105Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocozm",
+      "cid": "bafyreiejjupwamisdexyoe77xtcdlq5tt3l7ouos7hldajt2seuojgdvya",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Worx Lawn Mower",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "createdAt": "2026-12-30T14:51:17.105Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocpzm",
+      "cid": "bafyreihu6ihwrvu6wthve6mlhnipppkro4dhb4mkjsonsu7lkg3dzi664u",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Worx Grass Trimmer",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "createdAt": "2026-12-30T14:51:17.105Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocqzm",
+      "cid": "bafyreidu2gsjdonitnomanczqyvfcgqlvxbxgmuyt7hx4bt2oa7nxyhm44",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Worx 20V Battery",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "createdAt": "2026-12-30T14:51:17.105Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocrzm",
+      "cid": "bafyreiaoeshwyoba2ad6yfpasdi6cfaipott7u2ctdvk744pw3wp3rcldq",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Worx Battery Charger",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Tools",
+        "createdAt": "2026-12-30T14:51:17.106Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocszm",
+      "cid": "bafyreihouknfnlvt4q77k3ohttui6qybqin3u5nzcwoyx6n26o6qmse3fy",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Lilygo T-deck Plus",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Mesh networking",
+        "createdAt": "2026-12-30T14:51:17.106Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724octzm",
+      "cid": "bafyreibjikzovjny72mcmqq7q77ckngozghm6eihjiqi6f5kzkm5hveada",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Seeed SenseCAP Solar Node P1-Pro",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Mesh networking",
+        "createdAt": "2026-12-30T14:51:17.106Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocuzm",
+      "cid": "bafyreia7yocnhvwmfcrx5ocrg7jdkmnviipavq7zh7vwnbsase54jehxim",
+      "value": {
+        "area": "is.using.defs#areaOther",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Larq PureVis",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Lifestyle",
+        "createdAt": "2026-12-30T14:51:17.106Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocvzm",
+      "cid": "bafyreibzdb36hjvz5yd7jlous3z6ucuksv3zcmuvubvazptchkx2q4zw2q",
+      "value": {
+        "area": "is.using.defs#areaOther",
+        "kind": "is.using.defs#kindHardware",
+        "name": "VERK Group IR Thermometer",
+        "$type": "is.using.item",
+        "status": "is.using.defs#statusUsing",
+        "category": "Lifestyle",
+        "createdAt": "2026-12-30T14:51:17.106Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocwzm",
+      "cid": "bafyreiehfjxx53ytm76hzvpqfa3ufnlcke7rgklc2gdvbeal37s44jsbfu",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung RF56J9041SR",
+        "$type": "is.using.item",
+        "brand": "Samsung",
+        "status": "is.using.defs#statusUsing",
+        "category": "Fridge",
+        "createdAt": "2026-12-30T14:51:17.107Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocxzm",
+      "cid": "bafyreiewvwqepxgimjhqmb72vj3nm3jxqhksy7y2z6vgs5enkzjh73fpxi",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Bosch dishwasher",
+        "$type": "is.using.item",
+        "brand": "Bosch",
+        "model": "Dishwasher",
+        "status": "is.using.defs#statusUsing",
+        "category": "Dishwasher",
+        "createdAt": "2026-12-30T14:51:17.107Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocyzm",
+      "cid": "bafyreihdltauiukqjykwomd2fv6n35ygntqz4qlgynaodan4ub6cdgoabu",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Itho Daalderop boiler",
+        "$type": "is.using.item",
+        "brand": "Itho",
+        "status": "is.using.defs#statusUsing",
+        "category": "Boiler",
+        "createdAt": "2026-12-30T14:51:17.107Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oczzm",
+      "cid": "bafyreibqof4wkxaovwmzqn2zxeznhhvnxqom6bpfthdprsni26gn7rwkiu",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Samsung Ecobubble 9.0 kg, WF90F7E6P6W/EN",
+        "$type": "is.using.item",
+        "brand": "Samsung",
+        "status": "is.using.defs#statusUsing",
+        "category": "Washing machine",
+        "createdAt": "2026-12-30T14:51:17.107Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od2zm",
+      "cid": "bafyreiczmf2kdyol272jev5sa7vjjlnjfuvonevpbnpdyfyg724tkenmqy",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "AEG 9000 Series Lavatherm 8 kg",
+        "$type": "is.using.item",
+        "brand": "AEG",
+        "status": "is.using.defs#statusUsing",
+        "category": "Dryer",
+        "createdAt": "2026-12-30T14:51:17.108Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od3zm",
+      "cid": "bafyreidns7be7qjchfngavnkzyo7bwq5pw35taudmefwu2vqtchfmd2rzq",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Daikin Perfera FTXM-R",
+        "$type": "is.using.item",
+        "brand": "Daikin",
+        "status": "is.using.defs#statusUsing",
+        "category": "Airco",
+        "createdAt": "2026-12-30T14:51:17.108Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od4zm",
+      "cid": "bafyreie37lwa4sliqtb6wfuw6fb3trttfolk5dpsrvgqlr5uchbvjww5nu",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "Remeha Tzerra M 39c Plus",
+        "$type": "is.using.item",
+        "brand": "Remeha",
+        "status": "is.using.defs#statusUsing",
+        "category": "CV combiketel",
+        "createdAt": "2026-12-30T14:51:17.108Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od5zm",
+      "cid": "bafyreicdnoafjtkeqilfmy7c6oltf3zvtcweo424ipsmr47tnzflq6zoma",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "IKEA KAJPLATS",
+        "$type": "is.using.item",
+        "brand": "IKEA",
+        "model": "KAJPLATS",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.108Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od6zm",
+      "cid": "bafyreie2njizbi6ynoc6v3vg4dydxcnehasoehunyze4rq2wee6kzlzp2y",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "IKEA MYGGBETT",
+        "$type": "is.using.item",
+        "brand": "IKEA",
+        "model": "MYGGBETT",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.109Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od7zm",
+      "cid": "bafyreib4asuzzozabyv7kqns36i2vqchiwvghweufiilhjirocvumdzqfq",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "IKEA TOFSMYGGA",
+        "$type": "is.using.item",
+        "brand": "IKEA",
+        "model": "TOFSMYGGA",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.109Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724odazm",
+      "cid": "bafyreifyrwjzgeks335ksl7qjecaszkfx2vrs6fxjs2gduadehbzsvzksu",
+      "value": {
+        "area": "is.using.defs#areaHome",
+        "kind": "is.using.defs#kindHardware",
+        "name": "innr lights",
+        "$type": "is.using.item",
+        "brand": "innr",
+        "status": "is.using.defs#statusUsing",
+        "category": "Home",
+        "createdAt": "2026-12-30T14:51:17.109Z",
+        "importSource": "is.using.defs#importUsesPage"
       }
     }
   ],
   "profile": {
     "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.profile/self",
+    "cid": "bafyreid2fmbu6xq7c3cnafdl3nkslevffmaegxc77z54hb6lip23fdxon4",
     "value": {
       "$type": "is.using.profile",
-      "featured": [
-        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
-        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
-        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
-        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
-        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f"
-      ],
-      "createdAt": "2026-12-13T10:06:35.985Z",
       "defaults": [
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "mail-service",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "mail-client",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "calendar",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "contacts",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3g2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "notes",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3t2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "handwritten-notes",
-          "label": "Handwritten notes",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f"
-          ]
+          ],
+          "label": "Handwritten notes"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "rss",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3u2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "browser",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3f2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "chat",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3c2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "social",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "passwords",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3h2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "2fa",
           "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f",
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f"
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3j2f",
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3i2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "code-editor",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3j2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "terminal",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3i2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
-          "role": "code-hosting",
-          "items": [
-            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f"
-          ]
-        },
-        {
-          "$type": "is.using.defs#defaultRole",
           "role": "photos",
-          "label": "Photo library",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3x2f"
-          ]
+          ],
+          "label": "Photo library"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "photo-editing",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3p2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "music",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3e2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "audiobooks",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3b2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "video",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3f2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "office",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3h2f"
           ]
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "analytics",
-          "label": "Analytics",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3k2f"
-          ]
+          ],
+          "label": "Analytics"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "newsletter",
-          "label": "Newsletter",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyv3l2f"
-          ]
+          ],
+          "label": "Newsletter"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "local-ai",
-          "label": "Local AI",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3p2f"
-          ]
+          ],
+          "label": "Local AI"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "hosted-ai",
-          "label": "Hosted AI",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3q2f"
-          ]
+          ],
+          "label": "Hosted AI"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "ai-coding-agent",
-          "label": "AI coding agent",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3r2f"
-          ]
+          ],
+          "label": "AI coding agent"
         },
         {
-          "$type": "is.using.defs#defaultRole",
           "role": "os",
-          "label": "OS",
           "items": [
             "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3d2f"
+          ],
+          "label": "OS"
+        },
+        {
+          "role": "code-hosting",
+          "items": [
+            "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3m2f"
           ]
         }
-      ]
-    },
-    "cid": "bafyreic4wuifo6tffgj2pk7dwomoqx3dgusye6ct3btb36dh2x6dveykva"
+      ],
+      "featured": [
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3m2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3l2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3n2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3k2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3v2f",
+        "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyt3t2f"
+      ],
+      "createdAt": "2026-12-13T10:06:35.985Z",
+      "updatedAt": "2026-12-30T21:05:11.999Z"
+    }
   }
 }
