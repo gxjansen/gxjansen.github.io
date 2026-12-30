@@ -61,7 +61,7 @@ jobs:
           node-version-file: .nvmrc
       - name: Refresh snapshot (fails closed on unresolvable refs or shrinkage)
         run: node scripts/snapshot-events.mjs
-      - name: Refresh PDS fingerprints (/verify, /domains)
+      - name: Refresh PDS fingerprints (/verify, /domains, /pfp)
         run: node scripts/pds-fingerprints.mjs
       # A Grain failure leaves the old list in place (the live read still
       # picks up new galleries), so it never blocks the events refresh.
