@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createUsesClient } from "@singi-labs/using-sdk";
-import { sortByRkey, validateSnapshot, shrinkError } from "./uses-snapshot-lib.mjs";
+import { sortByRkey, validateSnapshot, shrinkError, redactVague } from "./uses-snapshot-lib.mjs";
 import { resolveRecords, downloadPhotos } from "./uses-resolve-lib.mjs";
 
 const DID = "did:plc:45uheisi25szrjvjurfpritx";
@@ -90,7 +90,9 @@ async function getProfile(did) {
   return JSON.parse(text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " "));
 }
 
-const slim = (records) => records.map((r) => ({ uri: r.uri, cid: r.cid, value: r.value }));
+// A record with `detail` set never leaves here with a model or identifiers.
+const slim = (records) =>
+  records.map((r) => ({ uri: r.uri, cid: r.cid, value: redactVague(r.value) }));
 
 const items = await listAll(DID, "is.using.item");
 const profileRec = await getProfile(DID);

@@ -9,6 +9,7 @@ import {
   sortByRkey,
   validateSnapshot,
   shrinkError,
+  redactVague,
 } from "../../../scripts/uses-snapshot-lib.mjs";
 
 const DID = "did:plc:45uheisi25szrjvjurfpritx";
@@ -129,5 +130,53 @@ describe("uses snapshot", () => {
     const messages = validateSnapshot(snap([rec]));
     expect(messages).toHaveLength(1);
     expect(messages[0]).toContain("contextBogus");
+  });
+
+  describe("detail", () => {
+    const full = {
+      brand: "Canon",
+      model: "EOS R6 Mark II",
+      identifiers: [{ scheme: "gtin", value: "4549292200000" }],
+      includes: [
+        {
+          name: "Lens",
+          brand: "Canon",
+          model: "RF 50",
+          url: "https://x.example",
+        },
+      ],
+    };
+
+    it("validates against the vendored lexicon", () => {
+      for (const detail of [
+        "is.using.defs#detailLine",
+        "is.using.defs#detailType",
+      ]) {
+        expect(validateSnapshot(snap([item("3a", { detail })]))).toEqual([]);
+      }
+    });
+
+    it("redactVague drops model and identifiers, item and parts, keeps detail", () => {
+      const out = redactVague({
+        ...item("3a").value,
+        ...full,
+        detail: "is.using.defs#detailLine",
+      });
+      expect(out).not.toHaveProperty("model");
+      expect(out).not.toHaveProperty("identifiers");
+      expect(out.brand).toBe("Canon");
+      expect(out.detail).toBe("is.using.defs#detailLine");
+      expect(out.includes).toStrictEqual([
+        { name: "Lens", brand: "Canon", url: "https://x.example" },
+      ]);
+      expect(validateSnapshot(snap([{ uri: uri("3a"), value: out }]))).toEqual(
+        [],
+      );
+    });
+
+    it("redactVague returns a record without detail unchanged", () => {
+      const value = { ...item("3a").value, ...full };
+      expect(redactVague(value)).toBe(value);
+    });
   });
 });

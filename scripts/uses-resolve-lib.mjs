@@ -15,6 +15,7 @@ import {
   isListedThing,
   itemImageBlobUrl,
 } from "@singi-labs/using-sdk";
+import { isVague } from "./uses-snapshot-lib.mjs";
 
 /**
  * @typedef {{ id: string, name: string, url?: string, iconFile?: string, iconUrl?: string }} ResolvedThing
@@ -88,7 +89,9 @@ export async function downloadIcon(view, ctx) {
  * `resolvedCid` set where the catalog has an approved thing for the record's
  * current cid. When the catalog cannot answer for a record, the previous
  * resolution survives only if it was made for the same cid; otherwise the
- * record stays unresolved. Never throws.
+ * record stays unresolved. A record with `detail` set (named loosely by its
+ * owner) is never looked up and never resolved: no product match for it.
+ * Never throws.
  *
  * `resolvedAt` moves only when the resolution changes, so an unchanged
  * catalog does not produce a snapshot diff every day.
@@ -110,17 +113,18 @@ export async function resolveRecords(records, deps) {
   const warn = deps.warn ?? (() => {});
   const now = deps.now ?? (() => new Date());
   const prevByUri = new Map((deps.previous ?? []).map((r) => [r.uri, r]));
+  const lookups = records.filter((r) => !isVague(r.value));
 
   /** @type {Map<string, any>} */
   const views = new Map();
   // Records the catalog could not answer for: pending, index behind the PDS,
   // lookup unavailable or not reached. A record in neither set has a definite
   // "no approved thing".
-  const unknown = new Set(records.map((r) => r.uri));
+  const unknown = new Set(lookups.map((r) => r.uri));
   const cidOf = new Map(records.map((r) => [r.uri, r.cid]));
   try {
     const { items, stopped } = await deps.client.resolveItems(
-      records.map((r) => r.uri),
+      lookups.map((r) => r.uri),
       { deadlineMs: deps.deadlineMs ?? RESOLVE_DEADLINE_MS },
     );
     if (stopped) warn(`resolveItems stopped: ${stopped}`);
@@ -135,7 +139,7 @@ export async function resolveRecords(records, deps) {
   } catch (err) {
     warn(`resolve: ${err instanceof Error ? err.message : String(err)}`);
     views.clear();
-    for (const r of records) unknown.add(r.uri);
+    for (const r of lookups) unknown.add(r.uri);
   }
 
   /** @type {Map<string, ResolvedThing | null>} */
@@ -143,6 +147,10 @@ export async function resolveRecords(records, deps) {
   const out = [];
   for (const record of records) {
     const { thing: _t, resolvedAt: _a, resolvedCid: _c, ...bare } = record;
+    if (isVague(record.value)) {
+      out.push(bare);
+      continue;
+    }
     const prev = prevByUri.get(record.uri);
     const carried =
       prev?.thing && prev.resolvedCid === record.cid

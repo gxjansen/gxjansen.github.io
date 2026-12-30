@@ -1,7 +1,7 @@
 {
   "lexicon": 1,
   "id": "is.using.defs",
-  "description": "Shared definitions for is.using records: tokens for status, context, kind, area, dropped reason, confirmation relation and import source, plus shared object shapes (identifier, part, replacement, list entry).",
+  "description": "Shared definitions for is.using records: tokens for status, context, kind, area, dropped reason, confirmation relation and import source, plus shared object shapes (identifier, part, replacement, image, list entry), and the read-only views returned by the catalog queries (thingView, actorItem, itemThing, catalogChange).",
   "defs": {
     "identifier": {
       "type": "object",
@@ -57,6 +57,16 @@
           "maxLength": 1000,
           "description": "Model or variant of the part, mostly for hardware."
         },
+        "kind": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "What sort of thing the part is. Open set, same values as the item's kind.",
+          "knownValues": [
+            "is.using.defs#kindSoftware",
+            "is.using.defs#kindHardware",
+            "is.using.defs#kindService"
+          ]
+        },
         "url": {
           "type": "string",
           "format": "uri",
@@ -70,6 +80,72 @@
             "type": "ref",
             "ref": "is.using.defs#identifier"
           }
+        },
+        "item": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "The writer's own is.using.item record for this part, when one exists. Same repository only, DID-form AT-URI; consumers ignore a reference to another repository or to a record that does not exist, and never follow it."
+        }
+      }
+    },
+    "defaultRole": {
+      "type": "object",
+      "description": "One of the owner's defaults: a role (the job a tool does, such as a browser or a mail client) and the owner's own items that fill it. Used in the profile's defaults list.",
+      "required": ["role", "items"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "A short key for the job. Use a known value when one fits; any other key is valid. Lowercase kebab-case is recommended, ASCII only. Consumers compare keys after trimming and lowercasing.",
+          "knownValues": [
+            "browser",
+            "search",
+            "mail-client",
+            "mail-service",
+            "calendar",
+            "contacts",
+            "notes",
+            "todo",
+            "passwords",
+            "2fa",
+            "chat",
+            "video-calls",
+            "social",
+            "rss",
+            "read-later",
+            "bookmarks",
+            "music",
+            "podcasts",
+            "audiobooks",
+            "video",
+            "photos",
+            "photo-editing",
+            "cloud-storage",
+            "backup",
+            "office",
+            "code-editor",
+            "terminal",
+            "code-hosting",
+            "vpn",
+            "maps"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxGraphemes": 64,
+          "maxLength": 640,
+          "description": "The owner's own wording for the role (for example 'Mail service'). When absent, clients show their own name for a known key, or the key itself."
+        },
+        "items": {
+          "type": "array",
+          "minLength": 1,
+          "maxLength": 10,
+          "items": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "description": "Ordered; DID-form at-uris to the owner's own is.using.item records. Consumers ignore entries that do not resolve or point to another repo."
         }
       }
     },
@@ -166,6 +242,229 @@
         }
       }
     },
+    "thingIcon": {
+      "type": "object",
+      "description": "The small icon of a catalog thing, for lists and chips.",
+      "required": ["url", "alt"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "Where the icon image is served from."
+        },
+        "alt": {
+          "type": "string",
+          "maxGraphemes": 200,
+          "maxLength": 2000,
+          "description": "Alt text for the icon."
+        }
+      }
+    },
+    "thingLogo": {
+      "type": "object",
+      "description": "The logo of a catalog thing, with the licence it is shown under.",
+      "required": ["url", "alt"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "Where the logo image is served from."
+        },
+        "alt": {
+          "type": "string",
+          "maxGraphemes": 200,
+          "maxLength": 2000,
+          "description": "Alt text for the logo."
+        },
+        "license": {
+          "type": "string",
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "description": "Licence or usage basis the logo is shown under."
+        },
+        "attribution": {
+          "type": "string",
+          "maxGraphemes": 200,
+          "maxLength": 2000,
+          "description": "Credit line the licence requires."
+        }
+      }
+    },
+    "thingView": {
+      "type": "object",
+      "description": "The catalog's view of one thing, as the catalog holds it now. Read-only: it is never written to a repository and user items do not reference it. Consumers use it for display and for grouping items of the same thing. Optional fields that have no value are omitted from the response, never sent as null.",
+      "required": ["id", "name", "kind", "discoverable"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Stable catalog id of the thing."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "description": "Canonical name of the thing."
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Kind of the thing. Open set.",
+          "knownValues": [
+            "is.using.defs#kindSoftware",
+            "is.using.defs#kindHardware",
+            "is.using.defs#kindService"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "Public homepage of the thing."
+        },
+        "domain": {
+          "type": "string",
+          "maxLength": 253,
+          "description": "Registrable domain of the homepage, lower case."
+        },
+        "description": {
+          "type": "string",
+          "maxGraphemes": 500,
+          "maxLength": 5000,
+          "description": "Short neutral description of the thing."
+        },
+        "maker": {
+          "type": "string",
+          "maxGraphemes": 100,
+          "maxLength": 1000,
+          "description": "Maker or brand of the thing."
+        },
+        "icon": {
+          "type": "ref",
+          "ref": "is.using.defs#thingIcon",
+          "description": "Favicon of the thing. Omitted when discoverable is false, so that a missing icon never hints at a hidden thing."
+        },
+        "logo": {
+          "type": "ref",
+          "ref": "is.using.defs#thingLogo",
+          "description": "Logo of the thing. Omitted when discoverable is false, so that a missing logo never hints at a hidden thing."
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Review state of the catalog entry. 'provisional': created from user items, not yet reviewed. 'approved': reviewed by a human. 'merged': folded into another entry, see mergedInto. Omitted whenever discoverable is false, so that no field says why a thing is hidden; the one exception is 'merged', which may appear so that clients can follow mergedInto.",
+          "knownValues": ["provisional", "approved", "merged"]
+        },
+        "mergedInto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Catalog id of the entry this one was merged into. Present when status is merged."
+        },
+        "discoverable": {
+          "type": "boolean",
+          "description": "Whether the thing may appear in discovery surfaces such as search and 'who else uses this'."
+        }
+      }
+    },
+    "actorItem": {
+      "type": "object",
+      "description": "One is.using.item record of an account, as the index holds it, with its catalog match.",
+      "required": ["uri", "cid", "value"],
+      "nullable": ["thing"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the item record."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the indexed version of the record."
+        },
+        "value": {
+          "type": "unknown",
+          "description": "The is.using.item record itself, unchanged, including fields this version of the schema does not know."
+        },
+        "thing": {
+          "type": "ref",
+          "ref": "is.using.defs#thingView",
+          "description": "The catalog match for this item. Absent or null means no catalog match yet."
+        }
+      }
+    },
+    "itemThing": {
+      "type": "object",
+      "description": "The catalog match of one item record, as returned by is.using.getItemThings.",
+      "required": ["uri", "pending"],
+      "nullable": ["thing"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the item record, as asked."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the indexed version of the record. Absent while pending, and when the item is not served (suppressed)."
+        },
+        "thing": {
+          "type": "ref",
+          "ref": "is.using.defs#thingView",
+          "description": "The catalog match for this item. Absent or null means no catalog match yet. Follows the thingView rules for hidden things."
+        },
+        "pending": {
+          "type": "boolean",
+          "description": "True when the item is not indexed yet, so no match can exist."
+        }
+      }
+    },
+    "catalogChange": {
+      "type": "object",
+      "description": "One entry of the catalog change log, as returned by is.using.getCatalogChanges.",
+      "required": ["id", "event", "at"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Catalog id of the thing that changed."
+        },
+        "event": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "What changed. Open set. 'updated': icon, url, description or maker changed.",
+          "knownValues": [
+            "approved",
+            "renamed",
+            "merged",
+            "unmerged",
+            "split",
+            "logo",
+            "discoverable",
+            "removed",
+            "updated"
+          ]
+        },
+        "mergedInto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Catalog id of the entry this one was merged into. Present when event is merged."
+        },
+        "at": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the change was made."
+        }
+      }
+    },
     "statusPlanned": {
       "type": "token",
       "description": "Not in use yet: the owner plans to use it or switch to it ('next on my list'). Never counted as using, trying or dropped. When use starts, the same record moves to trying or using and gets a startedAt."
@@ -250,6 +549,26 @@
       "type": "token",
       "description": "Anything else."
     },
+    "areaKitchen": {
+      "type": "token",
+      "description": "Cooking and kitchen gear."
+    },
+    "areaAccessories": {
+      "type": "token",
+      "description": "Watches, jewellery, bags, everyday carry."
+    },
+    "areaWorkshop": {
+      "type": "token",
+      "description": "Woodworking, tools, trades such as plumbing and electrical."
+    },
+    "areaGarden": {
+      "type": "token",
+      "description": "Gardening tools and equipment."
+    },
+    "areaWork": {
+      "type": "token",
+      "description": "Office and work setup."
+    },
     "droppedReplaced": {
       "type": "token",
       "description": "Replaced by something else."
@@ -269,6 +588,18 @@
     "droppedOutgrown": {
       "type": "token",
       "description": "No longer needed."
+    },
+    "droppedFaded": {
+      "type": "token",
+      "description": "Fell out of use without a problem with it. The owner is still familiar with it."
+    },
+    "detailLine": {
+      "type": "token",
+      "description": "The record names the product line, not the exact model."
+    },
+    "detailType": {
+      "type": "token",
+      "description": "The record names only the brand and the kind of thing."
     },
     "imageSourceOwn": {
       "type": "token",
@@ -305,67 +636,6 @@
     "importSkillList": {
       "type": "token",
       "description": "Created by moving an entry from the owner's skills list in another app."
-    },
-    "defaultRole": {
-      "type": "object",
-      "description": "One role in the owner's defaults: the job a tool does, and the owner's items that do it.",
-      "required": ["role", "items"],
-      "properties": {
-        "role": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 64,
-          "description": "A short key for the job. Use a known value when one fits; any other key is valid. Lowercase kebab-case recommended. Consumers compare keys after trimming and lowercasing.",
-          "knownValues": [
-            "browser",
-            "search",
-            "mail-client",
-            "mail-service",
-            "calendar",
-            "contacts",
-            "notes",
-            "todo",
-            "passwords",
-            "2fa",
-            "chat",
-            "video-calls",
-            "social",
-            "rss",
-            "read-later",
-            "bookmarks",
-            "music",
-            "podcasts",
-            "audiobooks",
-            "video",
-            "photos",
-            "photo-editing",
-            "cloud-storage",
-            "backup",
-            "office",
-            "code-editor",
-            "terminal",
-            "code-hosting",
-            "vpn",
-            "maps"
-          ]
-        },
-        "label": {
-          "type": "string",
-          "maxGraphemes": 64,
-          "maxLength": 640,
-          "description": "The owner's own wording (\"Mail service\"). When absent, clients show their own name for a known key, or the key itself."
-        },
-        "items": {
-          "type": "array",
-          "minLength": 1,
-          "maxLength": 10,
-          "items": {
-            "type": "string",
-            "format": "at-uri"
-          },
-          "description": "Ordered; DID-form at-uris to the owner's own is.using.item records."
-        }
-      }
     }
   }
 }

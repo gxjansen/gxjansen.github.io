@@ -128,6 +128,83 @@ describe("uses derivation", () => {
     }
   });
 
+  describe("detail", () => {
+    const full = {
+      name: "Canon EOS R6",
+      brand: "Canon",
+      model: "EOS R6 Mark II",
+      identifiers: [{ scheme: "gtin", value: "4549292200000" }],
+      includes: [
+        {
+          name: "Lens",
+          brand: "Canon",
+          model: "RF 50",
+          url: "https://x.example",
+        },
+      ],
+    };
+    const resolved = {
+      cid: "a",
+      resolvedCid: "a",
+      thing: {
+        id: "t1",
+        name: "Canon EOS R6 Mark II",
+        url: "https://t1.example",
+      },
+    };
+
+    for (const detail of [
+      "is.using.defs#detailLine",
+      "is.using.defs#detailType",
+      "is.using.defs#detailFuture",
+    ]) {
+      it(`${detail} yields no brand, model, part models or thing`, () => {
+        const s = synth([{ ...rec("3a", { ...full, detail }), ...resolved }]);
+        const [item] = deriveItems(s, {});
+        expect(item.name).toBe("Canon EOS R6");
+        for (const k of ["brand", "model", "identifiers", "thing", "detail"]) {
+          expect(item, k).not.toHaveProperty(k);
+        }
+        expect(item.includes).toStrictEqual([
+          { name: "Lens", url: "https://x.example" },
+        ]);
+      });
+    }
+
+    it("a record without detail is unchanged", () => {
+      const s = synth([{ ...rec("3a", full), ...resolved }]);
+      const [item] = deriveItems(s, {});
+      expect(item).toMatchObject({ brand: "Canon", model: "EOS R6 Mark II" });
+      expect(item.includes).toStrictEqual([
+        {
+          name: "Lens",
+          brand: "Canon",
+          model: "RF 50",
+          url: "https://x.example",
+        },
+      ]);
+      expect(item.thing).toEqual({
+        id: "t1",
+        name: "Canon EOS R6 Mark II",
+        url: "https://t1.example",
+      });
+    });
+
+    it("still applies AT-URI-keyed overrides", () => {
+      const s = synth([
+        rec("3a", { ...full, detail: "is.using.defs#detailLine" }),
+      ]);
+      const [item] = deriveItems(s, {
+        [uri("3a")]: { traits: ["eu"], icon: "tabler:rss", defaultName: "Cam" },
+      });
+      expect(item).toMatchObject({
+        traits: ["eu"],
+        icon: "tabler:rss",
+        defaultName: "Cam",
+      });
+    });
+  });
+
   it("an unknown token does not crash", () => {
     const [item] = deriveItems(
       synth([rec("3a", { name: "T", kind: "is.using.defs#kindWeird" })]),
