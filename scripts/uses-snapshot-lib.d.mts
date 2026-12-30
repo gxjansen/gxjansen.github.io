@@ -31,3 +31,5 @@ export function shrinkError(
   prev: { items: unknown[]; profile?: unknown },
   next: { items: unknown[]; profile?: unknown },
 ): string | null;
+export function isVague(value: Record<string, unknown>): boolean;
+export function redactVague<V extends Record<string, unknown>>(value: V): V;

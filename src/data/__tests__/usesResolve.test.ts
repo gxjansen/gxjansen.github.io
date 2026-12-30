@@ -121,6 +121,49 @@ describe("resolveRecords", () => {
     expect(readdirSync(iconDir)).toEqual(["t1.png"]);
   });
 
+  it("never looks up or resolves a record with detail set", async () => {
+    const iconDir = dir();
+    const vague = record("3a", "cidA", { detail: "is.using.defs#detailLine" });
+    const asked: string[] = [];
+    const c = {
+      resolveItems: async (uris: string[]) => {
+        asked.push(...uris);
+        return {
+          items: uris.map((u) => ({
+            uri: u,
+            status: "resolved",
+            cid: "cidA",
+            thing: thing("t1"),
+          })),
+        };
+      },
+    } as never;
+    const out = await resolveRecords([vague, record("3b", "cidA")], {
+      client: c,
+      fetch: iconFetch,
+      iconDir,
+      now: () => NOW,
+    });
+    expect(asked).toEqual([uri("3b")]);
+    expect(out[0].thing).toBeUndefined();
+    expect(out[0].resolvedCid).toBeUndefined();
+    expect(out[1].thing?.id).toBe("t1");
+  });
+
+  it("drops a carried resolution once the record has detail", async () => {
+    const prev = {
+      ...record("3a", "cidA"),
+      thing: { id: "t1", name: "T" },
+      resolvedAt: NOW.toISOString(),
+      resolvedCid: "cidA",
+    };
+    const out = await resolveRecords(
+      [record("3a", "cidA", { detail: "is.using.defs#detailType" })],
+      { previous: [prev], client: down(), fetch: iconFetch, iconDir: dir() },
+    );
+    expect(out[0].thing).toBeUndefined();
+  });
+
   it("skips unapproved things and non-PNG or foreign-host icons", async () => {
     const iconDir = dir();
     const recs = [record("3a", "a"), record("3b", "b"), record("3c", "c")];

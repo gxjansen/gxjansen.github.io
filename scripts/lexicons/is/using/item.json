@@ -60,6 +60,12 @@
             "maxLength": 1000,
             "description": "Model or variant within the brand (e.g. brand 'Firewalla', model 'Gold Pro'). Optional; counts aggregate at product level."
           },
+          "detail": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "How specifically the owner names this item. Absent means the exact model: name, brand and model say what it is. detailLine: the record names the product line, not the exact model (for example 'Canon EOS R6'). detailType: the record names only the brand and kind of thing (for example 'Canon camera'). For an item with either value, consumers must not fill in a model, identifiers or a product match, must not prompt the owner to add them, and should not count it toward a specific product. Open set.",
+            "knownValues": ["is.using.defs#detailLine", "is.using.defs#detailType"]
+          },
           "kind": {
             "type": "string",
             "maxLength": 512,
@@ -73,7 +79,7 @@
           "area": {
             "type": "string",
             "maxLength": 512,
-            "description": "Top-level area of life the owner uses it in. The same thing can sit in different areas for different people (headphones for travel or for music), so it is set per item, not derived from the catalog; clients may suggest one. Small open set; communities may use their own token values, which consumers show as other.",
+            "description": "Top-level area of life the owner uses it in. The same thing can sit in different areas for different people (headphones for travel or for music), so it is set per item, not derived from the catalog; clients may suggest one. Open set; any other value is valid and consumers show it as written.",
             "knownValues": [
               "is.using.defs#areaTech",
               "is.using.defs#areaHome",
@@ -86,14 +92,19 @@
               "is.using.defs#areaFitness",
               "is.using.defs#areaTeaching",
               "is.using.defs#areaVehicles",
-              "is.using.defs#areaOther"
+              "is.using.defs#areaOther",
+              "is.using.defs#areaKitchen",
+              "is.using.defs#areaAccessories",
+              "is.using.defs#areaWorkshop",
+              "is.using.defs#areaGarden",
+              "is.using.defs#areaWork"
             ]
           },
           "category": {
             "type": "string",
             "maxGraphemes": 64,
             "maxLength": 640,
-            "description": "Free-text category hint in the writer's words (e.g. 'Browser', 'Backpack', 'Boots'). Several items may share one. A display grouping only."
+            "description": "Free-text category hint in the writer's words (e.g. 'Browser', 'Backpack', 'Boots'). Several items may share one. A display grouping only; the owner's defaults live in the profile."
           },
           "contexts": {
             "type": "array",
@@ -101,10 +112,7 @@
             "items": {
               "type": "string",
               "maxLength": 512,
-              "knownValues": [
-                "is.using.defs#contextProfessional",
-                "is.using.defs#contextPersonal"
-              ]
+              "knownValues": ["is.using.defs#contextProfessional", "is.using.defs#contextPersonal"]
             },
             "description": "How the owner uses it: professionally, personally, or both. Set by the owner; never inferred. If absent or empty, consumers use the defaultContexts of the owner's lists that contain the item; if those are absent or disagree, the context is unspecified. A display hint for apps; it does not make anything private."
           },
@@ -150,7 +158,8 @@
               "is.using.defs#droppedWornOut",
               "is.using.defs#droppedLost",
               "is.using.defs#droppedSold",
-              "is.using.defs#droppedOutgrown"
+              "is.using.defs#droppedOutgrown",
+              "is.using.defs#droppedFaded"
             ]
           },
           "replaces": {
@@ -213,6 +222,11 @@
               "is.using.defs#importDevRoe",
               "is.using.defs#importSkillList"
             ]
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the owner last confirmed the status is still true. Clients set it when they create the record, change its status or ask the owner to confirm. Absent on records written before this field existed: consumers fall back to createdAt. Self-declared; not proof."
           },
           "createdAt": {
             "type": "string",

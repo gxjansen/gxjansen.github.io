@@ -59,12 +59,26 @@ const PLAIN_FIELDS = [
   "storyUrl",
 ] as const;
 
+/**
+ * The owner names a record with `detail` loosely (product line, or brand and
+ * kind only), so it shows no brand or model, no part models and no catalog
+ * match. Any `detail` value counts: the set is open. Mirrors `isVague` in
+ * scripts/uses-snapshot-lib.mjs, which this file cannot import because
+ * uses.ts is also loaded by plain Node.
+ */
+const isVague = (v: Obj): boolean => v.detail !== undefined;
+
 const mapItem = (
   record: SnapshotRecord,
   override: UsesOverride | undefined,
 ) => {
   const v = record.value as Obj;
+  const vague = isVague(v);
   const out: Obj = { ...pick(v, PLAIN_FIELDS) };
+  if (vague) {
+    delete out.brand;
+    delete out.model;
+  }
   out.status = short(v.status, "status");
   if (v.kind !== undefined) out.kind = short(v.kind, "kind");
   if (v.area !== undefined) out.area = short(v.area, "area");
@@ -76,7 +90,11 @@ const mapItem = (
   }
   if (v.includes !== undefined) {
     out.includes = (v.includes as Obj[]).map(
-      (p) => pick(p, ["name", "brand", "model", "url"]) as unknown as UsesPart,
+      (p) =>
+        pick(
+          p,
+          vague ? ["name", "url"] : ["name", "brand", "model", "url"],
+        ) as unknown as UsesPart,
     );
   }
   if (v.replaces !== undefined) {
@@ -91,7 +109,7 @@ const mapItem = (
   const photo = record.photoFile ?? override?.photo;
   if (photo !== undefined) out.photo = photo;
   // A resolution only counts for the record version it was made for.
-  if (record.thing && record.resolvedCid === record.cid) {
+  if (!vague && record.thing && record.resolvedCid === record.cid) {
     const { id, name, url, iconFile } = record.thing;
     out.thing = {
       id,

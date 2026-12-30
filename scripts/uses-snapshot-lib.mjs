@@ -40,6 +40,38 @@ const TOKEN_FIELDS = (() => {
   );
 })();
 
+/**
+ * A record whose owner names it only loosely (`detail`: the product line or
+ * just brand and kind) must not carry a model, identifiers or a product
+ * match. Any `detail` value counts, known token or not: the set is open, and
+ * dropping too much is the safe way to fail.
+ * @param {Record<string, unknown>} value
+ */
+export const isVague = (value) => value.detail !== undefined;
+
+/**
+ * The record value as it may be written to the public snapshot: for a vague
+ * record, `model` and `identifiers` are removed from the item and `model`
+ * and `identifiers` from every `includes` part. `detail` itself stays.
+ * Other records are returned unchanged.
+ * @template {Record<string, unknown>} V
+ * @param {V} value
+ * @returns {V}
+ */
+export function redactVague(value) {
+  if (!isVague(value)) return value;
+  const { model: _m, identifiers: _i, ...rest } = value;
+  if (!Array.isArray(rest.includes)) return /** @type {V} */ (rest);
+  return /** @type {V} */ ({
+    ...rest,
+    includes: rest.includes.map((part) => {
+      if (typeof part !== "object" || part === null) return part;
+      const { model: _pm, identifiers: _pi, ...kept } = part;
+      return kept;
+    }),
+  });
+}
+
 /** @param {string} uri */
 const rkeyOf = (uri) => uri.split("/").pop() ?? "";
 
