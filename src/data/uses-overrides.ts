@@ -171,7 +171,7 @@ export const overrides: Record<string, UsesOverride> = {
     icon: "tabler:terminal-2",
   },
   // Tangled
-  "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyu3o2f": {
+  "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3m2f": {
     traits: ["openSource"],
     icon: "simple-icons:tangled",
   },

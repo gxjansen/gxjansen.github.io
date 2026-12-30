@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import fixture from "./fixtures/uses-items-2026-12-13.json";
+import { defaults, featured, items } from "../uses";
 
 describe("uses.ts in plain Node", () => {
   it("loads and exposes items, featured and defaults", () => {
@@ -21,8 +21,10 @@ describe("uses.ts in plain Node", () => {
       ],
       { encoding: "utf-8" },
     );
+    // Same counts as the bundled module: the data changes daily, the loading must not.
     expect(out.trim()).toBe(
-      `${fixture.items.length} ${fixture.featured.length} ${fixture.defaultSlots.length}`,
+      `${items.length} ${featured.length} ${defaults.length}`,
     );
+    expect(items.length).toBeGreaterThan(0);
   });
 });
