@@ -4,9 +4,11 @@ import { Image } from "astro:assets";
 
 export interface Props {
   presentation: CollectionEntry<"presentations">;
+  /** First card above the fold: load eagerly with high fetch priority (LCP). */
+  priority?: boolean;
 }
 
-const { presentation } = Astro.props;
+const { presentation, priority = false } = Astro.props;
 const { title, duration, intendedAudience, isWorkshop, image } =
   presentation.data;
 const href = `/presentations/${presentation.id}/`;
@@ -21,6 +23,11 @@ const href = `/presentations/${presentation.id}/`;
       alt={title || ""}
       width={1600}
       height={900}
+      widths={[400, 640, 800, 1200]}
+      sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
+      decoding={priority ? "sync" : "async"}
       class="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.03]"
     />
   )}

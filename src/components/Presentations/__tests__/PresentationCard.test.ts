@@ -39,24 +39,33 @@ describe("PresentationCard HTML Structure", () => {
   });
 
   it("matches snapshot with all props", () => {
+    // image() asset: <Image> emits an optimized /_astro/ URL, not the
+    // source path.
+    const image = {
+      src: "/_astro/test-image.hash.jpg",
+      width: 1600,
+      height: 900,
+      format: "jpg",
+    };
     const presentation = createTestPresentation({
       title: "Full Test Presentation",
       duration: "45 minutes",
       isWorkshop: true,
       intendedAudience: "Developers",
-      image: createMockImage({
-        src: "/test-image.jpg",
-        alt: "Full Test Presentation",
-        width: 1600,
-        height: 900,
-        class: "w-full rounded-t-xl object-cover",
-      }),
+      image,
+    });
+    const img = createMockImage({
+      src: image.src,
+      alt: presentation.data.title,
+      width: image.width,
+      height: image.height,
+      class: "aspect-video w-full object-cover",
     });
 
     const html = `
       <article class="card group">
         <a href="/presentations/${presentation.id}/">
-          ${presentation.data.image}
+          ${img}
         </a>
         <div class="card-content">
           <div class="card-meta">

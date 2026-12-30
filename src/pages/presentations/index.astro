@@ -10,6 +10,10 @@ const all: CollectionEntry<"presentations">[] =
 const valid = all.filter(
   (p) => p.data.title && p.data.image && p.data.isHidden !== true,
 );
+// JSON-LD only needs the text fields; the image is an asset object now.
+const presentationData = valid.map(
+  ({ data: { image: _image, ...data } }) => data,
+);
 const byTitle = (a: CollectionEntry<"presentations">, b: typeof a) =>
   (a.data.title ?? "").localeCompare(b.data.title ?? "");
 
@@ -39,7 +43,7 @@ const grid = "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3";
   title="Presentations"
   description="Presentations and workshops by Guido Jansen on community building, developer ecosystems, experimentation and the psychology of customer behavior."
   type="presentationList"
-  presentations={valid.map((p) => p.data)}
+  presentations={presentationData}
   presentationSlugs={valid.map((p) => p.id)}
 >
   <div class="home home--wide presentations-page">
@@ -71,8 +75,8 @@ const grid = "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3";
         </div>
       </div>
       <div class={grid}>
-        {featured.map((p) => (
-          <PresentationCard presentation={p} />
+        {featured.map((p, i) => (
+          <PresentationCard presentation={p} priority={i === 0} />
         ))}
       </div>
     </section>
