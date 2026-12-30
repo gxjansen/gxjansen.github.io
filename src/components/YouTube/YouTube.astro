@@ -1,0 +1,69 @@
+---
+/**
+ * Click-to-load YouTube embed.
+ *
+ * Wraps the lite-youtube facade from @astro-community/astro-embed-youtube:
+ * nothing from YouTube is framed until the visitor activates the play button,
+ * and the player then loads from www.youtube-nocookie.com. Only the poster
+ * thumbnail (i.ytimg.com) loads with the page.
+ *
+ * The script below tightens two lite-youtube defaults:
+ * - It preconnects to youtube-nocookie.com, google.com and doubleclick.net on
+ *   hover/focus, before any click. That is switched off.
+ * - On Safari and mobile it loads the YouTube IFrame API script from
+ *   www.youtube.com, which our CSP blocks (and which would frame
+ *   www.youtube.com, not the nocookie host). It always uses the plain
+ *   nocookie iframe instead; on those browsers the visitor may need a second
+ *   tap to start playback.
+ * It also gives the injected iframe the video title instead of the
+ * play-button label.
+ */
+import { YouTube as LiteYouTube } from "@astro-community/astro-embed-youtube";
+
+interface Props {
+  /** YouTube video ID or URL. */
+  id: string;
+  /** Describes the video. Used for the play button and the iframe title. */
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<LiteYouTube id={id} title={title} playlabel={`Play: ${title}`} />
+
+<script>
+  type LiteYouTubeElement = HTMLElement & {
+    needsYTApi?: boolean;
+    playLabel?: string;
+  };
+  type LiteYouTubeClass = CustomElementConstructor & {
+    preconnected?: boolean;
+    prototype: { createBasicIframe(): HTMLIFrameElement };
+  };
+
+  customElements.whenDefined("lite-youtube").then(() => {
+    const LiteYT = customElements.get("lite-youtube") as
+      LiteYouTubeClass | undefined;
+    if (!LiteYT) return;
+
+    // Skip the hover/focus preconnects to Google domains.
+    LiteYT.preconnected = true;
+
+    const proto = LiteYT.prototype;
+    const createBasicIframe = proto.createBasicIframe;
+    proto.createBasicIframe = function (this: LiteYouTubeElement) {
+      const iframe = createBasicIframe.call(this);
+      iframe.title = this.dataset.title || this.playLabel || "YouTube video";
+      return iframe;
+    };
+
+    // Elements are upgraded synchronously when the element is defined, so
+    // every instance on the page has already set needsYTApi by now.
+    document
+      .querySelectorAll<LiteYouTubeElement>("lite-youtube")
+      .forEach((el) => {
+        el.needsYTApi = false;
+      });
+  });
+</script>
