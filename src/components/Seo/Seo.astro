@@ -1,6 +1,6 @@
 ---
 import { getImage } from "astro:assets";
-import { type CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 
 // utils
 import { getLocaleFromUrl } from "@js/localeUtils";
@@ -12,7 +12,10 @@ const currLocale = getLocaleFromUrl(Astro.url);
 const siteData = getTranslatedData("siteData", currLocale);
 
 // component import
-import jsonLDGenerator from "@js/jsonLD";
+import jsonLDGenerator, {
+  siteGraphGenerator,
+  SITE_AUTHOR_ID,
+} from "@js/jsonLD";
 import type { EventData, PresentationData, CommunityData } from "@js/jsonLD";
 
 // OG share-card routing (build-time generated /og/*.png cards)
@@ -89,6 +92,14 @@ let optimizedImage: any;
 let jsonLD: any;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
+// WebSite + the canonical Person node, on every page, so every
+// { "@id": GUIDO_ID } reference resolves on the page that makes it.
+const siteAuthor = await getEntry("authors", SITE_AUTHOR_ID);
+if (!siteAuthor) {
+  throw new Error(`Missing authors entry "${SITE_AUTHOR_ID}" for JSON-LD`);
+}
+const siteGraphLD = siteGraphGenerator(siteAuthor as any);
+
 // Process the custom OG image up-front so any page type can use it.
 // (Previously only blog pages did this, which silently dropped the
 // override for general pages.) Only run getImage on real ImageMetadata —
@@ -161,10 +172,8 @@ if (type === "blog") {
     canonicalUrl,
   });
 } else {
-  // for general pages
-  jsonLD = jsonLDGenerator({
-    type: "general",
-  });
+  // general pages carry only the site graph
+  jsonLD = "";
 }
 
 // Resolve the social-preview image (og:image / twitter:image).
@@ -262,6 +271,7 @@ const imageUrl =
 -->
 
 <!-- JSON LD -->
+<Fragment set:html={siteGraphLD} />
 <Fragment set:html={jsonLD} />
 
 <!-- Additional Accessibility Meta Tags -->
