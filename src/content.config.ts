@@ -50,6 +50,7 @@ const authors = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      alternateName: z.string().optional(),
       email: z.string().optional(),
       website: z.string().optional(),
 
@@ -60,6 +61,8 @@ const authors = defineCollection({
       bluesky: z.string().optional(),
       instagram: z.string().optional(),
       mastodon: z.string().optional(),
+      sifa: z.string().optional(),
+      youtube: z.string().optional(),
 
       // Visual identity
       avatar: image().optional(),
@@ -68,6 +71,7 @@ const authors = defineCollection({
       jobTitle: z.string().optional(),
       organization: z.string().optional(),
       organizationUrl: z.string().optional(),
+      alumniOf: z.string().optional(), // Educational institution (schema.org alumniOf)
 
       // Expertise and credentials
       bio: z.string().optional(), // Detailed bio for profile page

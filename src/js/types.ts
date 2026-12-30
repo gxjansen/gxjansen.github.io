@@ -1,6 +1,7 @@
 // Client-safe types that mirror Astro's CollectionEntry types
 export interface AuthorData {
   name: string;
+  alternateName?: string;
   email?: string;
   website?: string;
 
@@ -11,6 +12,8 @@ export interface AuthorData {
   bluesky?: string;
   instagram?: string;
   mastodon?: string;
+  sifa?: string;
+  youtube?: string;
 
   // Visual identity
   avatar?: {
@@ -24,6 +27,7 @@ export interface AuthorData {
   jobTitle?: string;
   organization?: string;
   organizationUrl?: string;
+  alumniOf?: string;
 
   // Biography
   bio?: string;
@@ -46,7 +50,7 @@ export interface AuthorData {
 
   // Legacy fields (keep for backward compatibility)
   about?: string;
-  authorLink: string;
+  authorLink?: string;
 }
 
 export interface BlogData {

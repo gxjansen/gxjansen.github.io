@@ -7,6 +7,7 @@ import SocialLinks from "@components/SocialLinks/SocialLinks.astro";
 
 import { yearsBuilding } from "@data/siteStats";
 import { injectYears } from "@js/textUtils";
+import { buildPersonNode, GUIDO_ID, SITE_AUTHOR_ID } from "@js/jsonLD";
 import { isPublished } from "../../lib/isPublished";
 
 export async function getStaticPaths() {
@@ -66,41 +67,17 @@ const metaDescription =
     ? `${name} — Community strategist, ${yearsBuilding}+ years building developer ecosystems. Credentials, awards, and ${sortedPosts.length}+ articles on community building, experimentation, and e-commerce.`
     : bio || `Articles and insights from ${name}`;
 
-// Build Person schema for E-E-A-T
-const sameAsLinks = [
-  linkedin,
-  github,
-  bluesky,
-  website,
-  author.data.authorLink,
-].filter(Boolean);
-
-const personSchema = {
+// ProfilePage pointing at the author's Person node. For the site author the
+// full node is emitted on every page by Seo.astro (siteGraphGenerator).
+const profileSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": `${import.meta.env.SITE}/authors/${author.id}#person`,
-  name: name,
-  url: `${import.meta.env.SITE}/authors/${author.id}`,
-  description: bio ? injectYears(bio) : bio,
-  jobTitle: jobTitle,
-  ...(organization && {
-    worksFor: {
-      "@type": "Organization",
-      name: organization,
-      ...(author.data.organizationUrl && { url: author.data.organizationUrl }),
-    },
-  }),
-  ...(sameAsLinks.length > 0 && { sameAs: sameAsLinks }),
-  ...(awards.length > 0 && { award: awards }),
-  ...(expertise.length > 0 && { knowsAbout: expertise }),
-  ...(author.data.email && { email: author.data.email }),
-  // Alumni - specific for gxjansen
-  ...(author.id === "gxjansen" && {
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "Utrecht University",
-    },
-  }),
+  "@type": "ProfilePage",
+  "@id": new URL(Astro.url.pathname, Astro.site).toString(),
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  mainEntity:
+    author.id === SITE_AUTHOR_ID
+      ? { "@id": GUIDO_ID }
+      : buildPersonNode(author as any),
 };
 ---
 
@@ -280,9 +257,9 @@ const personSchema = {
     </div>
   </article>
 
-  <!-- Person Schema for E-E-A-T -->
+  <!-- ProfilePage schema (the Person node itself is in the site graph) -->
   <script
     is:inline
     type="application/ld+json"
-    set:html={JSON.stringify(personSchema, null, 2)}
+    set:html={JSON.stringify(profileSchema, null, 2)}
   /></BaseLayout>

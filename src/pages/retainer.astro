@@ -17,6 +17,7 @@ import svitlanaImage from "@assets/images/testimonials/svitlana.webp";
 
 import { talksCount, countryCount, yearsBuilding } from "@data/siteStats";
 import { business } from "@data/business";
+import { GUIDO_ID } from "@js/jsonLD";
 
 // Next intake close date, computed at build time. End of current month, rolling
 // to end of next month if fewer than 7 days remain (avoids fake-urgency
@@ -110,17 +111,8 @@ const serviceSchema = {
     "A community, ecosystem and DevRel retainer for technical companies, as an advisor or hands-on for 1–2 days a week. Typically 6–9 months, six-month minimum. Application or 30-min scoping call.",
   serviceType: "Strategic advisory",
   category: ["Community strategy", "Developer relations", "Ecosystem strategy"],
-  provider: {
-    "@type": "Person",
-    name: "Guido X Jansen",
-    url: "https://gui.do/",
-    jobTitle: "Community strategist and advisor",
-    sameAs: [
-      "https://www.linkedin.com/in/gxjansen/",
-      "https://bsky.app/profile/gui.do",
-      "https://sifa.id/p/gui.do",
-    ],
-  },
+  // The canonical Person node is in the site graph on every page (Seo.astro).
+  provider: { "@id": GUIDO_ID },
   audience: {
     "@type": "BusinessAudience",
     audienceType:
