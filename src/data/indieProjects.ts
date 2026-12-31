@@ -32,6 +32,24 @@ export const indieProjects: IndieProject[] = [
     license: "MIT / AGPL-3.0",
   },
   {
+    name: "Kootana",
+    description:
+      "Kootana makes your professional network useful at the events you already attend. See who you already know in the room, connect in a tap, and keep a record that follows you across every event.",
+    mainImage: "/icons/kootana.svg",
+    link: "https://kootana.social",
+    iconBgColor: "bg-[#1a1a2e]",
+    tagline: "Built on AT Protocol",
+  },
+  {
+    name: "uses.at",
+    description:
+      "List the apps, devices and services you use on one public page. Share your stack with one link. It's free and takes a few minutes.",
+    mainImage: "/icons/uses-at.svg",
+    link: "https://uses.at",
+    iconBgColor: "bg-[#1a1a2e]",
+    tagline: "Built on AT Protocol",
+  },
+  {
     name: "n8n Pulse",
     description:
       "Community analytics dashboard for the n8n ecosystem. Track community growth, discover trending workflows, explore popular integrations, and build custom visualizations with the data playground.",
