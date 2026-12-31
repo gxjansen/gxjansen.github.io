@@ -113,11 +113,12 @@ describe("marque domains", () => {
     expect(shown).not.toContain("old.example");
   });
 
-  it("never exposes expiry or auto-renew", () => {
+  it("never exposes expiry, auto-renew or DNSSEC", () => {
     const rows = toDomainSections(records).sections.flatMap((s) => s.rows);
     for (const row of rows) {
       expect(Object.keys(row)).not.toContain("expiresAt");
       expect(Object.keys(row)).not.toContain("autoRenew");
+      expect(Object.keys(row)).not.toContain("dnssec");
     }
   });
 });

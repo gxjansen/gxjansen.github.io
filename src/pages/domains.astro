@@ -4,7 +4,6 @@
  * from Guido's Marque records in his PDS plus src/data/domains.ts (groups,
  * notes, links, gui.do, hidden domains). See src/lib/marque.ts.
  */
-import { Icon } from "astro-icon/components";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { loadDomainSections, type DomainRow } from "../lib/marque";
 
@@ -68,14 +67,6 @@ const hasNotes = (rows: DomainRow[]) => rows.some((r) => r.note);
                 ) : (
                   d.domain
                 )}
-                {d.dnssec && <span class="chip chip--plain text-xs font-normal">
-                  <Icon
-                    name="tabler:shield-lock"
-                    class="size-3.5"
-                    aria-hidden="true"
-                  />
-                  DNSSEC
-                </span>}
               </p>
               {d.note && <p class={`${muted} mt-1 text-sm`}>{d.note}</p>}
               {d.aliases.length > 0 && <p class={`${muted} mt-1 text-xs`}>
