@@ -11,6 +11,7 @@
 import snapshot from "./uses.snapshot.json" with { type: "json" };
 import { overrides } from "./uses-overrides.ts";
 import { plainDefaults, roleNames } from "./uses-content.ts";
+import { categoryOrder as knownCategories } from "./uses-content.ts";
 import type { UsesPrinciple } from "./uses-content.ts";
 import {
   deriveDefaults,
@@ -80,7 +81,7 @@ export interface UsesItem {
   model?: string;
   kind?: UsesKind;
   area?: UsesArea;
-  /** Display group on the page; one of `categoryOrder`. */
+  /** Display group on the page; `categoryOrder` first, then any other (see `displayCategories`). */
   category?: string;
   contexts?: UsesContext[];
   status: UsesStatus;
@@ -143,6 +144,33 @@ const norm = (s: string) => s.trim().toLowerCase();
 export const currentItems = items.filter(
   (i) => i.status === "using" || i.status === "trying",
 );
+
+/** The group for a current item without a category. */
+export const otherCategory = "Other";
+
+/**
+ * Page groups for the current items: `categoryOrder` first, then every other category the
+ * records carry (most items first, then by name), then `otherCategory`. A category added on
+ * uses.at shows up here instead of its items silently leaving the page.
+ */
+export const displayCategories: string[] = (() => {
+  const known = new Set<string>(knownCategories);
+  const extra = new Map<string, number>();
+  let uncategorised = 0;
+  for (const item of currentItems) {
+    if (!item.category) uncategorised++;
+    else if (!known.has(item.category))
+      extra.set(item.category, (extra.get(item.category) ?? 0) + 1);
+  }
+  const rest = [...extra.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([name]) => name);
+  return [
+    ...knownCategories,
+    ...rest,
+    ...(uncategorised > 0 ? [otherCategory] : []),
+  ];
+})();
 
 /** Items planned but not in use yet, in data order. */
 export const plannedItems = items.filter((i) => i.status === "planned");
