@@ -37,7 +37,7 @@ export const indieProjects: IndieProject[] = [
       "Kootana makes your professional network useful at the events you already attend. See who you already know in the room, connect in a tap, and keep a record that follows you across every event.",
     mainImage: "/icons/kootana.svg",
     link: "https://kootana.social",
-    iconBgColor: "bg-[#1a1a2e]",
+    iconBgColor: "bg-[#1C1B1A]",
     tagline: "Built on AT Protocol",
   },
   {
