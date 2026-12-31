@@ -8,8 +8,9 @@ import type { ImageMetadata } from "astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import PageIndex from "@components/PageIndex/PageIndex.astro";
 import {
-  categoryOrder,
   currentItems,
+  displayCategories,
+  otherCategory,
   defaults,
   displayName,
   droppedItems,
@@ -125,11 +126,11 @@ const story = (url: string | undefined) => {
   return { href: `/post/${id}/`, title: postTitles.get(id) ?? id };
 };
 
-const groups = categoryOrder
+const groups = displayCategories
   .map((name) => ({
     name,
     id: slugify(name),
-    items: currentItems.filter((i) => i.category === name),
+    items: currentItems.filter((i) => (i.category || otherCategory) === name),
   }))
   .filter((g) => g.items.length > 0)
   // Groups without photos render as a compact card grid.
