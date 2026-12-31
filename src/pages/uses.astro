@@ -216,15 +216,24 @@ const traitCount = (trait: UsesTrait | undefined) =>
 // on this page (see `plainDefaults`).
 const defaultRows = defaults.map((d) => ({ slot: d.slot, uses: d.use }));
 
+// The index mixes page sections and item categories, so it is grouped:
+// overview, the categories, then the history of changes.
+const overview = "Overview";
+const byCategory = "By category";
+const changes = "Changes";
 const index = [
-  { id: "principles", name: "How I pick tools" },
-  { id: "defaults", name: "Defaults" },
-  ...groups.map((g) => ({ id: g.id, name: g.name })),
-  ...(planned.length > 0 ? [{ id: "planned", name: "Next on my list" }] : []),
-  ...(alternatives.length > 0
-    ? [{ id: "alternatives", name: "Alternatives to…" }]
+  { id: "principles", name: "How I pick tools", group: overview },
+  { id: "defaults", name: "Defaults", group: overview },
+  ...groups.map((g) => ({ id: g.id, name: g.name, group: byCategory })),
+  ...(planned.length > 0
+    ? [{ id: "planned", name: "Next on my list", group: changes }]
     : []),
-  ...(dropped.length > 0 ? [{ id: "dropped", name: "What I dropped" }] : []),
+  ...(alternatives.length > 0
+    ? [{ id: "alternatives", name: "Alternatives to…", group: changes }]
+    : []),
+  ...(dropped.length > 0
+    ? [{ id: "dropped", name: "What I dropped", group: changes }]
+    : []),
 ];
 ---
 
@@ -521,6 +530,10 @@ const index = [
           aria-labelledby="uses-alternatives"
         >
           <h2 id="uses-alternatives" class="uses-h">Alternatives to…</h2>
+          <p class="text-base-700 dark:text-base-300 mb-6 leading-relaxed">
+            Tools I used myself and later replaced, A-Z, each pointing to what I
+            switched to.
+          </p>
           <ul class="alternatives">
             {alternatives.map(({ name, by }) => <li>
               <span class="alt-old">{name}</span>
