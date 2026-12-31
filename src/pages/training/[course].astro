@@ -207,7 +207,7 @@ const ac = `--ac:var(--color-${course.accent});--ac-deep:var(--color-${course.ac
         your environment, with your code. Pricing depends on your team size and
         how deep you want to go, so we scope it together on a call.
       </p>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {course.formats.map((f) => <div
           class="surface flex flex-col rounded-2xl p-6"
           style={
@@ -264,7 +264,7 @@ const ac = `--ac:var(--color-${course.accent});--ac-deep:var(--color-${course.ac
               class="btn-ac w-full text-[0.95rem]"
               style={ac}
             >
-              {f.price === "Free" ? "Join the masterclass" : "Book a call"}
+              Book a call
             </a>
           </div>
         </div>)}
