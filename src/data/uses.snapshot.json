@@ -2988,7 +2988,16 @@
         "category": "Home",
         "checkedAt": "2026-12-30T10:30:00.348Z",
         "createdAt": "2026-12-30T10:30:00.348Z"
-      }
+      },
+      "thing": {
+        "id": "070bpvnf9mt3",
+        "name": "IKEA Alpstuga",
+        "url": "https://ikea.com/us/en/p/alpstuga-air-quality-sensor-smart-70609396",
+        "iconFile": "070bpvnf9mt3.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:47.960Z",
+      "resolvedCid": "bafyreifyh6jia4xkonfc7w7dmmv5y766ry4neqkcjyhcgcjc3rbz2bmjfi"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uxqpinycke",
@@ -3004,7 +3013,16 @@
         "category": "Home",
         "checkedAt": "2026-12-30T10:32:43.818Z",
         "createdAt": "2026-12-30T10:32:43.818Z"
-      }
+      },
+      "thing": {
+        "id": "m94ph7mw4p6v",
+        "name": "IKEA Liljebagge",
+        "url": "https://ikea.com/nl/nl/p/liljebagge-radiator-thermostaat-wit-smart-80622062",
+        "iconFile": "m94ph7mw4p6v.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:48.252Z",
+      "resolvedCid": "bafyreihdp7doewthgktvjbouyr2gfiqvr7ujcqh3dbahgwym6x5ocs4qdu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uykso7r2ke",
@@ -3020,7 +3038,16 @@
         "category": "Home",
         "checkedAt": "2026-12-30T10:47:19.558Z",
         "createdAt": "2026-12-30T10:47:19.558Z"
-      }
+      },
+      "thing": {
+        "id": "vb96y7a8bbk2",
+        "name": "IKEA Timmerflotte",
+        "url": "https://ikea.com/us/en/p/timmerflotte-temperature-humidity-sensor-smart-50618957",
+        "iconFile": "vb96y7a8bbk2.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:48.350Z",
+      "resolvedCid": "bafyreih7dgzgtcavkqrnkn3kv5zy4f76nz462vpxbuihb52ud6klye5sum"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uylsulgske",
@@ -3036,7 +3063,16 @@
         "category": "Home",
         "checkedAt": "2026-12-30T10:47:53.324Z",
         "createdAt": "2026-12-30T10:47:53.324Z"
-      }
+      },
+      "thing": {
+        "id": "7hsrdjg0qhdn",
+        "name": "IKEA Klippbok",
+        "url": "https://ikea.com/us/en/p/klippbok-water-leak-sensor-smart-50617769",
+        "iconFile": "7hsrdjg0qhdn.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:48.448Z",
+      "resolvedCid": "bafyreigoagen2koukochfdupjcfwruo2huagbmxkm4we7au5qoord6q7xu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uymvzap26w",
@@ -3052,7 +3088,16 @@
         "category": "Home",
         "checkedAt": "2026-12-30T10:48:30.166Z",
         "createdAt": "2026-12-30T10:48:30.166Z"
-      }
+      },
+      "thing": {
+        "id": "3srrpskvdyjw",
+        "name": "IKEA Myggspray",
+        "url": "https://ikea.com/us/en/p/myggspray-wireless-motion-sensor-smart-80619451",
+        "iconFile": "3srrpskvdyjw.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:48.546Z",
+      "resolvedCid": "bafyreig63ofg6jlrybilnwn2ti5u4wvn7gzy2bx3aezv7l32xpguoqudui"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uynz3nos6w",
@@ -3068,7 +3113,16 @@
         "category": "Home",
         "checkedAt": "2026-12-30T10:49:06.951Z",
         "createdAt": "2026-12-30T10:49:06.951Z"
-      }
+      },
+      "thing": {
+        "id": "11nnwb2nc6yd",
+        "name": "IKEA Bilresa",
+        "url": "https://ikea.com/us/en/p/bilresa-remote-control-kit-dual-button-mixed-colors-70617891",
+        "iconFile": "11nnwb2nc6yd.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:48.643Z",
+      "resolvedCid": "bafyreihq6bk7lzdw7src3ex47wn5obbra3wfbxwoxsff3262z5mdftg54q"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uyro47uc6w",
@@ -3086,7 +3140,16 @@
         "createdAt": "2026-12-30T10:51:09.651Z",
         "startedAt": "2026-10",
         "updatedAt": "2026-12-30T12:21:59.919Z"
-      }
+      },
+      "thing": {
+        "id": "gmqs0cmmhed7",
+        "name": "IKEA Grillplats",
+        "url": "https://ikea.com/nl/nl/p/grillplats-stekker-smart-60604238",
+        "iconFile": "gmqs0cmmhed7.png",
+        "iconUrl": "https://img.uses.at/img/maker/maker-q54078-9b220a50.png"
+      },
+      "resolvedAt": "2026-12-31T13:02:48.742Z",
+      "resolvedCid": "bafyreicm3uimq4xxuvkrcerrc5ctstkzad3gwbncotmssludxrfvdzvgbe"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5uz63orwk6w",
