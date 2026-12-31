@@ -23,7 +23,7 @@ export interface AgendaBlock {
   d: string;
 }
 
-/** A pricing/format tier (Ignite, Accelerator, Bootcamp, Masterclass). */
+/** A pricing/format tier (Ignite, Accelerator, Bootcamp). */
 export interface Format {
   name: string;
   duration: string;
@@ -150,13 +150,6 @@ export const courses: Course[] = [
           "An adoption guide for the team",
           "Optional 3-month follow-up (bi-weekly)",
         ],
-      },
-      {
-        name: "Free Masterclass",
-        duration: "90 min",
-        price: "Free",
-        desc: "Foundations, a live demo and Q&A. A zero-risk taster before you commit to a paid format.",
-        badge: "Zero risk",
       },
     ],
     agenda: [
