@@ -7,12 +7,14 @@
  *
  * Each item's `id` must match an element id on the page. Items with `sub`
  * are nested entries (h3 under an h2): indented in the rail, left out of the
- * strip. Without JS the links still work. Scripts that hide sections
+ * strip. Items with a `group` label are shown in blocks: the rail prints
+ * the label above each block, the strip separates blocks with a divider.
+ * Without JS the links still work. Scripts that hide sections
  * dispatch `page-index:refresh` on `document` so hidden sections drop out
  * too.
  */
 interface Props {
-  items: { id: string; name: string; sub?: boolean }[];
+  items: { id: string; name: string; sub?: boolean; group?: string }[];
   label?: string;
   rail?: boolean;
   class?: string;
@@ -25,6 +27,8 @@ const {
   class: className,
 } = Astro.props;
 const headingId = "page-index-h";
+const startsGroup = (i: number) =>
+  items[i].group !== undefined && items[i].group !== items[i - 1]?.group;
 ---
 
 <nav
@@ -34,9 +38,16 @@ const headingId = "page-index-h";
 >
   <p id={headingId} class="page-index-h">{label}</p>
   <ul>
-    {items.map((item) => <li class:list={{ sub: item.sub }}>
-      <a href={`#${item.id}`} class="no-underline">{item.name}</a>
-    </li>)}
+    {items.map((item, i) => (
+      <>
+        {startsGroup(i) && <li class="group-label">{item.group}</li>}
+        <li
+          class:list={{ sub: item.sub, "group-start": i > 0 && startsGroup(i) }}
+        >
+          <a href={`#${item.id}`} class="no-underline">{item.name}</a>
+        </li>
+      </>
+    ))}
   </ul>
 </nav>
 
@@ -123,8 +134,13 @@ const headingId = "page-index-h";
     mask-image: linear-gradient(to right, #000 85%, transparent);
   }
   .page-index li[hidden],
-  .page-index li.sub {
+  .page-index li.sub,
+  .page-index li.group-label {
     display: none;
+  }
+  /* Strip: a thin divider before the first link of each new group. */
+  .page-index li.group-start {
+    @apply border-base-300 dark:border-base-700 border-l pl-5;
   }
   /* `li a` and the no-underline class keep the content-link underline and
      colour rules for `.home` pages off these links. */
@@ -168,6 +184,15 @@ const headingId = "page-index-h";
     }
     .rail li.sub a {
       @apply text-[0.875rem];
+    }
+    .rail li.group-start {
+      @apply border-l-2 border-transparent pl-3;
+    }
+    .rail li.group-label {
+      @apply text-base-600 dark:text-base-400 mt-5 mb-0.5 block border-l-0 pl-0 text-[0.7rem] font-bold tracking-[0.08em] uppercase;
+    }
+    .rail li.group-label:first-child {
+      @apply mt-0;
     }
   }
 </style>
