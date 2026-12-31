@@ -45,39 +45,36 @@ export interface DomainOverride {
   aliasOf?: string;
 }
 
-/**
- * Every domain on the page. `dnssec` from a DS lookup on 2026-12-31; recheck
- * when a domain moves registrar.
- */
-export const extraDomains: { domain: string; dnssec?: boolean }[] = [
+/** Every domain on the page. */
+export const extraDomains: { domain: string }[] = [
   { domain: "gui.do" },
   // Personal
-  { domain: "guidojansen.com", dnssec: true },
-  { domain: "guidojansen.nl", dnssec: true },
-  { domain: "guidojansen.org", dnssec: true },
-  { domain: "gxjansen.com", dnssec: true },
-  { domain: "gxjansen.nl", dnssec: true },
-  { domain: "gxjansen.org", dnssec: true },
+  { domain: "guidojansen.com" },
+  { domain: "guidojansen.nl" },
+  { domain: "guidojansen.org" },
+  { domain: "gxjansen.com" },
+  { domain: "gxjansen.nl" },
+  { domain: "gxjansen.org" },
   // AT Protocol
-  { domain: "2048.social", dnssec: true },
-  { domain: "atcommons.eu", dnssec: true },
+  { domain: "2048.social" },
+  { domain: "atcommons.eu" },
   { domain: "atgora.forum" },
   { domain: "barazo.forum" },
-  { domain: "kootana.social", dnssec: true },
-  { domain: "kutana.social", dnssec: true },
-  { domain: "sifa.id", dnssec: true },
+  { domain: "kootana.social" },
+  { domain: "kutana.social" },
+  { domain: "sifa.id" },
   { domain: "sifa.page" },
-  { domain: "sifa.work", dnssec: true },
-  { domain: "singi.dev", dnssec: true },
-  { domain: "uses.at", dnssec: true },
+  { domain: "sifa.work" },
+  { domain: "singi.dev" },
+  { domain: "uses.at" },
   { domain: "using.is" },
   // Other projects
   { domain: "a11y.nl" },
-  { domain: "cro.cafe", dnssec: true },
-  { domain: "dutchento.com", dnssec: true },
-  { domain: "dutchento.org", dnssec: true },
-  { domain: "magento.nl", dnssec: true },
-  { domain: "spryker.nl", dnssec: true },
+  { domain: "cro.cafe" },
+  { domain: "dutchento.com" },
+  { domain: "dutchento.org" },
+  { domain: "magento.nl" },
+  { domain: "spryker.nl" },
 ];
 
 export const domainOverrides: Record<string, DomainOverride> = {

@@ -5,9 +5,10 @@
  * say: what a domain is for, which group it goes in, a link, domains held
  * elsewhere (gui.do) and domains left off the page.
  *
- * Schema follows the published lexicon (authority marque.at). Expiry and
- * auto-renew are validated but never rendered: they would point squatters at
- * domains that may lapse.
+ * Schema follows the published lexicon (authority marque.at). Expiry,
+ * auto-renew and DNSSEC are validated but never rendered: expiry points
+ * squatters at domains that may lapse, and a DNSSEC badge on some domains
+ * singles out the ones without it.
  */
 
 import { z } from "astro/zod";
@@ -39,7 +40,6 @@ export interface DomainRow {
   group: DomainGroupId;
   note?: string;
   url?: string;
-  dnssec: boolean;
   /** Set when the domain is an AT Protocol handle (verified via DNS). */
   handle?: string;
   pinned: boolean;
@@ -68,7 +68,6 @@ export function toDomainSections(records: PdsRecord<MarqueDomainRecord>[]): {
     rows.set(domain, {
       domain,
       group: "other",
-      dnssec: v.dnssec ?? false,
       handle: v.atprotoVerified ? v.atprotoHandle : undefined,
       pinned: false,
       aliases: [],
@@ -80,7 +79,6 @@ export function toDomainSections(records: PdsRecord<MarqueDomainRecord>[]): {
       rows.set(extra.domain, {
         domain: extra.domain,
         group: "other",
-        dnssec: extra.dnssec ?? false,
         pinned: false,
         aliases: [],
       });
