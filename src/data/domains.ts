@@ -111,7 +111,11 @@ export const domainOverrides: Record<string, DomainOverride> = {
     url: "https://kootana.social/",
   },
   "kutana.social": { aliasOf: "kootana.social" },
-  "uses.at": { group: "atproto", url: "https://uses.at/" },
+  "uses.at": {
+    group: "atproto",
+    note: "See the tools, apps, and gear people use, and share your own stack.",
+    url: "https://uses.at/",
+  },
   "using.is": { aliasOf: "uses.at" },
   "2048.social": {
     group: "atproto",
@@ -119,7 +123,7 @@ export const domainOverrides: Record<string, DomainOverride> = {
     url: "https://2048.social/",
   },
 
-  "a11y.nl": { group: "projects" },
+  "a11y.nl": { group: "projects", note: "Some self-hosted services." },
   "cro.cafe": {
     group: "projects",
     note: "CRO.CAFE, my podcast and community on experimentation.",
