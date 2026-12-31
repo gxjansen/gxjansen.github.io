@@ -3,13 +3,12 @@
  * workshops or public cohorts. Drives the /training overview and the
  * /training/[course] detail pages.
  *
- * The agentic-engineering course is co-led with Execuro (Denis Turkov) and
- * uses the extended optional fields below. The atproto course only uses the
- * base fields, so its detail page renders without the co-branded sections.
+ * The agentic-engineering course uses the extended optional fields below.
+ * The atproto course only uses the base fields, so its detail page renders
+ * without those sections.
  */
 import type { Accent } from "@data/homeContent";
 import type { ImageMetadata } from "astro";
-import denisPhoto from "@images/execuro/denis-turkov.png";
 import guidoPhoto from "@images/hero/guido-speaking.jpg";
 import workshopPhoto from "@images/training/workshop.jpg";
 
@@ -35,25 +34,12 @@ export interface Format {
   badge?: string;
 }
 
-/** A proof stat: n = number, l = label. */
-export interface Proof {
-  n: string;
-  l: string;
-}
-
-/** A workshop instructor (Guido + Denis). */
+/** A workshop instructor. */
 export interface Instructor {
   name: string;
   role: string;
   bio: string;
   img?: ImageMetadata;
-}
-
-/** Co-led marker for the hero (partner name + link + one-line blurb). */
-export interface CoLed {
-  partner: string;
-  partnerUrl: string;
-  blurb: string;
 }
 
 export interface Course {
@@ -74,12 +60,9 @@ export interface Course {
   tagline?: string;
   /** The core-message / "the shift" paragraph(s). */
   intro?: string[];
-  coLed?: CoLed;
   notFor?: string[];
   formats?: Format[];
-  proof?: Proof[];
   instructors?: Instructor[];
-  guarantee?: string;
   prerequisites?: string[];
   security?: string;
 }
@@ -94,12 +77,6 @@ export const courses: Course[] = [
     accent: "iris",
     photo: workshopPhoto,
     tagline: "From vibe-coding to structured agentic development",
-    coLed: {
-      partner: "Execuro",
-      partnerUrl: "https://execuro.com/agentic-engineering-workshop/",
-      blurb:
-        "I run this one together with Denis Turkov from Execuro. We worked together at Spryker, and we built this around what moves a team, not what demos well.",
-    },
     points: [
       "Delegate to AI agents with clear specs, context and rules instead of better prompts",
       "Build a complete app together: frontend, backend and API, hands-on",
@@ -109,7 +86,7 @@ export const courses: Course[] = [
     intro: [
       "This isn't a prompting workshop. It's a different way to build software.",
       "Most teams already have the tools. Claude Code, Cursor, Copilot, the licenses are paid for. What's missing is the workflow. So people type a prompt, hope for the best, and fall back to writing the code themselves when the output disappoints.",
-      "We fix the workflow. You delegate work to AI agents the same way you'd hand it to a junior engineer: with a clear spec, the right context, and rules they have to follow. That's the shift from vibe-coding to structured agentic development, and it's what gets a team from the usual ~10% productivity bump to 60% of their time back on coding tasks.",
+      "We fix the workflow. You delegate work to AI agents the same way you'd hand it to a junior engineer: with a clear spec, the right context, and rules they have to follow. That's the shift from vibe-coding to structured agentic development.",
       "And none of it is tied to one model. The real work is the harness around the model: the specs, the context, the rules. You build that yourself, so it runs on whatever LLM your team trusts, local ones included, and keeps working when you switch.",
     ],
     forWho: [
@@ -182,12 +159,6 @@ export const courses: Course[] = [
         badge: "Zero risk",
       },
     ],
-    proof: [
-      { n: "12", l: "teams enabled" },
-      { n: "50+", l: "engineers trained" },
-      { n: "15+", l: "years leading engineering" },
-      { n: "30+", l: "enterprise teams scaled" },
-    ],
     agenda: [
       {
         time: "Module 1",
@@ -227,22 +198,14 @@ export const courses: Course[] = [
     ],
     instructors: [
       {
-        name: "Denis Turkov",
-        role: "Execuro · former Chief Architect at Spryker",
-        img: denisPhoto,
-        bio: "Denis has spent 15+ years leading engineering at enterprise scale. As Chief Architect at Spryker he scaled systems for ALDI, Siemens Healthineers, Hornbach and Pistor (€300M–3B GMV), launched products across 16 countries, and scaled to 50,000 orders a minute. These days he builds production e-commerce agents, support agents and internal tools with agentic workflows, and runs Execuro.",
-      },
-      {
         name: "Guido X Jansen",
         role: "AI workflows in production · 500+ business experiments",
         img: guidoPhoto,
-        bio: "I bring the experimentation and adoption side. I've run 500+ business experiments, so I treat AI the same way: measure the outcome, not the output. I ship AI workflows in production myself (the pipelines behind parts of Sifa ID), and I worked with Denis at Spryker. My job in the room is making sure this sticks with your team, not just on demo day.",
+        bio: "I bring the experimentation and adoption side. I've run 500+ business experiments, so I treat AI the same way: measure the outcome, not the output. I ship AI workflows in production myself (the pipelines behind parts of Sifa ID). My job in the room is making sure this sticks with your team, not just on demo day.",
       },
     ],
     whyMe:
       "I've built and deployed AI workflows in production, including the pipelines that power parts of Sifa ID. I've also run 500+ business experiments, so I approach AI the same way: measure the outcome, not the output.",
-    guarantee:
-      "If your team isn't running agentic workflows within 30 days, we come back for a free half-day follow-up. Applies to Accelerator and Bootcamp.",
     prerequisites: [
       "Production-level engineering experience",
       "A laptop with your preferred AI coding tool: Claude Code, Cursor, Codex or GitHub Copilot",

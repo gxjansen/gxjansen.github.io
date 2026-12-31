@@ -42,8 +42,6 @@ export interface TrainingCard {
   url: string;
   accent: Accent;
   points: string[];
-  /** Co-led marker (e.g. agentic-engineering with Execuro). */
-  coLed?: { partner: string };
 }
 
 export interface Project {
@@ -185,7 +183,6 @@ export const trainingCards: TrainingCard[] = [
     fmt: "Workshop · in-company or cohort",
     url: "/training/agentic-engineering/",
     accent: "iris",
-    coLed: { partner: "Execuro" },
     points: [
       "Delegate to AI agents with clear specs, context and rules instead of better prompts",
       "Build a complete app together: frontend, backend and API, hands-on",
