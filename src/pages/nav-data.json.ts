@@ -16,6 +16,7 @@ export async function GET() {
     {
       text: "Work with me",
       dropdown: [
+        { text: "Training", link: "/training" },
         { text: "Advisory", link: "/retainer" },
         { text: "Speaking", link: "/speaker" },
       ],

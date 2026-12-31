@@ -329,7 +329,9 @@
   .dark .home .art .tg,
   .dark .home .art .read,
   .dark .home .proj .nm,
-  .dark .home .proj .st {
+  .dark .home .proj .st,
+  .dark .home .tcourse .tlevel,
+  .dark .home .tcourse .tbook {
     color: var(--ac-ink-dark, var(--ac, var(--color-primary-600)));
   }
 
@@ -365,7 +367,7 @@
        overflow-hidden box on mobile. rounded-2xl reads better than a pill once
        the eyebrow wraps to two lines. */
     @apply mb-3 self-start rounded-2xl px-2.5 py-1 text-[0.72rem] font-bold tracking-[0.07em] whitespace-normal uppercase;
-    color: var(--ac, var(--color-primary-600));
+    color: var(--ac-ink, var(--ac, var(--color-primary-600)));
     background: color-mix(
       in oklab,
       var(--ac, var(--color-primary-600)) 12%,
@@ -391,7 +393,7 @@
   }
   .home .tcourse .tbook {
     @apply font-display ml-auto inline-flex items-center gap-1 font-bold;
-    color: var(--ac, var(--color-primary-600));
+    color: var(--ac-ink, var(--ac, var(--color-primary-600)));
   }
 
   /* ---- work-with-me cards ---- */

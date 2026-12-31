@@ -230,7 +230,6 @@ export default defineConfig({
         !page.includes("/conference-terms") &&
         !page.includes("/examples/") &&
         !page.includes("/categories/") &&
-        !page.includes("/speaker") &&
         !page.includes("/styleguide") &&
         !page.endsWith("/blank/") &&
         !page.includes("/ama/q/") &&

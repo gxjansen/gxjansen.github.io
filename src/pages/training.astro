@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { courses } from "@data/training";
+import { accentInk } from "../lib/accentInk";
 ---
 
 <BaseLayout
@@ -31,7 +32,7 @@ import { courses } from "@data/training";
         {courses.map((c) => <a
           class="tcourse reveal"
           href={`/training/${c.slug}/`}
-          style={`--ac:var(--color-${c.accent})`}
+          style={`--ac:var(--color-${c.accent});${accentInk(c.accent)}`}
         >
           <span class="tlevel"> {c.level} · {c.fmt} </span>
           <h3>{c.t}</h3>

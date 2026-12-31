@@ -138,8 +138,8 @@ function getYouTubeId(url: string): string {
         // Create the iframe only when clicked
         if (!videoContainer.querySelector("iframe")) {
           const iframe = document.createElement("iframe");
-          iframe.src = `https://www.youtube.com/embed/${container.dataset.videoId}?rel=0&autoplay=1`;
-          iframe.title = container.dataset.title ?? "";
+          iframe.src = `https://www.youtube-nocookie.com/embed/${container.dataset.videoId}?rel=0&autoplay=1`;
+          iframe.title = container.dataset.title || "YouTube video";
           iframe.allow =
             "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
           iframe.allowFullscreen = true;

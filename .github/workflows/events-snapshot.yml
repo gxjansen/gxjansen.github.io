@@ -19,7 +19,10 @@ name: Events snapshot
 # The separate uses job refreshes src/data/uses.snapshot.json from Guido's
 # is.using records the same way. It opens its own PR, so a failing uses record
 # never blocks the events refresh. Run it manually with allow_shrink only for
-# an intended deletion of records.
+# an intended deletion of records. It runs the uses tests on the fresh
+# snapshot before opening a PR: a broken record (a profile default pointing at
+# a deleted item, an override for a deleted item) fails the run instead of
+# producing a red PR that the next run closes unseen.
 #
 # The bluesky-links job adds `blueskyUri` to recent posts that were announced
 # on Bluesky by hand (scripts/bluesky-autolink.mjs), so their likes, reposts,
@@ -41,6 +44,7 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     concurrency:
       group: events-snapshot
       cancel-in-progress: false
@@ -94,6 +98,7 @@ jobs:
 
   uses:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     concurrency:
       group: uses-snapshot
       cancel-in-progress: false
@@ -122,6 +127,11 @@ jobs:
           else
             node scripts/snapshot-uses.mjs
           fi
+      # Gate the fresh snapshot before any PR work. A failure here turns the
+      # scheduled run red (GitHub emails the failure) and stops the job before
+      # the loop below, so the last open uses PR is never closed by a bad run.
+      - name: Test the uses data against the fresh snapshot
+        run: npx vitest run src/data/__tests__/uses
       - name: Open PR when the records changed
         env:
           GH_TOKEN: ${{ secrets.EVENTS_SNAPSHOT_TOKEN }}
@@ -131,6 +141,7 @@ jobs:
             exit 0
           fi
           # One open uses snapshot PR at a time: a newer refresh supersedes it.
+          # Only reached when the tests above passed on the newer snapshot.
           for n in $(gh pr list --state open --search "head:chore/uses-snapshot-" --json number --jq '.[].number'); do
             gh pr close "$n" --delete-branch --comment "Superseded by a newer snapshot refresh."
           done
@@ -148,6 +159,7 @@ jobs:
 
   bluesky-links:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     concurrency:
       group: bluesky-links
       cancel-in-progress: false

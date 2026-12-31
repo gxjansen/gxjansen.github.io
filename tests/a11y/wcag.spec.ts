@@ -18,6 +18,7 @@ const ROUTES = [
   "/awards/",
   "/podcasts/",
   "/retainer/",
+  "/training/",
   "/speaker/",
   "/communities/",
   "/contact/",
