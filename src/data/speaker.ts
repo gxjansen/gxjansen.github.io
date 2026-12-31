@@ -5,6 +5,9 @@
 import headshot1 from "@images/headshot/08.02.2022_Spryker_CEO_0278.jpg";
 import headshot2 from "@images/headshot/08.02.2022_Spryker_CEO_2636.jpg";
 import headshot3 from "@images/headshot/08.02.2022_Spryker_CEO_2669.jpg";
+import talkCommunity from "@assets/presentations/presentation-53d766b9.webp";
+import talkN8n from "@assets/presentations/guido-speaking.jpg";
+import talkDataPsychology from "@assets/presentations/presentation-998768a1.jpeg";
 
 // Section overview cards
 export const overview = [
@@ -128,21 +131,21 @@ export const testimonials = [
 // psychology), not the legacy e-commerce catalogue.
 export const presentations = [
   {
-    img: "/images/presentations/presentation-53d766b9.webp",
+    img: talkCommunity,
     title: "The Future of Community: Where Psychology, Tech and AI Collide",
     desc: "Where community building, psychology and AI meet, and what to start experimenting with right now.",
     duration: "40 minutes",
     href: "/presentations/the-future-of-community-where-psychology-tech-and-ai-collide/",
   },
   {
-    img: "/images/presentations/guido-speaking.jpg",
+    img: talkN8n,
     title: "AI/n8n workflow automation for techies",
     desc: "A hands-on demo of automating real work with AI and n8n, for teams who don't know where to start.",
     duration: "50 minute demo",
     href: "/presentations/n8n-ai-workflow-automation/",
   },
   {
-    img: "/images/presentations/presentation-998768a1.jpeg",
+    img: talkDataPsychology,
     title: "Data Driven Decisions meets Psychology",
     desc: "Pairing experimentation with how people actually behave, so the data leads to better decisions.",
     duration: "30-90 minutes",

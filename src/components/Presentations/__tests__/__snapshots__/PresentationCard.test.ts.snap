@@ -3,7 +3,7 @@
 exports[`PresentationCard HTML Structure > matches snapshot with all props 1`] = `
 "<article class="card group">
         <a href="/presentations/test-presentation/">
-          <img src="/test-image.jpg" alt="Full Test Presentation" width="1600" height="900" class="w-full rounded-t-xl object-cover" >
+          <img src="/_astro/test-image.hash.jpg" alt="Full Test Presentation" width="1600" height="900" class="aspect-video w-full object-cover" >
         </a>
         <div class="card-content">
           <div class="card-meta">

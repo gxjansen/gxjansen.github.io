@@ -17,6 +17,8 @@
 # Old post (last archived 2024), no longer on the site. /awards lists the Magento Master title.
 /how-to-become-a-magento-master /awards/ 301
 /index.php          /                     301
+# Talk images moved to src/assets (optimized at build); old URLs land on the talks index.
+/images/presentations/*  /presentations/  301
 /images/*           /                     301
 /CV                 /cv                   301
 /hireme             /about                301

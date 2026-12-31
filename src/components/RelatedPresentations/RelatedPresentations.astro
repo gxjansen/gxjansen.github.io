@@ -1,6 +1,7 @@
 ---
 import { getRelatedPresentations } from "../../utils/eventPresentationRelations";
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 
 interface Props {
   eventId: string;
@@ -20,13 +21,19 @@ const relatedPresentations = getRelatedPresentations(eventId, allPresentations);
   <div class="grid gap-6 md:grid-cols-2">
     {relatedPresentations.map((presentation) => <a
       href={`/presentations/${presentation.id}/`}
-      class="dark:bg-base-900 block rounded-lg bg-white shadow-md transition-shadow hover:shadow-lg"
+      class="dark:bg-base-900 bg-base-50 block rounded-lg shadow-md transition-shadow hover:shadow-lg"
     >
       <div class="relative">
         {presentation.data.image && (
-          <img
+          <Image
             src={presentation.data.image}
             alt={presentation.data.title || ""}
+            width={800}
+            height={450}
+            widths={[400, 800]}
+            sizes="(min-width: 768px) 384px, 100vw"
+            loading="lazy"
+            decoding="async"
             class="h-48 w-full rounded-t-lg object-cover"
           />
         )}

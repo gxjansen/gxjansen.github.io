@@ -22,7 +22,7 @@ const presentations = defineCollection({
     base: "src/content/presentations",
     generateId: stripIndexId,
   }),
-  schema: () =>
+  schema: ({ image }) =>
     z.object({
       isHidden: z.boolean(), // Make isHidden required and strictly boolean
       title: z.string().optional(), // Make title optional
@@ -30,7 +30,7 @@ const presentations = defineCollection({
       intendedAudience: z.string().optional(),
       isWorkshop: z.boolean().default(false),
       isFeatured: z.boolean().default(false),
-      image: z.string().optional(),
+      image: image().optional(),
       slideshareKey: z.string().optional(),
       youtubeId: z.string().optional(),
       // Array of related event slugs for bi-directional relationship

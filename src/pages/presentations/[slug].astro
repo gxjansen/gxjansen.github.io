@@ -11,6 +11,7 @@ import Breadcrumb from "@components/Breadcrumb/Breadcrumb.astro";
 
 // content
 import { getCollection, render } from "astro:content";
+import { Image, getImage } from "astro:assets";
 
 // Generate static paths for all non-hidden presentations
 export async function getStaticPaths() {
@@ -39,21 +40,23 @@ const {
 } = entry.data;
 
 const metaDescription = `${title}${intendedAudience ? ` - For ${intendedAudience}` : ""}. ${duration} presentation${isWorkshop ? " workshop" : ""}.`;
-const metaImage = image ? new URL(image, Astro.site) : undefined;
+// Absolute JPEG URL for the JSON-LD image/thumbnailUrl. og:image stays the
+// branded /og/talk/<slug> card (see Seo.astro).
+const metaImage = image
+  ? new URL(
+      (await getImage({ src: image, width: 1200, format: "jpg" })).src,
+      Astro.site,
+    ).toString()
+  : undefined;
 ---
 
 <BaseLayout
   title={`${title} | Presentations`}
   description={metaDescription}
-  image={metaImage as any}
   type="presentation"
-  presentation={entry.data}
+  presentation={{ ...entry.data, image: metaImage }}
   presentationSlug={entry.id}
 >
-  <Fragment slot="head">
-    {image && <link rel="preload" as="image" href={image} />}
-  </Fragment>
-
   <div class="home presentation-page">
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
@@ -97,14 +100,19 @@ const metaImage = image ? new URL(image, Astro.site) : undefined;
 
         <div class="prose prose-lg dark:prose-invert mt-8 max-w-none">
           <div class="not-prose mb-8 overflow-hidden rounded-2xl">
-            <img
-              src={image}
-              alt={title}
-              width="800"
-              height="450"
-              class="aspect-video w-full object-cover"
-              loading="eager"
-            />
+            {image && (
+              <Image
+                src={image}
+                alt={title ?? ""}
+                width={1600}
+                height={900}
+                widths={[480, 800, 1600]}
+                sizes="(min-width: 800px) 768px, calc(100vw - 2rem)"
+                loading="eager"
+                fetchpriority="high"
+                class="aspect-video w-full object-cover"
+              />
+            )}
           </div>
 
           <Content />
