@@ -67,6 +67,39 @@ describe("marque domains", () => {
     }
   });
 
+  it("fills every group from the static list when Marque returns nothing", () => {
+    // Marque records live in a private space since December 2026.
+    const { pinned, sections } = toDomainSections([]);
+    const group = (id: string) =>
+      sections.find((s) => s.id === id)?.rows.map((r) => r.domain);
+    expect(pinned.map((d) => d.domain)).toEqual(["gui.do"]);
+    expect(group("personal")).toEqual([
+      "guidojansen.com",
+      "guidojansen.nl",
+      "guidojansen.org",
+      "gxjansen.com",
+      "gxjansen.nl",
+      "gxjansen.org",
+    ]);
+    expect(group("atproto")).toEqual([
+      "2048.social",
+      "atcommons.eu",
+      "barazo.forum",
+      "kootana.social",
+      "sifa.id",
+      "singi.dev",
+      "uses.at",
+    ]);
+    expect(group("projects")).toEqual([
+      "a11y.nl",
+      "cro.cafe",
+      "dutchento.org",
+      "magento.nl",
+      "spryker.nl",
+    ]);
+    expect(group("other")).toBeUndefined();
+  });
+
   it("puts a new domain without override under other", () => {
     const { sections } = toDomainSections([record("new-thing.social")]);
     const other = sections.find((s) => s.id === "other");
