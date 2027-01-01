@@ -12,24 +12,28 @@ import { getAllEvents } from "@utils/eventUtils";
 import { getPresentationUrl } from "@utils/eventPresentationRelations";
 import { flagImage as loadFlag, flagName } from "../../lib/flags";
 import { formatLongDate } from "@utils/dates";
+import { eventPageTitles } from "@utils/eventTitles";
 import type { Event } from "@utils/eventUtils";
 
 // Generate static paths for all events
 export async function getStaticPaths() {
   const events = await getAllEvents();
+  // Unique per page: the title carries the month, or more when needed.
+  const titles = eventPageTitles(events);
   return events.map((event) => {
     const presentationUrl = getPresentationUrl(event.id);
     return {
       params: { id: event.id },
-      props: { event, presentationUrl },
+      props: { event, presentationUrl, title: titles.get(event.id)! },
     };
   });
 }
 
 // Get event data
-const { event } = Astro.props as {
+const { event, title: pageTitle } = Astro.props as {
   event: Event;
   presentationUrl?: string;
+  title: string;
 };
 
 // Flag and country name from src/lib/flags, shared with /where and EventCard.
@@ -38,10 +42,6 @@ const countryName = event.country ? flagName(event.country) : null;
 
 // Format date
 const eventDate = formatLongDate(event.date);
-
-// Enhanced SEO title with year, city, and country
-const eventYear = new Date(event.date).getFullYear();
-const enhancedTitle = `${event.name} ${eventYear} - ${event.city}${event.country ? `, ${event.country}` : ""} | Events`;
 
 // Enhanced metadata description with comprehensive details
 const descriptionParts = [
@@ -56,7 +56,7 @@ const metaDescription = descriptionParts.filter(Boolean).join(" ");
 ---
 
 <BaseLayout
-  title={enhancedTitle}
+  title={pageTitle}
   description={metaDescription}
   type="event"
   event={event}

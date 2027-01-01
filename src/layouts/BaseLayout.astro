@@ -77,6 +77,8 @@ const {
 const nextSteps = nextStep ? stepsForPage(Astro.url.pathname) : [];
 
 const currLocale = getLocaleFromUrl(Astro.url);
+// A post written in another language declares it (post schema `language`).
+const pageLang = postFrontmatter?.language ?? currLocale;
 
 // BreadcrumbList: generated for every non-root route
 const site = Astro.site ? Astro.site.toString() : "https://gui.do/";
@@ -86,7 +88,7 @@ Astro.csp?.insertScriptHash(scriptHash(errorTracking));
 ---
 
 <!doctype html>
-<html lang={currLocale} dir="ltr" class="antialiased">
+<html lang={pageLang} dir="ltr" class="antialiased">
   <head>
     <BaseHead
       type={type}
