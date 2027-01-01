@@ -195,8 +195,8 @@ Astro.csp?.insertScriptHash(scriptHash(umamiBeforeSend));
     Self-hosted, cookieless Umami analytics. Production builds only.
     data-domains keeps CI (axe, Lighthouse), local previews and copies of the
     site on other hosts out of the stats; umamiBeforeSend drops automated
-    browsers. data-exclude-search keeps query strings (such as the AMA admin
-    token on /ama/q/[id]) out of the stats.
+    browsers and strips the query string (the AMA admin token) from
+    /ama/q/[id] URLs. Other query strings, such as UTM tags, stay.
   */
   import.meta.env.PROD && (
     <>
@@ -210,7 +210,6 @@ Astro.csp?.insertScriptHash(scriptHash(umamiBeforeSend));
         src="https://u.a11y.nl/script.js"
         data-website-id="c5cf1235-9d9d-4543-b0be-2acc2551d8f5"
         data-domains="gui.do,www.gui.do"
-        data-exclude-search="true"
         data-before-send="umamiBeforeSend"
       /></>
   )

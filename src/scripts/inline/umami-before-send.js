@@ -8,7 +8,20 @@
       navigator.userAgent,
     );
 
+  // The AMA admin link carries a secret token in its query string; keep it
+  // out of the stats (page URL and, after navigating on, the referrer).
+  var scrub = function (url) {
+    return typeof url === "string" && url.indexOf("/ama/q/") !== -1
+      ? url.split("?")[0]
+      : url;
+  };
+
   window.umamiBeforeSend = function (type, payload) {
-    return automated ? false : payload;
+    if (automated) return false;
+    if (payload) {
+      payload.url = scrub(payload.url);
+      payload.referrer = scrub(payload.referrer);
+    }
+    return payload;
   };
 })();
