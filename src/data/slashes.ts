@@ -13,6 +13,7 @@
  */
 
 import { currentItems } from "./uses";
+import { OFFSITE_TARGETS } from "./offsiteTargets";
 
 const selfHostedCount = currentItems.filter((i) =>
   i.traits?.includes("selfHosted"),
@@ -39,6 +40,12 @@ export interface SlashPage {
    * here too.
    */
   redirectTo?: string;
+  /**
+   * Where /slashes/ links, when that differs from redirectTo: set it when
+   * redirectTo is itself a redirect (/photos -> Grain), so the link skips
+   * the extra hop.
+   */
+  href?: string;
   aliases?: SlashAlias[];
 }
 
@@ -142,7 +149,7 @@ export const slashPages: SlashPage[] = [
     slug: "photo",
     featured: true,
     description: "My photos since 2005, about 7,200 of them, on Grain.",
-    redirectTo: "https://grain.social/profile/gui.do",
+    redirectTo: OFFSITE_TARGETS.photos,
     aliases: [{ slug: "pic" }],
   },
   {
@@ -224,9 +231,9 @@ export const slashPages: SlashPage[] = [
   },
 ];
 
-/** Where a listed page lives: its own route, or its redirect target. */
+/** Where a listed page lives: its own route, or its (final) redirect target. */
 export function pageHref(page: SlashPage): string {
-  return page.redirectTo ?? `/${page.slug}/`;
+  return page.href ?? page.redirectTo ?? `/${page.slug}/`;
 }
 
 /** Target URL for an alias: the canonical page, plus the anchor if set. */

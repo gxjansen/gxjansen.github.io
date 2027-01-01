@@ -4,6 +4,7 @@ import type { BlogData, Author } from "./types";
 import { getTranslatedData } from "@js/translationUtils";
 import { injectYears } from "@js/textUtils";
 import { defaultLocale } from "@config/siteSettings.json";
+import { isOnlineEvent } from "@utils/eventTitles";
 
 // data - siteData.title should not change based on locale so this should be fine
 const siteData = getTranslatedData("siteData", defaultLocale);
@@ -15,7 +16,6 @@ const SITE = (import.meta.env.SITE || "https://gui.do").replace(/\/$/, "");
 /**
  * Canonical @id for Guido's Person node. Every schema on the site refers to
  * this id; the full node is emitted on every page by siteGraphGenerator().
- * src/lib/linkHeader.ts advertises the same id in the HTTP Link header.
  */
 export const GUIDO_ID = "https://gui.do/about/#guido";
 
@@ -197,6 +197,16 @@ export function siteGraphGenerator(
 }
 
 // ── Event (eventUtils Event shape) ──────────────────────────────────────────
+
+/**
+ * True when an event role makes Guido an organizer: "Main event organizer",
+ * "Co-organizer", "Event host/moderator", "Podcast livestream host" and so
+ * on. "Speaker" and "Panellist" are not.
+ */
+export function isOrganizerRole(role: string | undefined): boolean {
+  return !!role && /organi[sz]|\bhost/i.test(role);
+}
+
 export interface EventData {
   id: string;
   name: string;
@@ -324,6 +334,7 @@ export default function jsonLDGenerator(props: JsonLDProps) {
         accessModeSufficient: ["textual"],
       },
       url: canonicalUrl.toString(),
+      inLanguage: postFrontmatter.language || "en",
       headline: postFrontmatter.title,
       description: postFrontmatter.description,
       author: authorsJsonLd,
@@ -363,27 +374,42 @@ export default function jsonLDGenerator(props: JsonLDProps) {
       .filter(Boolean)
       .join(" ");
 
+    const online = isOnlineEvent(event);
+    const address: Record<string, string> = {
+      "@type": "PostalAddress",
+      addressLocality: event.city,
+    };
+    if (event.country) address.addressCountry = event.country;
+
     const jsonLD: Record<string, any> = {
       "@context": "https://schema.org",
       "@type": "Event",
       "@id": pageUrl,
       name: event.name,
       startDate: event.date,
-      location: {
-        "@type": "Place",
-        name: `${event.city}, ${event.country}`,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: event.city,
-          addressCountry: event.country,
-        },
-      },
+      location: online
+        ? { "@type": "VirtualLocation", url: eventUrl }
+        : {
+            "@type": "Place",
+            name: event.country
+              ? `${event.city}, ${event.country}`
+              : event.city,
+            address,
+          },
       eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventAttendanceMode: online
+        ? "https://schema.org/OnlineEventAttendanceMode"
+        : "https://schema.org/OfflineEventAttendanceMode",
+      // The full Person node is on every page (siteGraphGenerator).
       performer: { "@id": GUIDO_ID },
-      organizer: { "@id": GUIDO_ID },
       url: eventUrl,
     };
+
+    // Guido organizes only the events where his role says so. The events
+    // data doesn't name other organizers, so the rest get no organizer.
+    if (isOrganizerRole(event.role)) {
+      jsonLD["organizer"] = { "@id": GUIDO_ID };
+    }
 
     if (description) {
       jsonLD["description"] = description;
@@ -394,7 +420,7 @@ export default function jsonLDGenerator(props: JsonLDProps) {
       typeof event.loadedIcon === "object" &&
       "src" in event.loadedIcon
     ) {
-      jsonLD["image"] = event.loadedIcon.src;
+      jsonLD["image"] = absoluteUrl(event.loadedIcon.src);
     }
 
     return `<script type="application/ld+json">

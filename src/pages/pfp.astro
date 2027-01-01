@@ -7,6 +7,7 @@
  * reserved: reusable headshots live on /speaker.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
+import { OFFSITE_TARGETS } from "@data/offsiteTargets";
 import Flag from "@components/Flag/Flag.astro";
 import {
   loadPfps,
@@ -130,7 +131,8 @@ const muted = "text-base-600 dark:text-base-400";
           </li>)}
         </ul>
         <p class={`${muted} mt-4`}>
-          Want more? <a href="/photos/">All my photos since 2005</a> - around
+          Want more?
+          <a href={OFFSITE_TARGETS.photos}>All my photos since 2005</a> - around
           7,200 of them.
         </p>
       </section>

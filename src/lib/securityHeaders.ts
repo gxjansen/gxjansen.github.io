@@ -20,24 +20,46 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
 };
 
-/** Sets every security header the response doesn't already carry. */
-export function applySecurityHeaders(headers: Headers): void {
-  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+/**
+ * Extra headers for /api/* responses. They are fragments and JSON for the
+ * site's own scripts (the homepage activity feed, the AMA), not pages, so
+ * search engines shouldn't index them.
+ */
+export const API_HEADERS: Readonly<Record<string, string>> = {
+  "X-Robots-Tag": "noindex",
+};
+
+/**
+ * Sets every security header (plus any `extra` ones) the response doesn't
+ * already carry.
+ */
+export function applySecurityHeaders(
+  headers: Headers,
+  extra: Readonly<Record<string, string>> = {},
+): void {
+  for (const [name, value] of Object.entries({
+    ...SECURITY_HEADERS,
+    ...extra,
+  })) {
     if (!headers.has(name)) headers.set(name, value);
   }
 }
 
 /**
- * Returns the response with the security headers added. Responses with
- * immutable headers (Response.redirect(), fetch() results) are copied.
+ * Returns the response with the security headers (and any `extra` ones)
+ * added. Responses with immutable headers (Response.redirect(), fetch()
+ * results) are copied.
  */
-export function withSecurityHeaders(response: Response): Response {
+export function withSecurityHeaders(
+  response: Response,
+  extra: Readonly<Record<string, string>> = {},
+): Response {
   try {
-    applySecurityHeaders(response.headers);
+    applySecurityHeaders(response.headers, extra);
     return response;
   } catch {
     const headers = new Headers(response.headers);
-    applySecurityHeaders(headers);
+    applySecurityHeaders(headers, extra);
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

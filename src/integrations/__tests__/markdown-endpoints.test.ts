@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { extractMarkdown, writeHeadersFile } from "../markdown-endpoints";
+import {
+  MARKDOWN_EXEMPT_PATHS,
+  extractMarkdown,
+  findDuplicateTitles,
+  findMarkdownGaps,
+  inLlmsFull,
+  pageFrontmatter,
+  withFrontmatter,
+  writeHeadersFile,
+} from "../markdown-endpoints";
 
 const page = (main: string, title = "Now | Guido X Jansen") =>
   `<!doctype html><html><head><title>${title}</title></head><body>` +
@@ -126,6 +135,108 @@ describe("writeHeadersFile", () => {
     expect(out.match(/^\/cv\/$/gm)).toHaveLength(1);
     expect(out).toContain("</cv.md>");
     expect(out.startsWith("/manual/\n  X-Test: 1\n")).toBe(true);
+    fs.rmSync(dir, { recursive: true });
+  });
+});
+
+describe("writeHeadersFile Vary", () => {
+  it("sends Vary: Accept only for pages with a Markdown version", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "md-headers-"));
+    writeHeadersFile(
+      dir,
+      [
+        { urlPath: "/about/", mdAlternate: "/about.md" },
+        { urlPath: "/ama/", mdAlternate: null },
+      ],
+      { info: () => {} },
+    );
+    const out = fs.readFileSync(path.join(dir, "_headers"), "utf-8");
+    expect(out).toMatch(/^\/about\/\n  Link: [^\n]+\n  Vary: Accept\n/m);
+    expect(out).toMatch(/^\/ama\/\n  Link: [^\n]+\n(?!  Vary)/m);
+    expect(out).toContain(
+      '</llms.txt>; rel="describedby"; type="text/markdown"',
+    );
+    fs.rmSync(dir, { recursive: true });
+  });
+});
+
+describe("frontmatter", () => {
+  it("takes the title and the article dates from the page", () => {
+    const html =
+      `<html><head><title>Post "A" | Guido</title>` +
+      `<meta property="article:published_time" content="2024-01-01T00:00:00.000Z">` +
+      `<meta property="article:modified_time" content="2025-02-02T00:00:00.000Z">` +
+      `</head><body></body></html>`;
+    const meta = pageFrontmatter(html, "https://gui.do/post/a/");
+    expect(meta).toEqual({
+      title: 'Post "A" | Guido',
+      url: "https://gui.do/post/a/",
+      updated: "2025-02-02T00:00:00.000Z",
+    });
+    expect(withFrontmatter("# A\n", meta)).toBe(
+      '---\ntitle: "Post \\"A\\" | Guido"\nurl: "https://gui.do/post/a/"\n' +
+        'updated: "2025-02-02T00:00:00.000Z"\n---\n# A\n',
+    );
+  });
+
+  it("leaves updated out when the page has no date", () => {
+    const meta = pageFrontmatter(
+      "<html><head><title>CV</title></head></html>",
+      "https://gui.do/cv/",
+    );
+    expect(meta).toEqual({ title: "CV", url: "https://gui.do/cv/" });
+    expect(withFrontmatter("x\n", meta)).not.toContain("updated:");
+  });
+});
+
+describe("inLlmsFull", () => {
+  it("keeps the events index and drops event detail pages", () => {
+    expect(inLlmsFull("events")).toBe(true);
+    expect(inLlmsFull("events/spryker-user-group-2024-05")).toBe(false);
+    expect(inLlmsFull("post/a")).toBe(true);
+    expect(inLlmsFull(".")).toBe(true);
+  });
+});
+
+describe("sitemap checks", () => {
+  const makeDist = (pages: Record<string, { title: string; md?: boolean }>) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "md-dist-"));
+    const locs: string[] = [];
+    for (const [p, { title, md }] of Object.entries(pages)) {
+      const pageDir = path.join(dir, p);
+      fs.mkdirSync(pageDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(pageDir, "index.html"),
+        `<html><head><title>${title}</title></head></html>`,
+      );
+      if (md) fs.writeFileSync(path.join(pageDir, "index.md"), "# x\n");
+      locs.push(`<url><loc>https://gui.do${p}</loc></url>`);
+    }
+    fs.writeFileSync(
+      path.join(dir, "sitemap-0.xml"),
+      `<urlset>${locs.join("")}</urlset>`,
+    );
+    return dir;
+  };
+
+  it("reports sitemap URLs without Markdown unless exempt", () => {
+    const dir = makeDist({
+      "/": { title: "Home", md: true },
+      "/awards/": { title: "Awards" },
+      "/ama/": { title: "AMA" },
+    });
+    expect(findMarkdownGaps(dir)).toEqual(["/awards/"]);
+    expect("/ama/" in MARKDOWN_EXEMPT_PATHS).toBe(true);
+    fs.rmSync(dir, { recursive: true });
+  });
+
+  it("reports pages that share a title", () => {
+    const dir = makeDist({
+      "/a/": { title: "Same" },
+      "/b/": { title: "Same" },
+      "/c/": { title: "Other" },
+    });
+    expect([...findDuplicateTitles(dir)]).toEqual([["Same", ["/a/", "/b/"]]]);
     fs.rmSync(dir, { recursive: true });
   });
 });

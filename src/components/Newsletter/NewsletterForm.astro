@@ -50,6 +50,10 @@ interface Props {
   buttonText?: string;
   /** Show subscriber count as social proof */
   showSubscriberCount?: boolean;
+  /** Leave the form out of the page's generated Markdown (.md, llms-full.txt).
+   * On by default: the signup box repeats on many pages. /newsletter, where
+   * the card is the page's subject, turns it off. */
+  mdSkip?: boolean;
   /** Additional CSS classes */
   class?: string;
 }
@@ -68,6 +72,7 @@ const {
   namePlaceholder = "Your name (optional)",
   buttonText = "Subscribe",
   showSubscriberCount = true,
+  mdSkip = true,
   class: className,
 } = Astro.props;
 
@@ -77,6 +82,7 @@ const signupPage = Astro.url.pathname;
 ---
 
 {variant === "card" && <div
+  data-md-skip={mdSkip ? "" : undefined}
   class:list={[
     // Gold corner-wash card — nod to "Golden Nuggets". The two layered
     // radial gradients (gold top-right, faint pine bottom-left) are baked
@@ -252,6 +258,7 @@ const signupPage = Astro.url.pathname;
   /* Bare form for embedding in SubscribeBox (pill input + ALTCHA + trust line);
      wrapper card/heading/count are provided by the parent. */
   variant === "subscribe" && <div
+    data-md-skip={mdSkip ? "" : undefined}
     class:list={["newsletter-subscribe", className]}
   >
     <form
@@ -344,6 +351,7 @@ const signupPage = Astro.url.pathname;
 }
 
 {variant === "cta" && <section
+  data-md-skip={mdSkip ? "" : undefined}
   class="py-10"
   aria-labelledby={`${formId}-heading`}
 >

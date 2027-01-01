@@ -189,3 +189,68 @@ describe("authors frontmatter", () => {
     expect(frontmatter).not.toMatch(/^(jobTitle|organization).*Spryker/m);
   });
 });
+
+describe("Event JSON-LD", () => {
+  const canonicalUrl = new URL("https://gui.do/events/x/");
+  const baseEvent = {
+    id: "x",
+    name: "Spryker User Group",
+    date: "2024-05-28",
+    url: "https://example.com/event",
+    city: "Online event",
+    country: "",
+    topic: "",
+    role: "Speaker",
+    workshop: false,
+    loadedIcon: { src: "/_astro/spryker.webp" },
+  };
+  const parse = (event: typeof baseEvent) =>
+    JSON.parse(
+      jsonLDGenerator({ type: "event", event, canonicalUrl })
+        .replace(/^<script[^>]*>/, "")
+        .replace(/<\/script>$/, ""),
+    );
+
+  it("marks online events as virtual, without a postal address", () => {
+    const ld = parse(baseEvent);
+    expect(ld.location).toEqual({
+      "@type": "VirtualLocation",
+      url: "https://example.com/event",
+    });
+    expect(ld.eventAttendanceMode).toBe(
+      "https://schema.org/OnlineEventAttendanceMode",
+    );
+    expect(JSON.stringify(ld)).not.toContain("PostalAddress");
+  });
+
+  it("gives in-person events a place with address", () => {
+    const ld = parse({ ...baseEvent, city: "Delft", country: "NL" });
+    expect(ld.location["@type"]).toBe("Place");
+    expect(ld.location.address).toEqual({
+      "@type": "PostalAddress",
+      addressLocality: "Delft",
+      addressCountry: "NL",
+    });
+    expect(ld.eventAttendanceMode).toBe(
+      "https://schema.org/OfflineEventAttendanceMode",
+    );
+  });
+
+  it("names Guido as organizer only for organizer and host roles", () => {
+    expect(parse(baseEvent).organizer).toBeUndefined();
+    expect(
+      parse({ ...baseEvent, role: "Main event organizer" }).organizer,
+    ).toEqual({
+      "@id": GUIDO_ID,
+    });
+    expect(
+      parse({ ...baseEvent, role: "Event host/moderator" }).organizer,
+    ).toEqual({ "@id": GUIDO_ID });
+  });
+
+  it("references the canonical Person as performer and uses absolute images", () => {
+    const ld = parse(baseEvent);
+    expect(ld.performer).toEqual({ "@id": GUIDO_ID });
+    expect(ld.image).toBe("https://gui.do/_astro/spryker.webp");
+  });
+});

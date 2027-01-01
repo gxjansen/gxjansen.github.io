@@ -141,6 +141,9 @@ const post = defineCollection({
       // lossless and supported everywhere.
       heroFormat: z.enum(["webp", "avif", "png"]).optional(),
       description: z.string().optional(),
+      // BCP 47 language tag of the post body when it isn't English ("nl",
+      // "sv"). Sets <html lang>, JSON-LD inLanguage and og:locale.
+      language: z.string().optional(),
       authors: z.array(z.string()).default([]),
       categories: z.array(z.string()).default([]),
       // Extra block at the end of the post; see RelatedBlock.astro. Posts in
