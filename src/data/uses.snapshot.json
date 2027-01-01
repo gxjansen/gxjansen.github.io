@@ -2004,7 +2004,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3a2f",
-      "cid": "bafyreibutpl6mrkqxpb7myhhwx52umc37oa5diderbng72fhyfooh2m6ui",
+      "cid": "bafyreibhvez46u3jw3pdzmzlaaxyy6ifvxylaz4cmoylbdgpfejjak7hjq",
       "value": {
         "url": "https://bsky.app",
         "area": "is.using.defs#areaTech",
@@ -2026,10 +2026,16 @@
         "replaces": [
           {
             "name": "Twitter and Instagram"
+          },
+          {
+            "url": "https://twitter.com",
+            "item": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5xvoyml7cjo",
+            "name": "Twitter"
           }
         ],
         "storyUrl": "https://gui.do/post/how-i-reduced-my-bigtech-dependencies-in-2025/",
         "createdAt": "2026-12-13T09:52:40.528Z",
+        "updatedAt": "2026-12-31T14:33:59.020Z",
         "importSource": "is.using.defs#importUsesPage"
       },
       "thing": {
@@ -2039,8 +2045,8 @@
         "iconFile": "rz9fcbbxk3cb.png",
         "iconUrl": "https://img.uses.at/img/icon/rz9fcbbxk3cb-9e1caf3e.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.701Z",
-      "resolvedCid": "bafyreibutpl6mrkqxpb7myhhwx52umc37oa5diderbng72fhyfooh2m6ui"
+      "resolvedAt": "2027-01-01T13:37:21.236Z",
+      "resolvedCid": "bafyreibhvez46u3jw3pdzmzlaaxyy6ifvxylaz4cmoylbdgpfejjak7hjq"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyw3b2f",
@@ -3966,6 +3972,43 @@
         "createdAt": "2026-12-30T14:51:17.109Z",
         "importSource": "is.using.defs#importUsesPage"
       }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5xvoyml7cjo",
+      "cid": "bafyreihlrav25o3bbfs2uibxiqqyyww2ydumpqyke7kp3nmlxcjvpkixta",
+      "value": {
+        "url": "https://twitter.com",
+        "kind": "is.using.defs#kindService",
+        "name": "Twitter",
+        "$type": "is.using.item",
+        "images": [
+          {
+            "alt": "Twitter icon",
+            "image": {
+              "ref": {
+                "$link": "bafkreifjdr5mbm3j2u7j7pqdhrvl77wjexiulhrdx2fgc5w5dbrg7ve4a4"
+              },
+              "size": 29754,
+              "$type": "blob",
+              "mimeType": "image/jpeg"
+            },
+            "source": "is.using.defs#imageSourceVendor"
+          }
+        ],
+        "status": "is.using.defs#statusDropped",
+        "usedAs": "Microblogging",
+        "endedAt": "2021",
+        "category": "Media",
+        "contexts": [
+          "is.using.defs#contextProfessional",
+          "is.using.defs#contextPersonal"
+        ],
+        "checkedAt": "2026-12-31T14:33:58.000Z",
+        "createdAt": "2026-12-31T14:33:58.000Z",
+        "startedAt": "2008-11",
+        "updatedAt": "2026-12-31T14:42:20.760Z"
+      },
+      "photoFile": "records/bafkreifjdr5mbm3j2u7j7pqdhrvl77wjexiulhrdx2fgc5w5dbrg7ve4a4.jpg"
     }
   ],
   "profile": {
