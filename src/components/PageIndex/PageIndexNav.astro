@@ -60,6 +60,7 @@ const startsGroup = (i: number) =>
   });
   let current: HTMLAnchorElement | undefined;
   let queued = false;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const update = () => {
     queued = false;
@@ -79,15 +80,16 @@ const startsGroup = (i: number) =>
     // Keep the marked link visible: in the horizontal strip, or in a rail
     // taller than the viewport (it scrolls inside its own box).
     const strip = nav.querySelector("ul");
+    const behavior = reducedMotion.matches ? "auto" : "smooth";
     if (strip && strip.scrollWidth > strip.clientWidth) {
       strip.scrollTo({
         left: link.offsetLeft - strip.clientWidth / 2 + link.offsetWidth / 2,
-        behavior: "smooth",
+        behavior,
       });
     } else if (nav.scrollHeight > nav.clientHeight) {
       nav.scrollTo({
         top: link.offsetTop - nav.clientHeight / 2 + link.offsetHeight / 2,
-        behavior: "smooth",
+        behavior,
       });
     }
   };
