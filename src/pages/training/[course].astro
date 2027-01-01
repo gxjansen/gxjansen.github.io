@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { courses, courseBySlug } from "@data/training";
+import { accentInk } from "../../lib/accentInk";
 
 export function getStaticPaths() {
   return courses.map((c) => ({
@@ -13,9 +14,11 @@ export function getStaticPaths() {
 
 const { course } = Astro.props;
 // --ac is the bright accent (good as a button background / on dark bg).
-// --ac-deep is the darker "dawn" variant, used as text in light mode where the
-// bright pastel would fail contrast. redesign.css derives --ac-text from these.
-const ac = `--ac:var(--color-${course.accent});--ac-deep:var(--color-${course.accent}-light)`;
+// --ac-deep is the light-mode text ink (src/lib/accentInk.ts), used where the
+// bright pastel would fail contrast; the Dawn `-light` variants of foam and
+// iris are still only 3.3-3.7:1 as small text on cream. redesign.css derives
+// --ac-text from these.
+const ac = `--ac:var(--color-${course.accent});--ac-deep:var(--ac-ink);${accentInk(course.accent)}`;
 ---
 
 <BaseLayout

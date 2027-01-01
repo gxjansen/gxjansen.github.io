@@ -239,8 +239,10 @@ const SHOWN = 10;
   .period-pill:hover {
     @apply border-primary-400;
   }
+  /* dark:text-white is needed: the base rule's dark:text-base-300 carries the
+     dark variant's extra specificity and would otherwise win (4.4:1). */
   .period-pill[aria-current="page"] {
-    @apply bg-primary-600 border-primary-600 text-white;
+    @apply bg-primary-600 border-primary-600 text-white dark:text-white;
   }
 
   .year-bars {

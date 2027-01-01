@@ -5,6 +5,8 @@ import { format } from "date-fns";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Button from "@components/Button/Button.astro";
 import { isPublished } from "../../lib/isPublished";
+import { accentInk } from "../../lib/accentInk";
+import type { Accent } from "../../data/homeContent";
 import appsAsViews from "@images/series/apps-as-views.png";
 import seriesCard from "@images/series/series-card.png";
 
@@ -91,7 +93,7 @@ const PAIR: Record<string, string> = {
 // Acts 2 & 3 get a hairline divider; Act 1 has none (it's first).
 const ACTS: Record<
   number,
-  { label: string; strap: string; accent: string; divider: boolean }
+  { label: string; strap: string; accent: Accent; divider: boolean }
 > = {
   1: {
     label: "Act 1 · The problem",
@@ -267,7 +269,7 @@ const pageDescription =
 
         <ol class="flex list-none flex-col p-0">
           {episodes.map((e) => <li
-            style={`--ac:var(--color-${e.accent});--ac-strong:var(--color-${e.accent}-light);--ac2:var(--color-${e.pair})`}
+            style={`--ac:var(--color-${e.accent});--ac2:var(--color-${e.pair});${accentInk(e.accent)}`}
           >
             {e.act && <div
               class:list={[
@@ -278,8 +280,8 @@ const pageDescription =
             >
               <div class="flex flex-wrap items-baseline gap-2.5 sm:pl-[68px]">
                 <span
-                  class="font-display text-[0.78rem] font-bold tracking-[0.08em] uppercase"
-                  style={`color:var(--color-${e.act.accent})`}
+                  class="act-label font-display text-[0.78rem] font-bold tracking-[0.08em] uppercase"
+                  style={accentInk(e.act.accent)}
                 >
                   {e.act.label}
                 </span>
@@ -313,7 +315,6 @@ const pageDescription =
               {e.released ? (
                 <a
                   href={e.href}
-                  aria-label={`Part ${e.num}: ${e.title}, read article`}
                   class="ep-card focus-visible:ring-primary-500 border-base-200 dark:border-base-800 dark:hover:border-base-700 bg-base-50 dark:bg-base-900 block min-w-0 flex-1 rounded-2xl border shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden dark:shadow-none dark:hover:shadow-none"
                 >
                   <div
@@ -543,9 +544,16 @@ const pageDescription =
 
 <style>
   /* Episode-card accent styling. The accent comes from each row's inline
-     `--ac` / `--ac-strong` / `--ac2`. Per the DS craft rule there is NO
-     side-stripe accent bar — the accent lives only in the pill, thumbnail,
-     read-link and hover border. */
+     `--ac` / `--ac2`; text uses the accent ink `--ac-ink` / `--ac-ink-dark`
+     (src/lib/accentInk.ts), as the Main and Dawn accents fail AA as small
+     text. Per the DS craft rule there is NO side-stripe accent bar — the
+     accent lives only in the pill, thumbnail, read-link and hover border. */
+  .act-label {
+    color: var(--ac-ink);
+  }
+  :global(.dark) .act-label {
+    color: var(--ac-ink-dark);
+  }
   .ep-card:hover {
     border-color: color-mix(in oklab, var(--ac) 50%, var(--color-base-200));
   }
@@ -576,20 +584,22 @@ const pageDescription =
     );
   }
   .ep-pill {
-    color: var(--ac-strong);
-    background: color-mix(in oklab, var(--ac) 14%, transparent);
+    color: var(--ac-ink);
+    background: color-mix(in oklab, var(--ac) 12%, transparent);
   }
   :global(.dark) .ep-pill {
-    color: var(--ac);
+    color: var(--ac-ink-dark);
   }
   .ep-read {
-    color: var(--ac-strong);
+    color: var(--ac-ink);
   }
   :global(.dark) .ep-read {
-    color: var(--ac);
+    color: var(--ac-ink-dark);
   }
+  /* White numerals on the light-mode ink (>= 5:1 for every accent); the Dawn
+     accents left gold, rose, foam and iris at 2.2-3.8:1. */
   .ep-badge-released {
-    background: var(--ac-strong);
+    background: var(--ac-ink);
     box-shadow: 0 0 0 5px var(--color-background);
   }
   :global(.dark) .ep-badge-released {

@@ -148,10 +148,11 @@
 
   /* ---- atproto app-source badge ----
      `--app-c` is set per feed item (data-driven hook); falls back to neutral.
+     The brand colour stays on the dot, tint and border; the label uses the
+     darker/lighter `text-app-ink` (tailwind.css) so it clears WCAG AA.
      color-mix tints/borders can't be expressed as utilities, so kept raw. */
   .app-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border py-1 pr-2.5 pl-1.5 text-[0.74rem] font-bold tracking-[0.02em];
-    color: var(--app-c, var(--color-app-fallback));
+    @apply text-app-ink inline-flex items-center gap-1.5 rounded-full border py-1 pr-2.5 pl-1.5 text-[0.74rem] font-bold tracking-[0.02em];
     background: color-mix(
       in oklab,
       var(--app-c, var(--color-app-fallback)) 13%,
