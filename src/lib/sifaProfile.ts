@@ -1,13 +1,30 @@
 /**
  * Live CV data from the Sifa profile (a portable, AT Protocol-native profile).
  * Fetches gui.do's aggregated profile via @singi-labs/sifa-sdk and
- * normalizes it for the /cv page. Falls back to a minimal representative set on
- * any failure so the page always renders. Never throws.
+ * normalizes it for the /cv page. On failure it uses the last good copy from
+ * the build cache, or a minimal representative set when there is none, with a
+ * loud build warning either way (see getCV). Never throws.
  */
 import type { LocationValue } from "@singi-labs/sifa-sdk";
 import { getHonorKindLabel } from "@singi-labs/sifa-sdk";
 import { fetchProfile } from "@singi-labs/sifa-sdk/query/fetchers";
 import { format } from "date-fns";
+import * as path from "node:path";
+import {
+  allowShrinkFromEnv,
+  isSuspiciousShrink,
+} from "../../scripts/pds-shrink.mjs";
+import {
+  defaultCacheDir,
+  readCache,
+  recordFallback,
+  warnLoudly,
+  writeCache,
+} from "./pds/loader";
+
+type SifaProfile = NonNullable<Awaited<ReturnType<typeof fetchProfile>>>;
+/** Where the CV data came from this build. */
+export type CvSource = "live" | "cache" | "fallback";
 
 export interface CvExperience {
   title: string;
@@ -159,6 +176,7 @@ export interface CvData {
   languages: CvLanguage[];
   skills: string[];
   live: boolean;
+  source: CvSource;
 }
 
 // id.sifa.defs# tokens → readable labels.
@@ -358,6 +376,7 @@ const FALLBACK: CvData = {
     "Open standards (AT Protocol)",
   ],
   live: false,
+  source: "fallback",
 };
 
 const hostOf = (url: string) => {
@@ -368,135 +387,246 @@ const hostOf = (url: string) => {
   }
 };
 
-export async function getCV(): Promise<CvData> {
+/** Map a Sifa profile response to the CV shape. */
+function toCv(p: SifaProfile, source: CvSource): CvData {
+  const experience: CvExperience[] = (p.positions ?? [])
+    .filter((x) => !x.hidden)
+    .sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)))
+    .map((x) => ({
+      title: decodeEntities(x.title) ?? x.title,
+      company: decodeEntities(x.company) ?? x.company,
+      description: decodeEntities(x.description),
+      period: period(x.startedAt, x.endedAt),
+      location: locOf(x.location),
+    }));
+
+  const education: CvEducation[] = (p.education ?? [])
+    .filter((x) => !x.hidden)
+    .sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)))
+    .map((x) => ({
+      institution: x.institution,
+      detail:
+        [x.degree, x.fieldOfStudy].filter(Boolean).join(" · ") || undefined,
+      period: period(x.startedAt, x.endedAt),
+    }));
+
+  // Dedupe skills by name; activity-backed / most-endorsed first.
+  const seen = new Set<string>();
+  const skills: string[] = (p.skills ?? [])
+    .slice()
+    .sort(
+      (a, b) =>
+        Number(!!b.activityBacked) - Number(!!a.activityBacked) ||
+        (b.endorsementCount ?? 0) - (a.endorsementCount ?? 0),
+    )
+    .map((s) => s.name)
+    .filter((n: string) => {
+      const key = n?.toLowerCase().trim();
+      if (!n || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 24);
+
+  const projects: CvProject[] = (p.projects ?? [])
+    .filter((x) => !x.hidden)
+    .sort((a, b) =>
+      String(b.startDate ?? "").localeCompare(String(a.startDate ?? "")),
+    )
+    .map((x) => ({
+      name: decodeEntities(x.name) ?? x.name,
+      description: decodeEntities(x.description),
+      url: x.url || undefined,
+      period: period(x.startDate, x.endDate),
+    }));
+
+  const certifications: CvCertification[] = (p.certifications ?? [])
+    .filter((x) => !x.hidden)
+    .sort((a, b) =>
+      String(b.issueDate ?? "").localeCompare(String(a.issueDate ?? "")),
+    )
+    .map((x) => ({
+      name: decodeEntities(x.name) ?? x.name,
+      // `authority` is the canonical field; `issuingOrg` is its deprecated alias.
+      issuingOrg: decodeEntities(x.authority ?? x.issuingOrg),
+      date: fmtDate(x.issueDate),
+      credentialUrl: x.credentialUrl || undefined,
+    }));
+
+  const volunteering: CvVolunteering[] = (p.volunteering ?? [])
+    .filter((x) => !x.hidden)
+    .sort((a, b) =>
+      String(b.startDate ?? "").localeCompare(String(a.startDate ?? "")),
+    )
+    .map((x) => ({
+      organization: decodeEntities(x.organization) ?? x.organization,
+      role: decodeEntities(x.role),
+      cause: decodeEntities(x.cause),
+      description: decodeEntities(x.description),
+      period: period(x.startDate, x.endDate),
+    }));
+
+  const awards: CvAward[] = (p.honors ?? [])
+    .filter((x) => !x.hidden)
+    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))
+    .map((x) => ({
+      title: decodeEntities(x.title) ?? x.title,
+      issuer: decodeEntities(x.issuer),
+      description: decodeEntities(x.description),
+      date: fmtDate(x.date),
+      kindLabel:
+        x.kind === "id.sifa.defs#honorNomination"
+          ? getHonorKindLabel(x.kind)
+          : undefined,
+      links: (x.links ?? [])
+        .filter((l) => /^https?:\/\//.test(l.url))
+        .map((l) => ({ url: l.url, label: l.label || hostOf(l.url) })),
+    }));
+
+  const languages: CvLanguage[] = (p.languages ?? [])
+    .filter((x) => !x.hidden)
+    .map((x) => ({
+      language: decodeEntities(x.language) ?? x.language,
+      proficiency: proficiencyLabel(x.proficiency),
+    }));
+
+  // Scalar fields keep a fallback; an empty list section stays empty (the
+  // page hides it) rather than showing made-up entries.
+  return {
+    name: decodeEntities(p.displayName) ?? p.handle ?? FALLBACK.name,
+    headline: decodeEntities(p.headline),
+    about: decodeEntities(p.about),
+    avatar: p.avatar ?? undefined,
+    location: locOf(p.location) ?? p.locationCountry ?? FALLBACK.location,
+    openTo: openToLabels(p.openTo).length
+      ? openToLabels(p.openTo)
+      : FALLBACK.openTo,
+    workplace: workplaceLabel(p.preferredWorkplace) ?? FALLBACK.workplace,
+    experience,
+    education,
+    projects,
+    certifications,
+    volunteering,
+    awards,
+    languages,
+    skills,
+    live: source === "live",
+    source,
+  };
+}
+
+const PROFILE_HANDLE = "gui.do";
+const SIFA_BASE = "https://sifa.id";
+/** Name used in build warnings and the pds-cache deploy notice. */
+const CACHE_LABEL = `Sifa profile ${PROFILE_HANDLE} (/cv)`;
+const WARN_SOURCE = { name: "SIFA APPVIEW" };
+
+interface ProfileCacheFile {
+  handle: string;
+  fetchedAt: string;
+  profile: SifaProfile;
+}
+
+/** Sections that make up the CV body, counted for the shrink guard. */
+const sectionCount = (p: SifaProfile): number =>
+  (p.positions?.length ?? 0) +
+  (p.education?.length ?? 0) +
+  (p.projects?.length ?? 0) +
+  (p.certifications?.length ?? 0) +
+  (p.volunteering?.length ?? 0) +
+  (p.honors?.length ?? 0) +
+  (p.languages?.length ?? 0);
+
+export interface GetCvOptions {
+  fetchImpl?: typeof fetch;
+  /** Defaults to the PDS loader's `.pds-cache/`, kept between builds. */
+  cacheDir?: string;
+  timeoutMs?: number;
+}
+
+/**
+ * The CV from Guido's Sifa profile, built once per deploy (/cv is static).
+ *
+ * Fails the way the PDS loader does (src/lib/pds/loader.ts): every good live
+ * response is cached in `.pds-cache/`; when sifa.id is down, slow, or returns a
+ * profile that lost most of its entries, the last good copy is used instead,
+ * with a loud build warning and a recorded fallback that the pds-cache Netlify
+ * plugin turns into a deploy notice. Only with no cached copy at all does it
+ * fall back to the small built-in FALLBACK (same warning). Never throws.
+ */
+export async function getCV(opts: GetCvOptions = {}): Promise<CvData> {
+  const cacheDir = opts.cacheDir ?? defaultCacheDir();
+  const file = path.join(cacheDir, `sifa-profile--${PROFILE_HANDLE}.json`);
+  const cached = await readCache<ProfileCacheFile>(file);
+
+  let reason: string;
   try {
-    const p = await fetchProfile({ baseUrl: "https://sifa.id" }, "gui.do");
-    if (!p) return FALLBACK;
+    const p = await fetchProfile(
+      { baseUrl: SIFA_BASE, fetch: opts.fetchImpl },
+      PROFILE_HANDLE,
+      { timeoutMs: opts.timeoutMs ?? 15_000 },
+    );
+    if (!p) {
+      reason = `no profile for ${PROFILE_HANDLE} on ${SIFA_BASE}`;
+    } else {
+      const before = cached?.profile ? sectionCount(cached.profile) : 0;
+      const after = sectionCount(p);
+      if (!allowShrinkFromEnv() && isSuspiciousShrink(before, after)) {
+        reason =
+          `live profile has ${after} CV entries, the cached copy has ${before}; ` +
+          `kept the cached copy (ALLOW_SHRINK=1 accepts the drop)`;
+      } else {
+        const cv = toCv(p, "live");
+        try {
+          await writeCache(file, {
+            handle: PROFILE_HANDLE,
+            fetchedAt: new Date().toISOString(),
+            profile: p,
+          } satisfies ProfileCacheFile);
+        } catch (err) {
+          console.warn(
+            `[cv] could not cache the Sifa profile in ${cacheDir}: ${err instanceof Error ? err.message : err}`,
+          );
+        }
+        return cv;
+      }
+    }
+  } catch (err) {
+    reason = err instanceof Error ? err.message : String(err);
+  }
 
-    const experience: CvExperience[] = (p.positions ?? [])
-      .filter((x) => !x.hidden)
-      .sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)))
-      .map((x) => ({
-        title: decodeEntities(x.title) ?? x.title,
-        company: decodeEntities(x.company) ?? x.company,
-        description: decodeEntities(x.description),
-        period: period(x.startedAt, x.endedAt),
-        location: locOf(x.location),
-      }));
+  if (cached?.profile) {
+    try {
+      const cv = toCv(cached.profile, "cache");
+      warnLoudly(CACHE_LABEL, cached.fetchedAt, reason, "outage", WARN_SOURCE);
+      await noteFallback(cacheDir, cached.fetchedAt, reason);
+      return cv;
+    } catch (err) {
+      reason += `; cached copy unusable: ${err instanceof Error ? err.message : err}`;
+    }
+  }
 
-    const education: CvEducation[] = (p.education ?? [])
-      .filter((x) => !x.hidden)
-      .sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)))
-      .map((x) => ({
-        institution: x.institution,
-        detail:
-          [x.degree, x.fieldOfStudy].filter(Boolean).join(" · ") || undefined,
-        period: period(x.startedAt, x.endedAt),
-      }));
+  warnLoudly(CACHE_LABEL, "", reason, "outage", {
+    ...WARN_SOURCE,
+    detail: "The page shows the small built-in FALLBACK CV.",
+  });
+  await noteFallback(cacheDir, "never (built-in fallback)", reason);
+  return FALLBACK;
+}
 
-    // Dedupe skills by name; activity-backed / most-endorsed first.
-    const seen = new Set<string>();
-    const skills: string[] = (p.skills ?? [])
-      .slice()
-      .sort(
-        (a, b) =>
-          Number(!!b.activityBacked) - Number(!!a.activityBacked) ||
-          (b.endorsementCount ?? 0) - (a.endorsementCount ?? 0),
-      )
-      .map((s) => s.name)
-      .filter((n: string) => {
-        const key = n?.toLowerCase().trim();
-        if (!n || seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      })
-      .slice(0, 24);
-
-    const projects: CvProject[] = (p.projects ?? [])
-      .filter((x) => !x.hidden)
-      .sort((a, b) =>
-        String(b.startDate ?? "").localeCompare(String(a.startDate ?? "")),
-      )
-      .map((x) => ({
-        name: decodeEntities(x.name) ?? x.name,
-        description: decodeEntities(x.description),
-        url: x.url || undefined,
-        period: period(x.startDate, x.endDate),
-      }));
-
-    const certifications: CvCertification[] = (p.certifications ?? [])
-      .filter((x) => !x.hidden)
-      .sort((a, b) =>
-        String(b.issueDate ?? "").localeCompare(String(a.issueDate ?? "")),
-      )
-      .map((x) => ({
-        name: decodeEntities(x.name) ?? x.name,
-        // `authority` is the canonical field; `issuingOrg` is its deprecated alias.
-        issuingOrg: decodeEntities(x.authority ?? x.issuingOrg),
-        date: fmtDate(x.issueDate),
-        credentialUrl: x.credentialUrl || undefined,
-      }));
-
-    const volunteering: CvVolunteering[] = (p.volunteering ?? [])
-      .filter((x) => !x.hidden)
-      .sort((a, b) =>
-        String(b.startDate ?? "").localeCompare(String(a.startDate ?? "")),
-      )
-      .map((x) => ({
-        organization: decodeEntities(x.organization) ?? x.organization,
-        role: decodeEntities(x.role),
-        cause: decodeEntities(x.cause),
-        description: decodeEntities(x.description),
-        period: period(x.startDate, x.endDate),
-      }));
-
-    const awards: CvAward[] = (p.honors ?? [])
-      .filter((x) => !x.hidden)
-      .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")))
-      .map((x) => ({
-        title: decodeEntities(x.title) ?? x.title,
-        issuer: decodeEntities(x.issuer),
-        description: decodeEntities(x.description),
-        date: fmtDate(x.date),
-        kindLabel:
-          x.kind === "id.sifa.defs#honorNomination"
-            ? getHonorKindLabel(x.kind)
-            : undefined,
-        links: (x.links ?? [])
-          .filter((l) => /^https?:\/\//.test(l.url))
-          .map((l) => ({ url: l.url, label: l.label || hostOf(l.url) })),
-      }));
-
-    const languages: CvLanguage[] = (p.languages ?? [])
-      .filter((x) => !x.hidden)
-      .map((x) => ({
-        language: decodeEntities(x.language) ?? x.language,
-        proficiency: proficiencyLabel(x.proficiency),
-      }));
-
-    return {
-      name: decodeEntities(p.displayName) ?? p.handle ?? FALLBACK.name,
-      headline: decodeEntities(p.headline),
-      about: decodeEntities(p.about),
-      avatar: p.avatar ?? undefined,
-      location: locOf(p.location) ?? p.locationCountry ?? FALLBACK.location,
-      openTo: openToLabels(p.openTo).length
-        ? openToLabels(p.openTo)
-        : FALLBACK.openTo,
-      workplace: workplaceLabel(p.preferredWorkplace) ?? FALLBACK.workplace,
-      experience: experience.length ? experience : FALLBACK.experience,
-      education: education.length ? education : FALLBACK.education,
-      projects: projects.length ? projects : FALLBACK.projects,
-      certifications: certifications.length
-        ? certifications
-        : FALLBACK.certifications,
-      volunteering: volunteering.length ? volunteering : FALLBACK.volunteering,
-      awards: awards.length ? awards : FALLBACK.awards,
-      languages: languages.length ? languages : FALLBACK.languages,
-      skills: skills.length ? skills : FALLBACK.skills,
-      live: true,
-    };
+/** recordFallback, but a failed write never breaks the /cv build. */
+async function noteFallback(
+  cacheDir: string,
+  fetchedAt: string,
+  reason: string,
+): Promise<void> {
+  try {
+    await recordFallback(cacheDir, {
+      collection: CACHE_LABEL,
+      fetchedAt,
+      reason,
+    });
   } catch {
-    return FALLBACK;
+    // The banner above is already in the build log.
   }
 }

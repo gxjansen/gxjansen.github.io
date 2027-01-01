@@ -63,15 +63,19 @@ const certs = split(cv.certifications);
 const vol = split(cv.volunteering);
 const awards = split(cv.awards);
 
+// Sections with no entries (e.g. a Sifa profile without volunteering) are
+// left out of the page and of this index.
 const index = [
-  { id: "experience", name: "Experience" },
-  { id: "education", name: "Education" },
-  { id: "projects", name: "Projects" },
-  { id: "credentials", name: "Credentials" },
-  { id: "volunteering", name: "Volunteering" },
-  { id: "awards", name: "Awards" },
-  { id: "endorsements", name: "Endorsements" },
-];
+  { id: "experience", name: "Experience", count: cv.experience.length },
+  { id: "education", name: "Education", count: cv.education.length },
+  { id: "projects", name: "Projects", count: cv.projects.length },
+  { id: "credentials", name: "Credentials", count: cv.certifications.length },
+  { id: "volunteering", name: "Volunteering", count: cv.volunteering.length },
+  { id: "awards", name: "Awards", count: cv.awards.length },
+  { id: "endorsements", name: "Endorsements", count: 1 },
+]
+  .filter((s) => s.count > 0)
+  .map(({ id, name }) => ({ id, name }));
 ---
 
 <BaseLayout
@@ -190,7 +194,7 @@ const index = [
         <!-- Main column -->
         <div>
           <!-- Experience -->
-          <section id="experience" class="mb-10">
+          {cv.experience.length > 0 && <section id="experience" class="mb-10">
             <h2 class={sectionTitle}>Experience</h2>
             <ol class="flex flex-col">
               {xp.head.map((x) => <li
@@ -288,10 +292,10 @@ const index = [
                 </li>)}
               </ol>
             </details>}
-          </section>
+          </section>}
 
           <!-- Education -->
-          <section id="education" class="mb-10">
+          {cv.education.length > 0 && <section id="education" class="mb-10">
             <h2 class={sectionTitle}>Education &amp; background</h2>
             <ul class="flex flex-col gap-4">
               {cv.education.map((e) => <li>
@@ -312,10 +316,10 @@ const index = [
                 </p>}
               </li>)}
             </ul>
-          </section>
+          </section>}
 
           <!-- Projects -->
-          <section id="projects" class="mb-10">
+          {cv.projects.length > 0 && <section id="projects" class="mb-10">
             <h2 class={sectionTitle}>Projects</h2>
             <ul class="flex flex-col gap-4">
               {proj.head.map((x) => <li>
@@ -385,10 +389,13 @@ const index = [
                 </li>)}
               </ul>
             </details>}
-          </section>
+          </section>}
 
           <!-- Credentials -->
-          <section id="credentials" class="mb-10">
+          {cv.certifications.length > 0 && <section
+            id="credentials"
+            class="mb-10"
+          >
             <h2 class={sectionTitle}>Credentials</h2>
             <ul class="flex flex-col gap-4">
               {certs.head.map((x) => <li>
@@ -458,10 +465,13 @@ const index = [
                 </li>)}
               </ul>
             </details>}
-          </section>
+          </section>}
 
           <!-- Volunteering -->
-          <section id="volunteering" class="mb-10">
+          {cv.volunteering.length > 0 && <section
+            id="volunteering"
+            class="mb-10"
+          >
             <h2 class={sectionTitle}>Volunteering</h2>
             <ul class="flex flex-col gap-4">
               {vol.head.map((x) => <li>
@@ -511,10 +521,10 @@ const index = [
                 </li>)}
               </ul>
             </details>}
-          </section>
+          </section>}
 
           <!-- Awards -->
-          <section id="awards" class="mb-10">
+          {cv.awards.length > 0 && <section id="awards" class="mb-10">
             <h2 class={sectionTitle}>Awards</h2>
             <ul class="flex flex-col gap-4">
               {awards.head.map((x) => <li>
@@ -596,7 +606,7 @@ const index = [
                 </li>)}
               </ul>
             </details>}
-          </section>
+          </section>}
 
           <!-- Endorsements -->
           <section id="endorsements">
@@ -708,7 +718,10 @@ const index = [
             </ul>
           </div>
 
-          <div id="languages" class:list={[box, "scroll-mt-24"]}>
+          {cv.languages.length > 0 && <div
+            id="languages"
+            class:list={[box, "scroll-mt-24"]}
+          >
             <h3 class={boxTitle}>Languages</h3>
             <dl class="flex flex-col">
               {cv.languages.map((l) => <div
@@ -726,7 +739,7 @@ const index = [
                 </dd>}
               </div>)}
             </dl>
-          </div>
+          </div>}
 
           <div class={box}>
             <h3 class={boxTitle}>Selected speaking</h3>
