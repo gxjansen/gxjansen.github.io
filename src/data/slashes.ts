@@ -147,8 +147,7 @@ export const slashPages: SlashPage[] = [
   {
     slug: "pfp",
     featured: true,
-    description:
-      "Every profile picture I've used or could have used since 2008, grouped by year.",
+    description: "My face throughout the years.",
     aliases: [{ slug: "avatar" }, { slug: "avatars" }],
   },
   {
