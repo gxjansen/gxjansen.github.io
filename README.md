@@ -19,7 +19,7 @@ The source of [gui.do](https://gui.do), the personal site of Guido X Jansen: blo
 
 ## Setup
 
-Node 24 is required (`.nvmrc`).
+Node 26 is required (`.nvmrc`).
 
 ```bash
 nvm use
