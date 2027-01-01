@@ -4,6 +4,10 @@
   html {
     @apply text-base-900 dark:text-base-100 text-base leading-[1.6rem];
     scroll-behavior: smooth;
+    /* Keep anchor targets and keyboard-focused elements clear of the fixed
+       site header (4.5rem at its tallest) when the page scrolls to them.
+       PageIndexNav raises this on pages with its sticky strip. */
+    scroll-padding-top: 5.5rem;
     /* Enhanced text rendering */
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
