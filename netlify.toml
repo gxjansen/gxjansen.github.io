@@ -7,6 +7,7 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # No NODE_VERSION here: Netlify reads .nvmrc, the same file CI uses.
 
 # Keeps .pds-cache/ (last good PDS data for the slash pages) between builds.
 [[plugins]]
@@ -39,9 +40,6 @@
   force = true
 
 # Function configuration
-[build.environment]
-  NODE_VERSION = "24.16.0"
-
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
@@ -106,15 +104,18 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # NOTE: 'unsafe-inline' is intentionally kept (for now). The site contains
-    # many inline event handlers (onload/onclick/onerror on iframes for lazy-loaded
-    # YouTube/Spotify/SlideShare embeds), inline scripts that vary per-page via
-    # Astro `define:vars` (carousel components on home/blog, slide embeds), and
-    # per-page JSON-LD blocks (author pages, retainer). Hash-based CSP for all of
-    # these is not feasible without significant refactor — see issue #132 for the
-    # full inventory. 'unsafe-eval' has been removed: a build-output audit
-    # (grep eval(/new Function( across dist/_astro/*.js) confirmed nothing in the
-    # shipped browser bundle relies on it.
+    # Scripts are gated by the per-page <meta> CSP that Astro emits on static
+    # pages (astro.config.mjs `security.csp`): it lists a hash for every script
+    # on the page and has no 'unsafe-inline'. The browser enforces both
+    # policies, so a script must pass each one. This header is the same for
+    # every page and can't carry per-page hashes, so it keeps 'unsafe-inline'
+    # for scripts and leaves the hash check to the <meta> policy. The header
+    # still matters for what a <meta> CSP can't set (frame-ancestors) and for
+    # non-HTML responses. On-demand pages don't get this header; they send
+    # Astro's policy as a header instead (src/lib/securityHeaders.ts covers the
+    # rest). Styles keep 'unsafe-inline' in both policies for Shiki code blocks
+    # and third-party widgets. No 'unsafe-eval': nothing in dist/_astro uses
+    # eval or new Function.
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://u.a11y.nl https://cdn.jsdelivr.net https://comments.gui.do; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https://u.a11y.nl https://public.api.bsky.app https://comments.gui.do https://plc.directory https://*.host.bsky.network; media-src 'self' https:; frame-src 'self' https://www.youtube-nocookie.com https://open.spotify.com https://www.slideshare.net; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self' blob:; upgrade-insecure-requests;"
     # HSTS: includeSubDomains + preload prepares the domain for the HSTS preload
     # list (https://hstspreload.org/). Submit after deploy to lock all gui.do

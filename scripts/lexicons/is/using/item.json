@@ -64,7 +64,10 @@
             "type": "string",
             "maxLength": 512,
             "description": "How specifically the owner names this item. Absent means the exact model: name, brand and model say what it is. detailLine: the record names the product line, not the exact model (for example 'Canon EOS R6'). detailType: the record names only the brand and kind of thing (for example 'Canon camera'). For an item with either value, consumers must not fill in a model, identifiers or a product match, must not prompt the owner to add them, and should not count it toward a specific product. Open set.",
-            "knownValues": ["is.using.defs#detailLine", "is.using.defs#detailType"]
+            "knownValues": [
+              "is.using.defs#detailLine",
+              "is.using.defs#detailType"
+            ]
           },
           "kind": {
             "type": "string",
@@ -112,7 +115,10 @@
             "items": {
               "type": "string",
               "maxLength": 512,
-              "knownValues": ["is.using.defs#contextProfessional", "is.using.defs#contextPersonal"]
+              "knownValues": [
+                "is.using.defs#contextProfessional",
+                "is.using.defs#contextPersonal"
+              ]
             },
             "description": "How the owner uses it: professionally, personally, or both. Set by the owner; never inferred. If absent or empty, consumers use the defaultContexts of the owner's lists that contain the item; if those are absent or disagree, the context is unspecified. A display hint for apps; it does not make anything private."
           },

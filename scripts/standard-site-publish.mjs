@@ -55,8 +55,8 @@
  * to OAuth.
  */
 
-import { AtpAgent } from '@atproto/api';
-import { standardSiteRkey } from './standard-site-rkey.mjs';
+import { AtpAgent } from "@atproto/api";
+import { standardSiteRkey } from "./standard-site-rkey.mjs";
 import {
   DOCUMENT_COLLECTION,
   buildRecord,
@@ -70,68 +70,74 @@ import {
   rkeyOf,
   rkeysToDelete,
   sameRecord,
-} from './lib/standard-site.mjs';
-import fs from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
+} from "./lib/standard-site.mjs";
+import fs from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const HANDLE = 'gui.do';
-const POSTS_DIR = path.join(__dirname, '..', 'src', 'content', 'post');
-const CONFIG_FILE = path.join(__dirname, '..', 'src', 'config', 'standardSite.json');
+const HANDLE = "gui.do";
+const POSTS_DIR = path.join(__dirname, "..", "src", "content", "post");
+const CONFIG_FILE = path.join(
+  __dirname,
+  "..",
+  "src",
+  "config",
+  "standardSite.json",
+);
 
 // Parse command line arguments
 function parseArgs() {
   const args = process.argv.slice(2);
-  return { dryRun: args.includes('--dry-run') };
+  return { dryRun: args.includes("--dry-run") };
 }
 
 // Load environment variables from .env.local (for local dev)
 async function loadEnv() {
-  const envPath = path.join(__dirname, '..', '.env.local');
+  const envPath = path.join(__dirname, "..", ".env.local");
   try {
-    const content = await fs.readFile(envPath, 'utf-8');
-    const lines = content.split('\n');
+    const content = await fs.readFile(envPath, "utf-8");
+    const lines = content.split("\n");
     for (const line of lines) {
       const trimmed = line.trim();
-      if (trimmed && !trimmed.startsWith('#')) {
-        const [key, ...valueParts] = trimmed.split('=');
-        const value = valueParts.join('=').replace(/^["']|["']$/g, '');
+      if (trimmed && !trimmed.startsWith("#")) {
+        const [key, ...valueParts] = trimmed.split("=");
+        const value = valueParts.join("=").replace(/^["']|["']$/g, "");
         if (!process.env[key]) {
           process.env[key] = value;
         }
       }
     }
   } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
+    if (err.code !== "ENOENT") throw err;
   }
 }
 
 // Load the Standard.site config
 async function loadConfig() {
   try {
-    const content = await fs.readFile(CONFIG_FILE, 'utf-8');
+    const content = await fs.readFile(CONFIG_FILE, "utf-8");
     return JSON.parse(content);
   } catch (err) {
-    return { enabled: false, did: '', publicationUri: '' };
+    return { enabled: false, did: "", publicationUri: "" };
   }
 }
 
 // Read and parse MDX frontmatter for a single post
 async function readPost(slug) {
-  const postPath = path.join(POSTS_DIR, slug, 'index.mdx');
-  return parsePost(slug, await fs.readFile(postPath, 'utf-8'));
+  const postPath = path.join(POSTS_DIR, slug, "index.mdx");
+  return parsePost(slug, await fs.readFile(postPath, "utf-8"));
 }
 
 // Resolve a frontmatter blueskyUri (a bsky.app web URL or an at:// URI) to an
 // AT-URI, resolving handle -> DID when needed. Returns null if unparseable.
 async function blueskyUriToAtUri(uri) {
-  if (uri.startsWith('at://')) return uri;
+  if (uri.startsWith("at://")) return uri;
   const m = uri.match(/bsky\.app\/profile\/([^/]+)\/post\/([^/?#]+)/);
   if (!m) return null;
   let authority = m[1];
   const rkey = m[2];
-  if (!authority.startsWith('did:')) {
+  if (!authority.startsWith("did:")) {
     // Time-box the network call so a slow/hanging Bluesky API never stalls the
     // Netlify build; degrade gracefully by returning null on any failure.
     const controller = new AbortController();
@@ -183,7 +189,7 @@ async function getAllPostSlugs() {
   for (const entry of entries) {
     if (entry.isDirectory()) {
       try {
-        await fs.access(path.join(POSTS_DIR, entry.name, 'index.mdx'));
+        await fs.access(path.join(POSTS_DIR, entry.name, "index.mdx"));
         slugs.push(entry.name);
       } catch {
         // Skip directories without index.mdx
@@ -197,12 +203,14 @@ async function getAllPostSlugs() {
 async function main() {
   const { dryRun } = parseArgs();
 
-  console.log('\nStandard.site Publish');
-  console.log('='.repeat(50));
+  console.log("\nStandard.site Publish");
+  console.log("=".repeat(50));
 
   const config = await loadConfig();
   if (!config.enabled) {
-    console.log('Standard.site not enabled yet. Run: npm run standard-site:setup');
+    console.log(
+      "Standard.site not enabled yet. Run: npm run standard-site:setup",
+    );
     process.exit(0);
   }
 
@@ -229,18 +237,22 @@ async function main() {
   console.log(`Found ${posts.length} published posts`);
 
   if (dryRun) {
-    console.log('\n[DRY RUN] Would sync the following posts:');
+    console.log("\n[DRY RUN] Would sync the following posts:");
     for (const post of posts) {
       console.log(`  + ${post.slug} (${post.rkey}): ${post.title}`);
     }
-    console.log('\n[DRY RUN] Would also delete records for posts no longer published.');
+    console.log(
+      "\n[DRY RUN] Would also delete records for posts no longer published.",
+    );
     process.exit(0);
   }
 
   // Only production builds publish. Deploy previews and branch deploys must
   // never write records (or even read the app password).
-  if (process.env.NETLIFY === 'true' && process.env.CONTEXT !== 'production') {
-    console.log(`Netlify ${process.env.CONTEXT || 'unknown'} build, skipping Standard.site publish (production only).`);
+  if (process.env.NETLIFY === "true" && process.env.CONTEXT !== "production") {
+    console.log(
+      `Netlify ${process.env.CONTEXT || "unknown"} build, skipping Standard.site publish (production only).`,
+    );
     process.exit(0);
   }
 
@@ -249,13 +261,13 @@ async function main() {
   const password = process.env.BLUESKY_APP_PASSWORD;
 
   if (!password) {
-    console.log('No BLUESKY_APP_PASSWORD set, skipping Standard.site publish.');
+    console.log("No BLUESKY_APP_PASSWORD set, skipping Standard.site publish.");
     process.exit(0);
   }
 
   // Login
   console.log(`\nLogging in as ${HANDLE}...`);
-  const agent = new AtpAgent({ service: 'https://bsky.social' });
+  const agent = new AtpAgent({ service: "https://bsky.social" });
 
   try {
     await agent.login({ identifier: HANDLE, password });
@@ -264,16 +276,16 @@ async function main() {
     // production build syncs. Anything else (bad or revoked app password)
     // fails the build so it gets noticed.
     if (isTransient(err)) {
-      warnSkip('login failed', err);
+      warnSkip("login failed", err);
       process.exit(0);
     }
-    console.error('Error: Failed to login to Bluesky');
+    console.error("Error: Failed to login to Bluesky");
     console.error(err.message);
     process.exit(1);
   }
 
   // Get existing document records to detect deletes
-  console.log('Fetching existing records...');
+  console.log("Fetching existing records...");
   const listed = [];
   try {
     let cursor;
@@ -289,7 +301,7 @@ async function main() {
     } while (cursor);
   } catch (err) {
     if (isTransient(err)) {
-      warnSkip('listing existing records failed', err);
+      warnSkip("listing existing records failed", err);
       process.exit(0);
     }
     throw err;
@@ -312,18 +324,22 @@ async function main() {
 
   for (const post of posts) {
     const rkey = post.rkey;
-    const { current, previous, existing: found } = matchExisting(
-      existing,
-      rkey,
-      postPath(post.slug),
-    );
+    const {
+      current,
+      previous,
+      existing: found,
+    } = matchExisting(existing, rkey, postPath(post.slug));
 
     const record = buildRecord(post, publicationUri);
-    const bskyPostRef = await resolveBskyPostRef(post, found?.value?.bskyPostRef, {
-      toAtUri: blueskyUriToAtUri,
-      fetchCid: fetchPostCid,
-      warn: (message) => console.warn(message),
-    });
+    const bskyPostRef = await resolveBskyPostRef(
+      post,
+      found?.value?.bskyPostRef,
+      {
+        toAtUri: blueskyUriToAtUri,
+        fetchCid: fetchPostCid,
+        warn: (message) => console.warn(message),
+      },
+    );
     if (bskyPostRef) record.bskyPostRef = bskyPostRef;
 
     if (found && current && sameRecord(found.value, record)) {
@@ -359,7 +375,11 @@ async function main() {
 
   // Delete records for posts that no longer exist or are now drafts, records
   // left behind by a pubDate/slug change, and migrated slug-keyed records.
-  for (const rkey of rkeysToDelete(existing.byRkey, publishedRkeys, keepPrevious)) {
+  for (const rkey of rkeysToDelete(
+    existing.byRkey,
+    publishedRkeys,
+    keepPrevious,
+  )) {
     try {
       await agent.com.atproto.repo.deleteRecord({
         repo: did,
@@ -375,31 +395,38 @@ async function main() {
     }
   }
 
-  console.log(`\n${'='.repeat(50)}`);
-  console.log(`Created: ${created}, Updated: ${updated}, Unchanged: ${unchanged}, Deleted: ${deleted}, Failed: ${failed}`);
+  console.log(`\n${"=".repeat(50)}`);
+  console.log(
+    `Created: ${created}, Updated: ${updated}, Unchanged: ${unchanged}, Deleted: ${deleted}, Failed: ${failed}`,
+  );
 
   // A rejected write means the records or this script are out of step with the
   // PDS or the lexicon, and every later build would fail the same way. Fail the
   // build so it gets noticed. Network and server errors, timeouts and rate
   // limits stay warnings: a PDS outage must not block a deploy.
   if (rejected > 0) {
-    console.error(`Error: the PDS rejected ${rejected} write(s), see "Failed" above.`);
+    console.error(
+      `Error: the PDS rejected ${rejected} write(s), see "Failed" above.`,
+    );
     process.exit(1);
   }
 }
 
 /** Log why this run skipped the sync, without failing the build. */
 function warnSkip(what, err) {
-  const status = typeof err?.status === 'number' ? ` (status ${err.status})` : '';
+  const status =
+    typeof err?.status === "number" ? ` (status ${err.status})` : "";
   console.warn(`Warning: ${what}${status}: ${err?.message}`);
-  console.warn('Skipping Standard.site publish for this build; the next production build will sync.');
+  console.warn(
+    "Skipping Standard.site publish for this build; the next production build will sync.",
+  );
 }
 
-main().catch(err => {
+main().catch((err) => {
   if (isTransient(err)) {
-    warnSkip('Standard.site publish failed', err);
+    warnSkip("Standard.site publish failed", err);
     process.exit(0);
   }
-  console.error('Error:', err.message);
+  console.error("Error:", err.message);
   process.exit(1);
 });

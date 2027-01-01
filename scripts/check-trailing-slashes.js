@@ -1,14 +1,34 @@
 #!/usr/bin/env node
 
-import fs from 'fs/promises';
-import path from 'path';
+import fs from "fs/promises";
+import path from "path";
 
 // File extensions that legitimately have no trailing slash
 const fileExtensions = [
-  '.xml', '.json', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp',
-  '.ico', '.pdf', '.css', '.js', '.ts', '.woff', '.woff2', '.ttf',
-  '.eot', '.mp4', '.webm', '.zip', '.txt', '.html', '.astro',
-  '.webmanifest',
+  ".xml",
+  ".json",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".gif",
+  ".svg",
+  ".webp",
+  ".ico",
+  ".pdf",
+  ".css",
+  ".js",
+  ".ts",
+  ".woff",
+  ".woff2",
+  ".ttf",
+  ".eot",
+  ".mp4",
+  ".webm",
+  ".zip",
+  ".txt",
+  ".html",
+  ".astro",
+  ".webmanifest",
 ];
 
 // Patterns to skip entirely
@@ -63,22 +83,22 @@ function extractMarkdownLinks(line) {
  */
 function needsTrailingSlash(href) {
   // Skip patterns we can't or shouldn't check
-  if (skipPatterns.some(p => p.test(href))) return false;
+  if (skipPatterns.some((p) => p.test(href))) return false;
 
   // Must start with /
-  if (!href.startsWith('/')) return false;
+  if (!href.startsWith("/")) return false;
 
   // Strip anchor/query for the path check
   const pathOnly = href.split(/[?#]/)[0];
 
   // Skip if path has a file extension
-  if (fileExtensions.some(ext => pathOnly.endsWith(ext))) return false;
+  if (fileExtensions.some((ext) => pathOnly.endsWith(ext))) return false;
 
   // Skip root path
-  if (pathOnly === '/') return false;
+  if (pathOnly === "/") return false;
 
   // The path portion must end with /
-  if (pathOnly.endsWith('/')) return false;
+  if (pathOnly.endsWith("/")) return false;
 
   // If there's an anchor or query, the path before it must end with /
   // e.g. /events#past-events is wrong, /events/#past-events is correct
@@ -95,9 +115,14 @@ async function findFiles(dir, extensions) {
 
     if (stat.isDirectory()) {
       // Skip test directories and node_modules
-      if (file === '__tests__' || file === '__snapshots__' || file === 'node_modules') continue;
+      if (
+        file === "__tests__" ||
+        file === "__snapshots__" ||
+        file === "node_modules"
+      )
+        continue;
       result.push(...(await findFiles(filePath, extensions)));
-    } else if (extensions.some(ext => file.endsWith(ext))) {
+    } else if (extensions.some((ext) => file.endsWith(ext))) {
       result.push(filePath);
     }
   }
@@ -106,10 +131,10 @@ async function findFiles(dir, extensions) {
 }
 
 async function checkFile(filePath) {
-  const content = await fs.readFile(filePath, 'utf-8');
-  const lines = content.split('\n');
+  const content = await fs.readFile(filePath, "utf-8");
+  const lines = content.split("\n");
   const violations = [];
-  const isMdx = filePath.endsWith('.mdx');
+  const isMdx = filePath.endsWith(".mdx");
 
   lines.forEach((line, index) => {
     const hrefs = isMdx
@@ -131,11 +156,11 @@ async function checkFile(filePath) {
 }
 
 async function main() {
-  const srcDir = path.join(process.cwd(), 'src');
-  const files = await findFiles(srcDir, ['.astro', '.mdx']);
+  const srcDir = path.join(process.cwd(), "src");
+  const files = await findFiles(srcDir, [".astro", ".mdx"]);
   let totalViolations = 0;
 
-  console.log('\nTrailing Slash Check\n');
+  console.log("\nTrailing Slash Check\n");
 
   for (const file of files) {
     const violations = await checkFile(file);
@@ -150,7 +175,7 @@ async function main() {
   }
 
   if (totalViolations === 0) {
-    console.log('No violations found.\n');
+    console.log("No violations found.\n");
     process.exit(0);
   } else {
     console.log(`\n${totalViolations} violation(s) found.\n`);

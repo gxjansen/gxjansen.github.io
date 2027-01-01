@@ -19,7 +19,12 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createUsesClient } from "@singi-labs/using-sdk";
-import { sortByRkey, validateSnapshot, shrinkError, redactVague } from "./uses-snapshot-lib.mjs";
+import {
+  sortByRkey,
+  validateSnapshot,
+  shrinkError,
+  redactVague,
+} from "./uses-snapshot-lib.mjs";
 import { resolveRecords, downloadPhotos } from "./uses-resolve-lib.mjs";
 import {
   GUIDO_DID,
@@ -75,12 +80,16 @@ if (existsSync(OUT) && !process.argv.includes("--allow-shrink")) {
   }
 }
 
-const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf-8")) : null;
+const previous = existsSync(OUT)
+  ? JSON.parse(readFileSync(OUT, "utf-8"))
+  : null;
 const warn = (message) => console.warn(`resolve: ${message}`);
 snapshot.items = await resolveRecords(snapshot.items, {
   previous: previous?.items,
   client: createUsesClient(
-    process.env.USES_AT_BASE_URL ? { baseUrl: process.env.USES_AT_BASE_URL } : {},
+    process.env.USES_AT_BASE_URL
+      ? { baseUrl: process.env.USES_AT_BASE_URL }
+      : {},
   ),
   fetch,
   iconDir: join(ASSETS, "things"),

@@ -5,12 +5,12 @@ use the Functions v2 API (default export taking a web `Request` and returning a
 `Response`) and keep the default `/.netlify/functions/<name>` URL. Don't set a
 custom `path` under `/.netlify`: those paths are reserved.
 
-| Function | Method | Called from |
-|----------|--------|-------------|
-| `altcha-challenge` | GET | ALTCHA widget on `NewsletterForm.astro` and `/ama` |
-| `newsletter-subscribe` | POST | `NewsletterForm.astro` |
-| `newsletter-stats` | GET | `NewsletterForm.astro` (subscriber count) |
-| `where` | POST | bsky-avatar on the NAS (current country for `/where`) |
+| Function               | Method | Called from                                           |
+| ---------------------- | ------ | ----------------------------------------------------- |
+| `altcha-challenge`     | GET    | ALTCHA widget on `NewsletterForm.astro` and `/ama`    |
+| `newsletter-subscribe` | POST   | `NewsletterForm.astro`                                |
+| `newsletter-stats`     | GET    | `NewsletterForm.astro` (subscriber count)             |
+| `where`                | POST   | bsky-avatar on the NAS (current country for `/where`) |
 
 Shared conventions:
 
@@ -52,6 +52,7 @@ Proxies newsletter subscription requests to the self-hosted Listmonk instance at
 Accepts both `application/json` and `application/x-www-form-urlencoded`.
 
 **JSON:**
+
 ```json
 {
   "email": "user@example.com",
@@ -64,6 +65,7 @@ Accepts both `application/json` and `application/x-www-form-urlencoded`.
 ```
 
 **Form data:**
+
 - `email` (required): Subscriber email address
 - `name` (optional): Subscriber name
 - `l` or `listId` (optional): Listmonk list ID (default: 3 for "Guido's Golden Nuggets"). Only ids in `ALLOWED_LIST_IDS` are accepted; anything else returns 400.
@@ -102,6 +104,7 @@ Accepts both `application/json` and `application/x-www-form-urlencoded`.
 ### Response
 
 **Success (200):**
+
 ```json
 {
   "success": true,
@@ -112,6 +115,7 @@ Accepts both `application/json` and `application/x-www-form-urlencoded`.
 Already-subscribed addresses and silently dropped bot requests get the same reply, so the form can't be used to check who is on the list.
 
 **Error (400/500):**
+
 ```json
 {
   "success": false,
@@ -123,24 +127,24 @@ Already-subscribed addresses and silently dropped bot requests get the same repl
 
 Required in Netlify:
 
-| Variable | Description |
-|----------|-------------|
-| `LISTMONK_API_USER` | Listmonk API username (e.g., `netlify-builds`) |
-| `LISTMONK_API_KEY` | Listmonk API key/password |
-| `ALTCHA_HMAC_KEY` | HMAC key shared with `altcha-challenge` |
-| `CF_BYPASS_TOKEN` | Optional. Sent as `X-Bypass-Token` to get past Cloudflare in front of Listmonk |
-| `LISTMONK_BASE_URL` | Optional. Listmonk API base URL, defaults to `https://n.a11y.nl/api` |
+| Variable            | Description                                                                    |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `LISTMONK_API_USER` | Listmonk API username (e.g., `netlify-builds`)                                 |
+| `LISTMONK_API_KEY`  | Listmonk API key/password                                                      |
+| `ALTCHA_HMAC_KEY`   | HMAC key shared with `altcha-challenge`                                        |
+| `CF_BYPASS_TOKEN`   | Optional. Sent as `X-Bypass-Token` to get past Cloudflare in front of Listmonk |
+| `LISTMONK_BASE_URL` | Optional. Listmonk API base URL, defaults to `https://n.a11y.nl/api`           |
 
 ### Listmonk API User Permissions
 
 The API user needs the following permissions in Listmonk (Settings > Users):
 
-| Permission | Required For |
-|------------|--------------|
-| `subscribers:get` | Reading subscriber data |
-| `subscribers:get_all` | Listing subscribers |
-| `subscribers:manage` | Creating subscribers, triggering opt-in |
-| `lists:manage_all` | Adding subscribers to lists |
+| Permission            | Required For                            |
+| --------------------- | --------------------------------------- |
+| `subscribers:get`     | Reading subscriber data                 |
+| `subscribers:get_all` | Listing subscribers                     |
+| `subscribers:manage`  | Creating subscribers, triggering opt-in |
+| `lists:manage_all`    | Adding subscribers to lists             |
 
 ### Custom Attributes
 

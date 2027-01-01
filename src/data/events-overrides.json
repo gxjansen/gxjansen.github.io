@@ -325,9 +325,7 @@
     },
     "at://did:plc:45uheisi25szrjvjurfpritx/id.sifa.profile.presentationDelivery/3gp5bujew2224": {
       "id": "t3con19-2019-10",
-      "relatedPresentationSlugs": [
-        "building-your-optimization-dream-team"
-      ]
+      "relatedPresentationSlugs": ["building-your-optimization-dream-team"]
     },
     "at://did:plc:45uheisi25szrjvjurfpritx/community.lexicon.calendar.event/3gognoaa62223": {
       "id": "crocafe-unconference-2-2019-10"

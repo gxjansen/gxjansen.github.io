@@ -23,13 +23,13 @@ const PNG_EFFORT = 9;
 const WEBP_Q = 82;
 
 const patterns = args.filter(
-  (a, i) =>
-    !a.startsWith("--") &&
-    args[i - 1] !== "--max-width",
+  (a, i) => !a.startsWith("--") && args[i - 1] !== "--max-width",
 );
 
 if (patterns.length === 0) {
-  console.error("usage: optimize-images.mjs [--dry-run] [--max-width N] <path|glob>...");
+  console.error(
+    "usage: optimize-images.mjs [--dry-run] [--max-width N] <path|glob>...",
+  );
   process.exit(1);
 }
 
@@ -43,7 +43,9 @@ for (const p of patterns) {
 }
 
 const fmt = (n) =>
-  n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(2)} MB` : `${(n / 1024).toFixed(0)} KB`;
+  n > 1024 * 1024
+    ? `${(n / 1024 / 1024).toFixed(2)} MB`
+    : `${(n / 1024).toFixed(0)} KB`;
 
 let totalBefore = 0;
 let totalAfter = 0;
@@ -79,7 +81,9 @@ for (const file of files) {
 
   const pct = ((1 - after / before) * 100).toFixed(0);
   const tag = dryRun ? "[dry]" : "wrote";
-  console.log(`${tag} ${basename(file)}  ${fmt(before)} → ${fmt(after)}  (-${pct}%)`);
+  console.log(
+    `${tag} ${basename(file)}  ${fmt(before)} → ${fmt(after)}  (-${pct}%)`,
+  );
 
   if (!dryRun && after < before) {
     await writeFile(file, out);

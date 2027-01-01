@@ -78,6 +78,7 @@ describe("newsletter-subscribe", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -334,7 +335,11 @@ describe("newsletter-subscribe", () => {
     });
 
     it("pauses signups once the hourly cap is reached", async () => {
-      used.set(new Date().toISOString().slice(0, 13), "30");
+      // Pin the clock mid-hour so the seeded key and the handler's key can't
+      // straddle an hour boundary. Only Date is faked; timers stay real.
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-06-15T12:30:00Z"));
+      used.set("2026-06-15T12", "30");
       const res = await handler(post(valid));
       expect(res.status).toBe(429);
       expect(

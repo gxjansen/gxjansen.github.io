@@ -6,10 +6,19 @@
      |Lc| >= 30  minimum for any text; non-text UI / icons
    Run: node scripts/apca-audit.mjs */
 
-const Rco = 0.2126729, Gco = 0.7151522, Bco = 0.072175;
-const normBG = 0.56, normTXT = 0.57, revTXT = 0.62, revBG = 0.65;
-const blkThrs = 0.022, blkClmp = 1.414, scale = 1.14;
-const loOffset = 0.027, deltaYmin = 0.0005, loClip = 0.1;
+const Rco = 0.2126729,
+  Gco = 0.7151522,
+  Bco = 0.072175;
+const normBG = 0.56,
+  normTXT = 0.57,
+  revTXT = 0.62,
+  revBG = 0.65;
+const blkThrs = 0.022,
+  blkClmp = 1.414,
+  scale = 1.14;
+const loOffset = 0.027,
+  deltaYmin = 0.0005,
+  loClip = 0.1;
 
 const hexToRgb = (h) => {
   const n = h.replace("#", "");
