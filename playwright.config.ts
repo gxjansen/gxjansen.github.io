@@ -2,7 +2,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Playwright config for the accessibility (axe-core) test suite.
- * Audits key static routes in both themes.
+ * Audits key static routes in both themes, at a desktop and a 390px phone
+ * width (the root font size scales down on phones, so text that passes as
+ * "large" on desktop can need 4.5:1 there).
  * Kept lean for CI/local RAM: chromium only, capped workers.
  */
 const isCI = !!process.env.CI;
@@ -27,6 +29,13 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "mobile-390",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 390, height: 844 },
+      },
     },
   ],
   webServer: {
