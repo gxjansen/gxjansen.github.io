@@ -3,8 +3,8 @@
 # (npm run format:check) never fails on a push. Enabled via the `prepare`
 # npm script, which sets core.hooksPath to .githooks on install.
 #
-# Scope mirrors format:check exactly: only files under src/ matching the
-# Prettier glob. Anything else is left untouched.
+# Scope mirrors the format:check globs in package.json; .prettierignore still
+# applies. Only files Prettier actually changes are re-staged.
 
 PRETTIER="./node_modules/.bin/prettier"
 if [ ! -x "$PRETTIER" ]; then
@@ -13,10 +13,14 @@ if [ ! -x "$PRETTIER" ]; then
 fi
 
 staged=$(git diff --cached --name-only --diff-filter=ACM \
-  | grep -E '^src/.*\.(astro|ts|tsx|js|jsx|mjs|css|md|mdx)$' || true)
+  | grep -E '^(src/.*\.(astro|ts|tsx|js|jsx|mjs|cjs|mts|css|md|mdx|json)|(scripts|netlify|tests)/.*\.(js|mjs|cjs|ts|mts|astro|json|md)|[^/]+\.(js|mjs|cjs|ts|mts|json)|\.prettierrc\.mjs)$' || true)
 
 [ -z "$staged" ] && exit 0
 
-echo "$staged" | xargs "$PRETTIER" --write --log-level warn
-echo "$staged" | xargs git add
-echo "pre-commit: prettier-formatted staged src files"
+unformatted=$(echo "$staged" | xargs "$PRETTIER" --list-different || true)
+
+[ -z "$unformatted" ] && exit 0
+
+echo "$unformatted" | xargs "$PRETTIER" --write --log-level warn
+echo "$unformatted" | xargs git add
+echo "pre-commit: prettier-formatted staged files"

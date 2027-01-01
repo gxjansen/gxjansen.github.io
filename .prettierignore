@@ -7,3 +7,16 @@ pnpm-lock.yaml
 *.min.js
 *.min.css
 public/
+
+# Written by scripts with JSON.stringify. Formatting them would fight the
+# generators and fail the Format check on the automated data PRs.
+src/data/events.snapshot.json
+src/data/pds-fingerprints.json
+src/data/grain-latest.json
+src/data/uses.snapshot.json
+src/data/teal-stats.json
+src/data/content-availability.json
+src/config/standardSite.json
+
+# Recorded API responses used as test fixtures, kept byte-for-byte.
+**/__tests__/fixtures/

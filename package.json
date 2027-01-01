@@ -25,8 +25,8 @@
     "standard-site:publish": "node scripts/standard-site-publish.mjs",
     "check:trailing-slashes": "node scripts/check-trailing-slashes.js",
     "optimize-images": "node scripts/optimize-images.mjs",
-    "format:check": "prettier --check \"src/**/*.{astro,ts,tsx,js,jsx,mjs,css,md,mdx}\"",
-    "format": "prettier --write \"src/**/*.{astro,ts,tsx,js,jsx,mjs,css,md,mdx}\"",
+    "format:check": "prettier --check \"src/**/*.{astro,ts,tsx,js,jsx,mjs,cjs,mts,css,md,mdx,json}\" \"{scripts,netlify,tests}/**/*.{js,mjs,cjs,ts,mts,astro,json,md}\" \"*.{js,mjs,cjs,ts,mts,json}\" .prettierrc.mjs",
+    "format": "prettier --write \"src/**/*.{astro,ts,tsx,js,jsx,mjs,cjs,mts,css,md,mdx,json}\" \"{scripts,netlify,tests}/**/*.{js,mjs,cjs,ts,mts,astro,json,md}\" \"*.{js,mjs,cjs,ts,mts,json}\" .prettierrc.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "typecheck": "astro check",
     "events:snapshot": "node scripts/snapshot-events.mjs"
