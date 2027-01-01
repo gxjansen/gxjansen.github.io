@@ -5,7 +5,6 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 // components
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import { getCollection } from "astro:content";
 import Button from "@components/Button/Button.astro";
 import ActivityFeed from "@components/Activity/ActivityFeed.astro";
 import CompanyLogos from "@components/Companies/CompanyLogos.astro";
@@ -13,11 +12,10 @@ import ColleagueTestimonials from "@components/Testimonials/ColleagueTestimonial
 import NewsletterForm from "@components/Newsletter/NewsletterForm.astro";
 
 // data
-import { isPublished } from "../lib/isPublished";
+import { getPublishedPosts, toPostCard } from "../lib/posts";
 import { accentInk } from "../lib/accentInk";
 import { getLocaleFromUrl } from "@js/localeUtils";
 import { getTranslatedData } from "@js/translationUtils";
-import { format } from "date-fns";
 import {
   heroCopy,
   stats,
@@ -34,7 +32,6 @@ import {
 import { getActivity } from "../lib/sifaActivity";
 import { getPhotoActivity } from "../lib/grainPhotos";
 import { getListeningActivity } from "../lib/teal";
-import { readingTimeShort } from "../utils/readingTime";
 
 // The homepage is statically generated so the HTML never blocks on the live
 // "Right now" feed (Sifa/Bluesky). getActivity() runs here at BUILD time, so the
@@ -60,22 +57,10 @@ const activity = [...sifaActivity, ...photoActivity, ...listening.recent];
 // home card. The featured post takes the first accent (foam), and `love` sits
 // within the first four so it gets airtime in the rendered cards.
 const accents: Accent[] = ["foam", "iris", "love", "rose", "pine"];
-const posts = (await getCollection("post", ({ data }) => isPublished(data)))
-  .sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  )
-  .slice(0, 5)
-  .map((post, i) => ({
-    title: post.data.title,
-    description: post.data.description,
-    href: `/post/${post.id}/`,
-    date: format(new Date(post.data.pubDate), "MMM d, yyyy"),
-    read: readingTimeShort(post.body),
-    categories: post.data.categories.slice(0, 2),
-    heroImage: post.data.heroImage,
-    accent: accents[i % accents.length],
-  }));
+const posts = (await getPublishedPosts()).slice(0, 5).map((post, i) => {
+  const card = toPostCard(post, accents[i % accents.length]);
+  return { ...card, categories: card.categories.slice(0, 2) };
+});
 
 const featured = posts[0];
 // Three items beside the featured card keeps the row height balanced.

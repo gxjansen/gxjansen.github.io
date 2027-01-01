@@ -127,9 +127,5 @@ const isProduction = CONFIG.ALLOW_INDEXING;
     }
   }
 
-  // Initialize on page load
   initBanner();
-
-  // Re-initialize after view transitions
-  document.addEventListener("astro:after-swap", initBanner);
 </script>

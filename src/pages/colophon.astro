@@ -5,6 +5,7 @@
  * time so it never goes stale.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import { colophon, REPO_URL } from "@data/colophon";
 import pkg from "../../package.json";
 
@@ -22,20 +23,14 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">the plumbing</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Colophon
-        </h1>
-        <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+      <PageHero note="the plumbing" title="Colophon">
+        <Fragment slot="lead">
           How this site is built: the tools, fonts, data sources and self-hosted
           parts behind it. A good part of the content comes straight from my own
           AT Protocol data (pages like my CV, events, /now and the bookshelf),
           and the source code is public on GitHub.
-        </p>
-      </div>
+        </Fragment>
+      </PageHero>
 
       <div class="mt-12 grid max-w-3xl gap-10">
         {colophon.map((group) => <section

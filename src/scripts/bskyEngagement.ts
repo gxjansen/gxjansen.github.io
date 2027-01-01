@@ -156,11 +156,9 @@ function refresh() {
 }
 
 /**
- * Wire up the engagement refresh: run once now and again after every Astro
- * view-transition swap. Safe to call on any page; it no-ops when no
- * `.bsky-eng` elements are present.
+ * Run the engagement refresh once for this page load. Safe to call on any
+ * page; it no-ops when no `.bsky-eng` elements are present.
  */
 export function initBskyEngagement() {
   refresh();
-  document.addEventListener("astro:after-swap", refresh);
 }

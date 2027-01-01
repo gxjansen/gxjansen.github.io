@@ -7,6 +7,7 @@
  */
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import { socialLinks } from "@data/socialLinks";
 import { GUIDO_DID } from "../lib/pds/loader";
 import { KEYTRACE_PROFILE, loadVerifiedClaims } from "../lib/keytrace";
@@ -33,18 +34,12 @@ const muted = "text-base-600 dark:text-base-400";
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">proof of person</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Verify
-        </h1>
-        <p class={`${muted} text-lg leading-relaxed`}>
+      <PageHero note="proof of person" title="Verify">
+        <Fragment slot="lead">
           Proof that accounts elsewhere are really me. My identity on the open
           social web is this DID: <code class="break-all">{GUIDO_DID}</code>.
-        </p>
-      </div>
+        </Fragment>
+      </PageHero>
 
       <section
         id="handle"

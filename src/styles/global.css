@@ -73,10 +73,10 @@
 
 /* The "Golden" word in newsletter headings, in gold. The palette gold (#f6c177)
    is too light to read on the cream card in light mode (~2.2:1), so light mode
-   uses a deeper gold that clears WCAG for large/bold text; dark mode uses the
-   full gold (high contrast on the dark card). */
+   uses the gold ink (AA as small text on cream); dark mode uses the full gold
+   (high contrast on the dark card). */
 .text-golden {
-  color: #9a6a06;
+  color: var(--color-gold-ink);
 }
 :root.dark .text-golden {
   color: var(--color-gold);
@@ -277,44 +277,46 @@
       data-juttu-theme auto-detection, which can mis-fire and isn't tied to the
       site toggle.
 
-   Values map to the site's base-* and foam tokens and are chosen for WCAG AA: the
-   muted step clears 4.5:1 on its background, and since Juttu reuses the accent
-   for BOTH link text and white-on-accent buttons, each mode picks an accent for
-   the constrained case (and dark overrides the hardcoded white button text,
-   where the accent is light). */
+   Values are the site's base-* and accent tokens, chosen for WCAG AA: the muted
+   step clears 4.5:1 on its background (base-500/600 are mode-aware), and since
+   Juttu reuses the accent for BOTH link text and white-on-accent buttons, each
+   mode picks an accent for the constrained case (and dark overrides the
+   hardcoded white button text, where the accent is light). */
 #juttu-comments .juttu-comments {
   --juttu-bg: transparent;
   --juttu-font-size: 0.9375rem;
   --juttu-radius: 12px;
   /* Light: dark text on the light aside background */
-  --juttu-text: #1f1d2e; /* base-900 */
-  --juttu-text-muted: #6e6a86; /* base-600 — ~5:1 on light */
-  --juttu-surface: #faf4ed; /* base-100 */
-  --juttu-border-color: #dfdad3; /* base-300 */
-  --juttu-accent-color: #286983; /* pine — AA as link text AND under white btn text */
-  --juttu-link-color: #286983;
-  --juttu-like-color: #b4637a; /* love */
-  --juttu-repost-color: #286983; /* pine */
-  --juttu-autocomplete-bg: #faf4ed;
+  --juttu-text: var(--color-base-900);
+  --juttu-text-muted: var(--color-base-600);
+  --juttu-surface: var(--color-base-100);
+  --juttu-border-color: var(--color-base-300);
+  /* pine Dawn: AA as link text AND under white button text */
+  --juttu-accent-color: var(--color-pine-light);
+  --juttu-link-color: var(--color-pine-light);
+  --juttu-like-color: var(--color-love-light);
+  --juttu-repost-color: var(--color-pine-light);
+  --juttu-autocomplete-bg: var(--color-base-100);
 }
 
 :root.dark #juttu-comments .juttu-comments {
-  --juttu-text: #faf4ed; /* base-100 */
-  --juttu-text-muted: #908caa; /* base-500 — ~5:1 on dark */
-  --juttu-surface: #26233a; /* base-800 */
-  --juttu-border-color: #393552; /* base-700 */
-  --juttu-accent-color: #9ccfd8; /* foam — AA as link text on dark */
-  --juttu-link-color: #9ccfd8;
-  --juttu-like-color: #eb6f92; /* love (dark) */
-  --juttu-repost-color: #9ccfd8;
-  --juttu-autocomplete-bg: #26233a;
+  --juttu-text: var(--color-base-100);
+  --juttu-text-muted: var(--color-base-500);
+  --juttu-surface: var(--color-base-800);
+  --juttu-border-color: var(--color-base-700);
+  /* foam: AA as link text on dark */
+  --juttu-accent-color: var(--color-foam);
+  --juttu-link-color: var(--color-foam);
+  --juttu-like-color: var(--color-love);
+  --juttu-repost-color: var(--color-foam);
+  --juttu-autocomplete-bg: var(--color-base-800);
 }
 
 /* In dark mode the accent is light, so Juttu's hardcoded white button text
    fails contrast — use dark text on the light accent instead. */
 :root.dark #juttu-comments .juttu-sort-btn--active,
 :root.dark #juttu-comments .juttu-submit-btn {
-  color: #1f1d2e; /* base-900 on foam accent */
+  color: var(--color-base-900); /* on the foam accent */
 }
 
 /* Empty-state "Discuss on Bluesky" link (renderUnlinked) — accent is AA. */

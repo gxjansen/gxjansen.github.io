@@ -4,6 +4,7 @@
 // is a server island (WhereLive.astro) reading what bsky-avatar reports to
 // netlify/functions/where.ts. Delay and privacy rules: src/lib/where.ts.
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import WhereLive from "@components/Where/WhereLive.astro";
 import WhereOverview from "@components/Where/WhereOverview.astro";
 import { staticCountries } from "@components/Where/whereCountries";
@@ -17,14 +18,7 @@ import { staticCountries } from "@components/Where/whereCountries";
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero mb-6">
-        <span class="hand-note">right here</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Where I am
-        </h1>
-      </div>
+      <PageHero note="right here" title="Where I am" class="mb-6" />
 
       <WhereLive server:defer>
         <div slot="fallback">

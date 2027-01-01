@@ -48,7 +48,6 @@
     "altcha-lib": "^2.6.0",
     "astro": "^7.5.4",
     "astro-icon": "^1.2.0",
-    "date-fns": "^4.4.0",
     "fast-xml-parser": "^5.12.2",
     "node-html-markdown": "^2.0.0",
     "node-html-parser": "^9.0.23",

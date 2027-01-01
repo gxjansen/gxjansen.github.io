@@ -2,6 +2,7 @@
 // layout
 import PageIndexNav from "@components/PageIndex/PageIndexNav.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 
 // components
 import EventCard from "@components/Events/EventCard.astro";
@@ -99,14 +100,12 @@ const sprykerIcon = await getEventIcon("spryker.png");
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(2rem,5vw,4rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">where you'll find me</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.1] font-black tracking-[-0.03em]"
-        >
-          Events
-        </h1>
-        <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+      <PageHero
+        note="where you'll find me"
+        title="Events"
+        titleClass="leading-[1.1]"
+      >
+        <Fragment slot="lead">
           Conferences, meetups and workshops I've spoken at or helped run.
           <a
             href="/speaker/"
@@ -114,7 +113,7 @@ const sprykerIcon = await getEventIcon("spryker.png");
             >Get in touch</a
           >
           if you'd like me at yours.
-        </p>
+        </Fragment>
         <p class="text-base-500 mt-3 leading-relaxed">
           This page is the in-person stuff. For podcasts, videos and articles
           where I was a guest, see
@@ -124,7 +123,7 @@ const sprykerIcon = await getEventIcon("spryker.png");
             >/appearances</a
           >.
         </p>
-      </div>
+      </PageHero>
     </section>
 
     <PageIndexNav items={index} class="mb-12" />

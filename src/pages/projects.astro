@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import ProjectCard from "@components/Projects/ProjectCard.astro";
 import { indieProjects } from "@data/indieProjects";
 ---
@@ -12,18 +13,12 @@ import { indieProjects } from "@data/indieProjects";
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">things I'm building</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Projects
-        </h1>
-        <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+      <PageHero note="things I'm building" title="Projects">
+        <Fragment slot="lead">
           Indie and community projects I've worked on recently. Most are open
           source on GitHub, or live on their respective marketplaces.
-        </p>
-      </div>
+        </Fragment>
+      </PageHero>
 
       <div class="mt-10 grid gap-6">
         {indieProjects.map((project) => (

@@ -121,11 +121,7 @@ const { class: className } = Astro.props as Props;
     });
   }
 
-  // runs on initial page load
   initThemeToggle();
-
-  // runs on view transitions navigation
-  document.addEventListener("astro:after-swap", initThemeToggle);
 </script>
 
 <style>

@@ -4,6 +4,7 @@
  * (any genre) and a "Recently read" non-fiction shelf. No progress bars
  * (Bookhive exposes no progress).
  */
+import BookCover from "./BookCover.astro";
 import Stars from "./Stars.astro";
 import type { ReadingData } from "../../lib/bookhive";
 
@@ -43,32 +44,7 @@ const nothing = active.length === 0 && recent.length === 0;
     <>
       <h2 class="reading-h">Currently reading</h2>
       <div class="flex flex-wrap items-stretch gap-5">
-        <a
-          class={`bk-cover bk-${active[0].accent} no-random-underline h-[206px] w-[138px] flex-none`}
-          href={active[0].href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={
-            active[0].coverUrl ? `${active[0].title} on Bookhive` : undefined
-          }
-        >
-          {active[0].coverUrl ? (
-            <img
-              src={active[0].coverUrl}
-              alt={`Cover of ${active[0].title}`}
-              loading="lazy"
-            />
-          ) : (
-            <>
-              <span class="bk-spine" aria-hidden="true" />
-              <div class="bk-meta">
-                <div class="bk-title">{active[0].title}</div>
-                <div class="bk-author">{active[0].author}</div>
-                <span class="sr-only"> on Bookhive</span>
-              </div>
-            </>
-          )}
-        </a>
+        <BookCover book={active[0]} class="h-[206px] w-[138px]" />
         <div
           class="flex min-w-[200px] flex-[1_1_240px] flex-col justify-center gap-2"
         >
@@ -98,30 +74,7 @@ const nothing = active.length === 0 && recent.length === 0;
       <h2 class="reading-h">Currently reading</h2>
       <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
         {active.map((b) => <div class="flex flex-col gap-2">
-          <a
-            class={`bk-cover bk-${b.accent} no-random-underline aspect-[2/3] w-full`}
-            href={b.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={b.coverUrl ? `${b.title} on Bookhive` : undefined}
-          >
-            {b.coverUrl ? (
-              <img
-                src={b.coverUrl}
-                alt={`Cover of ${b.title}`}
-                loading="lazy"
-              />
-            ) : (
-              <>
-                <span class="bk-spine" aria-hidden="true" />
-                <div class="bk-meta">
-                  <div class="bk-title">{b.title}</div>
-                  <div class="bk-author">{b.author}</div>
-                  <span class="sr-only"> on Bookhive</span>
-                </div>
-              </>
-            )}
-          </a>
+          <BookCover book={b} class="aspect-[2/3] w-full" />
           <div
             class="text-love-light dark:text-love flex items-center gap-1.5 text-[.74rem] font-bold"
           >
@@ -140,30 +93,7 @@ const nothing = active.length === 0 && recent.length === 0;
       </h2>
       <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
         {recent.map((b) => <div class="flex flex-col gap-2">
-          <a
-            class={`bk-cover bk-${b.accent} no-random-underline aspect-[2/3] w-full`}
-            href={b.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={b.coverUrl ? `${b.title} on Bookhive` : undefined}
-          >
-            {b.coverUrl ? (
-              <img
-                src={b.coverUrl}
-                alt={`Cover of ${b.title}`}
-                loading="lazy"
-              />
-            ) : (
-              <>
-                <span class="bk-spine" aria-hidden="true" />
-                <div class="bk-meta">
-                  <div class="bk-title">{b.title}</div>
-                  <div class="bk-author">{b.author}</div>
-                  <span class="sr-only"> on Bookhive</span>
-                </div>
-              </>
-            )}
-          </a>
+          <BookCover book={b} class="aspect-[2/3] w-full" />
           {typeof b.rating === "number" && <Stars value={b.rating} />}
         </div>)}
       </div>
@@ -226,120 +156,5 @@ const nothing = active.length === 0 && recent.length === 0;
     border-radius: 50%;
     background: var(--color-love);
     display: inline-block;
-  }
-
-  .bk-cover {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-    border-radius: 0.5rem;
-    color: #fff;
-    box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
-    flex: none;
-    text-decoration: none;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-  /* Linked covers lift on hover to signal they open the Bookhive page. */
-  a.bk-cover[href] {
-    cursor: pointer;
-  }
-  a.bk-cover[href]:hover,
-  a.bk-cover[href]:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.55);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bk-cover {
-      transition: none;
-    }
-    a.bk-cover[href]:hover,
-    a.bk-cover[href]:focus-visible {
-      transform: none;
-    }
-  }
-  .bk-cover img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-  }
-  /* Darken only when text is overlaid (gradient-placeholder fallback). */
-  .bk-cover:not(:has(img)) .bk-meta {
-    position: relative;
-    z-index: 1;
-    padding: 0.6rem 0.65rem;
-    background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.55));
-  }
-  .bk-spine {
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 5px;
-    background: rgb(255 255 255 / 0.22);
-    z-index: 1;
-  }
-  .bk-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 0.92rem;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    text-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
-  }
-  .bk-author {
-    font-size: 0.68rem;
-    opacity: 0.92;
-    margin-top: 0.18rem;
-    text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
-  }
-
-  /* Two-tone accent gradients for cover placeholders. */
-  .bk-pine {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-pine) 96%, #000),
-      color-mix(in oklab, var(--color-pine) 48%, #000)
-    );
-  }
-  .bk-iris {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-iris) 92%, #000),
-      color-mix(in oklab, var(--color-iris) 42%, #000)
-    );
-  }
-  .bk-gold {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-gold) 90%, #000),
-      color-mix(in oklab, var(--color-gold) 45%, #000)
-    );
-  }
-  .bk-foam {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-foam) 92%, #000),
-      color-mix(in oklab, var(--color-foam) 45%, #000)
-    );
-  }
-  .bk-love {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-love) 92%, #000),
-      color-mix(in oklab, var(--color-love) 45%, #000)
-    );
-  }
-  .bk-rose {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-rose) 90%, #000),
-      color-mix(in oklab, var(--color-rose) 45%, #000)
-    );
   }
 </style>

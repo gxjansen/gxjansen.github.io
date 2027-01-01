@@ -4,6 +4,7 @@
  * (https://slashpages.net). Data in src/data/canon.ts.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import PageIndex from "@components/PageIndex/PageIndex.astro";
 import { canon } from "@data/canon";
 
@@ -23,20 +24,14 @@ const index = canon.map((group) => ({
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
       <PageIndex items={index} class="max-w-3xl">
-        <div slot="head" class="page-hero">
-          <span class="hand-note">the good stuff</span>
-          <h1
-            class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-          >
-            Canon
-          </h1>
-          <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+        <PageHero note="the good stuff" title="Canon" slot="head">
+          <Fragment slot="lead">
             Books, comics, thinkers, movies, TV series and games that shaped how
             (or at least made me) think. From Munroe to MacGyver and The Egg.
             Not necessarily a "best-of" list, just some things that stuck or I
             consumed way too much of.
-          </p>
-        </div>
+          </Fragment>
+        </PageHero>
 
         <div class="mt-12 grid gap-10">
           {canon.map((group) => <section

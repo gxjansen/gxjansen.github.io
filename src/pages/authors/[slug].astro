@@ -8,7 +8,7 @@ import SocialLinks from "@components/SocialLinks/SocialLinks.astro";
 import { yearsBuilding } from "@data/siteStats";
 import { injectYears } from "@js/textUtils";
 import { buildPersonNode, GUIDO_ID, SITE_AUTHOR_ID } from "@js/jsonLD";
-import { isPublished } from "../../lib/isPublished";
+import { getPublishedPosts } from "../../lib/posts";
 
 export async function getStaticPaths() {
   const authors = await getCollection("authors");
@@ -21,16 +21,10 @@ export async function getStaticPaths() {
 const { author } = Astro.props as { author: CollectionEntry<"authors"> };
 const { Content } = await render(author);
 
-// Get all posts by this author
-const allPosts = await getCollection("post", ({ data }) => {
-  return isPublished(data) && data.authors && data.authors.includes(author.id);
-});
-
-const sortedPosts = allPosts.sort((a, b) => {
-  const dateA = new Date(a.data.pubDate).getTime();
-  const dateB = new Date(b.data.pubDate).getTime();
-  return dateB - dateA;
-});
+// All published posts by this author, newest first
+const sortedPosts = await getPublishedPosts(
+  ({ data }) => !!data.authors?.includes(author.id),
+);
 
 const {
   name,
