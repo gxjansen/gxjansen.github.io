@@ -233,7 +233,7 @@ export const pressCoverage: PressCoverage[] = [
     youtubeLink: "",
     spotifyEmbedId: "",
     articleUrl:
-      "https://www.mathijskok.com/podcast/conversie-optimalisatie-veranderingen-binnen-e-commerce-en-e-mail-marketing-done-right/",
+      "https://web.archive.org/web/20210414132310/https://www.mathijskok.com/podcast/conversie-optimalisatie-veranderingen-binnen-e-commerce-en-e-mail-marketing-done-right/",
     personOrganization: "Mathijs Kok",
   },
   {
@@ -243,7 +243,7 @@ export const pressCoverage: PressCoverage[] = [
     youtubeLink: "",
     spotifyEmbedId: "",
     articleUrl:
-      "https://www.mathijskok.com/podcast/conversie-optimalisatie-waar-hoe-en-wat/",
+      "https://web.archive.org/web/20210620130854/https://www.mathijskok.com/podcast/conversie-optimalisatie-waar-hoe-en-wat/",
     personOrganization: "Mathijs Kok",
   },
   {
@@ -332,7 +332,7 @@ export const pressCoverage: PressCoverage[] = [
     youtubeLink: "",
     spotifyEmbedId: "",
     articleUrl:
-      "https://www.mathijskok.com/podcast/een-podcast-over-podcasten/",
+      "https://web.archive.org/web/20210414143103/https://www.mathijskok.com/podcast/een-podcast-over-podcasten/",
     personOrganization: "Mathijs Kok",
   },
   {
@@ -575,7 +575,7 @@ export const pressCoverage: PressCoverage[] = [
     youtubeLink: "",
     spotifyEmbedId: "",
     articleUrl:
-      "https://www.experimentnation.com/learn/2020/11/04/optimization-and-the-human-mind",
+      "https://web.archive.org/web/20241106013701/https://experimentnation.com/2020/11/04/optimization-and-the-human-mind/",
     personOrganization: "Rommil Santiago for Experiment Nation",
   },
   {

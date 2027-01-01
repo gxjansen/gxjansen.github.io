@@ -21,6 +21,7 @@ import {
   type TargetKey,
 } from "../paths";
 import { slashPages, pageHref } from "../slashes";
+import { OFFSITE_TARGETS } from "../offsiteTargets";
 
 const SRC = path.resolve(__dirname, "../..");
 const PAGES_DIR = path.join(SRC, "pages");
@@ -34,8 +35,11 @@ const ORDER: Record<Stage, number> = { discover: 0, know: 1, trust: 2, act: 3 };
 /** Pages that are the action themselves, or keep their own CTAs. */
 const NO_NEXT_STEP = new Set(["/", "/follow/", "/contact/", "/retainer/"]);
 
-/** True when a route exists: a page file, a post folder, or a redirect rule. */
+/** True when a route exists: a page file, a post folder, or a redirect rule.
+ *  Off-site targets count when they are a known short link's destination. */
 function routeExists(href: string): boolean {
+  if (/^https?:\/\//.test(href))
+    return (Object.values(OFFSITE_TARGETS) as string[]).includes(href);
   const p = href.replace(/^\/|\/$/g, "");
   if (REDIRECTS.split("\n").some((l) => l.split(/\s+/)[0] === `/${p}`))
     return true;

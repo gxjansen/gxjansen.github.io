@@ -59,7 +59,7 @@ The result: I pay more, wait longer, and have less control over the runtime.
 
 ## What I did instead
 
-I rented a single 8 vCPU / 16 GB RAM Hetzner Cloud VPS (CPX42, AMD EPYC, 320GB NVMe storage, ~€32/month at the time of writing). [Hetzner adjusted prices on 1 April 2026](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), so check the current rate. If you are happy to host outside the EU, cheaper options are available.
+I rented a single 8 vCPU / 16 GB RAM Hetzner Cloud VPS (CPX42, AMD EPYC, 320GB NVMe storage, ~€32/month at the time of writing). [Hetzner adjusted prices on 1 April 2026](https://web.archive.org/web/20260328012306/https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), so check the current rate. If you are happy to host outside the EU, cheaper options are available.
 
 On that box I run four parallel runner agents, all registered to the same self-hosted pool with a shared label. Each runner picks up one job at a time, so the box can chew through four CI jobs concurrently. That matters a lot once you split your test suite into shards.
 

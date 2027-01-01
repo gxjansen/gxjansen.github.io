@@ -48,7 +48,9 @@ https?://(www\.)?objeqt\.com/.*
 
 # On-demand (SSR) routes: not present in dist/, so lychee reports file:// misses.
 # Source of truth: grep -rl "prerender = false" src/pages
-file://.*/dist/(now|bookshelf)/?$
+file://.*/dist/(now|bookshelf|music)/?$
+# Server islands (/now, /where) render on demand from the SSR function.
+file://.*/dist/_server-islands/.*
 file://.*/dist/(api|internal)/.*
 file://.*/dist/ama/q/.*
 
@@ -73,6 +75,15 @@ https?://(www\.)?supernote\.com/.*
 https?://shop\.pimoroni\.com/.*
 https?://(www\.)?firewalla\.com/.*
 https?://(www\.)?datacamp\.com/.*
+# Bot walls: 403 or 429 to lychee and to curl, even with a browser user agent (issue #426).
+https?://(www\.)?artefact\.com/.*
+https?://(www\.)?grandviewresearch\.com/.*
+https?://(www\.)?canon-europe\.com/.*
+https?://(www\.)?dymo\.com/.*
+https?://(www\.)?sony\.co\.uk/.*
+https?://(www\.)?aeris\.de/.*
+# ftc.gov (Akamai) answers 404 to non-browser clients, even for its own homepage.
+https?://(www\.)?ftc\.gov/.*
 
 # Placeholder URLs used as examples in posts
 https://github\.com/YOUR_ORG/YOUR_REPO.*

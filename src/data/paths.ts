@@ -16,6 +16,7 @@
  * step. Design notes: Workspaces/brand/2026-11-10-gui-do-paths-design.md.
  */
 import { countryCount, talksCount } from "./siteStats";
+import { OFFSITE_TARGETS } from "./offsiteTargets";
 
 export type Stage = "discover" | "know" | "trust" | "act";
 
@@ -36,7 +37,7 @@ export interface PagePath {
 
 export const targets = {
   "atmosphereconf-2027": {
-    href: "/atmosphereconf/",
+    href: OFFSITE_TARGETS.atmosphereconf,
     heading: "AtmosphereConf 2027, Amersfoort",
     body: "I'm one of the organisers of Europe's ATProto conference: builders, researchers, creators and policy people, 29 April - 2 May 2027. Early-goose tickets are on sale now.",
     button: "Get your early-goose ticket",
@@ -48,7 +49,7 @@ export const targets = {
     button: "Browse my bookshelf",
   },
   photos: {
-    href: "/photos/",
+    href: OFFSITE_TARGETS.photos,
     heading: "Every photo I've taken since 2005",
     body: "Travel and events, all of it on Grain, AT Protocol photo app.",
     button: "See the photos",
