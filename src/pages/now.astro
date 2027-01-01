@@ -176,6 +176,11 @@ const LIVE_UNAVAILABLE =
 </BaseLayout>
 
 <script>
+  import { bindLoopingVideos } from "../scripts/loopingVideo";
+
+  // Looping videos in the live feed arrive with the server island.
+  bindLoopingVideos();
+
   // The server island replaces the fallback paragraph when it loads. If it
   // fails or hangs, Astro leaves the fallback in place, so after 15 s swap its
   // text for the "unavailable" line. Same role="status" element, so screen

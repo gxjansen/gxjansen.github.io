@@ -8,6 +8,7 @@
 import { Icon } from "astro-icon/components";
 import { APP_REGISTRY, APP_ICON, type ActivityItem } from "@data/homeContent";
 import FlagText from "@components/Flag/FlagText.astro";
+import LoopingVideo from "@components/LoopingVideo/LoopingVideo.astro";
 
 interface Props {
   item: ActivityItem;
@@ -98,21 +99,16 @@ const a = app(item.app);
         )}
       </p>}
       {item.videoWebm || item.videoMp4 ? (
-        <video
+        <LoopingVideo
           class="fi-img"
-          autoplay
-          loop
-          muted
-          playsinline
+          webm={item.videoWebm}
+          mp4={item.videoMp4}
           preload="none"
           poster={item.mediaPoster}
           width={item.mediaWidth}
           height={item.mediaHeight}
-          aria-label={item.imageAlt || "Animated GIF"}
-        >
-          {item.videoWebm && <source src={item.videoWebm} type="video/webm" />}
-          {item.videoMp4 && <source src={item.videoMp4} type="video/mp4" />}
-        </video>
+          label={item.imageAlt || "Animated GIF"}
+        />
       ) : (
         item.imageUrl && (
           <img
