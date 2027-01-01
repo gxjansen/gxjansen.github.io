@@ -1,14 +1,8 @@
 name: Links
 
+# Weekly and manual only. A PR run could neither block (fail: false) nor
+# report (the report job skips pull requests), so PRs don't trigger it.
 on:
-  pull_request:
-    branches: [master]
-    paths:
-      - "src/content/**"
-      - "src/pages/**"
-      - "src/data/**"
-      - ".lycheeignore"
-      - ".github/workflows/links.yml"
   schedule:
     - cron: "0 8 * * 1" # Every Monday at 08:00 UTC
   workflow_dispatch:
@@ -23,7 +17,8 @@ concurrency:
 jobs:
   check-links:
     name: Check Links
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       exit_code: ${{ steps.lychee.outputs.exit_code }}
     steps:
@@ -33,6 +28,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Last good PDS data, so a PDS outage doesn't fail the build
+      # (src/lib/pds/loader.ts). Restore only: ci.yml saves the cache.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .pds-cache
+          key: pds-cache-${{ github.run_id }}
+          restore-keys: pds-cache-
       - run: npx astro build
       # The head carries <link rel="site.standard.document" href="at://...">.
       # lychee extracts the at:// URI and reports it as an unparsable URL
@@ -45,7 +47,7 @@ jobs:
       # would only report every link twice.
       - name: Check links
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --no-progress
@@ -63,7 +65,7 @@ jobs:
           format: markdown
           output: lychee/out.md
           jobSummary: true
-          # Never block PRs or the schedule; the report job below raises an issue.
+          # Never fail the run; the report job below raises an issue.
           fail: false
       - name: Upload report
         if: always()
@@ -73,15 +75,13 @@ jobs:
           path: lychee/out.md
           if-no-files-found: ignore
 
-  # Weekly: keep one open issue in sync with the latest report. Runs only on
-  # the schedule or a manual dispatch, never on pull requests.
+  # Keep one open issue in sync with the latest report.
   report:
     name: Report broken links
     needs: check-links
-    if: >-
-      github.event_name != 'pull_request' &&
-      needs.check-links.outputs.exit_code != '0'
+    if: needs.check-links.outputs.exit_code != '0'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
       issues: write

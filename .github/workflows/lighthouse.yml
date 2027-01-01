@@ -15,6 +15,7 @@ jobs:
   lighthouse:
     name: Lighthouse CI
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -22,9 +23,16 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Last good PDS data, so a PDS outage doesn't fail the build
+      # (src/lib/pds/loader.ts). Restore only: ci.yml saves the cache.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .pds-cache
+          key: pds-cache-${{ github.run_id }}
+          restore-keys: pds-cache-
       - run: npx astro build
       - name: Run Lighthouse
-        uses: treosh/lighthouse-ci-action@v13
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           uploadArtifacts: true
           configPath: ./lighthouserc.json
