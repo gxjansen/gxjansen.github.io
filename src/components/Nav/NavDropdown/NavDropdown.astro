@@ -1,8 +1,10 @@
 ---
 /**
- * * Dropdown menu that opens on click/tap (works on every input type) with
- * * hover as a progressive enhancement on fine-pointer devices.
- * This is for non-mobile devices
+ * Desktop nav dropdown, built on the WAI-ARIA APG disclosure navigation
+ * pattern: a button with aria-expanded/aria-controls and a plain list of
+ * links. The panel shows only while aria-expanded is "true". Click/tap/Enter
+ * toggle it; hovering opens it on fine-pointer devices. Escape, a click
+ * outside and moving focus out all close it.
  */
 import { Icon } from "astro-icon/components";
 
@@ -18,45 +20,31 @@ const { navItem } = Astro.props as Props;
 
 // Generate unique ID for ARIA relationships
 const dropdownId = `nav-dropdown-${navItem.text.toLowerCase().replace(/\s+/g, "-")}`;
-
-// Check for reduced motion preference
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const shouldReduceMotion =
-  typeof window !== "undefined"
-    ? window.matchMedia(reducedMotionQuery).matches
-    : false;
 ---
 
-<li class="dropdown group relative" role="none">
+<li class="dropdown relative" data-dropdown>
   <button
     class="primary-focus text-base-600 hover:text-base-700 focus:ring-primary-500 dark:text-base-400 dark:hover:text-base-300 flex items-center gap-0.5 rounded-md px-3 py-2 leading-tight font-medium transition focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
     type="button"
     aria-expanded="false"
     aria-controls={dropdownId}
-    aria-haspopup="true"
-    role="menuitem"
     data-dropdown-toggle
   >
     <span>{navItem.text}</span>
     <Icon
       name="tabler/chevron-down"
-      class={`dropdown-chevron size-5 transition-transform ${shouldReduceMotion ? "" : "group-hover:rotate-180 group-focus-within:rotate-180"}`}
+      class="dropdown-chevron size-5"
       aria-hidden="true"
       role="presentation"
     />
-    <span class="sr-only">, press Enter to show submenu</span>
   </button>
 
-  <div
-    id={dropdownId}
-    class="dropdown-content invisible absolute left-0 z-10 opacity-0 transition-all"
-    role="menu"
-    aria-label={`${navItem.text} submenu`}
-    data-dropdown-content
-  >
+  <!-- The wrapper's top padding bridges the gap to the button, so the
+       pointer can move into the panel without leaving the dropdown. -->
+  <div class="dropdown-content absolute left-0 z-10 pt-4" data-dropdown-content>
     <ul
-      class="border-base-200 bg-base-50 dark:border-base-800 dark:bg-base-900 mt-4 w-[14rem] max-w-[20rem] min-w-[12rem] rounded-md border border-solid p-1.5 drop-shadow-xs"
-      role="none"
+      id={dropdownId}
+      class="border-base-200 bg-base-50 dark:border-base-800 dark:bg-base-900 w-[14rem] max-w-[20rem] min-w-[12rem] rounded-md border border-solid p-1.5 drop-shadow-xs"
     >
       {navItem.dropdown.map((dropdownItem) => (
         <NavLink navItem={dropdownItem} />
@@ -66,56 +54,48 @@ const shouldReduceMotion =
 </li>
 
 <style>
-  /* Base dropdown styles */
+  /* Closed: hidden from sight, pointer and the tab order. */
   .dropdown-content {
-    transform: translateY(-10px) scale(0.97);
-    transition:
-      transform 0.2s cubic-bezier(0.33, 1, 0.68, 1),
-      opacity 0.15s ease-out,
-      visibility 0s linear 0.2s;
+    visibility: hidden;
+    opacity: 0;
   }
 
-  /* Dropdown open state.
-     Click/tap/keyboard set aria-expanded="true" on the button, which works on
-     every input type. Hover and focus-within stay as a fine-pointer/keyboard
-     enhancement so the panel still previews on hover. */
-  .dropdown:hover > .dropdown-content,
-  .dropdown:focus-within > .dropdown-content,
   .dropdown > [data-dropdown-toggle][aria-expanded="true"] + .dropdown-content {
     visibility: visible;
     opacity: 1;
-    transform: translateY(0) scale(1);
-    transition:
-      transform 0.2s cubic-bezier(0.33, 1, 0.68, 1),
-      opacity 0.15s ease-out,
-      visibility 0s;
   }
 
-  /* Keep the chevron rotated while the panel is open via click/tap */
   [data-dropdown-toggle][aria-expanded="true"] .dropdown-chevron {
     transform: rotate(180deg);
   }
 
-  /* Respect reduced motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    .dropdown-content,
-    .dropdown:hover > .dropdown-content,
-    .dropdown:focus-within > .dropdown-content,
+  @media (prefers-reduced-motion: no-preference) {
+    .dropdown-content {
+      transform: translateY(-10px) scale(0.97);
+      transition:
+        transform 0.2s cubic-bezier(0.33, 1, 0.68, 1),
+        opacity 0.15s ease-out,
+        visibility 0s linear 0.2s;
+    }
+
     .dropdown
       > [data-dropdown-toggle][aria-expanded="true"]
       + .dropdown-content {
-      transition: none;
-      transform: none;
+      transform: translateY(0) scale(1);
+      transition:
+        transform 0.2s cubic-bezier(0.33, 1, 0.68, 1),
+        opacity 0.15s ease-out,
+        visibility 0s;
     }
 
-    .transition-transform {
-      transition: none;
+    .dropdown-chevron {
+      transition: transform 0.15s ease-out;
     }
   }
 
   /* High contrast mode enhancements */
   @media (forced-colors: active) {
-    .dropdown-content {
+    .dropdown-content ul {
       border: 2px solid CanvasText;
     }
 
@@ -132,151 +112,127 @@ const shouldReduceMotion =
 </style>
 
 <script>
+  const dropdowns: DropdownManager[] = [];
+
   class DropdownManager {
+    readonly root: HTMLElement;
     private button: HTMLButtonElement;
-    private content: HTMLElement;
-    private dropdown: HTMLElement;
-    private links: NodeListOf<HTMLAnchorElement>;
+    private links: HTMLAnchorElement[];
+    // true when opened by click/tap/keyboard, false when opened by hover.
+    // A hover-opened panel closes when the pointer leaves; a pinned one stays
+    // until Escape, a click outside, a second click or focus leaving.
+    private pinned = false;
 
-    constructor(dropdown: HTMLElement) {
-      this.dropdown = dropdown;
-      this.button = dropdown.querySelector("[data-dropdown-toggle]")!;
-      this.content = dropdown.querySelector("[data-dropdown-content]")!;
-      this.links = this.content.querySelectorAll("a");
-
-      this.init();
-    }
-
-    private init() {
-      this.setupButtonEvents();
-      this.setupKeyboardNav();
-      this.setupFocusManagement();
-      this.setupHoverEvents();
-      this.setupOutsideClose();
-    }
-
-    private setupButtonEvents() {
-      this.button.addEventListener("click", () => this.toggleDropdown());
-
-      this.button.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          this.openDropdown();
-          this.focusFirstItem();
-        }
-      });
-    }
-
-    private setupKeyboardNav() {
-      this.content.addEventListener("keydown", (e) => {
-        const target = e.target as HTMLElement;
-        const items = Array.from(this.links);
-        const index = items.indexOf(target as HTMLAnchorElement);
-
-        switch (e.key) {
-          case "ArrowDown":
-            e.preventDefault();
-            if (index < items.length - 1) {
-              items[index + 1].focus();
-            }
-            break;
-          case "ArrowUp":
-            e.preventDefault();
-            if (index > 0) {
-              items[index - 1].focus();
-            } else {
-              this.button.focus();
-            }
-            break;
-          case "Escape":
-            e.preventDefault();
-            this.closeDropdown();
-            this.button.focus();
-            break;
-          case "Tab":
-            if (!e.shiftKey && index === items.length - 1) {
-              this.closeDropdown();
-            }
-            break;
-        }
-      });
-    }
-
-    private setupFocusManagement() {
-      this.dropdown.addEventListener("focusout", (e) => {
-        if (!this.dropdown.contains(e.relatedTarget as Node)) {
-          this.closeDropdown();
-        }
-      });
-    }
-
-    private setupHoverEvents() {
-      // Hover-to-open is a fine-pointer enhancement only. On touch devices a tap
-      // synthesises mouseenter/mouseleave, which would fight the click toggle and
-      // leave the panel hidden. Guard with a fine-pointer media query so touch
-      // relies purely on the click handler + aria-expanded.
-      const finePointer = window.matchMedia(
-        "(hover: hover) and (pointer: fine)",
+    constructor(root: HTMLElement) {
+      this.root = root;
+      this.button = root.querySelector("[data-dropdown-toggle]")!;
+      this.links = Array.from(
+        root.querySelectorAll<HTMLAnchorElement>("[data-dropdown-content] a"),
       );
 
-      this.dropdown.addEventListener("mouseenter", () => {
-        if (finePointer.matches) this.openDropdown();
-      });
-      this.dropdown.addEventListener("mouseleave", () => {
-        if (!finePointer.matches) return;
-        if (!this.dropdown.contains(document.activeElement)) {
-          this.closeDropdown();
-        }
-      });
+      this.button.addEventListener("click", this.onClick);
+      this.root.addEventListener("keydown", this.onKeydown);
+      this.root.addEventListener("focusout", this.onFocusout);
+      this.setupHover();
     }
 
-    private setupOutsideClose() {
-      // Close on a tap/click anywhere outside the dropdown. pointerdown covers
-      // mouse, touch and pen without relying on focus moving (touch taps don't
-      // always move focus, so focusout alone misses this case).
-      document.addEventListener("pointerdown", (e) => {
-        if (this.button.getAttribute("aria-expanded") !== "true") return;
-        if (!this.dropdown.contains(e.target as Node)) {
-          this.closeDropdown();
-        }
-      });
+    get isOpen() {
+      return this.button.getAttribute("aria-expanded") === "true";
     }
 
-    private toggleDropdown() {
-      const isExpanded = this.button.getAttribute("aria-expanded") === "true";
-      if (isExpanded) {
-        this.closeDropdown();
-        // On touch/click close, drop focus so the :focus-within CSS rule does
-        // not keep the panel visible after aria-expanded flips to false. Pointer
-        // users get an explicit close; keyboard users close via Escape (which
-        // intentionally returns focus to the button).
-        this.button.blur();
-      } else {
-        this.openDropdown();
-      }
-    }
-
-    private openDropdown() {
+    open(pinned: boolean) {
+      for (const other of dropdowns) if (other !== this) other.close();
+      this.pinned = pinned;
       this.button.setAttribute("aria-expanded", "true");
     }
 
-    private closeDropdown() {
+    close() {
+      this.pinned = false;
       this.button.setAttribute("aria-expanded", "false");
     }
 
-    private focusFirstItem() {
-      if (this.links.length > 0) {
-        this.links[0].focus();
+    /** Close and, if focus was inside the dropdown, put it on the button. */
+    dismiss() {
+      const hadFocus = this.root.contains(document.activeElement);
+      this.close();
+      if (hadFocus) this.button.focus();
+    }
+
+    private onClick = () => {
+      if (!this.isOpen) this.open(true);
+      else if (!this.pinned) this.pinned = true;
+      else this.close();
+    };
+
+    private onKeydown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && this.isOpen) {
+        e.preventDefault();
+        // Handled here; keep the document-level handler from running too.
+        e.stopPropagation();
+        this.dismiss();
+        return;
       }
+      // Optional arrow-key support from the APG disclosure navigation example.
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const index = this.links.indexOf(e.target as HTMLAnchorElement);
+      if (e.target === this.button) {
+        if (e.key !== "ArrowDown") return;
+        e.preventDefault();
+        this.open(true);
+        this.links[0]?.focus();
+      } else if (index >= 0) {
+        e.preventDefault();
+        const next = index + (e.key === "ArrowDown" ? 1 : -1);
+        if (next < 0) this.button.focus();
+        else this.links[Math.min(next, this.links.length - 1)].focus();
+      }
+    };
+
+    private onFocusout = (e: FocusEvent) => {
+      const to = e.relatedTarget as Node | null;
+      if (to && this.root.contains(to)) return;
+      // Clicking empty space inside the hovered panel blurs without a target;
+      // the pointer is still over it, so leave it open.
+      if (!to && this.root.matches(":hover")) return;
+      this.close();
+    };
+
+    private setupHover() {
+      // Hover-to-open is a fine-pointer enhancement only. On touch devices a tap
+      // synthesises mouseenter/mouseleave, which would fight the click toggle.
+      const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)",
+      );
+      this.root.addEventListener("mouseenter", () => {
+        if (finePointer.matches && !this.isOpen) this.open(false);
+      });
+      this.root.addEventListener("mouseleave", () => {
+        if (!finePointer.matches || this.pinned) return;
+        if (!this.root.contains(document.activeElement)) this.close();
+      });
     }
   }
 
   function initDropdowns() {
-    document.querySelectorAll(".dropdown").forEach((dropdown) => {
-      new DropdownManager(dropdown as HTMLElement);
+    document
+      .querySelectorAll<HTMLElement>("[data-dropdown]")
+      .forEach((root) => dropdowns.push(new DropdownManager(root)));
+
+    // Close on a tap/click anywhere outside. pointerdown covers mouse, touch
+    // and pen without relying on focus moving.
+    document.addEventListener("pointerdown", (e) => {
+      for (const d of dropdowns) {
+        if (d.isOpen && !d.root.contains(e.target as Node)) d.close();
+      }
+    });
+
+    // Escape also dismisses a panel opened by hover while focus is elsewhere
+    // (WCAG 1.4.13), without moving focus.
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      for (const d of dropdowns) if (d.isOpen) d.dismiss();
     });
   }
 
-  // Initialize on page load
-  document.addEventListener("DOMContentLoaded", initDropdowns);
+  initDropdowns();
 </script>

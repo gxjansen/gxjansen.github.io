@@ -1,214 +1,81 @@
 import { describe, it, expect } from "vitest";
-import { parseHTML } from "../../../test/astro-test-utils";
-import { createMockNavData } from "../../../test/utils";
+import { readFileSync } from "node:fs";
+
+/**
+ * The desktop nav follows the WAI-ARIA APG disclosure navigation pattern:
+ * a <nav> with a plain list, buttons with aria-expanded/aria-controls, and
+ * panels that show only while their button is expanded. These checks read
+ * the component sources, since the components aren't rendered in unit tests.
+ */
+const read = (file: string) =>
+  readFileSync(`src/components/Nav/${file}`, "utf8");
+
+const nav = read("Nav.astro");
+const navLink = read("NavLink.astro");
+const dropdown = read("NavDropdown/NavDropdown.astro");
+const [dropdownMarkup] = dropdown.split("<style>");
+const dropdownStyle = dropdown.slice(
+  dropdown.indexOf("<style>"),
+  dropdown.indexOf("</style>"),
+);
+const dropdownScript = dropdown.slice(dropdown.indexOf("<script>"));
 
 describe("Nav", () => {
-  it("renders basic structure correctly", () => {
-    const navData = createMockNavData();
-
-    const html = `
-      <div id="nav__container" class="navbar--initial fixed left-0 top-0 z-30 flex w-full flex-col border-b" role="banner">
-        <div class="mx-auto flex w-full">
-          <div class="site-container flex h-14 w-full items-center px-4">
-            <header class="relative flex w-full items-center justify-between gap-4">
-              <!-- Skip link -->
-              <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:block focus:rounded-md focus:bg-primary-500 focus:px-4 focus:py-2 focus:text-white focus:outline-hidden focus:ring-2 focus:ring-white focus:ring-offset-2">
-                Skip to main content
-              </a>
-
-              <!-- Desktop navigation -->
-              <nav class="hidden flex-auto md:block" aria-label="Main navigation">
-                <ul class="flex h-fit items-center justify-center space-x-6" role="menubar" aria-label="Primary navigation menu">
-                  ${navData
-                    .filter((item) => !item.hidden)
-                    .map((item) => {
-                      if ("dropdown" in item) {
-                        return `
-                          <li role="none">
-                            <button type="button" aria-expanded="false" aria-haspopup="true" class="nav-dropdown-toggle">
-                              ${item.title}
-                            </button>
-                          </li>
-                        `;
-                      }
-                      return `
-                        <li role="none">
-                          <a href="${item.href}" class="nav-link" role="menuitem">
-                            ${item.title}
-                          </a>
-                        </li>
-                      `;
-                    })
-                    .join("")}
-                </ul>
-              </nav>
-
-              <!-- Right side items -->
-              <div class="flex flex-none items-center space-x-4">
-                <button type="button" class="hidden md:block" aria-label="Toggle dark mode">
-                  Theme Toggle
-                </button>
-                <a href="/retainer/" class="hidden md:block" aria-label="Hire me: community advisory engagement">
-                  Hire me
-                </a>
-              </div>
-            </header>
-          </div>
-        </div>
-      </div>
-    `.trim();
-
-    const parsedHtml = parseHTML(html);
-
-    // Check basic structure
-    const nav = parsedHtml.querySelector('[role="banner"]');
-    expect(nav).toBeTruthy();
-    expect(nav?.classList.contains("navbar--initial")).toBe(true);
-
-    // Check skip link
-    const skipLink = parsedHtml.querySelector('a[href="#main-content"]');
-    expect(skipLink).toBeTruthy();
-    expect(skipLink?.textContent?.trim()).toBe("Skip to main content");
-
-    // Check navigation items
-    const visibleNavItems = navData.filter((item) => !item.hidden);
-    const navLinks = parsedHtml.querySelectorAll(
-      '[role="menuitem"], .nav-dropdown-toggle',
-    );
-    expect(navLinks.length).toBe(visibleNavItems.length);
-
-    // Check desktop/mobile visibility
-    const desktopNav = parsedHtml.querySelector(
-      'nav[aria-label="Main navigation"]',
-    );
-    expect(desktopNav?.classList.contains("hidden")).toBe(true);
-    expect(desktopNav?.classList.contains("md:block")).toBe(true);
-
-    // Check right side items
-    const themeToggle = parsedHtml.querySelector(
-      'button[aria-label="Toggle dark mode"]',
-    );
-    expect(themeToggle).toBeTruthy();
-    expect(themeToggle?.classList.contains("hidden")).toBe(true);
-    expect(themeToggle?.classList.contains("md:block")).toBe(true);
-
-    const ctaButton = parsedHtml.querySelector(
-      'a[aria-label="Hire me: community advisory engagement"]',
-    );
-    expect(ctaButton).toBeTruthy();
-    expect(ctaButton?.classList.contains("hidden")).toBe(true);
-    expect(ctaButton?.classList.contains("md:block")).toBe(true);
+  it("keeps the skip link to the main content", () => {
+    expect(nav).toMatch(/<a\s+href="#main-content"/);
+    expect(nav).toContain("Skip to main content");
   });
 
-  it("handles dropdown navigation items", () => {
-    const html = `
-      <div class="nav-dropdown" role="none">
-        <button 
-          type="button" 
-          class="nav-dropdown-toggle" 
-          aria-expanded="false"
-          aria-haspopup="true"
-        >
-          Services
-        </button>
-        <div 
-          class="nav-dropdown-panel hidden" 
-          role="menu" 
-          aria-orientation="vertical"
-        >
-          <a 
-            href="/services/consulting/" 
-            class="nav-dropdown-item" 
-            role="menuitem"
-          >
-            Consulting
-          </a>
-          <a 
-            href="/services/training/" 
-            class="nav-dropdown-item" 
-            role="menuitem"
-          >
-            Training
-          </a>
-        </div>
-      </div>
-    `.trim();
-
-    const parsedHtml = parseHTML(html);
-
-    // Check dropdown structure
-    const dropdown = parsedHtml.querySelector(".nav-dropdown");
-    expect(dropdown).toBeTruthy();
-
-    // Check dropdown toggle
-    const toggle = parsedHtml.querySelector(".nav-dropdown-toggle");
-    expect(toggle).toBeTruthy();
-    expect(toggle?.getAttribute("aria-expanded")).toBe("false");
-    expect(toggle?.getAttribute("aria-haspopup")).toBe("true");
-
-    // Check dropdown panel
-    const panel = parsedHtml.querySelector(".nav-dropdown-panel");
-    expect(panel).toBeTruthy();
-    expect(panel?.getAttribute("role")).toBe("menu");
-    expect(panel?.getAttribute("aria-orientation")).toBe("vertical");
-
-    // Check dropdown items
-    const items = parsedHtml.querySelectorAll(".nav-dropdown-item");
-    expect(items.length).toBe(2);
-    expect(items[0]?.getAttribute("href")).toBe("/services/consulting/");
-    expect(items[1]?.getAttribute("href")).toBe("/services/training/");
+  it("labels the desktop <nav> and uses a plain list", () => {
+    expect(nav).toContain('aria-label="Main navigation"');
+    for (const src of [nav, navLink, dropdown]) {
+      expect(src).not.toMatch(/role="(menubar|menu|menuitem|none)"/);
+    }
   });
 
-  it("has proper accessibility attributes", () => {
-    const html = `
-      <div id="nav__container" class="navbar--initial" role="banner">
-        <header>
-          <nav aria-label="Main navigation">
-            <ul role="menubar" aria-label="Primary navigation menu">
-              <li role="none">
-                <a href="/" role="menuitem">Home</a>
-              </li>
-            </ul>
-          </nav>
-          <button 
-            type="button" 
-            aria-label="Toggle dark mode"
-            class="hidden md:block"
-          >
-            Theme Toggle
-          </button>
-          <button 
-            type="button" 
-            aria-label="Toggle mobile menu"
-            class="md:hidden"
-          >
-            Menu
-          </button>
-        </header>
-      </div>
-    `.trim();
+  it("has no server-side reduced-motion checks (they never run)", () => {
+    for (const src of [nav, dropdown]) {
+      expect(src).not.toContain("shouldReduceMotion");
+    }
+    expect(nav).toContain("@media (prefers-reduced-motion: no-preference)");
+  });
+});
 
-    const parsedHtml = parseHTML(html);
+describe("NavDropdown", () => {
+  it("renders a disclosure button that controls a list of links", () => {
+    expect(dropdownMarkup).toMatch(
+      /<button[^>]*type="button"[^>]*aria-expanded="false"[^>]*aria-controls=\{dropdownId\}/,
+    );
+    expect(dropdownMarkup).toMatch(/<ul\s+id=\{dropdownId\}/);
+    expect(dropdownMarkup).not.toContain("aria-haspopup");
+  });
 
-    // Check ARIA roles
-    expect(parsedHtml.querySelector('[role="banner"]')).toBeTruthy();
-    // <nav> element carries the implicit navigation role (a11y best practice)
-    expect(parsedHtml.querySelector("nav")).toBeTruthy();
-    expect(parsedHtml.querySelector('[role="menubar"]')).toBeTruthy();
-    expect(parsedHtml.querySelector('[role="menuitem"]')).toBeTruthy();
+  it("drops the old sr-only submenu hint", () => {
+    expect(dropdownMarkup).not.toContain("press Enter to show submenu");
+  });
 
-    // Check ARIA labels
-    expect(
-      parsedHtml.querySelector('[aria-label="Main navigation"]'),
-    ).toBeTruthy();
-    expect(
-      parsedHtml.querySelector('[aria-label="Primary navigation menu"]'),
-    ).toBeTruthy();
-    expect(
-      parsedHtml.querySelector('[aria-label="Toggle dark mode"]'),
-    ).toBeTruthy();
-    expect(
-      parsedHtml.querySelector('[aria-label="Toggle mobile menu"]'),
-    ).toBeTruthy();
+  it("shows the panel only for aria-expanded, never for :focus-within or :hover", () => {
+    expect(dropdownStyle).toContain(
+      '[aria-expanded="true"] + .dropdown-content',
+    );
+    expect(dropdownStyle).not.toContain(":focus-within");
+    expect(dropdownStyle).not.toContain(":hover");
+    expect(dropdownStyle).toMatch(
+      /\.dropdown-content \{\s*visibility: hidden;/,
+    );
+  });
+
+  it("keeps motion inside a no-preference media query", () => {
+    const [outside] = dropdownStyle.split(
+      "@media (prefers-reduced-motion: no-preference)",
+    );
+    expect(outside).not.toMatch(/transition\s*:/);
+  });
+
+  it("closes on Escape, outside clicks and focus leaving", () => {
+    expect(dropdownScript).toContain('e.key === "Escape"');
+    expect(dropdownScript).toContain("this.button.focus()");
+    expect(dropdownScript).toContain('addEventListener("pointerdown"');
+    expect(dropdownScript).toContain('addEventListener("focusout"');
   });
 });
