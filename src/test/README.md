@@ -8,7 +8,7 @@ This project uses Vitest for testing, with a focus on component testing using sn
 - DOM manipulation and assertions
 - Mock utilities for Astro components
 - TypeScript support
-- JSDOM environment
+- Node environment by default; a test that needs a DOM starts with `// @vitest-environment jsdom`
 
 ## Test Structure
 
@@ -78,7 +78,6 @@ it("has correct accessibility attributes", () => {
 
 - `npm test`: Run tests in watch mode
 - `npm test -- -u`: Update snapshots
-- `npm test -- --coverage`: Generate coverage report
 
 ## Best Practices
 

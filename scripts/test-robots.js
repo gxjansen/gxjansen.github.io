@@ -111,17 +111,23 @@ function validateRobotsTxt() {
   const sitemapIndexPath = path.join(distPath, 'sitemap-index.xml');
   const sitemapDirectPath = path.join(distPath, 'sitemap-0.xml');
 
-  if (fs.existsSync(sitemapIndexPath)) {
-    console.log('✅ sitemap-index.xml exists');
-  } else {
-    console.warn('⚠️  sitemap-index.xml not found');
+  if (!fs.existsSync(sitemapIndexPath)) {
+    console.error('❌ sitemap-index.xml not found');
+    process.exit(1);
   }
+  console.log('✅ sitemap-index.xml exists');
 
-  if (fs.existsSync(sitemapDirectPath)) {
-    console.log('✅ sitemap-0.xml exists');
-  } else {
-    console.warn('⚠️  sitemap-0.xml not found');
+  if (!fs.existsSync(sitemapDirectPath)) {
+    console.error('❌ sitemap-0.xml not found');
+    process.exit(1);
   }
+  console.log('✅ sitemap-0.xml exists');
+
+  if (!fs.readFileSync(sitemapIndexPath, 'utf8').includes('https://gui.do/sitemap-0.xml')) {
+    console.error('❌ sitemap-index.xml does not reference https://gui.do/sitemap-0.xml');
+    process.exit(1);
+  }
+  console.log('✅ sitemap-index.xml references sitemap-0.xml');
 
   console.log('\n🎉 robots.txt validation passed! Your site is properly configured for search engine indexing.');
   

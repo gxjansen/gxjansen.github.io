@@ -15,7 +15,7 @@ import { join, relative } from "node:path";
  * without being listed there.
  */
 
-// vitest runs from the project root (see robots.test.ts); `import.meta.url`
+// vitest runs from the project root; `import.meta.url`
 // resolves through vite's /@fs prefix here, so cwd is the reliable anchor.
 const ROOT = process.cwd();
 const PAGES = join(ROOT, "src/pages");
