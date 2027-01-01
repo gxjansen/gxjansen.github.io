@@ -7,12 +7,13 @@ const SITE_HOSTS = ["gui.do", "www.gui.do"];
 
 /** What src/middleware.ts does with a context and next(). */
 async function onRequest(
-  { isPrerendered }: { isPrerendered: boolean },
+  { isPrerendered, pathname }: { isPrerendered: boolean; pathname?: string },
   next: () => Promise<Response>,
 ): Promise<Response> {
   return finalizeResponse(await next(), {
     isPrerendered,
     siteHosts: SITE_HOSTS,
+    pathname,
   });
 }
 
@@ -88,6 +89,23 @@ describe("finalizeResponse (middleware)", () => {
   it("leaves prerendered pages to netlify.toml", async () => {
     const res = await onRequest({ isPrerendered: true }, async () => html());
     expect(res.headers.get("X-Frame-Options")).toBeNull();
+  });
+
+  it("marks /api/* responses noindex", async () => {
+    const res = await onRequest(
+      { isPrerendered: false, pathname: "/api/activity-feed/" },
+      async () => html(),
+    );
+    expect(res.headers.get("X-Robots-Tag")).toBe("noindex");
+    expect(res.headers.get("X-Frame-Options")).toBe("SAMEORIGIN");
+  });
+
+  it("leaves other on-demand pages indexable", async () => {
+    const res = await onRequest(
+      { isPrerendered: false, pathname: "/bookshelf/" },
+      async () => html(),
+    );
+    expect(res.headers.get("X-Robots-Tag")).toBeNull();
   });
 
   it("never adds a CSP header on top of Astro's", async () => {

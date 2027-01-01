@@ -8,6 +8,15 @@ import * as path from "node:path";
 import { markdownEndpoints } from "./src/integrations/markdown-endpoints.ts";
 import { devRoutes } from "./src/integrations/dev-routes.ts";
 import { slashRedirects } from "./src/data/slashes.ts";
+import { eventsData } from "./src/data/events.ts";
+import { eventLastmods, postLastmods } from "./src/lib/sitemapLastmod.ts";
+
+// Sitemap <lastmod> per URL: posts and past events only (see
+// src/lib/sitemapLastmod.ts). Other URLs carry none.
+const sitemapLastmods = new Map([
+  ...postLastmods(),
+  ...eventLastmods(eventsData),
+]);
 
 // https://astro.build/config
 export default defineConfig({
@@ -196,17 +205,23 @@ export default defineConfig({
       },
     }),
     sitemap({
-      // Keep noindex pages out of the sitemap (mixed signal otherwise).
+      // Keep noindex pages and /api/ fragments out of the sitemap (mixed
+      // signal otherwise).
       filter: (page) =>
-        !page.includes("/conference-terms") &&
         !page.includes("/examples/") &&
         !page.includes("/categories/") &&
         !page.includes("/styleguide") &&
         !page.endsWith("/blank/") &&
         !page.includes("/ama/q/") &&
+        !page.includes("/api/") &&
         !page.includes("/internal/"),
       changefreq: "weekly",
-      lastmod: new Date(),
+      serialize(item) {
+        const lastmod = sitemapLastmods.get(new URL(item.url).pathname);
+        if (lastmod) item.lastmod = lastmod;
+        else delete item.lastmod;
+        return item;
+      },
       i18n: {
         defaultLocale: "en",
         locales: {
