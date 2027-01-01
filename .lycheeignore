@@ -93,3 +93,5 @@ https://github\.com/actions/runner/releases/download/vX\.Y\.Z/.*
 https://bsky\.social/xrpc/.*
 # cxl.com (formerly conversionxl.com) returns 403 to non-browser clients; pages load fine in a browser.
 https?://(www\.)?cxl\.com/.*
+# analytics.googleblog.com rate-limits link checkers (429); the pages load fine in a browser.
+https://analytics\.googleblog\.com/.*
