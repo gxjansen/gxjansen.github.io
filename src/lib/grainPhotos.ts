@@ -17,9 +17,8 @@
 import type { ActivityItem } from "@data/homeContent";
 import { formatMonthYearShort } from "../utils/dates";
 import grainLatest from "@data/grain-latest.json";
+import { GUIDO_DID, resolvePds } from "./pds/loader";
 
-const GUIDO_DID = "did:plc:45uheisi25szrjvjurfpritx";
-const PDS = "https://chaga.us-west.host.bsky.network";
 const APPVIEW = "https://grain.social";
 const PROFILE = "https://grain.social/profile/gui.do";
 const GALLERY_COLLECTION = "social.grain.gallery";
@@ -75,8 +74,9 @@ type GalleryRef = { uri: string; createdAt: string };
 // src/data/grain-latest.json) holds those; this page adds whatever was posted
 // since it last ran.
 async function listNewestRefs(): Promise<GalleryRef[]> {
+  const pds = await resolvePds(GUIDO_DID);
   const url =
-    `${PDS}/xrpc/com.atproto.repo.listRecords` +
+    `${pds}/xrpc/com.atproto.repo.listRecords` +
     `?repo=${GUIDO_DID}&collection=${GALLERY_COLLECTION}&limit=100`;
   const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`listRecords ${res.status}`);

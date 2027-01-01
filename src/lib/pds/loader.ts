@@ -31,6 +31,11 @@ import {
 } from "../../../scripts/pds-shrink.mjs";
 
 export const GUIDO_DID = "did:plc:45uheisi25szrjvjurfpritx";
+/**
+ * Guido's PDS host as of writing. Only a fallback for render-time reads when
+ * the PLC directory can't be reached; the DID document is the source of truth.
+ */
+export const GUIDO_PDS_FALLBACK = "https://chaga.us-west.host.bsky.network";
 const PLC_DIRECTORY = "https://plc.directory";
 const PAGE_LIMIT = 100;
 /** Hard stop against a cursor loop: 50 pages of 100 records. */
@@ -113,7 +118,8 @@ interface CacheFile {
   records: PdsRecord<unknown>[];
 }
 
-const defaultCacheDir = () =>
+/** The `.pds-cache/` dir (or PDS_CACHE_DIR), kept between builds. */
+export const defaultCacheDir = () =>
   process.env.PDS_CACHE_DIR ?? path.join(process.cwd(), ".pds-cache");
 
 /** One cache file per DID + collection, plus a suffix for partial reads. */
@@ -164,30 +170,90 @@ async function getJson(url: string, ctx: Ctx): Promise<unknown> {
   throw new PdsOutageError(`unreachable after ${ctx.attempts} tries: ${msg}`);
 }
 
+/** PDS endpoint from the DID document, so a PDS move needs no code change. */
+async function fetchPdsEndpoint(did: string, ctx: Ctx): Promise<string> {
+  if (!did.startsWith("did:plc:")) {
+    throw new PdsRequestError(`only did:plc is supported, got ${did}`);
+  }
+  const doc = (await getJson(`${PLC_DIRECTORY}/${did}`, ctx)) as {
+    service?: { id?: string; serviceEndpoint?: string }[];
+  };
+  const endpoint = doc.service?.find(
+    (s) => s.id === "#atproto_pds",
+  )?.serviceEndpoint;
+  if (!endpoint) throw new PdsRequestError(`no PDS in DID doc of ${did}`);
+  return endpoint.replace(/\/$/, "");
+}
+
 const pdsByDid = new Map<string, Promise<string>>();
 
-/** PDS endpoint from the DID document, so a PDS move needs no code change. */
-function resolvePds(did: string, ctx: Ctx): Promise<string> {
+/** Build-time lookup, memoized for the build. */
+function resolvePdsWith(did: string, ctx: Ctx): Promise<string> {
   let p = pdsByDid.get(did);
   if (!p) {
-    p = (async () => {
-      if (!did.startsWith("did:plc:")) {
-        throw new PdsRequestError(`only did:plc is supported, got ${did}`);
-      }
-      const doc = (await getJson(`${PLC_DIRECTORY}/${did}`, ctx)) as {
-        service?: { id?: string; serviceEndpoint?: string }[];
-      };
-      const endpoint = doc.service?.find(
-        (s) => s.id === "#atproto_pds",
-      )?.serviceEndpoint;
-      if (!endpoint) throw new PdsRequestError(`no PDS in DID doc of ${did}`);
-      return endpoint.replace(/\/$/, "");
-    })();
+    p = fetchPdsEndpoint(did, ctx);
     // A failed lookup must not stick for the rest of the build.
     p.catch(() => pdsByDid.delete(did));
     pdsByDid.set(did, p);
   }
   return p;
+}
+
+/** Render-time lookups: own memo, so they never share a build-time retry. */
+const runtimePdsByDid = new Map<string, Promise<string>>();
+/** DIDs whose PLC lookup failed recently, with when to try again. */
+const plcRetryAt = new Map<string, number>();
+/** How long a failed PLC lookup serves the fallback host before a retry. */
+const PLC_RETRY_MS = 5 * 60_000;
+
+export interface ResolvePdsOptions {
+  fetchImpl?: typeof fetch;
+  /** PLC lookup timeout (ms). Kept short: this runs during a render. */
+  timeoutMs?: number;
+  /**
+   * Host to use when the PLC directory is unreachable. Defaults to
+   * GUIDO_PDS_FALLBACK for GUIDO_DID; other DIDs throw without one.
+   */
+  fallback?: string;
+}
+
+/**
+ * The PDS host of `did` (default: Guido's), for render-time reads in lib
+ * modules (Bookhive, Grain, teal.fm). One PLC lookup with a short timeout,
+ * cached for the life of the process. When PLC is unreachable it returns the
+ * fallback host and retries PLC after a few minutes. Never throws for
+ * GUIDO_DID.
+ */
+export async function resolvePds(
+  did: string = GUIDO_DID,
+  opts: ResolvePdsOptions = {},
+): Promise<string> {
+  const fallback =
+    opts.fallback ?? (did === GUIDO_DID ? GUIDO_PDS_FALLBACK : undefined);
+  const retryAt = plcRetryAt.get(did);
+  if (fallback && retryAt !== undefined && Date.now() < retryAt) {
+    return fallback;
+  }
+  let p = runtimePdsByDid.get(did);
+  if (!p) {
+    p = fetchPdsEndpoint(did, {
+      fetchImpl: opts.fetchImpl ?? fetch,
+      attempts: 1,
+      retryDelayMs: 0,
+      timeoutMs: opts.timeoutMs ?? 3000,
+    });
+    runtimePdsByDid.set(did, p);
+  }
+  try {
+    const endpoint = await p;
+    plcRetryAt.delete(did);
+    return endpoint;
+  } catch (err) {
+    runtimePdsByDid.delete(did);
+    if (!fallback) throw err;
+    plcRetryAt.set(did, Date.now() + PLC_RETRY_MS);
+    return fallback;
+  }
 }
 
 interface ListRecordsPage {
@@ -202,7 +268,7 @@ async function fetchAll(
   sinceMs?: number,
   limit?: number,
 ): Promise<PdsRecord<unknown>[]> {
-  const pds = await resolvePds(did, ctx);
+  const pds = await resolvePdsWith(did, ctx);
   const out: PdsRecord<unknown>[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < MAX_PAGES; page++) {
@@ -262,22 +328,26 @@ function validate<S extends z.ZodType>(
   return valid;
 }
 
-async function writeCache(file: string, data: CacheFile): Promise<void> {
+/** Atomic JSON write (temp file + rename), creating the dir if needed. */
+export async function writeCache(file: string, data: unknown): Promise<void> {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(data, null, 2));
   await fs.rename(tmp, file);
 }
 
-async function readCache(file: string): Promise<CacheFile | null> {
+/** A cached JSON file, or null when missing or unreadable. */
+export async function readCache<T = CacheFile>(
+  file: string,
+): Promise<T | null> {
   try {
-    return JSON.parse(await fs.readFile(file, "utf8")) as CacheFile;
+    return JSON.parse(await fs.readFile(file, "utf8")) as T;
   } catch {
     return null;
   }
 }
 
-interface FallbackEntry {
+export interface FallbackEntry {
   collection: string;
   fetchedAt: string;
   reason: string;
@@ -290,7 +360,14 @@ interface FallbackEntry {
  */
 let fallbackWrites: Promise<void> = Promise.resolve();
 
-function recordFallback(dir: string, entry: FallbackEntry): Promise<void> {
+/**
+ * Log a fallback to `fallbacks.json` in the cache dir; the pds-cache Netlify
+ * plugin turns it into a deploy notice.
+ */
+export function recordFallback(
+  dir: string,
+  entry: FallbackEntry,
+): Promise<void> {
   const write = fallbackWrites.then(() => appendFallback(dir, entry));
   fallbackWrites = write.catch(() => {});
   return write;
@@ -311,31 +388,48 @@ async function appendFallback(dir: string, entry: FallbackEntry) {
 
 type FallbackKind = "outage" | "shrink";
 
-function warnLoudly(
+export interface WarnSource {
+  /** Upper-case name for the log banner, e.g. "PDS" or "SIFA APPVIEW". */
+  name: string;
+  /** Replaces the default "The page shows the last good copy." line. */
+  detail?: string;
+}
+
+/** A banner in the build log, plus a GitHub Actions warning annotation. */
+export function warnLoudly(
   collection: string,
   fetchedAt: string,
   reason: string,
   kind: FallbackKind = "outage",
+  source: WarnSource = { name: "PDS" },
 ) {
   const line = "!".repeat(72);
+  const label = source.name;
   const [headline, title, advice] =
     kind === "shrink"
       ? [
-          "PDS RECORDS DROPPED",
-          "PDS records dropped",
+          `${label} RECORDS DROPPED`,
+          `${label} records dropped`,
           "If the records were removed on purpose, rebuild with ALLOW_SHRINK=1.",
         ]
-      : ["PDS UNREACHABLE", "PDS unreachable", "Rebuild once the PDS is back."];
+      : [
+          `${label} UNREACHABLE`,
+          `${label} unreachable`,
+          `Rebuild once the ${label} is back.`,
+        ];
+  const builtFrom = fetchedAt
+    ? `cached data fetched ${fetchedAt}`
+    : "built-in fallback data (no cached copy)";
   console.warn(
     `\n${line}\n` +
-      `${headline}: ${collection} is built from cached data fetched ${fetchedAt}.\n` +
+      `${headline}: ${collection} is built from ${builtFrom}.\n` +
       `Reason: ${reason}\n` +
-      `The page shows the last good copy. ${advice}\n` +
+      `${source.detail ?? "The page shows the last good copy."} ${advice}\n` +
       `${line}\n`,
   );
   if (process.env.GITHUB_ACTIONS) {
     console.log(
-      `::warning title=${title}::${collection} built from cache (${fetchedAt}): ${reason}`,
+      `::warning title=${title}::${collection} built from ${fetchedAt ? `cache (${fetchedAt})` : "fallback data"}: ${reason}`,
     );
   }
 }
@@ -444,6 +538,8 @@ async function load<S extends z.ZodType>(
 /** Test hook: forget memoized DID and collection lookups. */
 export function resetPdsLoaderForTests(): void {
   pdsByDid.clear();
+  runtimePdsByDid.clear();
+  plcRetryAt.clear();
   inFlight.clear();
   fallbackWrites = Promise.resolve();
 }
