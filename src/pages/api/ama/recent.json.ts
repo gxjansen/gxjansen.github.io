@@ -89,7 +89,9 @@ export const GET: APIRoute = async () => {
       },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
+    // The message can carry upstream details; keep it in the log.
+    console.error("AMA recent feed failed:", (e as Error).message);
+    return new Response(JSON.stringify({ error: "bluesky unavailable" }), {
       status: 502,
       headers: { "content-type": "application/json" },
     });

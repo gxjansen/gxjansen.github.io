@@ -59,15 +59,27 @@ export type RenderOverrides = {
   adjective?: string;
 };
 
-export async function renderAmaCard(
+/**
+ * The card as SVG. Satori draws all text as vector paths, so the question
+ * never appears as markup in the SVG (src/test/ama-card.test.ts checks that
+ * for hostile input).
+ */
+export async function renderAmaCardSvg(
   question: string,
   overrides: RenderOverrides = {},
-): Promise<Buffer> {
-  const svg = await satori(AmaCard({ question, ...overrides }) as any, {
+): Promise<string> {
+  return satori(AmaCard({ question, ...overrides }) as any, {
     width: 1200,
     height: 630,
     fonts,
   });
+}
+
+export async function renderAmaCard(
+  question: string,
+  overrides: RenderOverrides = {},
+): Promise<Buffer> {
+  const svg = await renderAmaCardSvg(question, overrides);
   const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } })
     .render()
     .asPng();
