@@ -15,6 +15,7 @@ import {
   tealStats,
 } from "@data/listening";
 import { buildLinkValue } from "../lib/linkHeader";
+import { VARY_MUSIC } from "../lib/cacheVary";
 
 // SSR + CDN stale-while-revalidate, like /bookshelf: the latest listens stay
 // fresh without a rebuild. `durable` shares one cached copy across all edge nodes.
@@ -24,6 +25,7 @@ Astro.response.headers.set(
   "public, durable, s-maxage=300, stale-while-revalidate=3600",
 );
 Astro.response.headers.set("Cache-Control", "no-cache");
+Astro.response.headers.set("Netlify-Vary", VARY_MUSIC);
 Astro.response.headers.set("Link", buildLinkValue("/music.md"));
 
 const period = resolvePeriod(Astro.url.searchParams.get("p"));

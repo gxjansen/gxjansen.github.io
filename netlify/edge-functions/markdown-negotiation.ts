@@ -43,8 +43,14 @@ export function prefersMarkdown(accept: string | null): boolean {
  * Path of the pre-built Markdown for a page URL, or null for URLs that can't
  * be a page (files with an extension, such as /feed.xml or /about.md).
  * `/` -> `/index.md`, `/about/` -> `/about/index.md`, `/about` -> the same.
+ *
+ * Also null for paths starting with `//` or containing a backslash: resolved
+ * against the site, `//evil.example/x` is a protocol-relative URL to another
+ * host (and URL parsers treat `\` like `/`).
  */
 export function markdownPathFor(pathname: string): string | null {
+  if (!pathname.startsWith("/") || pathname.startsWith("//")) return null;
+  if (pathname.includes("\\")) return null;
   const last = pathname.split("/").pop() ?? "";
   if (last.includes(".")) return null;
   return pathname.endsWith("/")
@@ -52,16 +58,26 @@ export function markdownPathFor(pathname: string): string | null {
     : `${pathname}/index.md`;
 }
 
+/**
+ * Same-origin URL of the pre-built Markdown for a page URL, or null when there
+ * is none or it would resolve to another origin.
+ */
+export function markdownUrlFor(pageUrl: URL): URL | null {
+  const mdPath = markdownPathFor(pageUrl.pathname);
+  if (!mdPath) return null;
+  const mdUrl = new URL(mdPath, pageUrl.origin);
+  return mdUrl.origin === pageUrl.origin ? mdUrl : null;
+}
+
 export default async (request: Request, context: Context) => {
   if (request.method !== "GET" && request.method !== "HEAD")
     return context.next();
   if (!prefersMarkdown(request.headers.get("accept"))) return context.next();
 
-  const url = new URL(request.url);
-  const mdPath = markdownPathFor(url.pathname);
-  if (!mdPath) return context.next();
+  const mdUrl = markdownUrlFor(new URL(request.url));
+  if (!mdUrl) return context.next();
 
-  const md = await fetch(new URL(mdPath, url), { method: request.method });
+  const md = await fetch(mdUrl, { method: request.method });
   // Pages without a Markdown version (the AMA, newsletter, ...) fall back to
   // their HTML.
   if (!md.ok) return context.next();
@@ -72,8 +88,9 @@ export default async (request: Request, context: Context) => {
   // be cached under the page URL by those rules.
   headers.delete("Netlify-CDN-Cache-Control");
   headers.delete("CDN-Cache-Control");
+  headers.delete("Netlify-Vary");
   headers.set("Content-Type", "text/markdown; charset=utf-8");
-  headers.set("Content-Location", mdPath);
+  headers.set("Content-Location", mdUrl.pathname);
   headers.set("Vary", "Accept");
   return new Response(md.body, { status: 200, headers });
 };

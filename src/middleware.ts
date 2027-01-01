@@ -1,24 +1,17 @@
 import { defineMiddleware } from "astro:middleware";
-import { markExternalLinks } from "./lib/externalLinks";
+import { finalizeResponse } from "./lib/finalizeResponse";
 
 const siteHost = new URL(import.meta.env.SITE).hostname;
 const SITE_HOSTS = [siteHost, `www.${siteHost}`];
 
 /**
- * Opens off-site links in a new tab on every HTML page. Runs at build time
+ * Opens off-site links in a new tab on every HTML page and adds the
+ * netlify.toml security headers to on-demand responses. Runs at build time
  * for prerendered pages and per request for on-demand ones.
  */
-export const onRequest = defineMiddleware(async (_context, next) => {
-  const response = await next();
-  if (!response.headers.get("content-type")?.includes("text/html"))
-    return response;
-
-  const html = await response.text();
-  const headers = new Headers(response.headers);
-  headers.delete("content-length");
-  return new Response(markExternalLinks(html, SITE_HOSTS), {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
-});
+export const onRequest = defineMiddleware(async (context, next) =>
+  finalizeResponse(await next(), {
+    isPrerendered: context.isPrerendered,
+    siteHosts: SITE_HOSTS,
+  }),
+);

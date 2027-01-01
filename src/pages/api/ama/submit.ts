@@ -1,9 +1,9 @@
 /**
  * AMA submission endpoint.
  *
- * Pipeline: validate → altcha verify → rate-limit (per IP-hash) → render
- * question card PNG → store metadata in Netlify Blobs → push to Telegram
- * via sendPhoto with a signed admin-link in the caption.
+ * Pipeline: validate → altcha verify + one-time redeem → rate-limit (per
+ * IP-hash) → render question card PNG → store metadata in Netlify Blobs →
+ * push to Telegram via sendPhoto with a signed admin-link in the caption.
  *
  * Returns { ok: true } on success, or { error: string } with 4xx/5xx.
  */
@@ -11,6 +11,7 @@ import type { APIRoute } from "astro";
 import { verifySolution } from "altcha-lib/v1";
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
+import { redeemChallenge } from "../../../lib/altcha/redeem";
 import { renderAmaCard } from "../../../lib/ama/render";
 import { sanitizeQuestion } from "../../../lib/ama/sanitize";
 import {
@@ -25,6 +26,8 @@ export const prerender = false;
 
 const MIN_LEN = 10;
 const MAX_LEN = 500;
+/** Same cap as the newsletter signup; real payloads are a few hundred bytes. */
+const MAX_ALTCHA_LENGTH = 2000;
 
 // 5 questions per IP per rolling hour is plenty for legitimate use and
 // keeps a single botnet node from filling the Telegram chat.
@@ -58,15 +61,23 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     // Links allowed — the card renderer highlights them like @-mentions
     // and strips the http(s):// + www. prefix for display.
 
+    // ALTCHA is mandatory: without the key nothing can be verified, so
+    // refuse (fail closed) rather than render and deliver unchecked posts.
     const altchaKey = process.env.ALTCHA_HMAC_KEY;
-    if (altchaKey) {
-      if (!altcha) {
-        return json({ error: "Verification required. Please refresh." }, 400);
-      }
-      const valid = await verifySolution(altcha, altchaKey).catch(() => false);
-      if (!valid) {
-        return json({ error: "Verification failed. Please refresh." }, 400);
-      }
+    if (!altchaKey) {
+      console.error("ALTCHA_HMAC_KEY not configured");
+      return json({ error: "Server misconfigured." }, 500);
+    }
+    if (!altcha || altcha.length > MAX_ALTCHA_LENGTH) {
+      return json({ error: "Verification required. Please refresh." }, 400);
+    }
+    const valid = await verifySolution(altcha, altchaKey).catch(() => false);
+    if (!valid) {
+      return json({ error: "Verification failed. Please refresh." }, 400);
+    }
+    // A solved challenge counts once; replays of the same payload are refused.
+    if (!(await redeemChallenge(altcha))) {
+      return json({ error: "Verification failed. Please refresh." }, 400);
     }
 
     const signingSecret = process.env.AMA_SIGNING_SECRET;

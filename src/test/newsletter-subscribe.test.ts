@@ -160,6 +160,83 @@ describe("newsletter-subscribe", () => {
     expect((await res.json()).message).toBe(SUCCESS);
   });
 
+  describe("Listmonk failures after the subscriber is created", () => {
+    /** Listmonk mock where one step after the create returns a 500. */
+    function failing(step: "/subscribers/lists" | "/optin") {
+      return async (url: string) => {
+        if (url.endsWith("/subscribers"))
+          return new Response(JSON.stringify({ data: { id: 42 } }));
+        if (url.endsWith(step)) return new Response("{}", { status: 500 });
+        return new Response("{}");
+      };
+    }
+
+    async function expectFailureWithCleanup(res: Response) {
+      expect(res.status).toBe(502);
+      expect((await res.json()).error).toBe(
+        "Subscription failed. Please try again.",
+      );
+      const cleanup = fetchMock.mock.calls.find(
+        ([, init]) => init?.method === "DELETE",
+      );
+      expect(cleanup?.[0]).toMatch(/\/subscribers\/42$/);
+    }
+
+    it("reports failure when adding to the list fails", async () => {
+      fetchMock.mockImplementation(failing("/subscribers/lists"));
+      await expectFailureWithCleanup(await handler(post(valid)));
+      // No opt-in mail for a subscriber that isn't on the list.
+      expect(fetchMock.mock.calls.some(([url]) => url.endsWith("/optin"))).toBe(
+        false,
+      );
+    });
+
+    it("reports failure when the opt-in mail fails", async () => {
+      fetchMock.mockImplementation(failing("/optin"));
+      await expectFailureWithCleanup(await handler(post(valid)));
+    });
+
+    it("reports failure when the list add times out", async () => {
+      fetchMock.mockImplementation(async (url: string) => {
+        if (url.endsWith("/subscribers"))
+          return new Response(JSON.stringify({ data: { id: 42 } }));
+        if (url.endsWith("/subscribers/lists"))
+          throw new DOMException("timed out", "TimeoutError");
+        return new Response("{}");
+      });
+      await expectFailureWithCleanup(await handler(post(valid)));
+    });
+
+    it("reports failure when Listmonk returns no subscriber id", async () => {
+      fetchMock.mockImplementation(async () => new Response("{}"));
+      const res = await handler(post(valid));
+      expect(res.status).toBe(502);
+      expect(
+        fetchMock.mock.calls.some(([url]) =>
+          url.endsWith("/subscribers/lists"),
+        ),
+      ).toBe(false);
+    });
+
+    it("logs status codes only, never the email address", async () => {
+      fetchMock.mockImplementation(failing("/subscribers/lists"));
+      await handler(post(valid));
+      const logged = JSON.stringify([
+        ...vi.mocked(console.error).mock.calls,
+        ...vi.mocked(console.log).mock.calls,
+      ]);
+      expect(logged).not.toContain(valid.email);
+    });
+
+    it("sends every Listmonk call with an abort signal", async () => {
+      await handler(post(valid));
+      expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(3);
+      for (const [, init] of fetchMock.mock.calls) {
+        expect(init?.signal).toBeInstanceOf(AbortSignal);
+      }
+    });
+  });
+
   describe("bot checks", () => {
     async function expectSilentDrop(res: Response) {
       expect(res.status).toBe(200);

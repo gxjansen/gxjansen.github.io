@@ -30,6 +30,7 @@ import {
   deleteMessage,
   answerCallbackQuery,
 } from "../../../lib/ama/telegram";
+import { constantTimeEqual } from "../../../lib/constantTimeEqual";
 
 export const prerender = false;
 
@@ -74,14 +75,16 @@ export const POST: APIRoute = async ({ request }) => {
     ]
       .filter(Boolean)
       .join(", ");
+    // Names go to the log only; the response doesn't say what's missing.
     console.error("Telegram callback missing env vars:", missing);
-    return new Response(`misconfigured: missing ${missing}`, { status: 500 });
+    return new Response("misconfigured", { status: 500 });
   }
 
   // Telegram sets this header on every webhook call when secret_token
   // was passed to setWebhook. Defends against random POSTs to the URL.
-  const headerSecret = request.headers.get("x-telegram-bot-api-secret-token");
-  if (headerSecret !== webhookSecret) {
+  const headerSecret =
+    request.headers.get("x-telegram-bot-api-secret-token") ?? "";
+  if (!constantTimeEqual(headerSecret, webhookSecret)) {
     return new Response("forbidden", { status: 403 });
   }
 

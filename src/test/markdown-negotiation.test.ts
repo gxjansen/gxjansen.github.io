@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   prefersMarkdown,
   markdownPathFor,
+  markdownUrlFor,
 } from "../../netlify/edge-functions/markdown-negotiation";
 
 describe("prefersMarkdown", () => {
@@ -41,4 +42,34 @@ describe("markdownPathFor", () => {
       expect(markdownPathFor(pathname)).toBeNull();
     },
   );
+});
+
+describe("markdown lookups stay on the site", () => {
+  it.each([
+    "//evil.example",
+    "//evil.example/",
+    "//evil.example/page",
+    "/a\\b",
+  ])("%s has no Markdown version", (pathname) => {
+    expect(markdownPathFor(pathname)).toBeNull();
+  });
+
+  it("resolves page URLs against the site origin", () => {
+    expect(markdownUrlFor(new URL("https://gui.do/about/"))?.href).toBe(
+      "https://gui.do/about/index.md",
+    );
+  });
+
+  it("refuses a protocol-relative path in the request URL", () => {
+    // new URL keeps the doubled slash in the pathname.
+    const url = new URL("https://gui.do//evil.example/page");
+    expect(url.pathname).toBe("//evil.example/page");
+    expect(markdownUrlFor(url)).toBeNull();
+  });
+
+  it("ignores the query string", () => {
+    expect(
+      markdownUrlFor(new URL("https://gui.do/now/?x=//evil.example"))?.href,
+    ).toBe("https://gui.do/now/index.md");
+  });
 });

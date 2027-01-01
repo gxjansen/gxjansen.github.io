@@ -8,6 +8,7 @@ import {
   gmailDuplicateQuery,
   parseGmail,
 } from "./_shared/signup-guards";
+import { redeemChallenge } from "../../src/lib/altcha/redeem";
 
 /**
  * Newsletter Subscription Proxy
@@ -33,8 +34,6 @@ const MAX_NAME_LENGTH = 100;
 const MAX_SIGNUP_PAGE_LENGTH = 200;
 const MAX_ALTCHA_LENGTH = 2000;
 
-/** Store of ALTCHA payload hashes that have already been redeemed. */
-const USED_CHALLENGES_STORE = "altcha-used-challenges";
 /** Store of accepted-signup counts per UTC hour. */
 const SIGNUP_COUNTS_STORE = "newsletter-signup-counts";
 /**
@@ -46,6 +45,16 @@ const MAX_SIGNUPS_PER_HOUR = 30;
 /** Same reply for new, existing and silently dropped signups. */
 const SUCCESS_MESSAGE =
   "Thanks! Please check your email to confirm your subscription.";
+/** Reply when Listmonk refuses or fails any step of the signup. */
+const SUBSCRIBE_FAILED_MESSAGE = "Subscription failed. Please try again.";
+
+/**
+ * Budget for all Listmonk calls of one signup. The function times out after
+ * 10 seconds (netlify.toml), so a hanging Listmonk must fail before that.
+ */
+const LISTMONK_DEADLINE_MS = 7000;
+/** Budget for removing a half-created subscriber after a failure. */
+const LISTMONK_CLEANUP_MS = 1500;
 
 interface SubscriptionRequest {
   email?: unknown;
@@ -102,43 +111,6 @@ export function resolveListId(listId: unknown): number | null {
   return Number.isInteger(id) && ALLOWED_LIST_IDS.has(id) ? id : null;
 }
 
-async function sha256Hex(input: string): Promise<string> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(input),
-  );
-  return Array.from(new Uint8Array(digest), (b) =>
-    b.toString(16).padStart(2, "0"),
-  ).join("");
-}
-
-/**
- * Marks an ALTCHA payload as used. Returns false if it was already redeemed,
- * or if the store can't be reached (fail closed: the bomber replayed one
- * solution from several Tor exits within seconds).
- *
- * Strong consistency matters: with the default eventual consistency a read
- * can be up to 60 seconds stale, which let those replays through.
- */
-async function redeemChallenge(altcha: string): Promise<boolean> {
-  try {
-    const store = getStore({
-      name: USED_CHALLENGES_STORE,
-      consistency: "strong",
-    });
-    const key = await sha256Hex(altcha);
-    if (await store.get(key)) return false;
-    await store.set(key, new Date().toISOString());
-    return true;
-  } catch (error) {
-    console.error(
-      "ALTCHA replay check unavailable:",
-      error instanceof Error ? error.message : error,
-    );
-    return false;
-  }
-}
-
 /**
  * Counts an accepted signup against the hourly cap. Returns false when the cap
  * is reached. The read-then-write isn't atomic, which is fine for a soft cap.
@@ -173,6 +145,7 @@ async function gmailAlreadyOnList(
   listId: number,
   baseUrl: string,
   headers: Record<string, string>,
+  signal: AbortSignal,
 ): Promise<boolean> {
   const gmail = parseGmail(email);
   if (!gmail) return false;
@@ -182,7 +155,10 @@ async function gmailAlreadyOnList(
       per_page: "1",
       query: gmailDuplicateQuery(gmail.canonicalLocal),
     });
-    const res = await fetch(`${baseUrl}/subscribers?${params}`, { headers });
+    const res = await fetch(`${baseUrl}/subscribers?${params}`, {
+      headers,
+      signal,
+    });
     if (!res.ok) {
       console.error("Gmail duplicate check failed:", res.status);
       return false;
@@ -195,6 +171,82 @@ async function gmailAlreadyOnList(
       error instanceof Error ? error.message : error,
     );
     return false;
+  }
+}
+
+/**
+ * Adds a new subscriber to the list and sends the opt-in mail. Returns false
+ * when either call fails; logs status codes only (the bodies can echo the
+ * email address).
+ */
+async function addToListAndSendOptin(
+  subscriberId: number,
+  listId: number,
+  baseUrl: string,
+  headers: Record<string, string>,
+  signal: AbortSignal,
+): Promise<boolean> {
+  try {
+    const listRes = await fetch(`${baseUrl}/subscribers/lists`, {
+      method: "PUT",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ids: [subscriberId],
+        action: "add",
+        target_list_ids: [listId],
+        status: "unconfirmed",
+      }),
+      signal,
+    });
+    if (!listRes.ok) {
+      console.error("Listmonk list add failed:", listRes.status);
+      return false;
+    }
+
+    const optinRes = await fetch(
+      `${baseUrl}/subscribers/${subscriberId}/optin`,
+      {
+        method: "POST",
+        headers,
+        signal,
+      },
+    );
+    if (!optinRes.ok) {
+      console.error("Listmonk opt-in mail failed:", optinRes.status);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error(
+      "Listmonk list add or opt-in unavailable:",
+      error instanceof Error ? error.name : error,
+    );
+    return false;
+  }
+}
+
+/**
+ * Deletes a subscriber this request just created but couldn't finish, so a
+ * retry creates it again instead of hitting "already exists" (which replies
+ * with success and sends no opt-in mail).
+ */
+async function removeSubscriber(
+  subscriberId: number,
+  baseUrl: string,
+  headers: Record<string, string>,
+): Promise<void> {
+  try {
+    const res = await fetch(`${baseUrl}/subscribers/${subscriberId}`, {
+      method: "DELETE",
+      headers,
+      signal: AbortSignal.timeout(LISTMONK_CLEANUP_MS),
+    });
+    if (!res.ok) console.error("Listmonk cleanup failed:", res.status);
+  } catch (error) {
+    console.error(
+      "Listmonk cleanup unavailable:",
+      error instanceof Error ? error.name : error,
+    );
   }
 }
 
@@ -282,9 +334,16 @@ export default async (req: Request): Promise<Response> => {
       return fail(500, "Server configuration error. Please try again later.");
     }
     const baseUrl = listmonkBaseUrl();
+    const listmonkDeadline = AbortSignal.timeout(LISTMONK_DEADLINE_MS);
 
     if (
-      await gmailAlreadyOnList(email, targetListId, baseUrl, listmonkHeaders)
+      await gmailAlreadyOnList(
+        email,
+        targetListId,
+        baseUrl,
+        listmonkHeaders,
+        listmonkDeadline,
+      )
     ) {
       console.log("Signup blocked: gmail-duplicate");
       return json(200, { success: true, message: SUCCESS_MESSAGE });
@@ -309,31 +368,32 @@ export default async (req: Request): Promise<Response> => {
           signup_date: new Date().toISOString().split("T")[0],
         },
       }),
+      signal: listmonkDeadline,
     });
 
     const responseData = await response.json().catch(() => null);
 
     if (response.ok) {
       const subscriberId = responseData?.data?.id;
+      if (typeof subscriberId !== "number") {
+        console.error("Listmonk returned no subscriber id:", response.status);
+        return fail(502, SUBSCRIBE_FAILED_MESSAGE);
+      }
 
-      if (subscriberId) {
-        // Step 2: Add subscriber to list using dedicated endpoint
-        await fetch(`${baseUrl}/subscribers/lists`, {
-          method: "PUT",
-          headers: { ...listmonkHeaders, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ids: [subscriberId],
-            action: "add",
-            target_list_ids: [targetListId],
-            status: "unconfirmed",
-          }),
-        });
-
-        // Step 3: Send opt-in confirmation email
-        await fetch(`${baseUrl}/subscribers/${subscriberId}/optin`, {
-          method: "POST",
-          headers: listmonkHeaders,
-        });
+      // Steps 2 and 3: add to the list, then send the opt-in mail. If either
+      // fails the person would never get the mail, so say so instead of
+      // claiming success.
+      if (
+        !(await addToListAndSendOptin(
+          subscriberId,
+          targetListId,
+          baseUrl,
+          listmonkHeaders,
+          listmonkDeadline,
+        ))
+      ) {
+        await removeSubscriber(subscriberId, baseUrl, listmonkHeaders);
+        return fail(502, SUBSCRIBE_FAILED_MESSAGE);
       }
 
       return json(200, { success: true, message: SUCCESS_MESSAGE });
@@ -347,7 +407,7 @@ export default async (req: Request): Promise<Response> => {
 
     // Log status and Listmonk's message only; the full body can echo the email address.
     console.log("Listmonk API error:", response.status, responseData?.message);
-    return fail(400, "Subscription failed. Please try again.");
+    return fail(400, SUBSCRIBE_FAILED_MESSAGE);
   } catch (error) {
     console.error(
       "Newsletter subscription error:",

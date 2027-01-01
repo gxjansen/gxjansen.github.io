@@ -66,7 +66,16 @@ export default defineConfig({
       },
       // ALTCHA runs its proof-of-work in a blob: worker. Without an explicit
       // worker-src, workers fall back to script-src, which has no blob:.
-      directives: ["worker-src 'self' blob:"],
+      // object-src and base-uri mirror netlify.toml; they matter most on
+      // on-demand pages, which get this policy as a header and none of
+      // netlify.toml's. frame-ancestors is left out: browsers ignore it in
+      // the <meta> CSP of static pages (and warn), and on-demand pages send
+      // X-Frame-Options from src/lib/securityHeaders.ts instead.
+      directives: [
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+      ],
     },
   },
 
@@ -220,7 +229,7 @@ export default defineConfig({
           "nvidia",
           "netlify",
           "mistralai",
-      "mastodon",
+          "mastodon",
         ],
       },
     }),

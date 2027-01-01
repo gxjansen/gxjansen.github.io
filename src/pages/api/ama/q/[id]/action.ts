@@ -9,6 +9,7 @@ import type { APIRoute } from "astro";
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 import { pickRandomOverrides } from "../../../../../lib/ama/card";
+import { constantTimeEqual } from "../../../../../lib/constantTimeEqual";
 
 export const prerender = false;
 
@@ -21,15 +22,6 @@ type StoredQuestion = {
   personaName?: string;
   adjective?: string;
 };
-
-function constantTimeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  try {
-    return crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
-  } catch {
-    return false;
-  }
-}
 
 export const POST: APIRoute = async ({ params, request, url }) => {
   const id = params.id;

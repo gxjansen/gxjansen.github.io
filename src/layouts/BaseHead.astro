@@ -64,6 +64,9 @@ const {
 const noindex = noindexProp || !CONFIG.ALLOW_INDEXING;
 // Inline so it runs before first paint (no theme flash); hash it into the CSP.
 Astro.csp?.insertScriptHash(scriptHash(themeInit));
+// Umami's beforeSend hook must exist before script.js loads; hash it too, or
+// the header CSP on on-demand pages blocks it.
+Astro.csp?.insertScriptHash(scriptHash(umamiBeforeSend));
 ---
 
 <meta charset="utf-8" />
@@ -192,7 +195,8 @@ Astro.csp?.insertScriptHash(scriptHash(themeInit));
     Self-hosted, cookieless Umami analytics. Production builds only.
     data-domains keeps CI (axe, Lighthouse), local previews and copies of the
     site on other hosts out of the stats; umamiBeforeSend drops automated
-    browsers.
+    browsers and strips the query string (the AMA admin token) from
+    /ama/q/[id] URLs. Other query strings, such as UTM tags, stay.
   */
   import.meta.env.PROD && (
     <>
