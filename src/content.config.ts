@@ -164,38 +164,8 @@ const post = defineCollection({
     }),
 });
 
-/**
- * Other pages collection schema
- */
-const otherPages = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "src/content/otherPages",
-    generateId: stripIndexId,
-  }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    draft: z.boolean().default(false),
-  }),
-});
-
-/**
- * Services collection schema
- */
-const services = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "src/content/services",
-    generateId: stripIndexId,
-  }),
-  schema: z.object({}),
-});
-
 export const collections = {
   presentations,
   authors,
   post, // Changed from 'blog' to 'post'
-  otherPages,
-  services,
 };

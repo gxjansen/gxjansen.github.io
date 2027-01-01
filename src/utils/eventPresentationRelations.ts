@@ -51,5 +51,5 @@ export function getPresentationUrl(eventId: string): string | undefined {
   }
 
   // Return URL using the last (most recent) related presentation slug
-  return `/presentations/${event.relatedPresentationSlugs[event.relatedPresentationSlugs.length - 1]}`;
+  return `/presentations/${event.relatedPresentationSlugs[event.relatedPresentationSlugs.length - 1]}/`;
 }

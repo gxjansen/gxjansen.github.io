@@ -29,60 +29,6 @@ export function getLocaleFromUrl(url: URL): Locale {
 }
 
 /**
- * Interface for collection items with id and slug properties
- */
-interface CollectionItem {
-  id: string;
-  [key: string]: unknown;
-}
-
-/**
- * * return a content collection (such as blog posts) array filtered by language
- * @param collection: content collection array
- * @param locale: language to filter by (one of the above locales)
- * @param removeLocale: boolean (optional, default TRUE) - remove the locale from the slug field
- * @returns filtered content collection array (new array, does not mutate input)
- *
- *  ## Example
- *
- * ```ts
- *  import { getAllPosts } from "@js/blogServerUtils";
- *  import { filterCollectionByLanguage } from "@js/i18nUtils";
- *  const posts = await getAllPosts();
- *  const filteredPosts = filterCollectionByLanguage(posts, "de");
- * ```
- *
- * ## How to setup content collection
- *
- * Your content collections should be paths like `src/content/blog/de/my-post.md` and `src/content/post/my-post.md`
- */
-export function filterCollectionByLanguage<T extends CollectionItem>(
-  collection: T[],
-  locale: Locale,
-  removeLocale: boolean = true,
-): T[] {
-  // check if the passed language is in the languages array
-  if (!isValidLocale(locale)) {
-    console.error(`Language ${locale} not found in locales array`);
-    return [];
-  }
-
-  const filteredCollection = collection.filter((item) =>
-    item.id.startsWith(`${locale}/`),
-  );
-
-  // Return new objects with updated slugs (no mutation)
-  if (removeLocale) {
-    return filteredCollection.map((item) => ({
-      ...item,
-      id: removeLocaleFromSlug(item.id),
-    }));
-  }
-
-  return filteredCollection;
-}
-
-/**
  * * removes any instances of the locale from the URL
  * @param slug: string URL to remove locale from
  * @returns string URL with locale removed

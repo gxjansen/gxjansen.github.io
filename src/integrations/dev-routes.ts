@@ -1,6 +1,6 @@
 /**
  * Dev-only routes under /internal: the AMA card gallery and the card/OG
- * renderers it uses to tune card art.
+ * renderers it uses to tune card art, plus the UI style guide.
  *
  * They live outside src/pages and are injected only outside Netlify (local
  * dev, local builds, CI). On any Netlify build (`NETLIFY=true`: production,
@@ -23,6 +23,10 @@ export const DEV_ROUTES = [
   {
     pattern: "/internal/ama/og.png",
     entrypoint: "./src/dev-routes/ama/og.png.ts",
+  },
+  {
+    pattern: "/internal/styleguide",
+    entrypoint: "./src/dev-routes/styleguide.astro",
   },
 ];
 

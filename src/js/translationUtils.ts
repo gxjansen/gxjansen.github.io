@@ -1,22 +1,9 @@
-import { getRelativeLocaleUrl } from "astro:i18n";
-
 // data
 import {
   textTranslations,
   dataTranslations,
-  routeTranslations,
 } from "@config/translationData.json.ts";
-import { locales, defaultLocale } from "@config/siteSettings.json";
-
-// Type helper for locale checking
-type LocaleType = (typeof locales)[number];
-
-/**
- * Type guard to check if a string is a valid locale
- */
-function isValidLocale(value: string): value is LocaleType {
-  return (locales as readonly string[]).includes(value);
-}
+import { defaultLocale } from "@config/siteSettings.json";
 
 /**
  * * text translation helper function
@@ -64,57 +51,4 @@ export function getTranslatedData<T extends Locale, K extends DataKey<T>>(
   return (
     dataTranslations[locale][data] || dataTranslations[defaultLocale as T][data]
   );
-}
-
-/**
- * * take in a language (ex "de"), and the current URL, and return correct URL for the passed language
- * This is really only used in the language switcher component
- *
- * @param locale: new language
- * @param url: current URL (Astro.url)
- * @returns new URL pathname as a string
- */
-export function getLocalizedPathname(locale: LocaleType, url: URL): string {
-  // figure out if the current URL has a language in it's path
-  const [, lang, ...rest] = url.pathname.split("/");
-
-  const getKeyByValue = (
-    obj: Record<string, string>,
-    value: string,
-  ): string | undefined => {
-    return Object.keys(obj).find(
-      (key) => obj[key] === value.replace(/\/$/, "").replace(/^\//, ""),
-    );
-  };
-
-  let oldPath: string;
-  let currLocale: LocaleType;
-  if (isValidLocale(lang)) {
-    // remove locale from URL if it's already there
-    oldPath = rest.join("/");
-    currLocale = lang;
-  } else {
-    // otherwise, just create the URL from the existing path
-    // this is the case if default locale and Astro config has `prefixDefaultLocale: false`
-    oldPath = url.pathname;
-    currLocale = defaultLocale;
-  }
-
-  // trim any starting and ending slashes for comparison
-  const routeStringTrimmed = oldPath.replace(/\/$/, "").replace(/^\//, "");
-
-  // first find out if the passed value maps to a key for route translations
-  const routeTranslationsKey = getKeyByValue(
-    routeTranslations[currLocale],
-    routeStringTrimmed,
-  );
-
-  // if there is a key, then use that key to get the translated route
-  const translatedRoute = routeTranslationsKey
-    ? (routeTranslations[locale] as Record<string, string>)[
-        routeTranslationsKey
-      ]
-    : routeStringTrimmed;
-
-  return getRelativeLocaleUrl(locale, translatedRoute);
 }

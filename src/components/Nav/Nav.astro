@@ -6,7 +6,6 @@ import MegaMenuDropdownToggle from "@components/Nav/NavDropdown/MegaMenuDropdown
 import MobileNav from "@components/Nav/MobileNav/MobileNav.astro";
 import SiteLogo from "@components/SiteLogo/SiteLogo.astro";
 import Button from "@components/Button/Button.astro";
-import LanguageSelect from "@components/LanguageSelect/LanguageSelect.astro";
 import ThemeToggle from "@components/ThemeToggle/ThemeToggle.astro";
 
 // types
@@ -22,7 +21,6 @@ import { getTranslatedData } from "@js/translationUtils";
 // data
 const currLocale = getLocaleFromUrl(Astro.url);
 const navData = getTranslatedData("navData", currLocale);
-import { locales } from "@config/siteSettings.json";
 ---
 
 <!-- Skip to main content link -->
@@ -80,14 +78,6 @@ import { locales } from "@config/siteSettings.json";
           >
             Hire me
           </Button>
-
-          <!-- Language selector -->
-          {locales.length > 1 && (
-            <LanguageSelect
-              class="hidden md:block"
-              aria-label="Select language"
-            />
-          )}
 
           <!-- Mobile navigation -->
           <div class="md:hidden">

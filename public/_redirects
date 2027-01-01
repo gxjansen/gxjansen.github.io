@@ -1,34 +1,48 @@
 # public/_redirects
+#
+# The single source for path redirects. Targets are final URLs: internal ones
+# end in a trailing slash and are never a redirect source themselves, so every
+# redirect is one hop (checked by src/data/__tests__/redirects.test.ts).
+# Slash-page aliases (/pic, /hello, ...) are generated from src/data/slashes.ts
+# via slashRedirects() in astro.config.mjs. Host and rewrite rules (dutchento.org,
+# the trailing-slash splat, /sitemap.xml, /favicon.ico) stay in netlify.toml.
 
 # Internal redirects
-/blog/en/:slug     /post/:slug            301
-/blog/:slug        /post/:slug            301
+/blog/en/:slug     /post/:slug/           301
+/blog/:slug        /post/:slug/           301
 /blog/en/*         /post/:splat           301
 /blog/*            /post/:splat           301
-/guidojansen        /about                301
+/post/rss.xml      /rss.xml               301
+/categories        /post/                 301
+/presentation      /presentations/        301
+/presentation/:slug /presentations/:slug/ 301
+/guidojansen       /about/                301
+/authors           /about/                301
 /persuasive-ecommerce /                   301
 # /social has never existed as a page. /now is the closest live equivalent:
 # it's where the cross-network activity lands.
-/social             /now/                 301
-/howtoweb           /presentation/data-driven-decisions-meets-psychology 301
-/cards              /cognitive-biases     301
-/bigger             /presentation/still-a-b-testing-your-buttons-you-need-to-think-much-bigger 301
-/audio              /podcasts             301
+/social            /now/                  301
+/howtoweb          /presentations/data-driven-decisions-meets-psychology/ 301
+# The cognitive bias cards: the talk about those biases is the closest match.
+/cards             /presentations/persuasive-e-commerce/ 301
+/bigger            /presentations/still-a-b-testing-your-buttons-you-need-to-think-much-bigger/ 301
+/audio             /podcasts/             301
 # Old post (last archived 2024), no longer on the site. /awards lists the Magento Master title.
-/how-to-become-a-magento-master /awards/ 301
-/index.php          /                     301
+/how-to-become-a-magento-master /awards/  301
+/index.php         /                      301
+/images/guido.webp /images/redesign/guido.webp 301
 # Talk images moved to src/assets (optimized at build); old URLs land on the talks index.
 /images/presentations/*  /presentations/  301
-/images/*           /                     301
-/CV                 /cv                   301
-/hireme             /about                301
-/theme/contact-us/contact-us /about       301
-/theme/contact      /about                301
-/presentations      /presentation         301
+/CV                /cv/                   301
+/hireme            /about/                301
+/theme/contact-us/contact-us /about/      301
+/theme/contact     /about/                301
 # Renamed: most of it is podcasts and blogs, not what you'd call press.
-/press              /appearances/         301
-/privacy-policy     /privacy              301
-/privacy-policy/    /privacy/             301
+/press             /appearances/          301
+/privacy-policy    /privacy/              301
+# Theme template pages, removed.
+/terms             /privacy/              301
+/overview          /slashes/              301
 
 # External redirects
 /kit                https://kit.co/gxjansen 301

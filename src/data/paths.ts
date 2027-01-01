@@ -338,10 +338,6 @@ export const pages: Record<string, PagePath> = {
   "/awards/": { stage: "trust", next: ["speaker", "events", "newsletter"] },
   "/cv/": { stage: "trust", next: ["retainer", "contact", "newsletter"] },
   "/speaker/": { stage: "trust", next: ["contact", "newsletter"] },
-  "/services/*": {
-    stage: "trust",
-    next: ["speaker", "contact", "newsletter"],
-  },
 
   // Act.
   "/newsletter/": { stage: "act", next: ["follow"] },
@@ -407,10 +403,6 @@ export function postCluster(slug: string, categories: string[] = []): Cluster {
   if (cats.some((c) => c === "at protocol")) return "atproto";
   if (cats.some((c) => CRO_CATEGORIES.has(c))) return "legacyCro";
   return "legacy";
-}
-
-export function postSlugFromPath(pathname: string): string | undefined {
-  return pathname.match(/^\/post\/([^/]+)\/?$/)?.[1];
 }
 
 /** Normalize to a pathname with a trailing slash, without query or hash. */

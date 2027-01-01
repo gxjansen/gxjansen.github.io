@@ -18,7 +18,6 @@
     "test:a11y": "playwright test",
     "test:a11y:inventory": "A11Y_INVENTORY=1 playwright test",
     "test:robots": "node scripts/test-robots.js",
-    "validate-content": "node scripts/validate-content.js",
     "bluesky:link": "node scripts/bluesky-link.mjs",
     "bluesky:autolink": "node scripts/bluesky-autolink.mjs",
     "standard-site:setup": "node scripts/standard-site-setup.mjs",

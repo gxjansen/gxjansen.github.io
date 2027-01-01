@@ -10,15 +10,6 @@ import { slashPages, slashRedirects } from "../slashes";
 import { traitLabels } from "../uses";
 
 const PAGES_DIR = path.resolve(__dirname, "../../pages");
-const REDIRECTS = fs.readFileSync(
-  path.resolve(__dirname, "../../../public/_redirects"),
-  "utf8",
-);
-
-/** True when public/_redirects has a rule for this exact path ("/photos"). */
-const hasRedirectRule = (slug: string) =>
-  REDIRECTS.split("\n").some((line) => line.split(/\s+/)[0] === `/${slug}`);
-
 /** Source file for a top-level route: pages/<slug>.astro or pages/<slug>/index.astro. */
 function pageSource(slug: string): string | undefined {
   const candidates = [
@@ -44,14 +35,12 @@ describe("slash pages", () => {
     for (const page of slashPages) {
       if (!page.redirectTo) continue;
       const url = new URL(page.redirectTo, "https://gui.do");
+      // External targets (/photo -> Grain) have nothing local to check.
+      if (url.origin !== "https://gui.do") continue;
       const slug = url.pathname.replace(/^\/|\/$/g, "");
       const source = pageSource(slug);
-      // A target without a route must at least be redirected on its own
-      // (/photos -> Grain until it becomes a real page).
-      if (!source) {
-        expect(hasRedirectRule(slug), page.redirectTo).toBe(true);
-        continue;
-      }
+      expect(source, page.redirectTo).toBeDefined();
+      if (!source) continue;
       if (url.hash) expect(source).toContain(`id="${url.hash.slice(1)}"`);
       // /uses filters: ?f= must name a known trait.
       const f = url.searchParams.get("f");

@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 # Content Signals — declare permitted content usage per
 # https://specification.website/spec/agent-readiness/content-signals/
 # This is a public personal-brand site: search, AI answers, and training are
@@ -13,101 +12,81 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 User-agent: GPTBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: GoogleOther
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Bingbot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: CCBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: cohere-ai
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: Amazonbot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: DuckAssistBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: YouBot
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 User-agent: MistralAI-User
 Allow: /
 Disallow: /conference-terms
-Disallow: /styleguide
 
 Sitemap: https://gui.do/sitemap-index.xml

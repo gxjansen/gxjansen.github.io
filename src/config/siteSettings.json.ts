@@ -13,13 +13,6 @@ export const localeMap = {
   en: "en-US",
 } as const;
 
-// text to show in the language switcher for each locale
-export const languageSwitcherMap = {
-  en: "EN",
-  // en: "English",
-  // fr: "Français",
-} as const;
-
 // site settings that don't change between languages
 export const siteSettings: SiteSettingsProps = {
   useAnimations: true,
