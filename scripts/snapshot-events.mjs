@@ -46,9 +46,11 @@ const projects = await listAll(DID, "id.sifa.profile.project");
 const presentations = await listAll(DID, "id.sifa.profile.presentation");
 
 const eventUris = new Set();
-for (const d of deliveries) if (d.value.eventRef?.uri) eventUris.add(d.value.eventRef.uri);
+for (const d of deliveries)
+  if (d.value.eventRef?.uri) eventUris.add(d.value.eventRef.uri);
 for (const p of projects)
-  for (const pe of p.value.events ?? []) if (pe?.event?.uri) eventUris.add(pe.event.uri);
+  for (const pe of p.value.events ?? [])
+    if (pe?.event?.uri) eventUris.add(pe.event.uri);
 
 const events = [];
 const unresolved = [];

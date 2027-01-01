@@ -2,10 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": [
-        "/about/",
-        "/presentations/"
-      ],
+      "url": ["/about/", "/presentations/"],
       "numberOfRuns": 1
     },
     "assert": {

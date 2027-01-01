@@ -117,9 +117,7 @@ async function main() {
     const { file, source } = todo.get(slug);
     const rkey = uri.split("/").pop();
     console.log(`  + ${slug} -> ${uri}`);
-    lines.push(
-      `- \`${slug}\`: https://bsky.app/profile/${DID}/post/${rkey}`,
-    );
+    lines.push(`- \`${slug}\`: https://bsky.app/profile/${DID}/post/${rkey}`);
     if (!args.dryRun) writeFileSync(file, addBlueskyUri(source, uri));
   }
   for (const slug of todo.keys()) {

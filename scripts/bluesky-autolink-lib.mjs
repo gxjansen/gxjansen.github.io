@@ -28,7 +28,8 @@ export function linkedUrls(record) {
   if (embed?.media?.external?.uri) urls.push(embed.media.external.uri);
   for (const facet of record?.facets ?? []) {
     for (const f of facet?.features ?? []) {
-      if (f?.$type === "app.bsky.richtext.facet#link" && f.uri) urls.push(f.uri);
+      if (f?.$type === "app.bsky.richtext.facet#link" && f.uri)
+        urls.push(f.uri);
     }
   }
   return urls;
@@ -78,7 +79,5 @@ export function isDraft(source) {
 export function addBlueskyUri(source, atUri) {
   const m = source.match(/^(---\r?\n[\s\S]*?)(\r?\n---)/);
   if (!m) throw new Error("no frontmatter");
-  return (
-    m[1] + `\nblueskyUri: "${atUri}"` + m[2] + source.slice(m[0].length)
-  );
+  return m[1] + `\nblueskyUri: "${atUri}"` + m[2] + source.slice(m[0].length);
 }
