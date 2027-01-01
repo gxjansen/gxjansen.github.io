@@ -49,6 +49,7 @@ export const indieProjects: IndieProject[] = [
     mainImage: "/icons/uses-at.svg",
     link: "https://uses.at",
     tangledUrl: "https://tangled.org/singi.dev/uses-web",
+    license: "MIT",
     iconBgColor: "bg-[#1a1a2e]",
     tagline: "EU-hosted · Built on AT Protocol",
   },
