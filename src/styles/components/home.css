@@ -166,10 +166,10 @@
       transparent
     );
   }
-  .home .art h3 {
+  .home .art :is(h2, h3) {
     @apply font-display mb-2 text-[1.2rem] leading-[1.18] font-extrabold tracking-[-0.015em];
   }
-  .home .art.feat h3 {
+  .home .art.feat :is(h2, h3) {
     @apply text-[clamp(1.5rem,2.6vw,2rem)];
   }
   .home .art p {
@@ -212,7 +212,7 @@
   .home .art.sm .sm-body {
     @apply min-w-0 flex-1;
   }
-  .home .art.sm h3 {
+  .home .art.sm :is(h2, h3) {
     @apply text-[1.05rem];
   }
 
