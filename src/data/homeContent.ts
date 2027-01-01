@@ -108,6 +108,7 @@ export const heroCopy = {
 };
 
 // Build-time stats — single source of truth lives in ./siteStats.
+import { courses } from "./training";
 import { yearsBuilding, countryCount, talksCount } from "./siteStats";
 export { yearsBuilding, countryCount };
 // Back-compat alias for existing call sites on this page.
@@ -159,7 +160,7 @@ export const engagements: Engagement[] = [
   },
   {
     t: "Training",
-    d: "Bespoke in-company workshops on Agentic Engineering or Building on AT Protocol. Public cohorts run a few times a year.",
+    d: "Bespoke in-company workshops on Agentic Engineering or Building on AT Protocol. Public cohorts on request.",
     icon: "tabler/outline/bolt",
     accent: "iris",
     cta: "Book a training",
@@ -175,34 +176,17 @@ export const engagements: Engagement[] = [
   },
 ];
 
-export const trainingCards: TrainingCard[] = [
-  {
-    t: "Agentic Engineering",
-    sub: "Stop typing better prompts. Start delegating to AI agents that ship.",
-    level: "For engineering teams of 5–12",
-    fmt: "Workshop · in-company or cohort",
-    url: "/training/agentic-engineering/",
-    accent: "iris",
-    points: [
-      "Delegate to AI agents with clear specs, context and rules instead of better prompts",
-      "Build a complete app together: frontend, backend and API, hands-on",
-      "Walk away with reusable agentic workflows and AI coding rulesets you keep",
-    ],
-  },
-  {
-    t: "Intro to Building on AT Protocol",
-    sub: "Open social tech for developers",
-    level: "Beginner / intermediate",
-    fmt: "Workshop · half or full day",
-    url: "/training/atproto/",
-    accent: "foam",
-    points: [
-      "What AT Protocol actually is, and why it matters for your product",
-      "Set up a PDS, create records, wire a simple Bluesky client",
-      "How communities on open networks are different (and why that's an advantage)",
-    ],
-  },
-];
+// Homepage training cards come from the course data, so they can't drift
+// from the /training pages.
+export const trainingCards: TrainingCard[] = courses.map((c) => ({
+  t: c.t,
+  sub: c.sub,
+  level: c.level,
+  fmt: c.fmt,
+  url: `/training/${c.slug}/`,
+  accent: c.accent,
+  points: c.points,
+}));
 
 export const projects: Project[] = [
   {

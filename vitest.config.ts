@@ -23,6 +23,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
       '@data': fileURLToPath(new URL('./src/data', import.meta.url)),
+      '@images': fileURLToPath(new URL('./src/assets/images', import.meta.url)),
       '@js': fileURLToPath(new URL('./src/js', import.meta.url)),
       '@config': fileURLToPath(new URL('./src/config', import.meta.url)),
       '@utils': fileURLToPath(new URL('./src/utils', import.meta.url))
