@@ -1,6 +1,7 @@
 ---
 // layout
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 
 // components
 import { Image } from "astro:assets";
@@ -66,14 +67,11 @@ const metaDescription = descriptionParts.filter(Boolean).join(" ");
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(2rem,5vw,4rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">on the road</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.1] font-black tracking-[-0.03em]"
-        >
-          {event.name}
-        </h1>
-
+      <PageHero
+        note="on the road"
+        title={event.name}
+        titleClass="leading-[1.1]"
+      >
         <div class="mb-5 flex flex-wrap items-center gap-2">
           <span class="chip chip--plain">
             <Icon
@@ -113,7 +111,7 @@ const metaDescription = descriptionParts.filter(Boolean).join(" ");
             Workshop
           </span>}
         </div>
-      </div>
+      </PageHero>
     </section>
 
     <!-- ============ DETAILS ============ -->

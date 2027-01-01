@@ -128,9 +128,5 @@ if ("dropdown" in navItem) {
     });
   }
 
-  // runs on initial page load
   mobileNavDropdownSetup();
-
-  // runs on view transitions navigation
-  document.addEventListener("astro:after-swap", mobileNavDropdownSetup);
 </script>

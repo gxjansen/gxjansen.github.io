@@ -124,11 +124,7 @@ if (cols >= 5) {
     });
   }
 
-  // runs on initial page load
   megaMenuToggleSetup();
-
-  // runs on view transitions navigation
-  document.addEventListener("astro:after-swap", megaMenuToggleSetup);
 </script>
 
 <style>

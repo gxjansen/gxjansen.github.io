@@ -1,0 +1,190 @@
+---
+/**
+ * One Bookhive book cover, linked to its Bookhive page. Shared by ReadingCard
+ * (/now) and BookGrid (/bookshelf).
+ *
+ * A tonal accent placeholder (spine, title, author) is always rendered; the
+ * cover image, when there is one, overlays it. If the image fails to load
+ * (e.g. a 403 from the catalog's Goodreads URL), the script below removes it
+ * to reveal the placeholder. The link's name comes from what shows: the
+ * cover's alt, or (placeholder, where the meta is visible) the title and
+ * author, so it always matches the visible text.
+ *
+ * Size it with `class` (e.g. `aspect-[2/3] w-full`).
+ */
+import type { Book } from "../../lib/bookhive";
+
+interface Props {
+  book: Book;
+  class?: string;
+}
+const { book, class: className } = Astro.props;
+---
+
+<a
+  class:list={[
+    "bk-cover",
+    `bk-${book.accent}`,
+    "no-random-underline",
+    className,
+  ]}
+  href={book.href}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span class="bk-spine" aria-hidden="true"></span>
+  <div class="bk-meta">
+    <div class="bk-title">{book.title}</div>
+    <div class="bk-author">{book.author}</div>
+    <span class="sr-only"> on Bookhive</span>
+  </div>
+  {book.coverUrl && (
+    <img src={book.coverUrl} alt={`${book.title} on Bookhive`} loading="lazy" />
+  )}
+</a>
+
+<script>
+  // Drop any cover image that fails to load so the accent placeholder (with
+  // the title) shows through instead of a broken-image icon. `error` doesn't
+  // bubble, so listen in the capture phase: that also covers covers that
+  // arrive later in a server island (/now). Images that already failed before
+  // this module ran are caught by the complete/naturalWidth check.
+  document.addEventListener(
+    "error",
+    (event) => {
+      const target = event.target;
+      if (target instanceof HTMLImageElement && target.closest(".bk-cover")) {
+        target.remove();
+      }
+    },
+    true,
+  );
+  document
+    .querySelectorAll<HTMLImageElement>(".bk-cover img")
+    .forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) img.remove();
+    });
+</script>
+
+<style>
+  .bk-cover {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    color: #fff;
+    box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  /* Linked covers lift on hover to signal they open the Bookhive page. */
+  a.bk-cover[href] {
+    cursor: pointer;
+  }
+  a.bk-cover[href]:hover,
+  a.bk-cover[href]:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.55);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bk-cover {
+      transition: none;
+    }
+    a.bk-cover[href]:hover,
+    a.bk-cover[href]:focus-visible {
+      transform: none;
+    }
+  }
+  .bk-cover img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  /* Darken only when text is overlaid (the placeholder). */
+  .bk-cover:not(:has(img)) .bk-meta {
+    position: relative;
+    z-index: 1;
+    padding: 0.6rem 0.65rem;
+    background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.55));
+  }
+  /* Spine + title only decorate the gradient placeholder; when a real cover is
+     present it sits on top and these would just clutter it. */
+  .bk-cover:has(img) .bk-spine,
+  .bk-cover:has(img) .bk-meta {
+    display: none;
+  }
+  .bk-spine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 5px;
+    background: rgb(255 255 255 / 0.22);
+    z-index: 1;
+  }
+  .bk-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.92rem;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  }
+  .bk-author {
+    font-size: 0.68rem;
+    opacity: 0.92;
+    margin-top: 0.18rem;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+
+  /* Two-tone accent gradients for cover placeholders. */
+  .bk-pine {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-pine) 96%, #000),
+      color-mix(in oklab, var(--color-pine) 48%, #000)
+    );
+  }
+  .bk-iris {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-iris) 92%, #000),
+      color-mix(in oklab, var(--color-iris) 42%, #000)
+    );
+  }
+  .bk-gold {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-gold) 90%, #000),
+      color-mix(in oklab, var(--color-gold) 45%, #000)
+    );
+  }
+  .bk-foam {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-foam) 92%, #000),
+      color-mix(in oklab, var(--color-foam) 45%, #000)
+    );
+  }
+  .bk-love {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-love) 92%, #000),
+      color-mix(in oklab, var(--color-love) 45%, #000)
+    );
+  }
+  .bk-rose {
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--color-rose) 90%, #000),
+      color-mix(in oklab, var(--color-rose) 45%, #000)
+    );
+  }
+</style>

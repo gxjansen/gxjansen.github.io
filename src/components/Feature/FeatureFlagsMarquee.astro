@@ -269,9 +269,5 @@ const marqueeBottom = {
     });
   };
 
-  // runs on initial page load
   setupMarquee();
-
-  // runs on view transitions navigation
-  document.addEventListener("astro:after-swap", setupMarquee);
 </script>

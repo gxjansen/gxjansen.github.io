@@ -4,6 +4,7 @@
  * The list and the alias redirects both come from src/data/slashes.ts.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import { slashPages, pageHref } from "@data/slashes";
 
 const featuredPages = slashPages.filter((p) => p.featured);
@@ -18,14 +19,8 @@ const otherPages = slashPages.filter((p) => !p.featured);
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">the index</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Slashes
-        </h1>
-        <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+      <PageHero note="the index" title="Slashes">
+        <Fragment slot="lead">
           Slash pages are a convention from
           <a
             href="https://slashpages.net/"
@@ -35,8 +30,8 @@ const otherPages = slashPages.filter((p) => !p.featured);
           >: common paths on personal sites like /now and /uses. This is my full
           list, including short aliases like /languages that jump straight to a
           section of my CV.
-        </p>
-      </div>
+        </Fragment>
+      </PageHero>
 
       <!-- Primary: featured pages (src/data/slashes.ts) -->
       <section class="mt-14 max-w-3xl" aria-labelledby="slash-pages">

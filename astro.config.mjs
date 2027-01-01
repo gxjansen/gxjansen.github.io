@@ -28,13 +28,6 @@ export default defineConfig({
   build: {
     inlineStylesheets: "auto", // Inline critical CSS automatically
   },
-  // Prefetch destination HTML so View Transition swaps feel instant.
-  // Without this, clicking a link on a slow connection sits on the old page
-  // until the fetch completes — no native loading spinner under ClientRouter.
-  prefetch: {
-    defaultStrategy: "viewport",
-    prefetchAll: false,
-  },
   adapter: netlify({
     imageCDN: false,
   }),

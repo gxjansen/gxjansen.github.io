@@ -14,7 +14,7 @@ import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import * as React from "react";
 import { renderOgCard } from "../../lib/og/render";
-import { isPublished } from "../../lib/isPublished";
+import { getPublishedPosts } from "../../lib/posts";
 import {
   HomeCard,
   ArticleCard,
@@ -65,12 +65,7 @@ async function buildCardMap(): Promise<Record<string, CardElement>> {
   }
 
   // Blog posts → article card (per-article accent rotates by index).
-  const posts = (
-    await getCollection("post", ({ data }) => isPublished(data))
-  ).sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  );
+  const posts = await getPublishedPosts();
   posts.forEach((post, i) => {
     const accent = ACCENT_ROTATION[i % ACCENT_ROTATION.length];
     const chips = (post.data.categories ?? []).slice(0, 2);

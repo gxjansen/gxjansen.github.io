@@ -1,17 +1,14 @@
 ---
 // utils
-import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import { format } from "date-fns";
-import { readingTimeShort } from "../../utils/readingTime";
+import { getPublishedPosts, toPostCard } from "../../lib/posts";
 import { normalizeBskyUri } from "../../lib/bskyUri";
 import { engagementTotal, fetchThreadReplyCounts } from "../../lib/bskyThread";
 import { fetchEngagement } from "../../lib/sifaActivity";
 
 // components
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { isPublished } from "../../lib/isPublished";
 import { accentInk } from "../../lib/accentInk";
 
 /**
@@ -22,12 +19,7 @@ import { accentInk } from "../../lib/accentInk";
 const ENGAGEMENT_MIN = 10;
 
 // Get all published posts (non-draft, pubDate has passed), newest first.
-const posts = (
-  await getCollection("post", ({ data }) => isPublished(data))
-).sort(
-  (a, b) =>
-    new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-);
+const posts = await getPublishedPosts();
 
 const accents = ["gold", "foam", "pine", "iris", "love", "rose"] as const;
 
@@ -59,14 +51,7 @@ const articles = posts.map((post, i) => {
       })
     : 0;
   return {
-    title: post.data.title,
-    description: post.data.description,
-    href: `/post/${post.id}/`,
-    date: format(new Date(post.data.pubDate), "MMM d, yyyy"),
-    read: readingTimeShort(post.body),
-    categories: post.data.categories,
-    heroImage: post.data.heroImage,
-    accent: accents[i % accents.length],
+    ...toPostCard(post, accents[i % accents.length]),
     // Only bake a count when there's a normalized URI AND it clears the
     // threshold. The span (when present) is no-JS-safe and CLS-free; the client
     // script only mutates its digits, never adds/removes it.
@@ -211,7 +196,6 @@ const categories = [...counts.entries()]
   }
 
   initArticleFilter();
-  document.addEventListener("astro:after-swap", initArticleFilter);
 </script>
 
 <script>

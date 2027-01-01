@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import { Image } from "astro:assets";
 import croCafeArt from "@assets/images/podcasts/cro-cafe.webp";
 import dutchentoArt from "@assets/images/podcasts/dutchento.webp";
@@ -56,18 +57,12 @@ const podcasts = [
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(2rem,5vw,4rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">on the mic</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Podcasts I host &amp; produce
-        </h1>
-        <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+      <PageHero note="on the mic" title="Podcasts I host & produce">
+        <Fragment slot="lead">
           Podcasting is a great way to learn, share, and get to know people.
           I've published over 250 episodes across a few different shows.
-        </p>
-      </div>
+        </Fragment>
+      </PageHero>
 
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {podcasts.map((p) => <a

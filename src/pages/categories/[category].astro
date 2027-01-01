@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import { format } from "date-fns";
 
 // components
 import BaseLayout from "@layouts/BaseLayout.astro";
@@ -10,12 +9,13 @@ import Breadcrumb from "@components/Breadcrumb/Breadcrumb.astro";
 // utils
 import { countItems, sortByValue } from "@js/blogUtils";
 import { slugify } from "@js/textUtils";
-import { readingTimeShort } from "../../utils/readingTime";
+import { byNewest, toPostCard } from "../../lib/posts";
 import { isPublished } from "../../lib/isPublished";
 import { accentInk } from "../../lib/accentInk";
 
 export async function getStaticPaths() {
-  // Get all posts
+  // Get all published posts (collection order: if two spellings share a slug,
+  // the page title uses the first one met)
   const posts = await getCollection("post", ({ data }) => isPublished(data));
 
   // Get all categories and their original names
@@ -45,33 +45,22 @@ export async function getStaticPaths() {
 // Get both versions of the category from props
 const { slugifiedCategory, originalCategory } = Astro.props;
 
-// Get all published posts
+// Published posts in collection order: the filter bar below counts over this
+// list, and its tie order (and the spelling it shows) follows it.
 const posts = await getCollection("post", ({ data }) => isPublished(data));
 
-// Filter posts by category, ensuring categories exist
+// Posts in this category, newest first
 const filteredPosts = posts
   .filter((post) =>
-    (post.data.categories || [])
-      .map((cat) => slugify(cat))
-      .includes(slugifiedCategory),
+    post.data.categories.map((cat) => slugify(cat)).includes(slugifiedCategory),
   )
-  .sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  );
+  .sort(byNewest);
 
 const accents = ["gold", "foam", "pine", "iris", "love", "rose"] as const;
 
-const articles = filteredPosts.map((post, i) => ({
-  title: post.data.title,
-  description: post.data.description,
-  href: `/post/${post.id}/`,
-  date: format(new Date(post.data.pubDate), "MMM d, yyyy"),
-  read: readingTimeShort(post.body),
-  categories: post.data.categories || [],
-  heroImage: post.data.heroImage,
-  accent: accents[i % accents.length],
-}));
+const articles = filteredPosts.map((post, i) =>
+  toPostCard(post, accents[i % accents.length]),
+);
 
 // Get all categories for the filter bar, keeping those with 2+ posts.
 const categories = posts

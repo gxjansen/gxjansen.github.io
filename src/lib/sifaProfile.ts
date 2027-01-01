@@ -8,7 +8,6 @@
 import type { LocationValue } from "@singi-labs/sifa-sdk";
 import { getHonorKindLabel } from "@singi-labs/sifa-sdk";
 import { fetchProfile } from "@singi-labs/sifa-sdk/query/fetchers";
-import { format } from "date-fns";
 import * as path from "node:path";
 import {
   allowShrinkFromEnv,
@@ -21,6 +20,7 @@ import {
   warnLoudly,
   writeCache,
 } from "./pds/loader";
+import { formatMonthYearShort } from "../utils/dates";
 
 type SifaProfile = NonNullable<Awaited<ReturnType<typeof fetchProfile>>>;
 /** Where the CV data came from this build. */
@@ -248,7 +248,7 @@ function fmtDate(s?: string): string {
   const [y, m] = s.split("-");
   if (m) {
     const d = new Date(Number(y), Number(m) - 1, 1);
-    return Number.isNaN(d.getTime()) ? y : format(d, "MMM yyyy");
+    return formatMonthYearShort(d) ?? y;
   }
   return y;
 }

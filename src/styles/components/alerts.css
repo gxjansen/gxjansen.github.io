@@ -59,9 +59,9 @@
   }
 
   .alert-warning {
-    @apply border-gold-light/20 text-gold-light dark:border-gold/20 dark:text-gold border bg-[#fef9ee] dark:bg-[#2a2118];
+    @apply border-gold-light/20 text-gold-light dark:border-gold/20 dark:text-gold bg-gold-light/10 dark:bg-gold/10 border;
     .alert-title {
-      @apply dark:text-gold text-[#8a5b1a];
+      @apply text-gold-ink dark:text-gold;
     }
     .alert-description {
       @apply text-gold-light dark:text-gold/80;
@@ -69,7 +69,7 @@
   }
 
   .alert-error {
-    @apply border-love-light/20 text-love-light dark:border-love/20 dark:text-love border bg-[#fef2f4] dark:bg-[#2a1520];
+    @apply border-love-light/20 text-love-light dark:border-love/20 dark:text-love bg-love-light/10 dark:bg-love/10 border;
     .alert-title {
       @apply text-love-light dark:text-love;
     }

@@ -9,26 +9,35 @@ The canonical gui.do design system lives **outside this repo**, as a Claude skil
 It holds the tokens (Rosé Pine colours, type, spacing, radii, shadows, motion),
 the component specs, brand assets, the avatar studio, and an adherence linter.
 
-## This repo is the *implementation*, not the source of truth
+## This repo is the _implementation_, not the source of truth
 
 The live tokens are in `src/styles/tailwind.css` (`@theme`) and the component
 classes in `src/styles/components/redesign.css` / `home.css`. When a design
 token changes, change it in the skill first, then mirror it here, so the two
 don't drift.
 
-## Known drift vs the v2 system (as of the redesign)
+## Known drift vs the v2 system (checked 2027-01-01)
 
-- Dark-mode brand teal: site uses `#31748f` (`--color-primary-500`); v2 uses a
-  brighter `#3e8fb0`.
-- Dark page background: site `--color-background-dark` is `#1a1825` (and is
-  internally inconsistent with `--color-base-950` `#191724`); v2 uses `#191724`.
-- Signature background: v2 specifies a fixed pine/rose corner-wash; the site
-  currently uses an animated noise overlay.
-- Minor: `base-300` (`#dfdad3` vs `#dfdad9`), `base-700` (`#393552` vs
-  `#403d52`/`#524f67`).
+- `--color-base-300` is `#dfdad3`; v2 highlight-med is `#dfdad9`.
+- `--color-base-700` is `#393552`; v2 Main highlight-med/high are `#403d52` /
+  `#524f67`.
+- `--color-pine` (the pine accent, not the brand teal) is `#31748f`; v2 Main
+  pine is `#3e8fb0`. The dark-mode brand teal (`--color-primary-500`) already
+  uses `#3e8fb0`.
+- Deliberate: `--color-base-500` / `-600` are darker than Rosé Pine in light
+  mode and lighter in dark mode, so muted text clears WCAG AA (see
+  `tailwind.css`).
 
-Fonts, accent colours (love/gold/rose/foam/iris) and the atproto app-source
-accents all match.
+## Page title
+
+Content-page h1s use the `page-title` utility (`tailwind.css`): Schibsted
+Grotesk, weight 900, tracking `-0.03em`, and the `--text-display` size token
+(`clamp(2.2rem, 5vw, 3.2rem)`, line-height 1.05). Add a `leading-*` class for
+a looser line-height on long titles (the events pages use `leading-[1.1]`).
+
+Slash pages render their hero (hand-note, h1, lead) with
+`src/components/PageHero/PageHero.astro`. Pages with their own hero layout
+(`/about`, `/ama`, `/retainer`, ...) use `page-title` directly.
 
 ## Accent text ink (light mode)
 
@@ -37,18 +46,17 @@ tags, status labels and "Read" links use a darker "ink" of the same hue in
 light mode (`src/lib/accentInk.ts`). Dark mode keeps the Main accent, except
 pine, which uses `#54a3c2`.
 
-| Accent | Light-mode ink |
-|---|---|
-| foam | pine `#31748f` |
-| pine | pine Dawn `#286983` |
-| love, rose | love Dawn `#a8505d` |
-| iris | `--color-iris-ink` `#7a6492` |
-| gold | `--color-gold-ink` `#a55d00` |
+| Accent     | Light-mode ink               |
+| ---------- | ---------------------------- |
+| foam       | pine `#31748f`               |
+| pine       | pine Dawn `#286983`          |
+| love, rose | love Dawn `#a8505d`          |
+| iris       | `--color-iris-ink` `#7a6492` |
+| gold       | `--color-gold-ink` `#a55d00` |
 
 Iris and gold inks are the Dawn colour darkened in OKLCH with chroma kept, to
 at least 4.5:1 on a 12% accent tint. Mirrored in the guido-design skill
 (`SKILL.md`, "Accent text ink").
-
 
 The /series/atproto act labels, episode pills, "Read" links and released
 episode badges use the same inks (`--ac-ink` / `--ac-ink-dark` from

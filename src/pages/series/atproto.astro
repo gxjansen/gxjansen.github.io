@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { Picture } from "astro:assets";
-import { format } from "date-fns";
+import { formatShortDate } from "../../utils/dates";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Button from "@components/Button/Button.astro";
 import { isPublished } from "../../lib/isPublished";
@@ -136,9 +136,9 @@ const episodes = MANIFEST.map((m) => {
     act: ACTS[m.episode] ?? null,
     notLast: m.episode < TOTAL,
     statusLabel: released
-      ? `Released ${format(new Date(post!.data.pubDate), "MMM d, yyyy")}`
+      ? `Released ${formatShortDate(post!.data.pubDate)}`
       : post
-        ? `Coming ${format(new Date(post.data.pubDate), "MMM d, yyyy")}`
+        ? `Coming ${formatShortDate(post.data.pubDate)}`
         : "Coming soon",
   };
 });

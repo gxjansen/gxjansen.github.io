@@ -726,10 +726,11 @@ const signupPage = Astro.url.pathname;
           isCta ? "font-medium" : "",
         );
       } else if (type === "error") {
-        // CTA: use high-contrast color on teal background
+        // CTA: use high-contrast color on teal background.
+        // Non-CTA: errors use love (Dawn ink in light mode, Main in dark).
         this.statusElement.classList.add(
-          isCta ? "text-white" : "text-red-600",
-          isCta ? "dark:text-base-950" : "dark:text-red-400",
+          isCta ? "text-white" : "text-love-light",
+          isCta ? "dark:text-base-950" : "dark:text-love",
           "font-semibold",
         );
       } else {
@@ -863,13 +864,7 @@ const signupPage = Astro.url.pathname;
   function initNewsletterForms() {
     document
       .querySelectorAll<HTMLFormElement>("[data-newsletter-form]")
-      .forEach((form) => {
-        // Avoid re-initializing
-        if (!form.dataset.initialized) {
-          new NewsletterFormHandler(form);
-          form.dataset.initialized = "true";
-        }
-      });
+      .forEach((form) => new NewsletterFormHandler(form));
   }
 
   // Fetch and display subscriber count
@@ -898,19 +893,12 @@ const signupPage = Astro.url.pathname;
     initNewsletterForms();
     fetchSubscriberCount();
   });
-
-  // Re-initialize after Astro view transitions
-  document.addEventListener("astro:after-swap", () => {
-    loadAltchaScript();
-    initNewsletterForms();
-    fetchSubscriberCount();
-  });
 </script>
 
 <style>
   @reference "../../styles/tailwind.css";
   .newsletter-form input[aria-invalid="true"] {
-    @apply border-red-500 dark:border-red-400;
+    @apply border-love-light dark:border-love;
   }
 
   .newsletter-form input:focus-visible {

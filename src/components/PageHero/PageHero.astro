@@ -1,0 +1,36 @@
+---
+/**
+ * Slash-page hero: hand-written note, page title (h1) and an optional lead.
+ *
+ * - `note`: the LiebeHeide hand-note above the title.
+ * - `title`: the h1 text.
+ * - `class`: extra classes on the wrapper (per-page spacing, e.g. `mb-6`).
+ * - `titleClass`: extra classes on the h1 (e.g. `leading-[1.1]` for long,
+ *   data-driven titles).
+ * - slot `lead`: the lead paragraph's content, wrapped in the standard muted
+ *   lead style.
+ * - default slot: anything else that belongs in the hero, after the lead.
+ *
+ * Must render inside `.home` (the hand-note and `.page-hero p` styles are
+ * scoped there, in src/styles/components/home.css).
+ */
+interface Props {
+  note: string;
+  title: string;
+  class?: string;
+  titleClass?: string;
+}
+
+const { note, title, class: className, titleClass } = Astro.props;
+---
+
+<div class:list={["page-hero", className]}>
+  <span class="hand-note">{note}</span>
+  <h1 class:list={["page-title mt-1 mb-4", titleClass]}>{title}</h1>
+  {Astro.slots.has("lead") && <p
+    class="text-base-600 dark:text-base-400 text-lg leading-relaxed"
+  >
+    <slot name="lead" />
+  </p>}
+  <slot />
+</div>

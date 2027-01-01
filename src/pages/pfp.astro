@@ -7,6 +7,7 @@
  * reserved: reusable headshots live on /speaker.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import { OFFSITE_TARGETS } from "@data/offsiteTargets";
 import Flag from "@components/Flag/Flag.astro";
 import {
@@ -39,24 +40,18 @@ const muted = "text-base-600 dark:text-base-400";
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">yes, really</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Profile pictures
-        </h1>
-        <p class={`${muted} text-lg leading-relaxed`}>
+      <PageHero note="yes, really" title="Profile pictures">
+        <Fragment slot="lead">
           My face throughout the years{sinceFirst}. Mostly selfies from travel,
           conferences, notable places and some cats. Watch the hairline retreat
           and the beard negotiate.
-        </p>
+        </Fragment>
         <p class={`${muted} mt-4 leading-relaxed`} id="rights">
           All rights reserved, these are not for reuse. Need a photo of me for
           an event or article? Grab one of the
           <a href="/speaker/#headshots">headshots on my speaker page</a>.
         </p>
-      </div>
+      </PageHero>
 
       {years.map(({ year, items }) => <section
         class="mt-12"

@@ -6,6 +6,7 @@
  */
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import SubscribeBox from "@components/Newsletter/SubscribeBox.astro";
 import { socialLinks } from "@data/socialLinks";
 
@@ -48,18 +49,12 @@ const host = (href: string) => new URL(href).hostname.replace(/^(www\.)/, "");
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">keep up</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Follow
-        </h1>
-        <p class="text-base-600 dark:text-base-400 text-lg leading-relaxed">
+      <PageHero note="keep up" title="Follow">
+        <Fragment slot="lead">
           All the ways to follow what I write and build. Email gets the richer,
           more private notes. Everything public is below.
-        </p>
-      </div>
+        </Fragment>
+      </PageHero>
 
       <SubscribeBox class="mt-10 max-w-3xl" />
 

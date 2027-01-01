@@ -7,7 +7,9 @@ import type { CollectionEntry } from "astro:content";
  * passes. Publishing is manual — commit the episode and trigger a deploy when
  * it's due (or set `pubDate` to now and deploy).
  *
- * Use this in EVERY reader-facing `getCollection("post", ...)` so future-dated
+ * Most pages get posts through `getPublishedPosts()` (src/lib/posts.ts), which
+ * applies this filter. Use it in any other reader-facing
+ * `getCollection("post", ...)` too, so future-dated
  * episodes stay hidden on the blog index, RSS, category/author pages, OG image
  * generation and at their own URL (`getStaticPaths` skips them → 404 until
  * release).

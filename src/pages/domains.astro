@@ -5,6 +5,7 @@
  * notes, links, gui.do, hidden domains). See src/lib/marque.ts.
  */
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHero from "@components/PageHero/PageHero.astro";
 import { loadDomainSections, type DomainRow } from "../lib/marque";
 
 const { pinned, sections } = await loadDomainSections();
@@ -23,14 +24,7 @@ const hasNotes = (rows: DomainRow[]) => rows.some((r) => r.note);
     <section
       class="relative z-10 pt-[clamp(6rem,9vw,7rem)] pb-[clamp(3rem,7vw,5.5rem)]"
     >
-      <div class="page-hero">
-        <span class="hand-note">the registrar trail</span>
-        <h1
-          class="font-display mt-1 mb-4 text-[clamp(2.2rem,5vw,3.2rem)] leading-[1.05] font-black tracking-[-0.03em]"
-        >
-          Domains
-        </h1>
-      </div>
+      <PageHero note="the registrar trail" title="Domains" />
 
       {pinned.map((d) => <div class={`${card} mt-12 max-w-3xl`}>
         <p class="font-display text-[1.6rem] font-extrabold tracking-[-0.02em]">

@@ -1,13 +1,13 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { getImage } from "astro:assets";
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { loadRenderers } from "astro:container";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getTranslatedData } from "@js/translationUtils";
 import { defaultLocale } from "@config/siteSettings.json";
-import { isPublished } from "../lib/isPublished";
+import { getPublishedPosts } from "../lib/posts";
 import { feedHtml } from "../lib/rssContent";
 import { ogImageForPath } from "../lib/og/routes";
 
@@ -31,14 +31,8 @@ async function rssAuthor(authorIds: string[]): Promise<string | undefined> {
 
 export async function GET(context: APIContext) {
   const site = context.site!;
-  // Exclude future-dated (scheduled) posts so the feed never leaks them early.
-  const posts = await getCollection("post", ({ data }) => isPublished(data));
-
-  // Sort posts by publication date in descending order
-  const sortedPosts = posts.sort(
-    (a, b) =>
-      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
-  );
+  // Published only (scheduled posts never leak early), newest first.
+  const sortedPosts = await getPublishedPosts();
 
   const siteData = getTranslatedData("siteData", defaultLocale);
 
