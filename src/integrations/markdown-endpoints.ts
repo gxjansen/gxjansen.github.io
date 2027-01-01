@@ -10,8 +10,11 @@
  *   dist/<route>.md        — served at /<route>.md  (flat alias)
  *
  * The homepage is included; its markdown lives at /index.md (no flat alias,
- * since "/.md" is meaningless). All generated markdown is additionally
- * concatenated into dist/llms-full.txt (llmstxt.org full companion).
+ * since "/.md" is meaningless). Each .md file starts with YAML frontmatter
+ * (title, url, and updated where the page has a modified or published date).
+ * The generated markdown, minus the event detail pages (the /events index
+ * lists them), is additionally concatenated into dist/llms-full.txt
+ * (llmstxt.org full companion).
  *
  * Conversion drops on-screen-only UI (buttons, forms, decorative images,
  * anything marked `data-md-skip`), uses the page's own H1 as the title, and
@@ -21,14 +24,20 @@
  * lists ("**term**: description").
  *
  * Excluded: /ama, /api/*, *.xml, *.json, nav-data, rss,
- * 404, /styleguide, /categories/*, /authors/*, /examples/*,
- * /internal/*, /overview, /conference-terms.
+ * 404, /styleguide, /categories/*, /authors/ (the index), /examples/*,
+ * /internal/*, /overview.
  *
  * It ALSO generates dist/_headers with one exact-path rule per built page,
  * advertising machine-readable resources through an HTTP `Link:` header
  * (issue #190). Every static page gets the site-wide resources (sitemap,
- * llms.txt, the canonical Person `@id`); content pages additionally get a
- * `rel="alternate"; type="text/markdown"` link to their own .md endpoint.
+ * llms.txt); content pages additionally get a
+ * `rel="alternate"; type="text/markdown"` link to their own .md endpoint and
+ * `Vary: Accept`, since netlify/edge-functions/markdown-negotiation.ts serves
+ * the Markdown at the page URL to clients that ask for it.
+ *
+ * Finally it checks the build against the sitemap and fails it when a
+ * sitemap URL has no Markdown version and no entry in MARKDOWN_EXEMPT_PATHS,
+ * or when two sitemap pages share a <title>.
  *
  * Why generate `_headers` here instead of declaring the Link in netlify.toml?
  *   1. Per-page `.md` alternates need the concrete route URL, which a
@@ -60,10 +69,17 @@ import { buildLinkValue } from "../lib/linkHeader";
 // _headers does not reach, can send the same header.
 
 /**
- * Renders a Netlify `_headers` rule block for a single exact path.
+ * Renders a Netlify `_headers` rule block for a single exact path. Pages with
+ * a Markdown version answer with Markdown or HTML depending on the Accept
+ * header (markdown-negotiation edge function), so they send `Vary: Accept`.
  */
-function renderHeaderRule(urlPath: string, linkValue: string): string {
-  return `${urlPath}\n  Link: ${linkValue}\n`;
+function renderHeaderRule(
+  urlPath: string,
+  linkValue: string,
+  negotiated: boolean,
+): string {
+  const vary = negotiated ? "  Vary: Accept\n" : "";
+  return `${urlPath}\n  Link: ${linkValue}\n${vary}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -88,10 +104,10 @@ function isContentPage(pathname: string): boolean {
   const excluded = new Set([
     "404.html",
     "404/index.html",
+    "authors/index.html",
     "styleguide/index.html",
     "ama/index.html",
     "overview/index.html",
-    "conference-terms/index.html",
   ]);
   if (excluded.has(p)) return false;
 
@@ -99,7 +115,6 @@ function isContentPage(pathname: string): boolean {
   const excludedPrefixes = [
     "api/",
     "categories/",
-    "authors/",
     "examples/",
     "internal/",
     "ama/q/",
@@ -138,6 +153,9 @@ function isContentPage(pathname: string): boolean {
     "pfp/",
     "verify/",
     "domains/",
+    "awards/",
+    "series/",
+    "authors/",
   ];
 
   // Top-level static pages written as plain "name/index.html"
@@ -346,6 +364,129 @@ function buildOutput(title: string, body: string): string {
   return header + trimmed + "\n";
 }
 
+/**
+ * Title, URL and last-updated date for a page's Markdown frontmatter. The
+ * date comes from the page's article:modified_time, else
+ * article:published_time (posts); other pages have none and leave it out.
+ */
+export function pageFrontmatter(
+  htmlContent: string,
+  pageUrl: string,
+): { title: string; url: string; updated?: string } {
+  const root = parseHtml(htmlContent, { comment: false });
+  const title = root.querySelector("title")?.text?.trim() ?? "";
+  const metaContent = (property: string) =>
+    root
+      .querySelector(`meta[property="${property}"]`)
+      ?.getAttribute("content")
+      ?.trim() || undefined;
+  const updated =
+    metaContent("article:modified_time") ??
+    metaContent("article:published_time");
+  return { title, url: pageUrl, ...(updated ? { updated } : {}) };
+}
+
+/** Prepends YAML frontmatter. JSON strings are valid YAML scalars. */
+export function withFrontmatter(
+  md: string,
+  meta: { title: string; url: string; updated?: string },
+): string {
+  const lines = [
+    "---",
+    `title: ${JSON.stringify(meta.title)}`,
+    `url: ${JSON.stringify(meta.url)}`,
+    ...(meta.updated ? [`updated: ${JSON.stringify(meta.updated)}`] : []),
+    "---",
+    "",
+  ];
+  return lines.join("\n") + md;
+}
+
+/**
+ * Event detail pages stay out of llms-full.txt: there are 200+ of them, each
+ * a few lines, and the /events index already lists every one.
+ */
+export function inLlmsFull(routeSegment: string): boolean {
+  return !/^events\/[^/]+$/.test(routeSegment);
+}
+
+// ---------------------------------------------------------------------------
+// Build checks against the sitemap
+// ---------------------------------------------------------------------------
+
+/**
+ * Sitemap URLs that have no static index.md, with the reason. Everything
+ * else in the sitemap must have one; checkMarkdownCoverage fails the build
+ * otherwise.
+ */
+export const MARKDOWN_EXEMPT_PATHS: Record<string, string> = {
+  "/now/": "on-demand .md endpoint (src/pages/now/index.md.ts)",
+  "/music/": "on-demand .md endpoint (src/pages/music/index.md.ts)",
+  "/bookshelf/": "on-demand .md endpoint (src/pages/bookshelf/index.md.ts)",
+  "/ama/": "interactive AMA page",
+  "/authors/": "author index template page",
+  "/overview/": "template page",
+  "/terms/": "template page",
+};
+
+/** Paths ("/about/") of every URL in dist/sitemap-*.xml, index excluded. */
+export function sitemapPaths(distDir: string): string[] {
+  if (!fs.existsSync(distDir)) return [];
+  const paths: string[] = [];
+  for (const file of fs.readdirSync(distDir)) {
+    if (!/^sitemap-\d+\.xml$/.test(file)) continue;
+    const xml = fs.readFileSync(path.join(distDir, file), "utf-8");
+    for (const [, loc] of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+      paths.push(new URL(loc).pathname);
+    }
+  }
+  return paths;
+}
+
+/** Sitemap paths with neither a dist/<path>/index.md nor an exemption. */
+export function findMarkdownGaps(
+  distDir: string,
+  exempt: Record<string, string> = MARKDOWN_EXEMPT_PATHS,
+): string[] {
+  return sitemapPaths(distDir).filter(
+    (p) => !(p in exempt) && !fs.existsSync(path.join(distDir, p, "index.md")),
+  );
+}
+
+/**
+ * Sitemap pages that share a <title>, as title -> paths. On-demand pages have
+ * no built HTML and are skipped.
+ */
+export function findDuplicateTitles(distDir: string): Map<string, string[]> {
+  const byTitle = new Map<string, string[]>();
+  for (const p of sitemapPaths(distDir)) {
+    const file = path.join(distDir, p, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf-8");
+    const title = parseHtml(html).querySelector("title")?.text?.trim() ?? "";
+    byTitle.set(title, [...(byTitle.get(title) ?? []), p]);
+  }
+  return new Map([...byTitle].filter(([, paths]) => paths.length > 1));
+}
+
+/** Throws when the sitemap has Markdown gaps or duplicate titles. */
+function checkBuild(distDir: string): void {
+  const problems: string[] = [];
+  const gaps = findMarkdownGaps(distDir);
+  if (gaps.length > 0) {
+    problems.push(
+      `Sitemap URLs without a Markdown version (add the route to ` +
+        `isContentPage or MARKDOWN_EXEMPT_PATHS): ${gaps.join(", ")}`,
+    );
+  }
+  for (const [title, paths] of findDuplicateTitles(distDir)) {
+    problems.push(`Duplicate <title> "${title}": ${paths.join(", ")}`);
+  }
+  if (problems.length > 0) {
+    throw new Error(`markdown-endpoints: ${problems.join("\n")}`);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Integration
 // ---------------------------------------------------------------------------
@@ -406,10 +547,11 @@ export function markdownEndpoints(): AstroIntegration {
             continue;
           }
 
-          const md = extractMarkdown(html, rel, `https://gui.do${urlPath}`);
+          const pageUrl = `https://gui.do${urlPath}`;
+          const md = extractMarkdown(html, rel, pageUrl);
 
           // Collect for the llms-full.txt companion (full content concat).
-          fullParts.push({ url: `https://gui.do${urlPath}`, md });
+          if (inLlmsFull(routeSegment)) fullParts.push({ url: pageUrl, md });
 
           // Pages with live data get on-demand .md endpoints (see
           // LIVE_MD_ROUTES). A static index.md would shadow them, so only the
@@ -424,9 +566,13 @@ export function markdownEndpoints(): AstroIntegration {
             continue;
           }
 
+          // The .md files start with frontmatter; llms-full.txt and intro.md
+          // (above) take the bare Markdown.
+          const mdFile = withFrontmatter(md, pageFrontmatter(html, pageUrl));
+
           // Write dist/<route>/index.md  (sibling to index.html)
           const indexMdPath = path.join(path.dirname(absPath), "index.md");
-          fs.writeFileSync(indexMdPath, md, "utf-8");
+          fs.writeFileSync(indexMdPath, mdFile, "utf-8");
 
           // Write dist/<route>.md  (flat alias)
           // rel looks like "about/index.html" → flatName is "about"
@@ -434,7 +580,7 @@ export function markdownEndpoints(): AstroIntegration {
             const flatMdPath = path.join(distDir, `${routeSegment}.md`);
             // Ensure parent dir exists (for nested routes like post/slug)
             fs.mkdirSync(path.dirname(flatMdPath), { recursive: true });
-            fs.writeFileSync(flatMdPath, md, "utf-8");
+            fs.writeFileSync(flatMdPath, mdFile, "utf-8");
           }
 
           written++;
@@ -446,6 +592,7 @@ export function markdownEndpoints(): AstroIntegration {
 
         writeLlmsFullFile(distDir, fullParts, logger);
         writeHeadersFile(distDir, headerRoutes, logger);
+        checkBuild(distDir);
       },
     },
   };
@@ -472,13 +619,13 @@ export function writeHeadersFile(
   const sorted = [...routes].sort((a, b) => a.urlPath.localeCompare(b.urlPath));
 
   const blocks = sorted.map((r) =>
-    renderHeaderRule(r.urlPath, buildLinkValue(r.mdAlternate)),
+    renderHeaderRule(r.urlPath, buildLinkValue(r.mdAlternate), !!r.mdAlternate),
   );
 
   const generated =
     `${HEADERS_MARKER}\n` +
-    "# Advertises sitemap, llms.txt, the Person @id, and per-page .md\n" +
-    "# alternates via HTTP Link headers. Do not edit by hand — see\n" +
+    "# Advertises sitemap, llms.txt and per-page .md alternates via HTTP\n" +
+    "# Link headers. Do not edit by hand — see\n" +
     "# src/integrations/markdown-endpoints.ts.\n\n" +
     blocks.join("\n");
 
