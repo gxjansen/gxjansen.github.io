@@ -21,73 +21,31 @@ import { fileURLToPath } from "node:url";
 import { createUsesClient } from "@singi-labs/using-sdk";
 import { sortByRkey, validateSnapshot, shrinkError, redactVague } from "./uses-snapshot-lib.mjs";
 import { resolveRecords, downloadPhotos } from "./uses-resolve-lib.mjs";
+import {
+  GUIDO_DID,
+  getRecord,
+  isRecordNotFound,
+  listRecords,
+  resolvePds,
+} from "./lib/atproto.mjs";
 
-const DID = "did:plc:45uheisi25szrjvjurfpritx";
+const DID = GUIDO_DID;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/data/uses.snapshot.json");
 const ASSETS = join(ROOT, "src/assets/images/uses");
 
-const pdsCache = new Map();
-async function resolvePds(did) {
-  if (pdsCache.has(did)) return pdsCache.get(did);
-  const url = did.startsWith("did:web:")
-    ? `https://${did.slice(8)}/.well-known/did.json`
-    : `https://plc.directory/${did}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`resolve ${did}: ${res.status}`);
-  const doc = await res.json();
-  const svc = doc.service?.find((s) => s.id === "#atproto_pds" || s.id.endsWith("#atproto_pds"));
-  if (!svc) throw new Error(`no PDS for ${did}`);
-  pdsCache.set(did, svc.serviceEndpoint);
-  return svc.serviceEndpoint;
-}
-
 // Record JSON can carry raw control characters; parse leniently.
-async function getJson(url) {
-  const res = await fetch(url);
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${url}: ${res.status} ${text.slice(0, 200)}`);
-  try {
-    return JSON.parse(text);
-  } catch {
-    return JSON.parse(text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " "));
-  }
-}
-
-async function listAll(did, collection) {
-  const pds = await resolvePds(did);
-  const out = [];
-  let cursor;
-  do {
-    const u = new URL(`${pds}/xrpc/com.atproto.repo.listRecords`);
-    u.searchParams.set("repo", did);
-    u.searchParams.set("collection", collection);
-    u.searchParams.set("limit", "100");
-    if (cursor) u.searchParams.set("cursor", cursor);
-    const body = await getJson(u);
-    out.push(...body.records);
-    cursor = body.records.length ? body.cursor : undefined;
-  } while (cursor);
-  return out;
-}
+const listAll = (did, collection) =>
+  listRecords(did, collection, { lenient: true });
 
 // A missing profile is a normal state (null); every other failure is fatal.
 async function getProfile(did) {
-  const pds = await resolvePds(did);
-  const url = `${pds}/xrpc/com.atproto.repo.getRecord?repo=${did}&collection=is.using.profile&rkey=self`;
-  const res = await fetch(url);
-  const text = await res.text();
-  if (res.status === 400) {
-    let error;
-    try {
-      error = JSON.parse(text).error;
-    } catch {
-      /* not JSON: treated as a failure below */
-    }
-    if (error === "RecordNotFound") return null;
+  try {
+    return await getRecord(did, "is.using.profile", "self", { lenient: true });
+  } catch (err) {
+    if (isRecordNotFound(err)) return null;
+    throw err;
   }
-  if (!res.ok) throw new Error(`${url}: ${res.status} ${text.slice(0, 200)}`);
-  return JSON.parse(text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " "));
 }
 
 // A record with `detail` set never leaves here with a model or identifiers.
