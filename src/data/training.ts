@@ -215,7 +215,7 @@ export const courses: Course[] = [
     fmt: "Workshop · half or full day",
     accent: "foam",
     points: [
-      "What AT Protocol actually is — and why it matters for your product",
+      "What AT Protocol actually is, and why it matters for your product",
       "Set up a PDS, create records, wire a simple Bluesky client",
       "How communities on open networks are different (and why that's an advantage)",
     ],
@@ -244,7 +244,7 @@ export const courses: Course[] = [
       "Context on the ecosystem: which apps are building on it and why.",
     ],
     whyMe:
-      "I've been teaching people how to use tech products since 2006. I've used Bluesky since mid-2024 and have been building on AT Protocol since Q4 2025: <a href='https://sifa.id' target='_blank' rel='noopener noreferrer' class='underline underline-offset-2 hover:opacity-80' style='color:var(--ac-text,var(--ac))'>Sifa ID</a> (portable professional identity on atproto) and Barazo (open community forums) are both production projects on the network. I hosted an unconference at ATmosphere Conf 2026 in Vancouver. I know where the sharp edges are.",
+      "I've been teaching people how to use tech products since 2006. I've used Bluesky since mid-2024 and have been building on AT Protocol since Q4 2025: <a href='https://sifa.id' target='_blank' rel='noopener noreferrer' class='underline underline-offset-2 hover:opacity-80' style='color:var(--ac-text,var(--ac))'>Sifa ID</a> (portable professional identity on atproto) and <a href='https://uses.at' target='_blank' rel='noopener noreferrer' class='underline underline-offset-2 hover:opacity-80' style='color:var(--ac-text,var(--ac))'>uses.at</a> (a public page of the tools and gear you use) are both in production on the network, and Barazo (open community forums) is still in development. I hosted an unconference at ATmosphere Conf 2026 in Vancouver and I'm organizing AtmosphereConf 2027. I know where the sharp edges are.",
     agenda: [
       {
         time: "Morning",
