@@ -10,6 +10,7 @@
  * and include `#ama` or `gui.do/ama` in the text.
  */
 import type { APIRoute } from "astro";
+import { netlifyImage } from "../../../lib/imageCdn";
 
 export const prerender = false;
 
@@ -73,7 +74,11 @@ export const GET: APIRoute = async () => {
           bskyUrl: bskyUrl(p.uri),
           text: p.record.text,
           createdAt: p.record.createdAt,
-          image: { thumb: img.thumb, alt: img.alt ?? "" },
+          // Cards show at most ~400px wide; 2x through the Image CDN.
+          image: {
+            thumb: netlifyImage(img.thumb, { w: 800 }),
+            alt: img.alt ?? "",
+          },
         };
       });
 

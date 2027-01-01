@@ -219,6 +219,12 @@ export default defineConfig({
   ],
 
   vite: {
+    // Netlify sets NETLIFY on every build. Remote Bluesky images then go
+    // through the Netlify Image CDN (src/lib/imageCdn.ts); elsewhere (local,
+    // CI, tests) /.netlify/images doesn't exist, so they keep the raw URL.
+    define: {
+      __NETLIFY_IMAGE_CDN__: JSON.stringify(Boolean(process.env.NETLIFY)),
+    },
     resolve: {
       alias: {
         "@icons": path.resolve("./src/icons"),

@@ -9,6 +9,7 @@
 import { Icon } from "astro-icon/components";
 import type { PhotoGallery } from "../../lib/grainPhotos";
 import { formatMonthYearShort } from "../../utils/dates";
+import { netlifyImage } from "../../lib/imageCdn";
 
 interface Props {
   galleries: PhotoGallery[];
@@ -47,7 +48,7 @@ const { galleries, grainHref = "https://grain.social/profile/gui.do" } =
         aria-label={`${g.title || formatMonthYearShort(g.createdAt) || "Photo gallery"}${g.count > 1 ? ` — ${g.count} photos` : ""} on Grain`}
       >
         <img
-          src={g.cover?.thumb}
+          src={netlifyImage(g.cover?.thumb, { w: 360, h: 360, fit: "cover" })}
           alt={g.cover?.alt || g.title || ""}
           loading="lazy"
           decoding="async"

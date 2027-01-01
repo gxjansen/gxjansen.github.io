@@ -14,7 +14,9 @@ import {
   groupByYear,
   thumbUrl,
   galleryUrl,
+  roundCropSize,
 } from "../lib/pfp";
+import { netlifyImage } from "../lib/imageCdn";
 
 const [pfps, recent] = await Promise.all([loadPfps(), loadRecentPhotos(12)]);
 const years = groupByYear(pfps).map(([year, items]) => ({ year, items }));
@@ -78,7 +80,7 @@ const muted = "text-base-600 dark:text-base-400";
               aria-label={`${p.alt} (on Grain, opens in a new tab)`}
             >
               <img
-                src={thumbUrl(p)}
+                src={netlifyImage(thumbUrl(p), roundCropSize(p))}
                 alt={p.alt}
                 width={p.width}
                 height={p.height}
@@ -112,8 +114,14 @@ const muted = "text-base-600 dark:text-base-400";
               aria-label={`${r.alt || "Photo"} (on Grain, opens in a new tab)`}
             >
               <img
-                src={thumbUrl(r)}
+                src={netlifyImage(thumbUrl(r), {
+                  w: 400,
+                  h: 400,
+                  fit: "cover",
+                })}
                 alt=""
+                width="400"
+                height="400"
                 loading="lazy"
                 decoding="async"
                 class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"

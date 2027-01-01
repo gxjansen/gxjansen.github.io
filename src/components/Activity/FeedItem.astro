@@ -9,6 +9,7 @@ import { Icon } from "astro-icon/components";
 import { APP_REGISTRY, APP_ICON, type ActivityItem } from "@data/homeContent";
 import FlagText from "@components/Flag/FlagText.astro";
 import LoopingVideo from "@components/LoopingVideo/LoopingVideo.astro";
+import { netlifyImage } from "../../lib/imageCdn";
 
 interface Props {
   item: ActivityItem;
@@ -29,14 +30,39 @@ const fragments = (text: string) =>
   }));
 
 const a = app(item.app);
+
+// Bluesky CDN sizes through the Image CDN: the poster tile is 48x72 CSS px,
+// feed images are at most ~400px wide and 220px tall (object-cover). 2x for
+// dense screens. Portrait images are centre-cropped to 4:3 up front: the box
+// is wider than 4:3 on any column over ~300px, so object-cover still only
+// trims top and bottom, as it did on the full image.
+const MEDIA_W = 800;
+const MEDIA_H = 600;
+const croppedToBox =
+  !!item.mediaWidth &&
+  !!item.mediaHeight &&
+  item.mediaWidth / item.mediaHeight < MEDIA_W / MEDIA_H;
+const posterSrc = netlifyImage(item.imageUrl, { w: 96, h: 144, fit: "cover" });
+const mediaSrc = netlifyImage(
+  item.imageUrl,
+  croppedToBox ? { w: MEDIA_W, h: MEDIA_H, fit: "cover" } : { w: MEDIA_W },
+);
+const mediaPoster = netlifyImage(item.mediaPoster, { w: MEDIA_W });
 ---
 
 <li class="feed-item" data-cat={catOf(item.type)} style={`--app-c:${a.color}`}>
   {item.type === "review" ? (
     <div class="fi-review">
       <div class="poster" aria-hidden="true">
-        {item.imageUrl ? (
-          <img src={item.imageUrl} alt="" loading="lazy" />
+        {posterSrc ? (
+          <img
+            src={posterSrc}
+            alt=""
+            width="48"
+            height="72"
+            loading="lazy"
+            decoding="async"
+          />
         ) : (
           <span class="poster-i">{item.title?.[0] ?? "★"}</span>
         )}
@@ -104,16 +130,16 @@ const a = app(item.app);
           webm={item.videoWebm}
           mp4={item.videoMp4}
           preload="none"
-          poster={item.mediaPoster}
+          poster={mediaPoster}
           width={item.mediaWidth}
           height={item.mediaHeight}
           label={item.imageAlt || "Animated GIF"}
         />
       ) : (
-        item.imageUrl && (
+        mediaSrc && (
           <img
             class="fi-img"
-            src={item.imageUrl}
+            src={mediaSrc}
             alt={item.imageAlt || ""}
             loading="lazy"
             decoding="async"

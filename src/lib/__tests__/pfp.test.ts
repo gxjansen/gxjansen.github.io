@@ -1,6 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { fixedPfps } from "@data/pfp";
-import { hasPfpTag, groupByYear, PFP_SINCE } from "../pfp";
+import {
+  hasPfpTag,
+  groupByYear,
+  PFP_SINCE,
+  PFP_TILE_PX,
+  roundCropSize,
+} from "../pfp";
 import { tidToDate } from "../pds/loader";
 
 describe("tidToDate", () => {
@@ -48,5 +54,19 @@ describe("fixed pfp list", () => {
   it("groups by year, newest first", () => {
     const years = groupByYear(fixedPfps).map(([y]) => y);
     expect(years).toEqual([...years].sort().reverse());
+  });
+});
+
+describe("roundCropSize", () => {
+  it("sizes the short side so the round crop is covered", () => {
+    expect(roundCropSize({ width: 1080, height: 832 })).toEqual({
+      h: PFP_TILE_PX,
+    });
+    expect(roundCropSize({ width: 1125, height: 2000 })).toEqual({
+      w: PFP_TILE_PX,
+    });
+    expect(roundCropSize({ width: 800, height: 800 })).toEqual({
+      w: PFP_TILE_PX,
+    });
   });
 });

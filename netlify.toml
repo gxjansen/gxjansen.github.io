@@ -47,6 +47,11 @@
 [functions.newsletter-subscribe]
   timeout = 10
 
+# Netlify Image CDN (/.netlify/images): remote hosts it may fetch and resize.
+# Keep in sync with ROUTED_HOSTS in src/lib/imageCdn.ts.
+[images]
+  remote_images = ["https://cdn\\.bsky\\.app/.*"]
+
 # Trailing slash redirects (must come before function handling)
 # Redirect URLs without trailing slashes to versions with trailing slashes
 # This fixes "Canonical URL Different" warnings in LibreCrawl

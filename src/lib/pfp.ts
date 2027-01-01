@@ -218,7 +218,22 @@ export function groupByYear(pfps: PfpEntry[]): [string, PfpEntry[]][] {
 
 const cdn = (size: string, cid: string) =>
   `https://cdn.bsky.app/img/${size}/plain/${GUIDO_DID}/${cid}@jpeg`;
-/** Up to about 1000px: enough for the round crops. */
+/** Up to about 1000px; the page resizes it through the Image CDN. */
 export const thumbUrl = (p: { cid: string }) => cdn("feed_thumbnail", p.cid);
+
+/** Round tiles are at most ~200px wide; 2x for high-density screens. */
+export const PFP_TILE_PX = 400;
+
+/**
+ * Resize target for a round crop: the short side at PFP_TILE_PX, the long side
+ * scaled with it. The aspect ratio stays intact, so the tile's object-position
+ * focus point still lands on the face.
+ */
+export function roundCropSize(p: {
+  width: number;
+  height: number;
+}): { w: number } | { h: number } {
+  return p.width <= p.height ? { w: PFP_TILE_PX } : { h: PFP_TILE_PX };
+}
 export const galleryUrl = (p: { gallery: string }) =>
   `https://grain.social/profile/gui.do/gallery/${p.gallery}`;
