@@ -20,6 +20,8 @@ import { getCodeActivity } from "./codeActivity";
 
 const SIFA_BASE = "https://sifa.id";
 const HANDLE = "gui.do";
+/** Per-request timeout (ms) for Sifa and the Bluesky AppView. */
+const TIMEOUT_MS = 6000;
 
 /** A raw activity item from the Sifa feed. `authorDid` is not part of the
  *  SDK's per-author feed type, but is read when the server sends it. */
@@ -179,6 +181,7 @@ async function fetchPostMeta(uris: string[]): Promise<Map<string, PostMeta>> {
       const qs = chunk.map((u) => `uris=${encodeURIComponent(u)}`).join("&");
       const res = await fetch(
         `https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?${qs}`,
+        { signal: AbortSignal.timeout(TIMEOUT_MS) },
       );
       if (!res.ok) continue;
       const data = (await res.json()) as GetPostsResponse;
@@ -253,6 +256,7 @@ async function fetchRecentNonPosts(): Promise<ActivityItem[]> {
       const r = await fetchActivityFeed({ baseUrl: SIFA_BASE }, HANDLE, {
         category,
         limit: n + 2,
+        timeoutMs: TIMEOUT_MS,
       });
       const seen = new Set<string>();
       return (r?.items ?? [])
@@ -479,7 +483,10 @@ export async function getActivity(): Promise<ActivityItem[]> {
     // Highlight posts (main feed + engagement) and the recent non-post activity
     // (per-category) in parallel.
     const [res, nonPosts] = await Promise.all([
-      fetchActivityFeed({ baseUrl: SIFA_BASE }, HANDLE, { limit: 40 }),
+      fetchActivityFeed({ baseUrl: SIFA_BASE }, HANDLE, {
+        limit: 40,
+        timeoutMs: TIMEOUT_MS,
+      }),
       fetchRecentNonPosts(),
     ]);
     const items: RawActivity[] = res?.items ?? [];

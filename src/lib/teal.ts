@@ -16,9 +16,8 @@
 import { formatRelativeTime } from "@singi-labs/sifa-sdk";
 import type { ActivityItem } from "@data/homeContent";
 import { tealStats } from "@data/listening";
+import { GUIDO_DID, resolvePds } from "./pds/loader";
 
-const GUIDO_DID = "did:plc:45uheisi25szrjvjurfpritx";
-const PDS = "https://chaga.us-west.host.bsky.network";
 const PLAY_COLLECTION = "fm.teal.feed.play";
 const STATUS_COLLECTION = "fm.teal.actor.status";
 
@@ -115,8 +114,13 @@ async function getJson<T>(url: URL): Promise<T> {
   return (await res.json()) as T;
 }
 
-function listUrl(collection: string, limit: number, cursor?: string): URL {
-  const url = new URL(`${PDS}/xrpc/com.atproto.repo.listRecords`);
+async function listUrl(
+  collection: string,
+  limit: number,
+  cursor?: string,
+): Promise<URL> {
+  const pds = await resolvePds(GUIDO_DID);
+  const url = new URL(`${pds}/xrpc/com.atproto.repo.listRecords`);
   url.searchParams.set("repo", GUIDO_DID);
   url.searchParams.set("collection", collection);
   url.searchParams.set("limit", String(limit));
@@ -136,7 +140,7 @@ async function readRecentPlays(): Promise<Play[]> {
     let body: ListResponse<RawPlayValue>;
     try {
       body = await getJson<ListResponse<RawPlayValue>>(
-        listUrl(PLAY_COLLECTION, 100, cursor),
+        await listUrl(PLAY_COLLECTION, 100, cursor),
       );
     } catch (err) {
       // Keep what earlier pages gave; only fail when there is nothing.
@@ -156,8 +160,13 @@ async function readRecentPlays(): Promise<Play[]> {
 async function readNowPlaying(): Promise<Play | null> {
   const body = await getJson<
     ListResponse<{ item?: RawPlayValue; time?: string; expiry?: string }>
-  >(listUrl(STATUS_COLLECTION, 1));
+  >(await listUrl(STATUS_COLLECTION, 1));
   return nowPlayingFrom(body.records?.[0]?.value);
+}
+
+/** The daily snapshot's latest plays, for when the PDS is too slow to wait for. */
+export function snapshotListening(limit = 10): Listening {
+  return { nowPlaying: null, recent: latestPlays(tealStats.recent, limit) };
 }
 
 export async function getListening(limit = 10): Promise<Listening> {

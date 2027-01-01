@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { getImage, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import croCafeArt from "@assets/images/podcasts/cro-cafe.webp";
 import dutchentoArt from "@assets/images/podcasts/dutchento.webp";
 import sheeptankArt from "@assets/images/podcasts/sheeptank.webp";
 import { Icon } from "astro-icon/components";
 import { getPodcastEpisodes } from "../lib/podcastFeeds";
+import { ART_SIZE, podcastThumbs } from "../lib/podcastArt";
 import { formatShortDateUTC } from "../utils/dates";
 
 // Build-time fetch: episodes are baked into the static HTML so crawlers and
@@ -13,30 +14,11 @@ import { formatShortDateUTC } from "../utils/dates";
 const episodes = await getPodcastEpisodes();
 
 // Download and shrink each episode's artwork at build time (feeds ship
-// 1400-3000px images), so visitors load small local WebP files instead of
-// hotlinking the feed hosts. An image that fails just renders without art.
-const THUMB = 256;
-const thumbs = await Promise.all(
-  episodes.map(async (episode) => {
-    if (!episode.imageUrl) return undefined;
-    try {
-      const image = await getImage({
-        src: episode.imageUrl,
-        width: THUMB,
-        height: THUMB,
-        fit: "cover",
-        format: "webp",
-      });
-      return image.src;
-    } catch (error) {
-      console.error(
-        `[podcasts] Could not optimize artwork ${episode.imageUrl}:`,
-        error instanceof Error ? error.message : error,
-      );
-      return undefined;
-    }
-  }),
-);
+// 1400-3000px images) into small inline WebP thumbnails, so visitors don't
+// hotlink the feed hosts. Done here rather than through getImage: a failed
+// remote download there happens later in asset generation and fails the
+// build. An image that fails here just renders without art (lib/podcastArt).
+const thumbs = await podcastThumbs(episodes.map((e) => e.imageUrl));
 
 const podcasts = [
   {
@@ -152,8 +134,8 @@ const podcasts = [
                   <img
                     src={thumbs[i]}
                     alt=""
-                    width={THUMB}
-                    height={THUMB}
+                    width={ART_SIZE}
+                    height={ART_SIZE}
                     loading="lazy"
                     decoding="async"
                     class="border-base-200 dark:border-base-800 size-[4.5rem] shrink-0 rounded-xl border object-cover"

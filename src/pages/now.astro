@@ -14,6 +14,11 @@ import NowLive from "@components/Now/NowLive.astro";
 // Hand-written focus statement (the actual "/now" bit). Bump this date whenever
 // you edit the copy below.
 const focusUpdated = "5 November 2026";
+
+// Shown in place of "Loading the live feed…" when the live half hasn't
+// arrived after 15 s (the island request failed or hung).
+const LIVE_UNAVAILABLE =
+  "The live feed didn't load, but the rest of the page works. Try reloading later.";
 ---
 
 <BaseLayout
@@ -158,6 +163,8 @@ const focusUpdated = "5 November 2026";
         <p
           slot="fallback"
           data-md-skip
+          data-live-fallback
+          data-unavailable={LIVE_UNAVAILABLE}
           class="text-base-500 dark:text-base-400 min-h-[60vh] text-[.9rem]"
           role="status"
         >
@@ -167,3 +174,18 @@ const focusUpdated = "5 November 2026";
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // The server island replaces the fallback paragraph when it loads. If it
+  // fails or hangs, Astro leaves the fallback in place, so after 15 s swap its
+  // text for the "unavailable" line. Same role="status" element, so screen
+  // readers hear one polite update; no animation.
+  const LIVE_TIMEOUT_MS = 15_000;
+  const fallback = document.querySelector<HTMLElement>("[data-live-fallback]");
+  if (fallback?.dataset.unavailable) {
+    const message = fallback.dataset.unavailable;
+    setTimeout(() => {
+      if (fallback.isConnected) fallback.textContent = message;
+    }, LIVE_TIMEOUT_MS);
+  }
+</script>
