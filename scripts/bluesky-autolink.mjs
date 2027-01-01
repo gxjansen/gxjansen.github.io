@@ -26,8 +26,9 @@ import {
   isDraft,
   matchAnnouncements,
 } from "./bluesky-autolink-lib.mjs";
+import { GUIDO_DID, getJson } from "./lib/atproto.mjs";
 
-const DID = "did:plc:45uheisi25szrjvjurfpritx";
+const DID = GUIDO_DID;
 const FEED = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed";
 const POSTS_DIR = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -83,9 +84,7 @@ async function ownPosts(cutoffMs) {
       limit: "100",
     });
     if (cursor) qs.set("cursor", cursor);
-    const res = await fetch(`${FEED}?${qs}`);
-    if (!res.ok) throw new Error(`getAuthorFeed: ${res.status}`);
-    const data = await res.json();
+    const data = await getJson(`${FEED}?${qs}`);
     const feed = data.feed ?? [];
     for (const item of feed) {
       if (item.reason) continue; // a repost of someone else's post

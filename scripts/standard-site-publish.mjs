@@ -27,6 +27,12 @@
  * (deploy previews, branch deploys) logs a skip and exits 0 before credentials
  * are read. Local manual runs (no NETLIFY env) and --dry-run work as before.
  *
+ * A PDS outage must not block a deploy: transient failures (network errors,
+ * timeouts, 5xx, 429, 408) at login, while listing records or anywhere else
+ * log a warning and exit 0. Bad credentials and rejected writes (other 4xx)
+ * exit 1. The parsing, record building and diff logic lives in
+ * scripts/lib/standard-site.mjs (unit-tested in src/test).
+ *
  * --------------------------------------------------------------------------
  * Auth: deliberate app-password exception
  * --------------------------------------------------------------------------
@@ -51,6 +57,20 @@
 
 import { AtpAgent } from '@atproto/api';
 import { standardSiteRkey } from './standard-site-rkey.mjs';
+import {
+  DOCUMENT_COLLECTION,
+  buildRecord,
+  indexRecords,
+  isRejection,
+  isTransient,
+  matchExisting,
+  parsePost,
+  postPath,
+  resolveBskyPostRef,
+  rkeyOf,
+  rkeysToDelete,
+  sameRecord,
+} from './lib/standard-site.mjs';
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -100,61 +120,7 @@ async function loadConfig() {
 // Read and parse MDX frontmatter for a single post
 async function readPost(slug) {
   const postPath = path.join(POSTS_DIR, slug, 'index.mdx');
-
-  let content = await fs.readFile(postPath, 'utf-8');
-  content = content.replace(/\r\n/g, '\n');
-
-  const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
-  if (!frontmatterMatch) return null;
-
-  const frontmatter = frontmatterMatch[1];
-  const body = content.slice(frontmatterMatch[0].length);
-
-  const get = (key) => {
-    const match = frontmatter.match(new RegExp(`^${key}:\\s*["']?(.+?)["']?\\s*$`, 'm'));
-    return match ? match[1] : null;
-  };
-
-  const draftMatch = frontmatter.match(/^draft:\s*(true|false)\s*$/m);
-  const isDraft = draftMatch ? draftMatch[1] === 'true' : false;
-
-  // Extract categories/tags
-  const categoriesMatch = frontmatter.match(/^categories:\s*\n((?:\s+-\s+.+\n?)*)/m);
-  let tags = [];
-  if (categoriesMatch) {
-    tags = categoriesMatch[1]
-      .split('\n')
-      .map(line => line.replace(/^\s+-\s+/, '').replace(/^["']|["']$/g, '').trim())
-      .filter(Boolean);
-  }
-
-  // Extract plain text from body (strip MDX/markdown syntax)
-  let stripped = body
-    .replace(/import\s+.*?from\s+['"].*?['"]\s*;?\s*/g, '')
-    .replace(/export\s+.*?;?\s*/g, '');
-  // Loop HTML tag removal until stable to handle incomplete multi-char sequences
-  let prev;
-  do { prev = stripped; stripped = stripped.replace(/<[^>]+>/g, ''); } while (stripped !== prev);
-  const textContent = stripped
-    .replace(/!\[.*?\]\(.*?\)/g, '')
-    .replace(/\[([^\]]+)\]\(.*?\)/g, '$1')
-    .replace(/#{1,6}\s+/g, '')
-    .replace(/[*_~`]+/g, '')
-    .replace(/>\s+/g, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-
-  return {
-    slug,
-    title: get('title'),
-    pubDate: get('pubDate'),
-    updatedDate: get('updatedDate'),
-    description: get('description'),
-    blueskyUri: get('blueskyUri'),
-    isDraft,
-    tags,
-    textContent,
-  };
+  return parsePost(slug, await fs.readFile(postPath, 'utf-8'));
 }
 
 // Resolve a frontmatter blueskyUri (a bsky.app web URL or an at:// URI) to an
@@ -294,6 +260,13 @@ async function main() {
   try {
     await agent.login({ identifier: HANDLE, password });
   } catch (err) {
+    // Network trouble, a 5xx or rate limiting: skip this run, the next
+    // production build syncs. Anything else (bad or revoked app password)
+    // fails the build so it gets noticed.
+    if (isTransient(err)) {
+      warnSkip('login failed', err);
+      process.exit(0);
+    }
     console.error('Error: Failed to login to Bluesky');
     console.error(err.message);
     process.exit(1);
@@ -301,27 +274,29 @@ async function main() {
 
   // Get existing document records to detect deletes
   console.log('Fetching existing records...');
-  const existingRecords = new Map();
-  // Same records by `path`, to find a post's previous record when its rkey
-  // changed (pre-TID slug key, or an edited pubDate/slug).
-  const existingByPath = new Map();
-  let cursor;
-  do {
-    const res = await agent.com.atproto.repo.listRecords({
-      repo: did,
-      collection: 'site.standard.document',
-      limit: 100,
-      cursor,
-    });
-    for (const record of res.data.records) {
-      const rkey = record.uri.split('/').pop();
-      existingRecords.set(rkey, record);
-      if (record.value?.path) existingByPath.set(record.value.path, record);
+  const listed = [];
+  try {
+    let cursor;
+    do {
+      const res = await agent.com.atproto.repo.listRecords({
+        repo: did,
+        collection: DOCUMENT_COLLECTION,
+        limit: 100,
+        cursor,
+      });
+      listed.push(...res.data.records);
+      cursor = res.data.cursor;
+    } while (cursor);
+  } catch (err) {
+    if (isTransient(err)) {
+      warnSkip('listing existing records failed', err);
+      process.exit(0);
     }
-    cursor = res.data.cursor;
-  } while (cursor);
+    throw err;
+  }
+  const existing = indexRecords(listed);
 
-  console.log(`Existing records on PDS: ${existingRecords.size}`);
+  console.log(`Existing records on PDS: ${existing.byRkey.size}`);
 
   // Sync: create/update posts
   let created = 0;
@@ -337,69 +312,29 @@ async function main() {
 
   for (const post of posts) {
     const rkey = post.rkey;
-    const path = `/post/${post.slug}/`;
-    const current = existingRecords.get(rkey);
-    // This post's record under an older rkey, if it has not moved yet.
-    const previous = current ? undefined : existingByPath.get(path);
-    const existing = current ?? previous;
+    const { current, previous, existing: found } = matchExisting(
+      existing,
+      rkey,
+      postPath(post.slug),
+    );
 
-    const record = {
-      $type: 'site.standard.document',
-      site: publicationUri,
-      title: post.title,
-      path,
-      publishedAt: new Date(post.pubDate).toISOString(),
-      textContent: post.textContent.slice(0, 100000),
-    };
-
-    if (post.description) record.description = post.description;
-    if (post.updatedDate) record.updatedAt = new Date(post.updatedDate).toISOString();
-    if (post.tags.length > 0) record.tags = post.tags;
-
-    // Comments link (Juttu): site.standard.document.bskyPostRef ties this article
-    // to a Bluesky post whose reply thread is the comment section. Preserve any
-    // ref already on the record (e.g. linked in-widget via #comments-setup) so a
-    // content edit here never wipes it; a frontmatter `blueskyUri` is
-    // authoritative when present.
-    let bskyPostRef = existing?.value?.bskyPostRef ?? undefined;
-    if (post.blueskyUri) {
-      const atUri = await blueskyUriToAtUri(post.blueskyUri);
-      if (atUri && atUri !== bskyPostRef?.uri) {
-        const cid = await fetchPostCid(atUri);
-        if (cid) {
-          bskyPostRef = { uri: atUri, cid };
-        } else {
-          console.warn(`  ! ${post.slug}: could not resolve CID for ${post.blueskyUri} (leaving comments unlinked)`);
-        }
-      }
-    }
+    const record = buildRecord(post, publicationUri);
+    const bskyPostRef = await resolveBskyPostRef(post, found?.value?.bskyPostRef, {
+      toAtUri: blueskyUriToAtUri,
+      fetchCid: fetchPostCid,
+      warn: (message) => console.warn(message),
+    });
     if (bskyPostRef) record.bskyPostRef = bskyPostRef;
 
-    // Check if update is needed by comparing all synced fields.
-    // textContent and tags MUST be included: body-only edits (the common
-    // case) leave title/description/dates untouched, so omitting them here
-    // makes every body change look "unchanged" and the record never re-syncs.
-    if (existing) {
-      const val = existing.value;
-      const same = val.title === record.title
-        && val.path === record.path
-        && val.publishedAt === record.publishedAt
-        && val.description === record.description
-        && val.updatedAt === record.updatedAt
-        && val.textContent === record.textContent
-        && JSON.stringify(val.tags || []) === JSON.stringify(record.tags || [])
-        && JSON.stringify(val.bskyPostRef || null) === JSON.stringify(record.bskyPostRef || null);
-
-      if (same && current) {
-        unchanged++;
-        continue;
-      }
+    if (found && current && sameRecord(found.value, record)) {
+      unchanged++;
+      continue;
     }
 
     try {
       await agent.com.atproto.repo.putRecord({
         repo: did,
-        collection: 'site.standard.document',
+        collection: DOCUMENT_COLLECTION,
         rkey,
         record,
       });
@@ -416,7 +351,7 @@ async function main() {
       }
     } catch (err) {
       console.error(`  Failed ${post.slug}: ${err.message}`);
-      if (previous) keepPrevious.add(previous.uri.split('/').pop());
+      if (previous) keepPrevious.add(rkeyOf(previous.uri));
       failed++;
       if (isRejection(err)) rejected++;
     }
@@ -424,21 +359,19 @@ async function main() {
 
   // Delete records for posts that no longer exist or are now drafts, records
   // left behind by a pubDate/slug change, and migrated slug-keyed records.
-  for (const [rkey] of existingRecords) {
-    if (!publishedRkeys.has(rkey) && !keepPrevious.has(rkey)) {
-      try {
-        await agent.com.atproto.repo.deleteRecord({
-          repo: did,
-          collection: 'site.standard.document',
-          rkey,
-        });
-        console.log(`  Deleted: ${rkey}`);
-        deleted++;
-      } catch (err) {
-        console.error(`  Failed to delete ${rkey}: ${err.message}`);
-        failed++;
-        if (isRejection(err)) rejected++;
-      }
+  for (const rkey of rkeysToDelete(existing.byRkey, publishedRkeys, keepPrevious)) {
+    try {
+      await agent.com.atproto.repo.deleteRecord({
+        repo: did,
+        collection: DOCUMENT_COLLECTION,
+        rkey,
+      });
+      console.log(`  Deleted: ${rkey}`);
+      deleted++;
+    } catch (err) {
+      console.error(`  Failed to delete ${rkey}: ${err.message}`);
+      failed++;
+      if (isRejection(err)) rejected++;
     }
   }
 
@@ -447,20 +380,26 @@ async function main() {
 
   // A rejected write means the records or this script are out of step with the
   // PDS or the lexicon, and every later build would fail the same way. Fail the
-  // build so it gets noticed. Network and server errors stay warnings: a PDS
-  // outage must not block a deploy.
+  // build so it gets noticed. Network and server errors, timeouts and rate
+  // limits stay warnings: a PDS outage must not block a deploy.
   if (rejected > 0) {
     console.error(`Error: the PDS rejected ${rejected} write(s), see "Failed" above.`);
     process.exit(1);
   }
 }
 
-/** True for a 4xx XRPC response: the PDS refused the request itself. */
-function isRejection(err) {
-  return typeof err?.status === 'number' && err.status >= 400 && err.status < 500;
+/** Log why this run skipped the sync, without failing the build. */
+function warnSkip(what, err) {
+  const status = typeof err?.status === 'number' ? ` (status ${err.status})` : '';
+  console.warn(`Warning: ${what}${status}: ${err?.message}`);
+  console.warn('Skipping Standard.site publish for this build; the next production build will sync.');
 }
 
 main().catch(err => {
+  if (isTransient(err)) {
+    warnSkip('Standard.site publish failed', err);
+    process.exit(0);
+  }
   console.error('Error:', err.message);
   process.exit(1);
 });

@@ -14,57 +14,22 @@
 // the file untouched.
 
 import { writeFile } from "node:fs/promises";
+import { GUIDO_DID, listRecords } from "./lib/atproto.mjs";
 
-const DID = "did:plc:45uheisi25szrjvjurfpritx";
 const COLLECTION = "social.grain.gallery";
 const FILE = new URL("../src/data/grain-latest.json", import.meta.url);
 const KEEP = 40;
 const MAX_PAGES = 500; // 50k galleries, a runaway guard
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function getJson(url) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-      if (res.status === 429 || res.status >= 500) {
-        throw new Error(`${res.status} ${res.statusText}`);
-      }
-      if (!res.ok)
-        throw new Error(`${res.status} ${res.statusText} for ${url}`);
-      return await res.json();
-    } catch (err) {
-      if (attempt >= 5) throw err;
-      await sleep(1000 * attempt);
-    }
-  }
-}
-
-async function pdsFor(did) {
-  const doc = await getJson(`https://plc.directory/${did}`);
-  const svc = doc.service?.find((s) => s.id === "#atproto_pds");
-  if (!svc?.serviceEndpoint) throw new Error(`no PDS for ${did}`);
-  return svc.serviceEndpoint.replace(/\/$/, "");
-}
-
-const pds = await pdsFor(DID);
 const galleries = [];
-let cursor;
-for (let page = 0; page < MAX_PAGES; page++) {
-  const url = new URL(`${pds}/xrpc/com.atproto.repo.listRecords`);
-  url.searchParams.set("repo", DID);
-  url.searchParams.set("collection", COLLECTION);
-  url.searchParams.set("limit", "100");
-  if (cursor) url.searchParams.set("cursor", cursor);
-  const data = await getJson(url);
-  for (const r of data.records ?? []) {
-    const createdAt = r.value?.createdAt;
-    if (typeof createdAt === "string" && !Number.isNaN(Date.parse(createdAt))) {
-      galleries.push({ uri: r.uri, createdAt });
-    }
+for (const r of await listRecords(GUIDO_DID, COLLECTION, {
+  maxPages: MAX_PAGES,
+  onPageCap: "warn",
+})) {
+  const createdAt = r.value?.createdAt;
+  if (typeof createdAt === "string" && !Number.isNaN(Date.parse(createdAt))) {
+    galleries.push({ uri: r.uri, createdAt });
   }
-  cursor = data.cursor;
-  if (!cursor || !data.records?.length) break;
 }
 
 if (!galleries.length) {

@@ -24,69 +24,28 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { allowShrinkFromEnv, guardFingerprints } from "./pds-shrink.mjs";
+import { GUIDO_DID, listRecords, resolvePds } from "./lib/atproto.mjs";
 
-const DID = "did:plc:45uheisi25szrjvjurfpritx";
 const FILE = new URL("../src/data/pds-fingerprints.json", import.meta.url);
-
-async function getJson(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.json();
-}
-
-async function pdsFor(did) {
-  const doc = await getJson(`https://plc.directory/${did}`);
-  const svc = doc.service?.find((s) => s.id === "#atproto_pds");
-  if (!svc?.serviceEndpoint) throw new Error(`no PDS for ${did}`);
-  return svc.serviceEndpoint.replace(/\/$/, "");
-}
-
-const TID_CHARS = "234567abcdefghijklmnopqrstuvwxyz";
-
-/** Creation time (ms) encoded in a TID rkey, or null for other rkeys. */
-function tidMs(rkey) {
-  if (!/^[2-7a-j][2-7a-z]{12}$/.test(rkey)) return null;
-  let n = 0n;
-  for (const c of rkey) n = n * 32n + BigInt(TID_CHARS.indexOf(c));
-  return Number(n >> 10n) / 1000;
-}
+const MAX_PAGES = 50;
 
 async function fingerprint(pds, collection, since) {
-  const sinceMs = since ? Date.parse(since) : undefined;
-  const pairs = [];
-  let cursor;
-  for (let page = 0; page < 50; page++) {
-    const url = new URL(`${pds}/xrpc/com.atproto.repo.listRecords`);
-    url.searchParams.set("repo", DID);
-    url.searchParams.set("collection", collection);
-    url.searchParams.set("limit", "100");
-    if (cursor) url.searchParams.set("cursor", cursor);
-    const body = await getJson(url);
-    let done = false;
-    for (const r of body.records ?? []) {
-      const created =
-        sinceMs === undefined ? null : tidMs(r.uri.split("/").pop());
-      if (created !== null && created < sinceMs) {
-        done = true;
-        break;
-      }
-      pairs.push(`${r.uri} ${r.cid}`);
-    }
-    if (done || !body.cursor || !body.records?.length) {
-      pairs.sort();
-      return {
-        ...(since ? { since } : {}),
-        records: pairs.length,
-        sha256: createHash("sha256").update(pairs.join("\n")).digest("hex"),
-      };
-    }
-    cursor = body.cursor;
-  }
-  throw new Error(`${collection}: more than 50 pages`);
+  const records = await listRecords(GUIDO_DID, collection, {
+    pds,
+    since,
+    maxPages: MAX_PAGES,
+    timeoutMs: 15000,
+  });
+  const pairs = records.map((r) => `${r.uri} ${r.cid}`).sort();
+  return {
+    ...(since ? { since } : {}),
+    records: pairs.length,
+    sha256: createHash("sha256").update(pairs.join("\n")).digest("hex"),
+  };
 }
 
 const current = JSON.parse(await readFile(FILE, "utf8"));
-const pds = await pdsFor(DID);
+const pds = await resolvePds(GUIDO_DID, { timeoutMs: 15000 });
 const fresh = {};
 for (const collection of Object.keys(current).sort()) {
   fresh[collection] = await fingerprint(

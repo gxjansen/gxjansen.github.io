@@ -23,6 +23,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Require the snapshot token
         env:
