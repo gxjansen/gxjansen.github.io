@@ -654,7 +654,8 @@ export function writeHeadersFile(
 
 /**
  * Writes dist/llms-full.txt — the llmstxt.org "full" companion that
- * concatenates the complete markdown of every content page into one file,
+ * concatenates the complete markdown of every content page (event detail
+ * pages excepted) into one file,
  * each section prefixed with its source URL. Deterministic ordering (by URL)
  * keeps deploy diffs stable.
  */
@@ -668,8 +669,10 @@ function writeLlmsFullFile(
   const header =
     "# Guido X Jansen — gui.do (full content)\n\n" +
     "> Concatenated markdown of every content page on gui.do, following the\n" +
-    "> llms.txt convention (https://llmstxt.org/). For the curated index see\n" +
-    "> /llms.txt. Per-page markdown is also available at <page>.md.\n\n" +
+    "> llms.txt convention (https://llmstxt.org/); individual event pages are\n" +
+    "> left out, the /events/ index lists them (each with its own .md). For\n" +
+    "> the curated index see /llms.txt. Per-page markdown is also available\n" +
+    "> at <page>.md.\n\n" +
     "---\n";
 
   const sections = sorted.map(
