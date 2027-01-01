@@ -56,8 +56,6 @@ Quality
 | `npm run format`                 | Prettier write over `src/`.                                                 |
 | `npm run validate-content`       | Validate external press coverage entries and save a report.                 |
 | `npm run check:trailing-slashes` | Find internal links without a trailing slash.                               |
-| `npm run check-dark-mode`        | Report text classes that lack dark-mode variants.                           |
-| `npm run fix-dark-mode`          | Apply the dark-mode fixes (`fix-dark-mode:dry` previews).                   |
 
 Content and data
 

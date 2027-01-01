@@ -24,6 +24,12 @@ updates:
       # until the cards have been checked against a newer version.
       - dependency-name: "satori"
         update-types: ["version-update:semver-minor"]
+      # The Rollup native binary in optionalDependencies was added for Linux
+      # builds on Vite 7. Vite 8 bundles with Rolldown, so nothing loads it
+      # now; a major bump would only add lockfile churn. Remove it rather
+      # than bump it.
+      - dependency-name: "@rollup/rollup-linux-x64-gnu"
+        update-types: ["version-update:semver-major"]
     # Auto-label PRs
     labels:
       - "dependencies"

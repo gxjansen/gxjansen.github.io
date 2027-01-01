@@ -1,24 +1,3 @@
-import { render } from "@testing-library/react";
-import type { RenderOptions } from "@testing-library/react";
-import type { ReactElement } from "react";
-
-/**
- * Custom render function that includes common providers if needed
- * Wraps RTL's render with any necessary global providers
- */
-function customRender(
-  ui: ReactElement,
-  options?: Omit<RenderOptions, "wrapper">,
-) {
-  return render(ui, {
-    // Add any global providers here if needed
-    // wrapper: ({ children }) => (
-    //   <ThemeProvider>{children}</ThemeProvider>
-    // ),
-    ...options,
-  });
-}
-
 /**
  * Helper to create mock Astro props
  * Adds common Astro client directives as undefined to match runtime behavior
@@ -47,10 +26,6 @@ export function createAstroImageProps(props: Record<string, unknown> = {}) {
     ...props,
   };
 }
-
-// Re-export everything
-export * from "@testing-library/react";
-export { customRender as render };
 
 interface NavDropdownItem {
   title: string;

@@ -18,7 +18,7 @@
       "@data/*": ["./src/data/*"],
       "@icons/*": ["./src/icons/*"]
     },
-    "types": ["vitest", "@testing-library/jest-dom"],
+    "types": ["vitest"],
     "jsxImportSource": "react"
   },
   "exclude": [
