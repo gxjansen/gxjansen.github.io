@@ -19,10 +19,6 @@ const upcomingEvents = events
   .filter((event) => new Date(event.date) >= today)
   .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
   .slice(0, maxEvents);
-
-// Split events into two columns for better organization
-const firstColumnEvents = upcomingEvents.filter((_, i) => i % 2 === 0);
-const secondColumnEvents = upcomingEvents.filter((_, i) => i % 2 === 1);
 ---
 
 {upcomingEvents.length >= 1 && <section
@@ -48,33 +44,16 @@ const secondColumnEvents = upcomingEvents.filter((_, i) => i % 2 === 1);
       </span>}
     </div>}
 
-    <div
-      class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8"
-      role="list"
-      aria-label="Upcoming events list"
-    >
-      {/* First column */}
-      <div class="space-y-6">
-        {firstColumnEvents.map((event) => (
-          <EventCard
-            {...event}
-            showPresentationName={true}
-            presentationUrl={getPresentationUrl(event.id)}
-          />
-        ))}
-      </div>
-
-      {/* Second column - offset as a whole */}
-      <div class="space-y-6 md:mt-24">
-        {secondColumnEvents.map((event) => (
-          <EventCard
-            {...event}
-            showPresentationName={true}
-            presentationUrl={getPresentationUrl(event.id)}
-          />
-        ))}
-      </div>
-    </div>
+    {/* One list in date order; .event-list staggers it on md+. */}
+    <ol class="event-list" role="list" aria-label="Upcoming events list">
+      {upcomingEvents.map((event) => <li>
+        <EventCard
+          {...event}
+          showPresentationName={true}
+          presentationUrl={getPresentationUrl(event.id)}
+        />
+      </li>)}
+    </ol>
   </div>
 
   {upcomingEvents.length > 0 && <div class="mt-8 flex justify-center">

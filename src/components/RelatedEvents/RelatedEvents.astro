@@ -24,10 +24,6 @@ const sortedEvents = await loadEventIcons(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   ),
 );
-
-// Split events into two columns for better organization
-const firstColumnEvents = sortedEvents.filter((_, i) => i % 2 === 0);
-const secondColumnEvents = sortedEvents.filter((_, i) => i % 2 === 1);
 ---
 
 {sortedEvents.length > 0 && <div
@@ -36,27 +32,14 @@ const secondColumnEvents = sortedEvents.filter((_, i) => i % 2 === 1);
   <h2 class="text-base-900 dark:text-base-100 mb-8 text-2xl font-bold">
     I've given the above session at the following events:
   </h2>
-  <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-    {/* First column */}
-    <div class="space-y-6">
-      {firstColumnEvents.map((event) => (
-        <EventCard
-          {...event}
-          showPresentationName={false}
-          isOnPresentationPage={true}
-        />
-      ))}
-    </div>
-
-    {/* Second column - offset as a whole */}
-    <div class="space-y-6 md:mt-24">
-      {secondColumnEvents.map((event) => (
-        <EventCard
-          {...event}
-          showPresentationName={false}
-          isOnPresentationPage={true}
-        />
-      ))}
-    </div>
-  </div>
+  {/* One list in date order; .event-list staggers it on md+. */}
+  <ol class="event-list" role="list">
+    {sortedEvents.map((event) => <li>
+      <EventCard
+        {...event}
+        showPresentationName={false}
+        isOnPresentationPage={true}
+      />
+    </li>)}
+  </ol>
 </div>}
