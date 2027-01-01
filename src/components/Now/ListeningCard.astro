@@ -38,7 +38,7 @@ const nothing = !nowPlaying && recent.length === 0;
       just played
     </p>
     <a
-      class="teal-badge no-random-underline"
+      class="teal-badge no-random-underline rounded-full"
       href={TEAL_PROFILE}
       target="_blank"
       rel="noopener noreferrer"
@@ -52,7 +52,7 @@ const nothing = !nowPlaying && recent.length === 0;
     Nothing in the headphones right now.
   </p>}
 
-  <h3 class="listening-h">Latest listens</h3>
+  <h2 class="listening-h">Latest listens</h2>
 
   {nowPlaying && <p class="listening-now">
     <span class="teal-dot teal-dot-live" aria-hidden="true"></span>
@@ -88,9 +88,13 @@ const nothing = !nowPlaying && recent.length === 0;
     @apply text-base-950 dark:text-base-50 font-display mb-3 text-[1.4rem] font-black tracking-[-0.02em];
   }
 
+  /* Brand colour on the dot and tint; the label uses the app ink (AA).
+     `rounded-full` sits in the class attribute, not here, so the global link
+     colour rule in links.css (its [class*="rounded-full"] carve-out) skips the
+     badge; otherwise that rule overrides the ink. */
   .teal-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.74rem] font-semibold;
-    color: var(--color-app-teal);
+    --app-c: var(--color-app-teal);
+    @apply text-app-ink inline-flex items-center gap-1.5 px-2.5 py-1 text-[.74rem] font-semibold;
     background: color-mix(in oklab, var(--color-app-teal) 12%, transparent);
     text-decoration: none;
   }

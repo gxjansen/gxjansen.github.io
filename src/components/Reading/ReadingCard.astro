@@ -41,14 +41,16 @@ const nothing = active.length === 0 && recent.length === 0;
   {/* ── Currently reading (any genre) ── */}
   {active.length === 1 && (
     <>
-      <h3 class="reading-h">Currently reading</h3>
+      <h2 class="reading-h">Currently reading</h2>
       <div class="flex flex-wrap items-stretch gap-5">
         <a
           class={`bk-cover bk-${active[0].accent} no-random-underline h-[206px] w-[138px] flex-none`}
           href={active[0].href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${active[0].title} on Bookhive`}
+          aria-label={
+            active[0].coverUrl ? `${active[0].title} on Bookhive` : undefined
+          }
         >
           {active[0].coverUrl ? (
             <img
@@ -62,6 +64,7 @@ const nothing = active.length === 0 && recent.length === 0;
               <div class="bk-meta">
                 <div class="bk-title">{active[0].title}</div>
                 <div class="bk-author">{active[0].author}</div>
+                <span class="sr-only"> on Bookhive</span>
               </div>
             </>
           )}
@@ -92,7 +95,7 @@ const nothing = active.length === 0 && recent.length === 0;
 
   {active.length > 1 && (
     <>
-      <h3 class="reading-h">Currently reading</h3>
+      <h2 class="reading-h">Currently reading</h2>
       <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
         {active.map((b) => <div class="flex flex-col gap-2">
           <a
@@ -100,7 +103,7 @@ const nothing = active.length === 0 && recent.length === 0;
             href={b.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${b.title} on Bookhive`}
+            aria-label={b.coverUrl ? `${b.title} on Bookhive` : undefined}
           >
             {b.coverUrl ? (
               <img
@@ -114,12 +117,13 @@ const nothing = active.length === 0 && recent.length === 0;
                 <div class="bk-meta">
                   <div class="bk-title">{b.title}</div>
                   <div class="bk-author">{b.author}</div>
+                  <span class="sr-only"> on Bookhive</span>
                 </div>
               </>
             )}
           </a>
           <div
-            class="text-love flex items-center gap-1.5 text-[.74rem] font-bold"
+            class="text-love-light dark:text-love flex items-center gap-1.5 text-[.74rem] font-bold"
           >
             <span class="reading-pill-dot" aria-hidden="true" /> Reading now
           </div>
@@ -131,9 +135,9 @@ const nothing = active.length === 0 && recent.length === 0;
   {/* ── Recently read (non-fiction) ── */}
   {recent.length > 0 && (
     <>
-      <h3 class:list={["reading-h", active.length > 0 && "mt-7"]}>
+      <h2 class:list={["reading-h", active.length > 0 && "mt-7"]}>
         Recently read
-      </h3>
+      </h2>
       <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
         {recent.map((b) => <div class="flex flex-col gap-2">
           <a
@@ -141,7 +145,7 @@ const nothing = active.length === 0 && recent.length === 0;
             href={b.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${b.title} on Bookhive`}
+            aria-label={b.coverUrl ? `${b.title} on Bookhive` : undefined}
           >
             {b.coverUrl ? (
               <img
@@ -155,6 +159,7 @@ const nothing = active.length === 0 && recent.length === 0;
                 <div class="bk-meta">
                   <div class="bk-title">{b.title}</div>
                   <div class="bk-author">{b.author}</div>
+                  <span class="sr-only"> on Bookhive</span>
                 </div>
               </>
             )}
@@ -195,9 +200,10 @@ const nothing = active.length === 0 && recent.length === 0;
     transform: translateX(2px);
   }
 
+  /* Brand colour on the dot and tint; the label uses the app ink (AA). */
   .bookhive-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.74rem] font-semibold;
-    color: var(--color-app-bookhive);
+    --app-c: var(--color-app-bookhive);
+    @apply text-app-ink inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.74rem] font-semibold;
     background: color-mix(in oklab, var(--color-app-bookhive) 12%, transparent);
   }
   .bookhive-dot {
@@ -207,9 +213,10 @@ const nothing = active.length === 0 && recent.length === 0;
     background: var(--color-app-bookhive);
   }
 
+  /* Love Main stays on the dot, tint and border; the label uses the love
+     ink in light mode (accentInk.ts), as love Main is 2.5:1 on the tint. */
   .reading-pill {
-    @apply inline-flex items-center gap-1.5 self-start rounded-full border px-2.5 py-1 text-[.74rem] font-bold;
-    color: var(--color-love);
+    @apply text-love-light dark:text-love inline-flex items-center gap-1.5 self-start rounded-full border px-2.5 py-1 text-[.74rem] font-bold;
     background: color-mix(in oklab, var(--color-love) 12%, transparent);
     border-color: color-mix(in oklab, var(--color-love) 26%, transparent);
   }
@@ -244,7 +251,6 @@ const nothing = active.length === 0 && recent.length === 0;
   a.bk-cover[href]:focus-visible {
     transform: translateY(-3px);
     box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.55);
-    outline: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .bk-cover {
