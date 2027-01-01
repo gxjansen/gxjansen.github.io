@@ -12,13 +12,17 @@
  */
 
 import { formatMonthYearShort } from "../utils/dates";
+import { createLimiter } from "./async";
+import { GUIDO_DID, resolvePds } from "./pds/loader";
 
-const GUIDO_DID = "did:plc:45uheisi25szrjvjurfpritx";
-const PDS = "https://chaga.us-west.host.bsky.network";
 const CATALOG_DID = "did:plc:enu2j5xjlqsjaylv3du4myh4";
 const CATALOG_PDS = "https://bluesky.nickthesick.com";
 
 const BOOK_COLLECTION = "buzz.bookhive.book";
+/** Per-request timeout (ms) for the PDS and the catalog. */
+const TIMEOUT_MS = 6000;
+/** Catalog lookups in flight at once, per render. */
+const CATALOG_CONCURRENCY = 6;
 const STATUS_READING = "buzz.bookhive.defs#reading";
 const STATUS_FINISHED = "buzz.bookhive.defs#finished";
 const STATUS_WANT = "buzz.bookhive.defs#wantToRead";
@@ -85,14 +89,15 @@ const accentFor = (i: number): BookAccent => ACCENTS[i % ACCENTS.length];
 // All book records, following the cursor (listRecords pages at 100). Capped at
 // a few pages so a huge shelf can't run away.
 async function listBooks(): Promise<RawBook[]> {
+  const pds = await resolvePds(GUIDO_DID);
   const all: RawBook[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 6; page++) {
     const url =
-      `${PDS}/xrpc/com.atproto.repo.listRecords` +
+      `${pds}/xrpc/com.atproto.repo.listRecords` +
       `?repo=${GUIDO_DID}&collection=${BOOK_COLLECTION}&limit=100` +
       (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`listRecords ${res.status}`);
     const data = (await res.json()) as { records?: RawBook[]; cursor?: string };
     all.push(...(data.records ?? []));
@@ -108,38 +113,74 @@ interface Enriched {
   catalogCover?: string;
 }
 
+interface CatalogInfo {
+  genres: string[];
+  cover?: string;
+}
+
 // Pull genres + a public cover URL from the shared catalog. Empty/undefined on
 // any failure (a metadata gap is treated as non-fiction so it never hides a real
 // read). The catalog's Goodreads cover URL loads reliably in-browser; the PDS
 // getBlob is only a last-resort fallback.
-async function catalogInfo(hiveId?: string): Promise<{
-  genres: string[];
-  cover?: string;
-}> {
-  if (!hiveId) return { genres: [] };
+async function catalogInfo(
+  hiveId: string,
+  fetchImpl: typeof fetch,
+): Promise<CatalogInfo> {
+  const url =
+    `${CATALOG_PDS}/xrpc/com.atproto.repo.getRecord` +
+    `?repo=${CATALOG_DID}&collection=buzz.bookhive.catalogBook&rkey=${hiveId}`;
+  const res = await fetchImpl(url, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) return { genres: [] };
   try {
-    const url =
-      `${CATALOG_PDS}/xrpc/com.atproto.repo.getRecord` +
-      `?repo=${CATALOG_DID}&collection=buzz.bookhive.catalogBook&rkey=${hiveId}`;
-    const res = await fetch(url);
-    if (!res.ok) return { genres: [] };
     const data = (await res.json()) as {
       value?: { genres?: string[]; cover?: string };
     };
     return { genres: data.value?.genres ?? [], cover: data.value?.cover };
   } catch {
+    // A bad body is this book's problem, not a sign the catalog is down.
     return { genres: [] };
   }
+}
+
+/**
+ * Catalog lookups for one render: at most `concurrency` requests at once, and
+ * once one fails at the network level (timeout, connection error) the rest
+ * skip the catalog, so a hung catalog costs one timeout instead of one per
+ * book.
+ */
+export function catalogLookup(
+  concurrency = CATALOG_CONCURRENCY,
+  fetchImpl: typeof fetch = fetch,
+): (hiveId?: string) => Promise<CatalogInfo> {
+  const limit = createLimiter(concurrency);
+  let down = false;
+  return (hiveId) => {
+    if (!hiveId) return Promise.resolve({ genres: [] });
+    return limit(async () => {
+      if (down) return { genres: [] };
+      try {
+        return await catalogInfo(hiveId, fetchImpl);
+      } catch {
+        down = true;
+        return { genres: [] };
+      }
+    });
+  };
 }
 
 const isNonFiction = (genres: string[]): boolean =>
   !genres.some((g) => FICTION_GENRES.has(g.trim().toLowerCase()));
 
 // Fetch genres + cover for each book. No genre filter here — callers decide.
-async function enrich(raw: RawBook[]): Promise<Enriched[]> {
+async function enrich(
+  raw: RawBook[],
+  lookup: ReturnType<typeof catalogLookup>,
+): Promise<Enriched[]> {
   return Promise.all(
     raw.map(async (b) => {
-      const { genres, cover } = await catalogInfo(b.value.hiveId);
+      const { genres, cover } = await lookup(b.value.hiveId);
       return { raw: b, genres, catalogCover: cover };
     }),
   );
@@ -173,10 +214,11 @@ const FINISHED_CANDIDATES = 50;
 export async function getReading(): Promise<ReadingData> {
   try {
     const books = await listBooks();
+    const lookup = catalogLookup();
 
     // Currently reading — shown regardless of genre (it's THE current read).
     const reading = books.filter((b) => b.value.status === STATUS_READING);
-    const active = (await enrich(reading)).map(mapBook);
+    const active = (await enrich(reading, lookup)).map(mapBook);
 
     // Recently read — most-recent finished, filtered to non-fiction. Only the
     // newest handful are enriched so the catalog isn't hit hundreds of times.
@@ -186,7 +228,7 @@ export async function getReading(): Promise<ReadingData> {
         (b.value.finishedAt ?? "").localeCompare(a.value.finishedAt ?? ""),
       )
       .slice(0, FINISHED_CANDIDATES);
-    const recent = (await enrich(finishedCandidates))
+    const recent = (await enrich(finishedCandidates, lookup))
       .filter((e) => isNonFiction(e.genres))
       .slice(0, RECENT_CAP)
       .map(mapBook);
@@ -221,6 +263,7 @@ const FINISHED_SHELF_CAP = 24;
 export async function getBookshelf(): Promise<BookshelfData> {
   try {
     const books = await listBooks();
+    const lookup = catalogLookup();
 
     const byNewest =
       (key: "createdAt" | "finishedAt") => (a: RawBook, b: RawBook) =>
@@ -237,9 +280,9 @@ export async function getBookshelf(): Promise<BookshelfData> {
       .slice(0, FINISHED_SHELF_CAP);
 
     const [active, wantToRead, finished] = await Promise.all([
-      enrich(reading).then((e) => e.map(mapBook)),
-      enrich(wanted).then((e) => e.map(mapBook)),
-      enrich(read).then((e) => e.map(mapBook)),
+      enrich(reading, lookup).then((e) => e.map(mapBook)),
+      enrich(wanted, lookup).then((e) => e.map(mapBook)),
+      enrich(read, lookup).then((e) => e.map(mapBook)),
     ]);
 
     return { active, wantToRead, finished, finishedCount: finishedAll.length };

@@ -7,10 +7,7 @@ import ActivityBento from "@components/Activity/ActivityBento.astro";
 import ReadingCard from "@components/Reading/ReadingCard.astro";
 import ListeningCard from "@components/Now/ListeningCard.astro";
 import PhotosGallery from "@components/Photos/PhotosGallery.astro";
-import { getActivity } from "../../lib/sifaActivity";
-import { getReading } from "../../lib/bookhive";
-import { getPhotoGalleries } from "../../lib/grainPhotos";
-import { getListening } from "../../lib/teal";
+import { getNowLive } from "../../lib/nowLive";
 
 // CDN-cache the island response. `durable` shares one cached copy across all
 // Netlify edge nodes; without it each node keeps its own, so most visitors hit
@@ -22,12 +19,12 @@ Astro.response.headers.set(
 );
 Astro.response.headers.set("Cache-Control", "no-cache");
 
-const [activity, reading, photos, listening] = await Promise.all([
-  getActivity(),
-  getReading(),
-  getPhotoGalleries(15),
-  getListening(9),
-]);
+// Each source has its own deadline (lib/nowLive), so a slow one only empties
+// its own card.
+const { activity, reading, photos, listening } = await getNowLive({
+  photos: 15,
+  listening: 9,
+});
 ---
 
 <div class="flex flex-col gap-10" data-rendered-at={new Date().toISOString()}>

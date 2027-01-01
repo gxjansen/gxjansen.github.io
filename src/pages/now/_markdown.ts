@@ -4,10 +4,8 @@
 // markdown-endpoints integration as /now/intro.md; the live half is rendered
 // here from the same data as the NowLive server island.
 import type { APIRoute } from "astro";
-import { getActivity } from "../../lib/sifaActivity";
-import { getReading } from "../../lib/bookhive";
-import { getPhotoGalleries } from "../../lib/grainPhotos";
-import { getListening, TEAL_PROFILE } from "../../lib/teal";
+import { TEAL_PROFILE } from "../../lib/teal";
+import { getNowLive } from "../../lib/nowLive";
 import { bookhiveHref } from "@data/bookshelf";
 import {
   LIVE_MD_HEADERS,
@@ -19,7 +17,9 @@ import {
 
 async function intro(origin: string): Promise<string> {
   try {
-    const res = await fetch(new URL("/now/intro.md", origin));
+    const res = await fetch(new URL("/now/intro.md", origin), {
+      signal: AbortSignal.timeout(6000),
+    });
     if (res.ok) return (await res.text()).trim();
   } catch {
     // Fall through to the bare heading
@@ -28,12 +28,9 @@ async function intro(origin: string): Promise<string> {
 }
 
 export const GET: APIRoute = async ({ url }) => {
-  const [head, activity, reading, photos, listening] = await Promise.all([
+  const [head, { activity, reading, photos, listening }] = await Promise.all([
     intro(url.origin),
-    getActivity(),
-    getReading(),
-    getPhotoGalleries(15),
-    getListening(8),
+    getNowLive({ photos: 15, listening: 8 }),
   ]);
 
   const body = [
