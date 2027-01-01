@@ -11,6 +11,7 @@ interface Props {
   license?: string;
   tagline?: string;
   githubUrl?: string;
+  tangledUrl?: string;
 }
 
 const {
@@ -22,7 +23,14 @@ const {
   license,
   tagline,
   githubUrl,
+  tangledUrl,
 } = Astro.props;
+
+// Tagline and license share one line: "EU-hosted · Built on AT Protocol ·
+// License: MIT".
+const meta = [tagline, license && `License: ${license}`]
+  .filter(Boolean)
+  .join(" · ");
 ---
 
 <article
@@ -60,10 +68,10 @@ const {
           name
         )}
       </h2>
-      {(tagline || license) && <p
+      {meta && <p
         class="text-primary-600 dark:text-primary-400 mt-1 text-sm font-semibold"
       >
-        {tagline || `License: ${license}`}
+        {meta}
       </p>}
       <div
         class="prose dark:prose-invert text-base-700 dark:text-base-300 mt-3 max-w-none"
@@ -92,6 +100,15 @@ const {
             aria-hidden="true"
           />
           GitHub
+        </a>}
+        {tangledUrl && <a
+          href={tangledUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border-base-300 hover:border-primary-600 dark:border-base-500 dark:hover:border-primary-400 bg-base-100 text-base-800 dark:bg-base-700 dark:text-base-100 font-display inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition"
+        >
+          <Icon name="apps/tangled" class="size-5" aria-hidden="true" />
+          Tangled
         </a>}
       </div>
     </div>

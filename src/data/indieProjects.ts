@@ -6,13 +6,14 @@ interface IndieProject {
   link?: string;
   iconBgColor: string; // Tailwind color class for the icon background
   license?: string; // Optional license information
-  tagline?: string; // Optional custom tagline (overrides license display)
+  tagline?: string; // Optional tagline, shown before the license
   githubUrl?: string; // Optional GitHub repository URL
+  tangledUrl?: string; // Optional Tangled repository URL
 }
 
 export const indieProjects: IndieProject[] = [
   {
-    name: "Sifa",
+    name: "Sifa ID",
     description:
       "Replace your LinkedIn URL with a portable professional profile that updates itself from your real activity across the open web. Built on AT Protocol, EU-hosted, free, with no lock-in.",
     mainImage: "/icons/sifa-dark.svg",
@@ -29,6 +30,7 @@ export const indieProjects: IndieProject[] = [
     link: "https://barazo.forum",
     iconBgColor: "bg-[#1a1a2e]",
     githubUrl: "https://github.com/singi-labs",
+    tagline: "EU-hosted · Built on AT Protocol",
     license: "MIT / AGPL-3.0",
   },
   {
@@ -38,7 +40,7 @@ export const indieProjects: IndieProject[] = [
     mainImage: "/icons/kootana.svg",
     link: "https://kootana.social",
     iconBgColor: "bg-[#1C1B1A]",
-    tagline: "Built on AT Protocol",
+    tagline: "EU-hosted · Built on AT Protocol",
   },
   {
     name: "uses.at",
@@ -46,8 +48,9 @@ export const indieProjects: IndieProject[] = [
       "List the apps, devices and services you use on one public page. Share your stack with one link. It's free and takes a few minutes.",
     mainImage: "/icons/uses-at.svg",
     link: "https://uses.at",
+    tangledUrl: "https://tangled.org/singi.dev/uses-web",
     iconBgColor: "bg-[#1a1a2e]",
-    tagline: "Built on AT Protocol",
+    tagline: "EU-hosted · Built on AT Protocol",
   },
   {
     name: "n8n Pulse",
