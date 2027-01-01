@@ -36,13 +36,9 @@ Contains utilities for testing Astro components:
 - `createMockImage`: Mock Astro's Image component
 - `createTestPresentation`: Create test data for presentation components
 
-### `utils.tsx`
+### `utils.ts`
 
-Contains React-specific test utilities:
-
-- Custom render function with provider support
-- Helper functions for creating mock props
-- Re-exports from @testing-library/react
+Helper functions for creating mock props and navigation/layout data.
 
 ## Writing Tests
 
