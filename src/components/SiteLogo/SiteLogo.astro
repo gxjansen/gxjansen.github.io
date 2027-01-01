@@ -41,7 +41,7 @@ const dotColor = onPine
 >
   {showAvatar && (
     <img
-      src="/images/redesign/avatar.png"
+      src="/images/redesign/avatar.webp"
       alt=""
       width="32"
       height="32"
@@ -81,7 +81,15 @@ const dotColor = onPine
 
   type Cached = { url: string; ts: number };
 
-  function apply(url: string) {
+  // getProfile returns the full-size avatar preset (~1000px). The tile is
+  // 32px, so use the 128px thumbnail preset of the same blob. Also applied to
+  // URLs cached before this rewrite.
+  function thumbnail(url: string): string {
+    return url.replace("/img/avatar/", "/img/avatar_thumbnail/");
+  }
+
+  function apply(fullUrl: string) {
+    const url = thumbnail(fullUrl);
     document
       .querySelectorAll<HTMLImageElement>("[data-live-avatar]")
       .forEach((img) => {

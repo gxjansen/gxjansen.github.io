@@ -18,6 +18,7 @@ import couch from "@images/guido-couch.jpg";
 import guusBiking from "@images/guus-biking.svg";
 import { getReading } from "../../lib/bookhive";
 import { getPhotoGalleries } from "../../lib/grainPhotos";
+import { netlifyImage } from "../../lib/imageCdn";
 import { domainOverrides } from "@data/domains";
 import { slashPages } from "@data/slashes";
 import { canon } from "@data/canon";
@@ -92,7 +93,8 @@ const photoThumbs =
               !legacy.test(`${gal.title} ${gal.description}`),
           )
           .flatMap((gal) => gal.photos.slice(0, 1))
-          .map((ph) => ph.thumb)
+          // Square tiles of ~110-160 CSS px: 2x through the Image CDN.
+          .map((ph) => netlifyImage(ph.thumb, { w: 320, h: 320, fit: "cover" }))
           .slice(0, 4),
       )
     : [];

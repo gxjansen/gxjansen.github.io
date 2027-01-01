@@ -3,28 +3,33 @@ import { getFaviconUrl } from "../pressUtils";
 
 describe("pressUtils", () => {
   describe("getFaviconUrl", () => {
-    it("returns Google favicon service URL for valid URLs", () => {
-      const url = "https://example.com/page";
-      const result = getFaviconUrl(url);
-      expect(result).toBe(
-        "https://www.google.com/s2/favicons?domain=example.com&sz=32&default=/assets/document-icon.svg",
-      );
+    it("returns the stored local favicon for a known host", () => {
+      const result = getFaviconUrl("https://cxl.com/blog/some-article/");
+      expect(result).toMatch(/\/cxl\.com\.png/);
+      expect(result).not.toMatch(/^https?:/);
     });
 
-    it("extracts domain correctly from complex URLs", () => {
-      const urls = [
-        "https://subdomain.example.com/path?query=1",
-        "http://example.co.uk/path#hash",
-        "https://multiple.sub.domains.example.net:8080",
-      ];
+    it("matches on the exact hostname, whatever the path or query", () => {
+      const a = getFaviconUrl("https://www.emerce.nl/nieuws/x?utm=1#top");
+      const b = getFaviconUrl("http://www.emerce.nl");
+      expect(a).toMatch(/\/www\.emerce\.nl\.png/);
+      expect(b).toBe(a);
+    });
 
-      urls.forEach((url) => {
-        const domain = new URL(url).hostname;
-        const result = getFaviconUrl(url);
-        expect(result).toBe(
-          `https://www.google.com/s2/favicons?domain=${domain}&sz=32&default=/assets/document-icon.svg`,
-        );
-      });
+    it("never calls a third-party favicon service", () => {
+      for (const url of [
+        "https://cxl.com/",
+        "https://unknown-site.example/",
+        "https://subdomain.example.com/path?query=1",
+      ]) {
+        expect(getFaviconUrl(url)).not.toMatch(/google\.com|^https?:/);
+      }
+    });
+
+    it("returns fallback icon for hosts without a stored favicon", () => {
+      expect(getFaviconUrl("https://unknown-site.example/page")).toBe(
+        "/assets/document-icon.svg",
+      );
     });
 
     it("returns fallback icon for empty URL", () => {

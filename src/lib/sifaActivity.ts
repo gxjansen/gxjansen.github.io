@@ -32,6 +32,7 @@ type RawActivity = SifaActivityItem & { authorDid?: string };
 interface EmbedImage {
   thumb?: string;
   alt?: string;
+  aspectRatio?: { width?: number; height?: number };
 }
 interface EmbedExternal {
   uri?: string;
@@ -146,8 +147,17 @@ function extractImage(embed?: EmbedView): {
 } {
   if (!embed) return {};
   const imgs = embed.images ?? embed.media?.images;
-  if (imgs?.[0]?.thumb)
-    return { image: imgs[0].thumb, imageAlt: imgs[0].alt || undefined };
+  if (imgs?.[0]?.thumb) {
+    // Width/height (aspect ratio only) so the image reserves its space.
+    const { width, height } = imgs[0].aspectRatio ?? {};
+    const sized = !!width && !!height && width > 0 && height > 0;
+    return {
+      image: imgs[0].thumb,
+      imageAlt: imgs[0].alt || undefined,
+      mediaWidth: sized ? width : undefined,
+      mediaHeight: sized ? height : undefined,
+    };
+  }
   const ext = embed.external ?? embed.media?.external;
   if (ext?.uri && /\.gif(\?|$)/i.test(ext.uri)) {
     const vid = klipyVideo(ext.uri);
