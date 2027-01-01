@@ -147,6 +147,8 @@ function validateRobotsTxt() {
   }
   console.log("✅ sitemap-index.xml references sitemap-0.xml");
 
+  checkProductionIndexing();
+
   console.log(
     "\n🎉 robots.txt validation passed! Your site is properly configured for search engine indexing.",
   );
@@ -158,10 +160,53 @@ function validateRobotsTxt() {
   console.log("---");
 }
 
-// Run validation
-try {
-  validateRobotsTxt();
-} catch (error) {
-  console.error("❌ Validation failed:", error.message);
-  process.exit(1);
+/**
+ * Pages whose robots meta must allow indexing on a production deploy. Every
+ * page gets noindex when PUBLIC_ALLOW_INDEXING isn't "true" (src/config.ts),
+ * so a lost env var would quietly deindex the whole site.
+ */
+const INDEXABLE_PAGES = ["index.html", "post/index.html"];
+
+/** True when the HTML carries a robots meta with noindex. */
+export function hasNoindexMeta(html) {
+  const metas = html.match(/<meta\b[^>]*>/gi) ?? [];
+  return metas.some(
+    (tag) => /\bname=["']?robots["']?/i.test(tag) && /noindex/i.test(tag),
+  );
+}
+
+function checkProductionIndexing() {
+  if (process.env.CONTEXT !== "production") {
+    console.log(
+      "ℹ️  Not a production build (CONTEXT != production): skipping the noindex check",
+    );
+    return;
+  }
+  for (const page of INDEXABLE_PAGES) {
+    const file = path.join(distPath, page);
+    if (!fs.existsSync(file)) {
+      console.error(`❌ ${page} not found in dist`);
+      process.exit(1);
+    }
+    if (hasNoindexMeta(fs.readFileSync(file, "utf8"))) {
+      console.error(
+        `❌ ${page} has a robots noindex meta on a production build`,
+      );
+      console.error(
+        "   Check PUBLIC_ALLOW_INDEXING in the Netlify environment (src/config.ts)",
+      );
+      process.exit(1);
+    }
+  }
+  console.log("✅ Production pages carry no robots noindex");
+}
+
+// Run validation when executed as a script (the tests import hasNoindexMeta).
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  try {
+    validateRobotsTxt();
+  } catch (error) {
+    console.error("❌ Validation failed:", error.message);
+    process.exit(1);
+  }
 }

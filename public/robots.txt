@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /conference-terms
 # Content Signals — declare permitted content usage per
 # https://specification.website/spec/agent-readiness/content-signals/
 # This is a public personal-brand site: search, AI answers, and training are
@@ -11,82 +10,56 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 # https://specification.website/spec/agent-readiness/robots-for-ai-crawlers/
 User-agent: GPTBot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /conference-terms
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /conference-terms
-
-User-agent: Claude-Web
-Allow: /
-Disallow: /conference-terms
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /conference-terms
-
-User-agent: anthropic-ai
-Allow: /
-Disallow: /conference-terms
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: Perplexity-User
 Allow: /
-Disallow: /conference-terms
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /conference-terms
 
 User-agent: GoogleOther
 Allow: /
-Disallow: /conference-terms
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /conference-terms
 
 User-agent: Bingbot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: CCBot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: Meta-ExternalAgent
 Allow: /
-Disallow: /conference-terms
 
 User-agent: cohere-ai
 Allow: /
-Disallow: /conference-terms
 
 User-agent: Amazonbot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: DuckAssistBot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: YouBot
 Allow: /
-Disallow: /conference-terms
 
 User-agent: MistralAI-User
 Allow: /
-Disallow: /conference-terms
 
 Sitemap: https://gui.do/sitemap-index.xml
