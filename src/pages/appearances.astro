@@ -13,13 +13,9 @@ import { getAllEvents } from "@utils/eventUtils";
 
 // data
 import { pressCoverage } from "../data/press-coverage";
-import { filterAvailableContent } from "../utils/content-availability";
-
-// Filter out unavailable content
-const availableCoverage = filterAvailableContent(pressCoverage);
 
 // Sort press coverage by date
-const sortedCoverage = [...availableCoverage].sort(
+const sortedCoverage = [...pressCoverage].sort(
   (a, b) =>
     new Date(b.publicationDate).getTime() -
     new Date(a.publicationDate).getTime(),
@@ -44,12 +40,6 @@ const index = [
   ...(articles.length > 0 ? [{ id: "articles", name: "Articles" }] : []),
   ...(listings.length > 0 ? [{ id: "listings", name: "Featured in" }] : []),
 ];
-
-// Log if any content was filtered out
-const filteredCount = pressCoverage.length - availableCoverage.length;
-if (filteredCount > 0) {
-  console.log(`Filtered out ${filteredCount} unavailable content items`);
-}
 
 // Debug: Log content counts
 console.log("Content counts:", {

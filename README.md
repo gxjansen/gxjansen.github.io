@@ -12,7 +12,7 @@ The source of [gui.do](https://gui.do), the personal site of Guido X Jansen: blo
 
 - [Astro 7](https://astro.build/): static pages plus a few on-demand routes (`/now`, `/bookshelf`, `/ama/q/[id]`, `/api/*`).
 - [Tailwind CSS v4](https://tailwindcss.com/) through the `@tailwindcss/vite` plugin, with plain CSS partials in `src/styles/`.
-- [MDX](https://mdxjs.com/) content collections for posts, presentations, services and authors; [React](https://react.dev/) for interactive islands.
+- [MDX](https://mdxjs.com/) content collections for posts, presentations and authors; [React](https://react.dev/) for interactive islands.
 - [Netlify](https://www.netlify.com/) hosting with Netlify Functions v2 (`netlify/functions/`).
 - A self-hosted [Listmonk](https://listmonk.app/) instance for the newsletter, behind an ALTCHA proof-of-work challenge.
 - AT Protocol: Bluesky links and profile data, and [Standard.site](https://standard.site/) publication records for each post.
@@ -54,7 +54,6 @@ Quality
 | `npm run typecheck`              | `astro check`.                                                              |
 | `npm run format:check`           | Prettier check over `src/`.                                                 |
 | `npm run format`                 | Prettier write over `src/`.                                                 |
-| `npm run validate-content`       | Validate external press coverage entries and save a report.                 |
 | `npm run check:trailing-slashes` | Find internal links without a trailing slash.                               |
 
 Content and data

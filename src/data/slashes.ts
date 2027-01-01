@@ -35,7 +35,8 @@ export interface SlashPage {
   /**
    * Listed like a page, but the slug redirects (302) to this path instead of
    * having its own route: a filtered or sectioned view of another page, e.g.
-   * "/uses/?f=selfHosted#uses-filter". Aliases redirect here too.
+   * "/uses/?f=selfHosted#uses-filter", or an external URL. Aliases redirect
+   * here too.
    */
   redirectTo?: string;
   aliases?: SlashAlias[];
@@ -136,12 +137,12 @@ export const slashPages: SlashPage[] = [
     aliases: [{ slug: "self-hosted" }, { slug: "hosted" }],
   },
   {
-    // /photos is itself a 302 to Grain (public/_redirects) until it becomes a
-    // real page; pointing at /photos/ means this follows along automatically.
+    // Straight to Grain, like the /photos rule in public/_redirects, so /photo
+    // and /pic are one hop. Point this at /photos/ once that is a real page.
     slug: "photo",
     featured: true,
     description: "My photos since 2005, about 7,200 of them, on Grain.",
-    redirectTo: "/photos/",
+    redirectTo: "https://grain.social/profile/gui.do",
     aliases: [{ slug: "pic" }],
   },
   {

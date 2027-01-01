@@ -10,7 +10,6 @@ import {
 // Mock the dependencies
 vi.mock("../localeUtils", () => ({
   removeLocaleFromSlug: (slug: string) => slug.replace(/^[a-z]{2}\//, ""),
-  filterCollectionByLanguage: vi.fn(),
 }));
 
 vi.mock("../textUtils", () => ({

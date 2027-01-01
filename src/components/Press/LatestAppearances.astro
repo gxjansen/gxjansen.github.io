@@ -5,7 +5,6 @@
  * talked, not where he was mentioned.
  */
 import { pressCoverage } from "@data/press-coverage";
-import { filterAvailableContent } from "../../utils/content-availability";
 import type { PressCoverage } from "../../types/press";
 
 interface Props {
@@ -27,7 +26,7 @@ const href = (p: PressCoverage) => {
   return "/appearances/";
 };
 
-const latest = filterAvailableContent(pressCoverage)
+const latest = pressCoverage
   .filter((p) => (p.category ?? "interview") === "interview")
   .sort(
     (a, b) =>

@@ -9,13 +9,11 @@
  */
 import siteDataEn from "./en/siteData.json.ts";
 import navDataEn from "./en/navData.json.ts";
-import faqDataEn from "./en/faqData.json.ts";
 
 export const dataTranslations = {
   en: {
     siteData: siteDataEn,
     navData: navDataEn,
-    faqData: faqDataEn,
   },
 } as const;
 
@@ -45,20 +43,5 @@ export const textTranslations = {
       "<span class='text-primary-500 font-semibold'>I build Community Functions for Tech Products</span>\n\nI've built multiple technical communities from zero (Joomla!, Magento, CRO.CAFE, Spryker) - and the teams to run them\n\n🧠 **Cognitive psychology** to decode user behavior\n📈 **Business Experimentation** that drives measurable growth\n🤝 **Community building** that creates mutual value\n🪴 **(AI) automation** making growth systematic and scalable\n⚡ **Open tech** choosing user freedom over vendor lock-in",
     back_to_all_posts: "Back to all posts",
     updated: "Updated",
-  },
-} as const;
-
-/**
- * * Route translations are used to translate route names for the language switcher component
- * This can be useful for SEO reasons. The key does not matter, it just needs to match between languages
- *
- * ## Examples
- *
- * These routes must be everything after the base domain. So if this is "atlas.com/blog", the route would be "blog"
- * Or if this is "atlas.com/blog/my-post", the route would be "blog/my-post"
- */
-export const routeTranslations = {
-  en: {
-    aboutKey: "about",
   },
 } as const;
