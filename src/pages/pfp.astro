@@ -19,12 +19,18 @@ import {
 const [pfps, recent] = await Promise.all([loadPfps(), loadRecentPhotos(12)]);
 const years = groupByYear(pfps).map(([year, items]) => ({ year, items }));
 const total = pfps.length;
+// Year of the oldest photo, so the intro stays right as older ones are added.
+const firstYear =
+  pfps.length > 0
+    ? Math.min(...pfps.map((p) => Number(p.date.slice(0, 4))))
+    : undefined;
+const sinceFirst = firstYear ? `, from ${firstYear} to now` : "";
 const muted = "text-base-600 dark:text-base-400";
 ---
 
 <BaseLayout
   title="Profile pictures"
-  description="Every profile picture I've used or could have used since 2008, grouped by year. Round crops, click for the full photo. Mostly selfies, some cats."
+  description={`My face throughout the years${sinceFirst}. Round crops, click for the full photo. Mostly selfies, some cats.`}
 >
   <div class="home pfp-page">
     <section
@@ -38,9 +44,9 @@ const muted = "text-base-600 dark:text-base-400";
           Profile pictures
         </h1>
         <p class={`${muted} text-lg leading-relaxed`}>
-          Photos I used, or could have used, as my profile picture, from 2008 to
-          now. Mostly selfies from travel, conferences, notable places and some
-          cats. Watch the hairline retreat and the beard negotiate.
+          My face throughout the years{sinceFirst}. Mostly selfies from travel,
+          conferences, notable places and some cats. Watch the hairline retreat
+          and the beard negotiate.
         </p>
         <p class={`${muted} mt-4 leading-relaxed`} id="rights">
           All rights reserved, these are not for reuse. Need a photo of me for
