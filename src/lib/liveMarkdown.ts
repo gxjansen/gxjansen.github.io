@@ -10,12 +10,18 @@ import type { Book, BookshelfData, ReadingData } from "./bookhive";
 import type { PhotoGallery } from "./grainPhotos";
 import type { Play } from "./teal";
 import type { TealPeriod } from "../../scripts/teal-aggregate.mjs";
+import { VARY_NO_QUERY } from "./cacheVary";
 
-/** CDN caching shared with the HTML versions of the live pages. */
+/**
+ * CDN caching shared with the HTML versions of the live pages. The `.md`
+ * endpoints read no query parameters, so query strings stay out of the cache
+ * key.
+ */
 export const LIVE_MD_HEADERS = {
   "Content-Type": "text/markdown; charset=utf-8",
   "Netlify-CDN-Cache-Control":
     "public, durable, s-maxage=300, stale-while-revalidate=3600",
+  "Netlify-Vary": VARY_NO_QUERY,
   "Cache-Control": "no-cache",
 };
 
