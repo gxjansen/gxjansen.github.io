@@ -5,7 +5,7 @@ Guido X Jansen's personal site. Astro 7, Tailwind v4 (Vite plugin), MDX, React i
 ## Workflow
 
 - Work in a worktree off `origin/master`. Never edit the main checkout.
-- Node 24 (`.nvmrc`). Install with `npm ci`.
+- Node 26 (`.nvmrc`). Install with `npm ci`.
 - Squash-merge PRs after the required checks pass: Build, Test, Format, Type Check, axe.
 - Commit messages and PR text are plain and neutral. No AI attribution, no Co-Authored-By.
 - `.gitignore` ignores `AGENTS.md`; this file (`CLAUDE.md`) is the committed agent guidance.
