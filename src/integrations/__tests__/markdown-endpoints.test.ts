@@ -9,6 +9,7 @@ import {
   findMarkdownGaps,
   inLlmsFull,
   pageFrontmatter,
+  stripGeneratedLinkRules,
   withFrontmatter,
   writeHeadersFile,
 } from "../markdown-endpoints";
@@ -238,5 +239,38 @@ describe("sitemap checks", () => {
     });
     expect([...findDuplicateTitles(dir)]).toEqual([["Same", ["/a/", "/b/"]]]);
     fs.rmSync(dir, { recursive: true });
+  });
+});
+
+describe("stale generated Link rules", () => {
+  const oldRule =
+    "/about/\n" +
+    '  Link: </sitemap-index.xml>; rel="sitemap", </llms.txt>; rel="alternate"; type="text/plain"\n';
+  const handWritten = "/downloads/*\n  X-Robots-Tag: noindex\n";
+
+  it("drops generated Link rules without the marker, keeps hand-written ones", () => {
+    const { text, removed } = stripGeneratedLinkRules(
+      handWritten + "\n" + oldRule + "\n" + oldRule.replace("/about/", "/cv/"),
+    );
+    expect(removed).toBe(2);
+    expect(text).toContain("/downloads/*");
+    expect(text).toContain("X-Robots-Tag: noindex");
+    expect(text).not.toContain("Link:");
+  });
+
+  it("leaves one fresh Link rule per page after rewriting a polluted file", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "headers-"));
+    fs.writeFileSync(path.join(dir, "_headers"), handWritten + "\n" + oldRule);
+    const logger = { info: () => {} };
+    writeHeadersFile(
+      dir,
+      [{ urlPath: "/about/", mdAlternate: "/about.md" }],
+      logger,
+    );
+    const out = fs.readFileSync(path.join(dir, "_headers"), "utf-8");
+    expect(out.match(/^\/about\/$/gm)).toHaveLength(1);
+    expect(out).not.toContain('rel="alternate"; type="text/plain"');
+    expect(out).toContain('</llms.txt>; rel="describedby"');
+    expect(out).toContain("X-Robots-Tag: noindex");
   });
 });
