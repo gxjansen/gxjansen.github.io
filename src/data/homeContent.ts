@@ -190,7 +190,7 @@ export const trainingCards: TrainingCard[] = courses.map((c) => ({
 
 export const projects: Project[] = [
   {
-    t: "Sifa",
+    t: "Sifa ID",
     d: "Portable professional identity on AT Protocol. A track record built from real community contributions.",
     tag: "Building",
     url: "https://sifa.id",
