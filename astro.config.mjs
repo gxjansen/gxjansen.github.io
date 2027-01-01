@@ -139,6 +139,20 @@ export default defineConfig({
     shikiConfig: {
       theme: "dracula",
       wrap: true,
+      transformers: [
+        {
+          // Dracula's comment colour is 3.0:1 on its background (WCAG AA
+          // needs 4.5:1). Swap it for the lighter --color-code-comment token
+          // (tailwind.css). Shiki matches replacement keys in lower case.
+          name: "comment-contrast",
+          preprocess(_code, options) {
+            options.colorReplacements = {
+              ...options.colorReplacements,
+              "#6272a4": "var(--color-code-comment)",
+            };
+          },
+        },
+      ],
     },
   },
   integrations: [

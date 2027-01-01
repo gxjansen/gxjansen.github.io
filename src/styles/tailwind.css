@@ -202,6 +202,33 @@
   --focus-ring-width: 3px;
   --color-iris-ink: #7a6492;
   --color-gold-ink: #a55d00;
+
+  /* Code-block comments. Shiki's Dracula comment colour (#6272A4) is 3.0:1 on
+     the Dracula background (#282A36); this is the same hue lightened in OKLCH
+     (chroma kept) to 4.7:1. Swapped in by the Shiki transformer in
+     astro.config.mjs. Code blocks stay dark in both themes. */
+  --color-code-comment: #8293c7;
+}
+
+/* Text ink for an atproto app-source colour (`--app-c`, set per badge).
+   The brand colours read as a dot, tint and border, but as small text on
+   their own 13% tint most land at 2.7-3.9:1. The ink mixes the brand colour
+   toward the darkest base in light mode and toward the lightest base in dark
+   mode, which keeps the hue and clears WCAG AA for every app colour (lowest:
+   4.9:1 light, 5.0:1 dark, on a tint up to 18%). */
+@utility text-app-ink {
+  color: color-mix(
+    in oklab,
+    var(--app-c, var(--color-app-fallback)) 65%,
+    var(--color-base-950)
+  );
+  @variant dark {
+    color: color-mix(
+      in oklab,
+      var(--app-c, var(--color-app-fallback)) 60%,
+      var(--color-base-50)
+    );
+  }
 }
 
 /* Hand font (LiebeHeide). Defined as a utility so every `@apply font-hand` and

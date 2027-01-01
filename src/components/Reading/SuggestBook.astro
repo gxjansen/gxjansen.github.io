@@ -457,11 +457,12 @@ const fallbackHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(
     @apply text-base-500 hover:text-base-900 dark:hover:text-base-100 focus:ring-primary-500 ml-auto flex-none rounded-md px-2 text-xl leading-none focus:ring-2 focus:outline-hidden;
   }
 
-  /* Primary CTA — mirrors the site's Button--primary (bg-primary-600 + white),
-     kept local because those styles are scoped to the Button component. The
-     "button" in the class name also opts it out of the global link-colouring
-     rule in links.css (its :not([class*="button"]) carve-out). */
+  /* Primary CTA — mirrors the site's Button--primary (bg-primary-600 + white,
+     both themes), kept local because those styles are scoped to the Button
+     component. The dark-mode primary-500/400 fill put base-100 text at
+     3.3/2.6:1. The "button" in the class name also opts it out of the global
+     link-colouring rule in links.css (its :not([class*="button"]) carve-out). */
   .suggest-button {
-    @apply bg-primary-600 hover:bg-primary-700 focus-visible:ring-primary-500 dark:bg-primary-500 dark:hover:bg-primary-400 dark:text-base-100 mt-5 inline-flex items-center justify-center rounded-md px-7 py-3 font-medium text-white shadow-md transition focus:outline-hidden focus-visible:ring-2;
+    @apply bg-primary-600 hover:bg-primary-700 focus-visible:ring-primary-500 mt-5 inline-flex items-center justify-center rounded-md px-7 py-3 font-medium text-white shadow-md transition focus:outline-hidden focus-visible:ring-2;
   }
 </style>

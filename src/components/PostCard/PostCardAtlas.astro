@@ -51,11 +51,11 @@ const filteredCategories = filterCategoriesByCount(categories, allPosts);
   <div class="card-content">
     <!-- categories and date -->
     <div class="flex flex-col gap-2">
-      <div class="flex flex-wrap gap-2">
+      <ul class="m-0 flex list-none flex-wrap gap-2 p-0" role="list">
         {filteredCategories.map((category) => (
           <Category category={category} />
         ))}
-      </div>
+      </ul>
       <time
         datetime={new Date(pubDate).toISOString()}
         class="text-base-600 dark:text-base-300 text-sm"

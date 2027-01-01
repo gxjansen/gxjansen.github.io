@@ -35,7 +35,7 @@ const { galleries, grainHref = "https://grain.social/profile/gui.do" } =
     </span>
   </div>
 
-  <h3 class="photos-h">Latest photos</h3>
+  <h2 class="photos-h">Latest photos</h2>
 
   <ul class="photo-grid" role="list">
     {galleries.map((g) => <li>
@@ -82,9 +82,10 @@ const { galleries, grainHref = "https://grain.social/profile/gui.do" } =
     @apply text-base-950 dark:text-base-50 font-display mb-3 text-[1.4rem] font-black tracking-[-0.02em];
   }
 
+  /* Brand colour on the tint; the label uses the app ink (AA). */
   .grain-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.74rem] font-semibold;
-    color: var(--color-app-grain);
+    --app-c: var(--color-app-grain);
+    @apply text-app-ink inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[.74rem] font-semibold;
     background: color-mix(in oklab, var(--color-app-grain) 12%, transparent);
   }
 
@@ -126,7 +127,6 @@ const { galleries, grainHref = "https://grain.social/profile/gui.do" } =
   .photo-tile:focus-visible {
     transform: translateY(-3px);
     box-shadow: 0 12px 22px -8px rgb(0 0 0 / 0.55);
-    outline: none;
   }
   .photo-tile img {
     position: absolute;

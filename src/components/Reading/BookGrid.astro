@@ -22,18 +22,21 @@ const { books, showRatings = false } = Astro.props as Props;
       href={b.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${b.title} on Bookhive`}
     >
       {/* Placeholder always present; the cover image overlays it and, if it
               fails to load (e.g. a 403 from the catalog's Goodreads URL), the
-              inline script removes it to reveal this. */}
+              inline script removes it to reveal this. The link's name comes
+              from what shows: the cover's alt, or (placeholder, where the meta
+              is visible) the title and author, so it always matches the
+              visible text. */}
       <span class="bk-spine" aria-hidden="true" />
       <div class="bk-meta">
         <div class="bk-title">{b.title}</div>
         <div class="bk-author">{b.author}</div>
+        <span class="sr-only"> on Bookhive</span>
       </div>
       {b.coverUrl && (
-        <img src={b.coverUrl} alt={`Cover of ${b.title}`} loading="lazy" />
+        <img src={b.coverUrl} alt={`${b.title} on Bookhive`} loading="lazy" />
       )}
     </a>
     {showRatings && typeof b.rating === "number" && <Stars value={b.rating} />}
@@ -75,7 +78,6 @@ const { books, showRatings = false } = Astro.props as Props;
   a.bk-cover[href]:focus-visible {
     transform: translateY(-3px);
     box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.55);
-    outline: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .bk-cover {

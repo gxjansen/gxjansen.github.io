@@ -187,12 +187,6 @@ const sprykerIcon = await getEventIcon("spryker.png");
           // Sort by date descending
           allYearEvents.sort((a, b) => b.date.getTime() - a.date.getTime());
 
-          // Split into two columns
-          const firstColumnEvents = allYearEvents.filter((_, i) => i % 2 === 0);
-          const secondColumnEvents = allYearEvents.filter(
-            (_, i) => i % 2 === 1,
-          );
-
           return <div class="year-group">
             <div class="mb-8 flex items-center gap-4">
               <h3
@@ -207,11 +201,11 @@ const sprykerIcon = await getEventIcon("spryker.png");
               </span>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-              {/* First column */}
-              <div class="space-y-6">
-                {firstColumnEvents.map((item) =>
-                  item.type === "recurring" && item.recurringEvents ? (
+            {/* One list in date order; .event-list staggers it on md+. */}
+            <ol class="event-list" role="list">
+              {allYearEvents.map((item) =>
+                item.type === "recurring" && item.recurringEvents ? (
+                  <li>
                     <RecurringEventCard
                       name="Spryker User Group"
                       events={item.recurringEvents}
@@ -219,37 +213,18 @@ const sprykerIcon = await getEventIcon("spryker.png");
                       url="https://commercequest.space/"
                       role="Organizer & co-host/moderator"
                     />
-                  ) : item.event ? (
+                  </li>
+                ) : item.event ? (
+                  <li>
                     <EventCard
                       {...item.event}
                       showPresentationName={true}
                       presentationUrl={getPresentationUrl(item.event.id)}
                     />
-                  ) : null,
-                )}
-              </div>
-
-              {/* Second column - offset as a whole */}
-              <div class="space-y-6 md:mt-24">
-                {secondColumnEvents.map((item) =>
-                  item.type === "recurring" && item.recurringEvents ? (
-                    <RecurringEventCard
-                      name="Spryker User Group"
-                      events={item.recurringEvents}
-                      icon={sprykerIcon}
-                      url="https://commercequest.space/"
-                      role="Organizer & co-host/moderator"
-                    />
-                  ) : item.event ? (
-                    <EventCard
-                      {...item.event}
-                      showPresentationName={true}
-                      presentationUrl={getPresentationUrl(item.event.id)}
-                    />
-                  ) : null,
-                )}
-              </div>
-            </div>
+                  </li>
+                ) : null,
+              )}
+            </ol>
           </div>;
         })}
       </div>

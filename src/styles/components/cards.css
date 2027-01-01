@@ -107,6 +107,21 @@
       box-shadow 0.3s cubic-bezier(0.33, 1, 0.68, 1);
   }
 
+  /* Event lists (/events, upcoming events, a presentation's events): one
+     chronological <ol>, so DOM, reading and tab order all follow the date. On
+     md+ the two-column grid staggers: every second card drops by 6rem. When
+     the last card is one of the dropped ones, the list pads its foot by the
+     same amount so it never runs into the next heading. */
+  .event-list {
+    @apply m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 md:items-start md:gap-x-8;
+  }
+  .event-list > li {
+    @apply m-0 md:even:translate-y-24;
+  }
+  .event-list:has(> li:nth-child(even):last-child) {
+    @apply md:pb-24;
+  }
+
   /* Card hover lift effect */
   :is(article[class*="card"], .event-card) {
     &:where(:hover, .group:hover &) {

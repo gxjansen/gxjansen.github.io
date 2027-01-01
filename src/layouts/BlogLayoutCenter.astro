@@ -146,15 +146,15 @@ const filteredCategories = filterCategoriesByCount(categories, allPosts);
             />
 
             <!-- Categories -->
-            <div
-              class="flex flex-wrap justify-center gap-x-4 gap-y-2"
+            <ul
+              class="m-0 flex list-none flex-wrap justify-center gap-x-4 gap-y-2 p-0"
               role="list"
               aria-label="Article categories"
             >
               {filteredCategories.map((category) => (
                 <Category category={category} />
               ))}
-            </div>
+            </ul>
 
             <!-- title -->
             <h1 id="article-title" class="h1 mt-6" itemprop="headline">

@@ -14,7 +14,7 @@ const { category } = Astro.props as Props;
 const currLocale = getLocaleFromUrl(Astro.url);
 ---
 
-<div role="listitem">
+<li>
   <a
     class="bg-primary-100/70 text-primary-700 shadow-base-200/20 hover:bg-primary-200/70 focus:ring-primary-500 dark:bg-primary-600 dark:text-base-50 dark:hover:bg-primary-700 inline-block rounded-full px-3 py-1 text-xs leading-5 font-medium uppercase shadow-xs transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden dark:shadow-none"
     href={getRelativeLocaleUrl(currLocale, `/categories/${slugify(category)}`)}
@@ -23,4 +23,4 @@ const currLocale = getLocaleFromUrl(Astro.url);
   >
     <span>{category ? humanize(category) : ""}</span>
   </a>
-</div>
+</li>
