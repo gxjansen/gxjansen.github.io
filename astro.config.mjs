@@ -275,9 +275,6 @@ export default defineConfig({
     ssr: {
       external: ["sharp"],
     },
-    css: {
-      devSourcemap: true,
-    },
     plugins: [tailwindcss()],
   },
 });
