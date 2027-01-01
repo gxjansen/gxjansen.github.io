@@ -327,9 +327,20 @@
    Juttu widget manages its own link affordances (color only, no underline on
    names/handles/timestamps), so opt the whole widget out. Id specificity beats
    the global `a`/random-link rules without !important. The standalone
-   "Discuss on Bluesky" CTA keeps its underline via the more specific rule above. */
+   "Discuss on Bluesky" CTA keeps its underline via the more specific rule above,
+   and links in comment text get theirs back below. */
 #juttu-comments a {
   text-decoration: none;
+}
+
+/* Links inside comment text (URLs, @mentions, #hashtags) sit in running text,
+   so colour alone doesn't set them apart (WCAG 1.4.1): underline them. The
+   chrome links above (names, handles, timestamps) stay underline-free. */
+#juttu-comments .juttu-link,
+#juttu-comments .juttu-mention,
+#juttu-comments .juttu-hashtag {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* Comments first, comment box last: Juttu renders the composer above the
