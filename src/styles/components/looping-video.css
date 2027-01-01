@@ -1,0 +1,71 @@
+/* <LoopingVideo>: a looping, muted video with a pause/play button in its
+   corner. Global (not component-scoped) because feed HTML fetched after load
+   can contain it on pages where the component didn't render at build time. */
+.loop-video {
+  position: relative;
+}
+
+.loop-video--fit {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.loop-video > video {
+  display: block;
+}
+
+.loop-video__toggle {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  /* Above the activity feed's stretched card link. */
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 9999px;
+  background: rgb(25 23 36 / 0.75); /* base-950 */
+  color: #fff;
+  cursor: pointer;
+}
+
+.loop-video__toggle[hidden] {
+  display: none;
+}
+
+.loop-video__toggle:hover {
+  background: rgb(25 23 36 / 0.9);
+}
+
+.loop-video__toggle:focus-visible {
+  outline: 2px solid var(--focus-ring-color, var(--color-primary-500));
+  outline-offset: 2px;
+}
+
+.loop-video__toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.loop-video__icon-pause,
+.loop-video[data-playing="true"] .loop-video__icon-play {
+  display: none;
+}
+
+.loop-video[data-playing="true"] .loop-video__icon-pause {
+  display: block;
+}
+
+@media (forced-colors: active) {
+  .loop-video__toggle {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}

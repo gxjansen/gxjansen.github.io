@@ -23,13 +23,6 @@ import { getTranslatedData } from "@js/translationUtils";
 const currLocale = getLocaleFromUrl(Astro.url);
 const navData = getTranslatedData("navData", currLocale);
 import { locales } from "@config/siteSettings.json";
-
-// Check for reduced motion preference
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const shouldReduceMotion =
-  typeof window !== "undefined"
-    ? window.matchMedia(reducedMotionQuery).matches
-    : false;
 ---
 
 <!-- Skip to main content link -->
@@ -42,12 +35,7 @@ const shouldReduceMotion =
 
 <div
   id="nav__container"
-  class={`navbar--initial fixed left-0 top-0 z-30 flex w-full flex-col border-b ${shouldReduceMotion ? "" : "duration-300"}`}
-  style={
-    shouldReduceMotion
-      ? ""
-      : "transition: background-color 0.3s cubic-bezier(0.33, 1, 0.68, 1), border-color 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;"
-  }
+  class="navbar--initial fixed top-0 left-0 z-30 flex w-full flex-col border-b"
 >
   <div class="mx-auto flex w-full">
     <div class="site-container flex h-14 w-full items-center px-4">
@@ -59,11 +47,7 @@ const shouldReduceMotion =
 
         <!-- Desktop navigation -->
         <nav class="hidden flex-auto md:block" aria-label="Main navigation">
-          <ul
-            class="flex h-fit items-center justify-center space-x-6"
-            role="menubar"
-            aria-label="Primary navigation menu"
-          >
+          <ul class="flex h-fit items-center justify-center space-x-6">
             {navData
               .filter((navItem) => !("hidden" in navItem && navItem.hidden))
               .map((navItem) =>
@@ -106,7 +90,7 @@ const shouldReduceMotion =
           )}
 
           <!-- Mobile navigation -->
-          <div class="md:hidden" aria-label="Mobile navigation menu">
+          <div class="md:hidden">
             <MobileNav />
           </div>
         </div>
@@ -127,14 +111,13 @@ const shouldReduceMotion =
     @apply border-b-transparent bg-transparent py-2;
   }
 
-  /* Respect reduced motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    .transition-all {
-      transition: none !important;
-    }
-
-    .backdrop-filter {
-      backdrop-filter: none;
+  @media (prefers-reduced-motion: no-preference) {
+    #nav__container {
+      transition:
+        background-color 0.3s cubic-bezier(0.33, 1, 0.68, 1),
+        border-color 0.3s ease,
+        padding 0.3s ease,
+        backdrop-filter 0.3s ease;
     }
   }
 
@@ -157,12 +140,10 @@ const shouldReduceMotion =
   class NavigationManager {
     private navbar: HTMLElement | null;
     private scrollTimeout: number;
-    private mediaQuery: MediaQueryList;
 
     constructor() {
       this.navbar = null;
       this.scrollTimeout = 0;
-      this.mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       this.init();
     }
@@ -176,11 +157,9 @@ const shouldReduceMotion =
 
         // Add new listeners
         window.addEventListener("scroll", this.handleScroll, { passive: true });
-        this.mediaQuery.addEventListener("change", this.handleReducedMotion);
 
         // Initial state
         this.handleScroll();
-        this.handleReducedMotion(this.mediaQuery);
       }
     }
 
@@ -200,21 +179,8 @@ const shouldReduceMotion =
       });
     };
 
-    private handleReducedMotion = (e: MediaQueryList | MediaQueryListEvent) => {
-      if (!this.navbar) return;
-
-      if (e.matches) {
-        this.navbar.style.transition = "none";
-        this.navbar.style.backdropFilter = "none";
-      } else {
-        this.navbar.style.removeProperty("transition");
-        this.navbar.style.removeProperty("backdrop-filter");
-      }
-    };
-
     public cleanup() {
       window.removeEventListener("scroll", this.handleScroll);
-      this.mediaQuery.removeEventListener("change", this.handleReducedMotion);
     }
   }
 

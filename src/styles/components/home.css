@@ -542,7 +542,8 @@
   /* Same fill as the primary Button in both themes. The brighter dark-mode
      primary-500 only gave white text 3.7:1, and `dark:text-white` is needed
      because the base rule's dark:text-base-400 outranks a plain text-white. */
-  .fbtn.active {
+  .fbtn.active,
+  .fbtn[aria-pressed="true"] {
     @apply bg-primary-600 border-primary-600 text-white dark:text-white;
   }
   .feed-list {

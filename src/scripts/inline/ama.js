@@ -78,7 +78,13 @@ if (form) {
       if (formSection) formSection.classList.add("hidden");
       if (successSection) {
         successSection.classList.remove("hidden");
-        successSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        successSection.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
       }
     } catch (err) {
       console.error("AMA submit failed:", err);

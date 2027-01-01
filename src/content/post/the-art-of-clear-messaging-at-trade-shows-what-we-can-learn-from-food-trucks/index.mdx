@@ -12,6 +12,7 @@ categories:
 ---
 
 import YouTube from "@components/YouTube/YouTube.astro";
+import LoopingVideo from "@components/LoopingVideo/LoopingVideo.astro";
 import confusedReaction from "./1713989811616.mp4";
 
 Conferences are chaotic: at major trade fairs like the Hannover Messe, where nearly 4,000 exhibitors vie for the attention of 130,000 visitors, standing out is hard. As a visitor, it's overwhelming; as an exhibitor, getting into contact with prospects is the whole point.
@@ -38,15 +39,12 @@ Many companies in this category completely miss the mark when it comes to booth 
 - **"Enable the change"** – Vague; change in what context? Does not specify the industry or the type of services offered.
 - **"Business. People. Technology."** – Overly broad; reads as a list of concepts without connecting them to a specific offering or outcome.
 
-<video
+<LoopingVideo
   src={confusedReaction}
-  autoplay
-  loop
-  muted
-  playsinline
-  aria-label="Confused reaction"
+  label="Confused reaction"
+  fit
   style="max-width: 386px; width: 100%; height: auto;"
-></video>
+/>
 
 **Wut?** 🤷‍♂️
 

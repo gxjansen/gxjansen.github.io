@@ -1,0 +1,104 @@
+---
+/**
+ * A short, muted, looping video used in place of an animated GIF.
+ *
+ * WCAG 2.2.2: it only plays on its own when the visitor hasn't asked for
+ * reduced motion, and it always has a visible pause/play button. The markup
+ * ships with native `controls` and no `autoplay`; the script in
+ * src/scripts/loopingVideo.ts swaps the controls for the button and starts
+ * playback. Without JS nothing moves and the native controls stay.
+ *
+ * Styles live in src/styles/components/looping-video.css (global), because
+ * the homepage swaps in feed HTML fetched after load, where a component's
+ * scoped styles may not have been shipped.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props {
+  /** Single source (e.g. an imported asset URL). */
+  src?: string;
+  webm?: string;
+  mp4?: string;
+  poster?: string;
+  width?: number;
+  height?: number;
+  label: string;
+  preload?: "none" | "metadata" | "auto";
+  /** Classes for the <video> element. */
+  class?: string;
+  /** Inline style for the <video> element. */
+  style?: string;
+  /** Shrink the wrapper to the video's width (for videos narrower than the column). */
+  fit?: boolean;
+}
+
+const {
+  src,
+  webm,
+  mp4,
+  poster,
+  width,
+  height,
+  label,
+  preload,
+  class: className,
+  style,
+  fit = false,
+} = Astro.props as Props;
+
+const videoAttrs: HTMLAttributes<"video"> = {
+  src,
+  poster,
+  width,
+  height,
+  preload,
+  style,
+};
+---
+
+<div class:list={["loop-video", { "loop-video--fit": fit }]} data-loop-video>
+  <video
+    class={className}
+    {...videoAttrs}
+    controls
+    loop
+    muted
+    playsinline
+    aria-label={label}
+  >
+    {webm && <source src={webm} type="video/webm" />}
+    {mp4 && <source src={mp4} type="video/mp4" />}
+  </video>
+  <button
+    type="button"
+    class="loop-video__toggle"
+    aria-label="Play video"
+    data-loop-video-toggle
+    hidden
+  >
+    <svg
+      class="loop-video__icon-pause"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+      <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+    </svg>
+    <svg
+      class="loop-video__icon-play"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <path
+        d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
+      ></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  import { bindLoopingVideos } from "../../scripts/loopingVideo";
+  bindLoopingVideos();
+</script>
