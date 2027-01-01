@@ -27,9 +27,11 @@ import { locales } from "@config/siteSettings.json";
 <div id="mobile-nav__container">
   <button
     id="mobile-nav__burger"
+    type="button"
     aria-label="open navigation menu"
-    aria-haspopup="true"
+    aria-haspopup="dialog"
     aria-expanded="false"
+    aria-controls="mobile-nav__content"
     class="primary-focus h-10 w-10 rounded-md"
   >
     <!-- hamburger icon to open menu -->
@@ -38,19 +40,27 @@ import { locales } from "@config/siteSettings.json";
       aria-hidden="true"
     />
   </button>
-  <div
+  <!-- Native modal dialog: showModal() moves focus in, traps Tab, makes the
+       page behind it inert, closes on Escape and returns focus on close. -->
+  <dialog
     id="mobile-nav__content"
-    class="whitepace-nowrap bg-base-50 dark:bg-base-950 fixed top-0 -right-72 z-20 hidden h-screen w-72 items-center overflow-x-hidden text-lg font-normal transition-all duration-300"
+    class="mobile-nav__dialog bg-base-50 dark:bg-base-950 text-lg font-normal"
+    aria-label="Navigation menu"
   >
     <div class="w-full px-2 pb-6">
       <div class="mx-1 my-2 flex w-full justify-end pr-4 pl-6">
         <button
           id="mobile-nav__close"
+          type="button"
           class="primary-focus p-2"
           aria-label="close navigation menu"
+          autofocus
         >
           <!-- "X" icon to close menu -->
-          <CloseIcon class="text-base-600 dark:text-base-300 h-8 w-8" />
+          <CloseIcon
+            class="text-base-600 dark:text-base-300 h-8 w-8"
+            aria-hidden="true"
+          />
         </button>
       </div>
 
@@ -65,10 +75,7 @@ import { locales } from "@config/siteSettings.json";
               .map((navItem) =>
                 "dropdown" in navItem ? (
                   // mobile dropdown menu
-                  <>
-                    <MobileNavDropdown navItem={navItem as navDropdownItem} />
-                    {/* <hr class="mx-4 mb-2 border-base-300 dark:border-base-600/60" /> */}
-                  </>
+                  <MobileNavDropdown navItem={navItem as navDropdownItem} />
                 ) : "megaMenuColumns" in navItem ? (
                   // mobile mega menu dropdowns
                   <>
@@ -77,7 +84,6 @@ import { locales } from "@config/siteSettings.json";
                         <MobileNavDropdown navItem={navItem} />
                       ),
                     )}
-                    {/* <hr class="mx-4 my-1 border-base-300 dark:border-base-600/60" /> */}
                   </>
                 ) : (
                   // normal nav link
@@ -107,172 +113,135 @@ import { locales } from "@config/siteSettings.json";
         </div>}
       </div>
     </div>
-  </div>
-
-  <!-- backdrop button to also close menu -->
-  <button
-    id="mobile-nav__backdrop"
-    class="mobile-nav__backdrop--fade-out fixed top-0 left-0 z-10 h-screen bg-black"
-    aria-label="close navigation menu"
-  ></button>
+  </dialog>
 </div>
 
 <script>
-  let mobileNavContainer: HTMLElement | null;
-  let mobileNavBurger: HTMLElement | null;
-  let mobileNavContent: HTMLElement | null;
-  let mobileNavCloseBtn: HTMLElement | null;
-  let mobileNavBackdrop: HTMLElement | null;
+  const burger = document.getElementById("mobile-nav__burger");
+  const dialog = document.getElementById(
+    "mobile-nav__content",
+  ) as HTMLDialogElement | null;
+  const closeBtn = document.getElementById("mobile-nav__close");
 
-  function toggleMobileNav(event: Event) {
-    if (
-      mobileNavBurger &&
-      mobileNavContent &&
-      mobileNavContainer &&
-      mobileNavBackdrop
-    )
-      if (!mobileNavContainer.classList.contains("open")) {
-        // mobile nav is currently closed, so open it
-        mobileNavContainer.classList.add("open");
-        mobileNavBurger.setAttribute("aria-expanded", "true");
-
-        // Track mobile menu open with Umami
-        if (typeof umami !== "undefined") {
-          umami.track("nav-click", { target: "mobile-menu-open" });
-        }
-
-        // mobile nav content drawer
-        mobileNavContent.classList.remove("hidden");
-        mobileNavContent.classList.remove("mobile-nav--slide-out");
-        mobileNavContent.classList.add("mobile-nav--slide-in");
-
-        // backdrop button
-        mobileNavBackdrop.classList.remove("hidden");
-        mobileNavBackdrop.classList.remove("mobile-nav__backdrop--fade-out");
-        mobileNavBackdrop.classList.add("mobile-nav__backdrop--fade-in");
-      } else {
-        // dropdown is currently open, so close it
-        mobileNavContainer.classList.remove("open");
-        mobileNavBurger.setAttribute("aria-expanded", "false");
-
-        // mobile nav content drawer
-        mobileNavContent.classList.remove("mobile-nav--slide-in");
-        mobileNavContent.classList.add("mobile-nav--slide-out");
-        // make hidden after the slide out effect is done
-        setTimeout(() => {
-          mobileNavContent?.classList.add("hidden");
-        }, 300);
-
-        // backdrop button
-        mobileNavBackdrop.classList.remove("mobile-nav__backdrop--fade-in");
-        mobileNavBackdrop.classList.add("mobile-nav__backdrop--fade-out");
-        // set a timeout
+  if (burger && dialog && closeBtn) {
+    burger.addEventListener("click", () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      burger.setAttribute("aria-expanded", "true");
+      if (typeof umami !== "undefined") {
+        umami.track("nav-click", { target: "mobile-menu-open" });
       }
-    event.preventDefault();
-    return false;
-  }
+    });
 
-  function initMobileNav() {
-    // every time a view transition or page load occurs, we need to init these variables
-    mobileNavContainer = document.getElementById("mobile-nav__container");
-    mobileNavBurger = document.getElementById("mobile-nav__burger");
-    mobileNavContent = document.getElementById("mobile-nav__content");
-    mobileNavCloseBtn = document.getElementById("mobile-nav__close");
-    mobileNavBackdrop = document.getElementById("mobile-nav__backdrop");
+    closeBtn.addEventListener("click", () => dialog.close());
 
-    if (mobileNavBurger && mobileNavCloseBtn && mobileNavBackdrop) {
-      mobileNavBurger.addEventListener("click", toggleMobileNav);
-      mobileNavCloseBtn.addEventListener("click", toggleMobileNav);
-      mobileNavBackdrop.addEventListener("click", toggleMobileNav);
-    }
-  }
+    // A click on the ::backdrop lands on the <dialog> itself, outside its box.
+    dialog.addEventListener("click", (e) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      const inside =
+        e.clientX >= r.left &&
+        e.clientX <= r.right &&
+        e.clientY >= r.top &&
+        e.clientY <= r.bottom;
+      if (!inside) dialog.close();
+    });
 
-  // Force navigation for mobile menu links
-  // Firefox Android has issues with View Transitions - this bypasses them
-  function initMobileNavLinks() {
-    const mobileNavContent = document.getElementById("mobile-nav__content");
-    if (!mobileNavContent) return;
+    // Escape (the native cancel) and close() both end here.
+    dialog.addEventListener("close", () => {
+      burger.setAttribute("aria-expanded", "false");
+      burger.focus();
+    });
 
-    mobileNavContent.querySelectorAll("a").forEach((link) => {
-      // Handle click events
-      link.addEventListener("click", function (e) {
+    // The drawer lives in an md:hidden wrapper. Widening the window past md
+    // would leave an open modal with no visible box, so close it.
+    window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+      if (e.matches && dialog.open) dialog.close();
+    });
+
+    // Force navigation for mobile menu links.
+    // Firefox Android has issues with View Transitions - this bypasses them.
+    dialog.querySelectorAll("a").forEach((link) => {
+      const go = (e: Event) => {
         const href = link.getAttribute("href");
         if (href && !href.startsWith("#")) {
           e.preventDefault();
           e.stopPropagation();
           window.location.href = href;
+        } else {
+          dialog.close();
         }
-      });
-
-      // Handle touchend for mobile touch devices
-      link.addEventListener("touchend", function (e) {
-        const href = link.getAttribute("href");
-        if (href && !href.startsWith("#")) {
-          e.preventDefault();
-          e.stopPropagation();
-          window.location.href = href;
-        }
-      });
+      };
+      link.addEventListener("click", go);
+      link.addEventListener("touchend", go);
     });
   }
-
-  // runs on initial page load
-  initMobileNav();
-  initMobileNavLinks();
-
-  // runs on view transitions navigation
-  document.addEventListener("astro:after-swap", () => {
-    initMobileNav();
-    initMobileNavLinks();
-  });
 </script>
 
 <style>
-  @reference "../../../styles/tailwind.css";
-  /* backdrop button to close mobile nav */
-  .mobile-nav__backdrop--fade-in {
-    animation: MobileNavFadeInAnimation ease-in-out 0.3s forwards;
-    @apply block w-screen;
+  /* Drawer: full-height panel on the right, over a dimmed backdrop. */
+  .mobile-nav__dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: 18rem;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
-  .mobile-nav__backdrop--fade-out {
-    @apply hidden w-0 opacity-0;
+  .mobile-nav__dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
   }
 
-  @keyframes MobileNavFadeInAnimation {
-    0% {
+  /* Keep the page from scrolling behind the open drawer. */
+  :global(html:has(#mobile-nav__content[open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-nav__dialog {
+      transform: translateX(100%);
+      transition:
+        transform 0.3s ease-out,
+        overlay 0.3s allow-discrete,
+        display 0.3s allow-discrete;
+    }
+
+    .mobile-nav__dialog[open] {
+      transform: translateX(0);
+      transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        overlay 0.3s allow-discrete,
+        display 0.3s allow-discrete;
+    }
+
+    @starting-style {
+      .mobile-nav__dialog[open] {
+        transform: translateX(100%);
+      }
+    }
+
+    .mobile-nav__dialog::backdrop {
       opacity: 0;
+      transition:
+        opacity 0.3s ease-in-out,
+        overlay 0.3s allow-discrete,
+        display 0.3s allow-discrete;
     }
-    100% {
-      opacity: 0.4;
-    }
-  }
 
-  /* mobile nav content drawer */
-  .mobile-nav--slide-in {
-    animation: mobileNavSlideInAnimation cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s
-      forwards;
-  }
-
-  .mobile-nav--slide-out {
-    animation: mobileNavSlideOutAnimation ease-out 0.3s forwards;
-  }
-
-  @keyframes mobileNavSlideInAnimation {
-    0% {
-      right: -18rem;
+    .mobile-nav__dialog[open]::backdrop {
+      opacity: 1;
     }
-    100% {
-      right: 0;
-    }
-  }
 
-  @keyframes mobileNavSlideOutAnimation {
-    0% {
-      right: 0;
-    }
-    100% {
-      right: -18rem;
+    @starting-style {
+      .mobile-nav__dialog[open]::backdrop {
+        opacity: 0;
+      }
     }
   }
 </style>
