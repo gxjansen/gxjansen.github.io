@@ -91,10 +91,11 @@
       "thing": {
         "id": "vf7brg4mjk1k",
         "name": "Fairphone (Gen. 6)",
+        "url": "https://fairphone.com/the-fairphone-gen-6",
         "iconFile": "vf7brg4mjk1k.png",
         "iconUrl": "https://img.uses.at/img/icon/vf7brg4mjk1k-ff9d825c.png"
       },
-      "resolvedAt": "2026-12-30T21:07:23.120Z",
+      "resolvedAt": "2027-01-02T12:10:04.193Z",
       "resolvedCid": "bafyreiex7xw2yfofgmfmxwbezp5fxdx4cwdnon4iot42cailvvlpmiiw5e",
       "photoFile": "records/bafkreico7xwnwmbiwtp5asxk2nnq6r6axbrbhf7yhtnbpgg3flig5jl6ku.jpg"
     },
@@ -1260,11 +1261,11 @@
       "thing": {
         "id": "cf1dgn3twzgd",
         "name": "Plex",
-        "url": "https://plex.tv/plexamp",
+        "url": "https://plex.tv/",
         "iconFile": "cf1dgn3twzgd.png",
         "iconUrl": "https://img.uses.at/img/icon/cf1dgn3twzgd-b06714b5.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.366Z",
+      "resolvedAt": "2027-01-02T12:10:04.193Z",
       "resolvedCid": "bafyreifovid765vo6dxxubpyo6joxnm2lvcrnfee32j5m3tofsli2qxufm"
     },
     {
@@ -1402,10 +1403,11 @@
       "thing": {
         "id": "m8113sv8t2ns",
         "name": "Plexamp",
+        "url": "https://plex.tv/plexamp",
         "iconFile": "m8113sv8t2ns.png",
         "iconUrl": "https://img.uses.at/img/icon/m8113sv8t2ns-b06714b5.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.427Z",
+      "resolvedAt": "2027-01-02T12:10:04.193Z",
       "resolvedCid": "bafyreigsg4l2vjo44a4zqu5e42xx5mfgutn5hp2uabobdnwp3osg4bzyru"
     },
     {
@@ -1791,10 +1793,11 @@
       "thing": {
         "id": "0djwp8d6mrq5",
         "name": "Sony RX100 V",
+        "url": "https://sony.co.uk/electronics/cyber-shot-compact-cameras/dsc-rx100m5",
         "iconFile": "0djwp8d6mrq5.png",
         "iconUrl": "https://img.uses.at/img/maker/maker-q41187-412d4184.png"
       },
-      "resolvedAt": "2026-12-30T21:07:27.536Z",
+      "resolvedAt": "2027-01-02T12:10:04.193Z",
       "resolvedCid": "bafyreigt2owte2nxlcm32354hdzeooy5wktlscigxhgux7qjwcbvdqdxrm"
     },
     {
@@ -1874,10 +1877,11 @@
       "thing": {
         "id": "7dx5z7jrm1k9",
         "name": "Elgato Key Light",
+        "url": "https://elgato.com/p/key-light",
         "iconFile": "7dx5z7jrm1k9.png",
         "iconUrl": "https://img.uses.at/img/icon/7dx5z7jrm1k9-cfa62047.png"
       },
-      "resolvedAt": "2026-12-17T19:57:51.618Z",
+      "resolvedAt": "2027-01-02T12:10:04.193Z",
       "resolvedCid": "bafyreifjwl62k6cfui5iyjnwvtgfmmg6hdgylgx7hj4hnsa4l7jfo4jk7m"
     },
     {
@@ -2694,7 +2698,16 @@
         "updatedAt": "2026-12-30T13:29:03.061Z",
         "importSource": "is.using.defs#importUsesPage",
         "droppedReason": "is.using.defs#droppedReplaced"
-      }
+      },
+      "thing": {
+        "id": "zxstjtc13bxd",
+        "name": "Mac mini",
+        "url": "https://support.apple.com/en-us/111837",
+        "iconFile": "zxstjtc13bxd.png",
+        "iconUrl": "https://img.uses.at/img/icon/zxstjtc13bxd-b052cf11.png"
+      },
+      "resolvedAt": "2027-01-02T12:10:04.749Z",
+      "resolvedCid": "bafyreidwfb2ghbkljfivaxexsgah3tlyljhqgxmdkxh74lm2vynoal2imu"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n4k5lhyx3e2f",
@@ -2934,7 +2947,16 @@
         "checkedAt": "2026-12-28T14:20:05.173Z",
         "createdAt": "2026-12-28T14:20:05.173Z",
         "updatedAt": "2026-12-30T12:19:59.943Z"
-      }
+      },
+      "thing": {
+        "id": "1n061ftf9sh9",
+        "name": "Logitech G502 X Wired",
+        "url": "https://logitechg.com/en-us/shop/p/g502-x-wired-lightforce.910-006136",
+        "iconFile": "1n061ftf9sh9.png",
+        "iconUrl": "https://img.uses.at/img/icon/1n061ftf9sh9-1aea09e8.png"
+      },
+      "resolvedAt": "2027-01-02T12:10:04.849Z",
+      "resolvedCid": "bafyreieetgziuqhzrfbtt427mtxsazy63wbtvj2rvuait6o3zslcg544hm"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5tskzdkacc7",
@@ -3169,7 +3191,16 @@
         "category": "Communication and privacy",
         "checkedAt": "2026-12-30T10:58:06.548Z",
         "createdAt": "2026-12-30T10:58:06.548Z"
-      }
+      },
+      "thing": {
+        "id": "hvp9pyg6qmn1",
+        "name": "Germ",
+        "url": "https://germnetwork.com/",
+        "iconFile": "hvp9pyg6qmn1.png",
+        "iconUrl": "https://img.uses.at/img/icon/hvp9pyg6qmn1-948ea5d6.png"
+      },
+      "resolvedAt": "2027-01-02T12:10:04.959Z",
+      "resolvedCid": "bafyreigthp4p5gg6lpdvsw2cx7vb2pbzwgojynbbpqa4pj4nuscxrie3t4"
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obkzm",
@@ -3338,29 +3369,35 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obvzm",
-      "cid": "bafyreihvb5uvwynr7jfn6pmsf5zxw772kucqdxrcw4e7j27ucyx6anychu",
+      "cid": "bafyreihs4syqgbg2jltbzgpcua7bzjd5a4gwenpgg33m4gjosqd4aemfre",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Apple TV HD",
         "$type": "is.using.item",
+        "brand": "Apple",
+        "model": "TV HD",
         "status": "is.using.defs#statusUsing",
         "category": "Media",
         "createdAt": "2026-12-30T14:51:17.099Z",
+        "updatedAt": "2027-01-01T22:39:04.882Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724obwzm",
-      "cid": "bafyreibkgloyshlf37ruuqrigutuxx2sdppgzape5ni4wajpfcyndsblgq",
+      "cid": "bafyreicr2w4gzxmcdjsopdwm3gprr55l7rgg5tdg52jc42mdovytsfsxf4",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Apple TV 4K",
         "$type": "is.using.item",
+        "brand": "Apple",
+        "model": "TV 4K",
         "status": "is.using.defs#statusUsing",
         "category": "Media",
         "createdAt": "2026-12-30T14:51:17.100Z",
+        "updatedAt": "2027-01-01T22:39:04.696Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -3442,29 +3479,35 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc4zm",
-      "cid": "bafyreih2j6cb23qesikt2u7ex4vvazdcft5z6h2gpn3glueqrfliyc5nq4",
+      "cid": "bafyreiemtkpr7up5f52vsezwvlhssyja236mr753bmfiat2f5e6uribvle",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Raspberry Pi Zero 2 + Pirate Audio HAT",
         "$type": "is.using.item",
+        "brand": "Raspberry Pi",
+        "model": "Zero 2 + Pirate Audio HAT",
         "status": "is.using.defs#statusUsing",
         "category": "Media",
         "createdAt": "2026-12-30T14:51:17.101Z",
+        "updatedAt": "2027-01-01T22:39:04.516Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc5zm",
-      "cid": "bafyreigoxkbku2hz5qaqeb4d36ijrmpmbi7ji4xbq3qzsaiityxp4z6efa",
+      "cid": "bafyreicquvsu34p3op47oomqyvif52yl2443br37x2god426bcr7mf5spu",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Sony PlayStation 4",
         "$type": "is.using.item",
+        "brand": "Sony",
+        "model": "PlayStation 4",
         "status": "is.using.defs#statusUsing",
         "category": "Media",
         "createdAt": "2026-12-30T14:51:17.101Z",
+        "updatedAt": "2027-01-01T22:39:04.329Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -3484,29 +3527,35 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oc7zm",
-      "cid": "bafyreierdsg6oriesjh5k5w7f2bcsxfwpzoroazl7xg25gtsp4r6svtbma",
+      "cid": "bafyreigiydb2s4sr23j5da4nlcsqxofm34ggs6ej7bs7rcxr44iial4c2u",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Sony KD-55AF8",
         "$type": "is.using.item",
+        "brand": "Sony",
+        "model": "KD-55AF8",
         "status": "is.using.defs#statusUsing",
         "category": "Media",
         "createdAt": "2026-12-30T14:51:17.102Z",
+        "updatedAt": "2027-01-01T22:39:04.150Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocazm",
-      "cid": "bafyreihwehrbdwaksrcqgjlamuc5vbmm4hy7cny6apz6znhg3sthu4vxmq",
+      "cid": "bafyreibv66uxjyca25uaycklgunp57chnh3d363q5ieyclwutsadkt4zhm",
       "value": {
         "area": "is.using.defs#areaCreative",
         "kind": "is.using.defs#kindHardware",
         "name": "Canon 430EXII Speedlite",
         "$type": "is.using.item",
+        "brand": "Canon",
+        "model": "430EXII Speedlite",
         "status": "is.using.defs#statusUsing",
         "category": "Studio and presenting",
         "createdAt": "2026-12-30T14:51:17.102Z",
+        "updatedAt": "2027-01-01T22:39:03.969Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -3582,15 +3631,18 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocgzm",
-      "cid": "bafyreihvtbtvtrm5c6dbu2eb54lto2g7feycgoebdmbyuoygr6nqxsf6xa",
+      "cid": "bafyreidfdj3bwwjj6p4jussji6uskateapsuu7wctp53meu5qsk7nafx7a",
       "value": {
         "area": "is.using.defs#areaTech",
         "kind": "is.using.defs#kindHardware",
         "name": "Logitech MX Keys",
         "$type": "is.using.item",
+        "brand": "Logitech",
+        "model": "MX Keys",
         "status": "is.using.defs#statusUsing",
         "category": "Personal hardware",
         "createdAt": "2026-12-30T14:51:17.103Z",
+        "updatedAt": "2027-01-01T22:39:03.785Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -3806,7 +3858,7 @@
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocwzm",
-      "cid": "bafyreiehfjxx53ytm76hzvpqfa3ufnlcke7rgklc2gdvbeal37s44jsbfu",
+      "cid": "bafyreialb4mmnplzuaiom7nlkfkgn2bisfql6yknmehfengozuofcbuj4a",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3814,14 +3866,15 @@
         "$type": "is.using.item",
         "brand": "Samsung",
         "status": "is.using.defs#statusUsing",
-        "category": "Fridge",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.107Z",
+        "updatedAt": "2027-01-01T14:04:44.326Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocxzm",
-      "cid": "bafyreiewvwqepxgimjhqmb72vj3nm3jxqhksy7y2z6vgs5enkzjh73fpxi",
+      "cid": "bafyreidtz64pxlscyohkb3wfiza4mmqpvxpkutqxzo6peikyedap45oz6y",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3830,14 +3883,15 @@
         "brand": "Bosch",
         "model": "Dishwasher",
         "status": "is.using.defs#statusUsing",
-        "category": "Dishwasher",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.107Z",
+        "updatedAt": "2027-01-01T14:04:44.327Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724ocyzm",
-      "cid": "bafyreihdltauiukqjykwomd2fv6n35ygntqz4qlgynaodan4ub6cdgoabu",
+      "cid": "bafyreihg5huzilhy2s6lxvixyjzjeyew4zxt3sskjde4mh6f247sy7mlr4",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3845,14 +3899,15 @@
         "$type": "is.using.item",
         "brand": "Itho",
         "status": "is.using.defs#statusUsing",
-        "category": "Boiler",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.107Z",
+        "updatedAt": "2027-01-01T14:04:44.328Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724oczzm",
-      "cid": "bafyreibqof4wkxaovwmzqn2zxeznhhvnxqom6bpfthdprsni26gn7rwkiu",
+      "cid": "bafyreibzdeirua7lfrtorjoi7tstgi2w77zuwnytgqhjufas7a47onboni",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3860,14 +3915,15 @@
         "$type": "is.using.item",
         "brand": "Samsung",
         "status": "is.using.defs#statusUsing",
-        "category": "Washing machine",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.107Z",
+        "updatedAt": "2027-01-01T14:04:44.330Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od2zm",
-      "cid": "bafyreiczmf2kdyol272jev5sa7vjjlnjfuvonevpbnpdyfyg724tkenmqy",
+      "cid": "bafyreigkpp4daow4iu34e3sadjpynsrqjhyydinsd3bgrgdk2i5kglqeay",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3875,14 +3931,15 @@
         "$type": "is.using.item",
         "brand": "AEG",
         "status": "is.using.defs#statusUsing",
-        "category": "Dryer",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.108Z",
+        "updatedAt": "2027-01-01T14:04:44.334Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od3zm",
-      "cid": "bafyreidns7be7qjchfngavnkzyo7bwq5pw35taudmefwu2vqtchfmd2rzq",
+      "cid": "bafyreid2q6qk3tzccu5be4vgszwnxgkdskjckrmkzobbs2sfik2kx7q27y",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3890,14 +3947,15 @@
         "$type": "is.using.item",
         "brand": "Daikin",
         "status": "is.using.defs#statusUsing",
-        "category": "Airco",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.108Z",
+        "updatedAt": "2027-01-01T14:04:44.336Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
     {
       "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n5vg724od4zm",
-      "cid": "bafyreie37lwa4sliqtb6wfuw6fb3trttfolk5dpsrvgqlr5uchbvjww5nu",
+      "cid": "bafyreicmfciczy6hb2bvwhfrysnijtliy5lybnc5iacepyknicprjsqy5m",
       "value": {
         "area": "is.using.defs#areaHome",
         "kind": "is.using.defs#kindHardware",
@@ -3905,8 +3963,9 @@
         "$type": "is.using.item",
         "brand": "Remeha",
         "status": "is.using.defs#statusUsing",
-        "category": "CV combiketel",
+        "category": "Appliances",
         "createdAt": "2026-12-30T14:51:17.108Z",
+        "updatedAt": "2027-01-01T14:04:44.337Z",
         "importSource": "is.using.defs#importUsesPage"
       }
     },
@@ -4008,7 +4067,61 @@
         "startedAt": "2008-11",
         "updatedAt": "2026-12-31T14:42:20.760Z"
       },
+      "thing": {
+        "id": "n4e3zt2fkf7v",
+        "name": "X (Twitter)",
+        "url": "https://twitter.com/",
+        "iconFile": "n4e3zt2fkf7v.png",
+        "iconUrl": "https://img.uses.at/img/icon/n4e3zt2fkf7v-30065be7.png"
+      },
+      "resolvedAt": "2027-01-02T12:10:05.059Z",
+      "resolvedCid": "bafyreihlrav25o3bbfs2uibxiqqyyww2ydumpqyke7kp3nmlxcjvpkixta",
       "photoFile": "records/bafkreifjdr5mbm3j2u7j7pqdhrvl77wjexiulhrdx2fgc5w5dbrg7ve4a4.jpg"
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n62ek73nakpz",
+      "cid": "bafyreifleer7fbdqjhxkczonbpjbnbl6wuisyv3w45ehwoirh4bvss2pdu",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "UniFi Enterprise 8 PoE",
+        "$type": "is.using.item",
+        "brand": "Ubiquiti",
+        "status": "is.using.defs#statusUsing",
+        "category": "Network",
+        "createdAt": "2027-01-01T14:05:02.624Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n62ek73nalpz",
+      "cid": "bafyreigihgjwsxai3aojt2556w4a3pnkclch6h67xntyqixbtelnudur2m",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "UniFi AP U6 Mesh",
+        "$type": "is.using.item",
+        "brand": "Ubiquiti",
+        "status": "is.using.defs#statusUsing",
+        "category": "Network",
+        "createdAt": "2027-01-01T14:05:02.625Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
+    },
+    {
+      "uri": "at://did:plc:45uheisi25szrjvjurfpritx/is.using.item/3n62ek73nampz",
+      "cid": "bafyreiakxkcy3fgcfx5qnq45bj6h56reeviwmd2o2sccyo4pcaymfboxnm",
+      "value": {
+        "area": "is.using.defs#areaTech",
+        "kind": "is.using.defs#kindHardware",
+        "name": "UniFi U7-Pro Mesh",
+        "$type": "is.using.item",
+        "brand": "Ubiquiti",
+        "status": "is.using.defs#statusUsing",
+        "category": "Network",
+        "createdAt": "2027-01-01T14:05:02.625Z",
+        "importSource": "is.using.defs#importUsesPage"
+      }
     }
   ],
   "profile": {
